@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PROTOTYPE — Help Me Understand &amp; Practice Quiz</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111a2e;
+      --surface-2: #18233d;
+      --border: #263554;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --cyan: #22d3ee;
+      --cyan-soft: rgba(34, 211, 238, 0.14);
+      --emerald: #34d399;
+      --emerald-soft: rgba(52, 211, 153, 0.14);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.14);
+      --rose: #fb7185;
+      --rose-soft: rgba(251, 113, 133, 0.14);
+      --violet: #a78bfa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 84px;
+    }
+    .proto-banner {
+      background: #3b0764;
+      color: #f3e8ff;
+      padding: 8px 16px;
+      font-size: 0.82rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid #6b21a8;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 24px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .topbar h1 { margin: 0; font-size: 1.05rem; }
+    .topbar-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .btn:hover { border-color: var(--cyan); }
+    .btn.primary { background: #0891b2; border-color: #06b6d4; color: #fff; }
+    .btn.primary:hover { background: #0e7490; }
+    .btn.emerald { background: #059669; border-color: #10b981; color: #fff; }
+    .btn.amber-soft { background: var(--amber-soft); border-color: var(--amber); color: var(--amber); }
+    .btn.small { padding: 5px 10px; font-size: 0.8rem; }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--cyan-soft);
+      color: var(--cyan);
+    }
+    .container {
+      max-width: 900px;
+      margin: 24px auto;
+      padding: 0 20px;
+      display: grid;
+      gap: 20px;
+    }
+    .slide-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+    }
+    .slide-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    .slide-card h2 { margin-top: 0; font-size: 1.4rem; color: #f8fafc; }
+    .glossary-term {
+      background: var(--cyan-soft);
+      color: var(--cyan);
+      border-bottom: 2px dotted var(--cyan);
+      border-radius: 4px;
+      padding: 0 4px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .glossary-term:hover { background: rgba(34, 211, 238, 0.28); }
+    .synth-lab {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+    }
+    .synth-lab label { font-size: 0.84rem; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
+    .quiz-guard {
+      border: 1px dashed var(--amber);
+      background: rgba(251, 191, 36, 0.05);
+      border-radius: 10px;
+      padding: 16px;
+      margin-top: 16px;
+    }
+    .quiz-guard-tag {
+      font-size: 0.75rem;
+      color: var(--amber);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+
+    /* Drawer */
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(460px, 100vw);
+      height: 100vh;
+      background: #0f172a;
+      border-left: 1px solid var(--border);
+      box-shadow: -12px 0 40px rgba(0, 0, 0, 0.55);
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.22s ease;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface);
+    }
+    .drawer-body {
+      padding: 20px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .tray-bar {
+      padding: 12px 20px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .tray-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.78rem;
+    }
+    .chip button {
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 0;
+      font-weight: bold;
+    }
+    .vital-box {
+      background: rgba(167, 139, 250, 0.1);
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+    }
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .opt-btn {
+      text-align: left;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .opt-btn.selected { border-color: var(--cyan); background: var(--cyan-soft); }
+    .opt-btn.correct { border-color: var(--emerald); background: var(--emerald-soft); }
+    .opt-btn.wrong { border-color: var(--rose); background: var(--rose-soft); }
+    .fill-select {
+      background: var(--surface-2);
+      color: var(--cyan);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 0.9rem;
+    }
+    .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .match-col { display: flex; flex-direction: column; gap: 8px; }
+    .feedback-box {
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+    }
+    .feedback-box.ok { background: var(--emerald-soft); border: 1px solid var(--emerald); }
+    .feedback-box.bad { background: var(--rose-soft); border: 1px solid var(--rose); }
+
+    /* Bottom prototype state bar */
+    .proto-inspector {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #020617;
+      border-top: 1px solid #334155;
+      padding: 10px 20px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      z-index: 40;
+    }
+    @media (max-width: 640px) {
+      .drawer {
+        top: auto;
+        bottom: 0;
+        width: 100vw;
+        height: 82vh;
+        border-left: none;
+        border-top: 1px solid var(--border);
+        border-radius: 16px 16px 0 0;
+        transform: translateY(100%);
+      }
+      .drawer.open { transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="proto-banner">
+    <span><strong>THROW-AWAY PROTOTYPE</strong> — Issue #6: Clickable Glossary Scanner + "Help Me Understand" Drawer + Multi-Term Practice Quiz</span>
+    <span>Keys: <code>←</code> / <code>→</code> flip slides (blocked while drawer is open), <code>Esc</code> closes drawer</span>
+  </div>
+
+  <header class="topbar">
+    <h1>🎛️ Lesson 1 · Subtractive Synthesis (Sample Slides)</h1>
+    <div class="topbar-actions">
+      <button class="btn primary" id="openDrawerBtn" type="button">💡 Help me understand <span class="badge" id="trayCountBadge">0</span></button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="slide-card" id="slideContainer">
+      <div class="slide-nav">
+        <span id="slideIndicator">Slide 1 of 2</span>
+        <div>
+          <button class="btn small" id="prevSlideBtn" type="button">← Prev Slide</button>
+          <button class="btn small" id="nextSlideBtn" type="button">Next Slide →</button>
+        </div>
+      </div>
+      <div id="slideBody"></div>
+    </section>
+  </main>
+
+  <!-- Help Me Understand Drawer -->
+  <aside class="drawer" id="helpDrawer" aria-hidden="true">
+    <div class="drawer-header">
+      <strong id="drawerTitle">💡 Help me understand</strong>
+      <div style="display:flex; gap:8px;">
+        <button class="btn small" id="browseTermsBtn" type="button">All Terms</button>
+        <button class="btn small" id="closeDrawerBtn" type="button">✕ Close</button>
+      </div>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+    <div class="tray-bar">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span style="font-size:0.82rem; color:var(--muted);">Practice Tray (<span id="trayCountText">0</span> selected)</span>
+        <button class="btn small emerald" id="startTrayQuizBtn" type="button" disabled>Start Practice Quiz</button>
+      </div>
+      <div class="tray-chips" id="trayChips"></div>
+    </div>
+  </aside>
+
+  <div class="proto-inspector" id="protoInspector">
+    <span id="inspectorState">State: loading...</span>
+    <span id="audioState">Audio: stopped</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. SAMPLE RAG DATA (mirrors data/glossary.json & data/practice-questions.json)
+    // =========================================================================
+    const SAMPLE_GLOSSARY = [
+      {
+        id: 'oscillator',
+        term: 'Oscillator',
+        aliases: ['Oscillator (VCO)', 'VCO', 'oscillators'],
+        shortDefinition: 'Generates the raw repeating waveform and pitch at the start of subtractive synthesis.',
+        explanation: 'Think of the oscillator as the string or vocal cord of a synthesizer. It produces a continuous pitched sound with a specific harmonic shape (such as Sawtooth, Square, or Sine) before the filter shapes its brightness.',
+        vitalMapping: { control: 'OSC 1 → Wave Shape & Level', tip: 'Try switching between Basic Shapes (Saw, Square, Triangle) to hear the raw harmonic difference.' },
+        lessons: [{ lessonId: 'lesson1', label: 'Lesson 1 · Oscillators' }],
+        relatedTermIds: ['sawtooth', 'low-pass-filter']
+      },
+      {
+        id: 'sawtooth',
+        term: 'Sawtooth Wave',
+        aliases: ['Sawtooth', 'saw wave'],
+        shortDefinition: 'A bright, buzzy waveform containing both odd and even harmonics.',
+        explanation: 'A sawtooth wave ramps steadily up and drops sharply down, creating a rich set of all harmonics (odd and even). Because it has so many overtones, it is the classic starting point for warm pads, brass, and leads once shaped by a filter.',
+        vitalMapping: { control: 'OSC 1 → Init Sawtooth', tip: 'Play a low note on the Init preset and sweep Filter 1 Cutoff down to hear a classic synth bass.' },
+        lessons: [{ lessonId: 'lesson1', label: 'Lesson 1 · Waveforms' }],
+        relatedTermIds: ['oscillator', 'low-pass-filter']
+      },
+      {
+        id: 'low-pass-filter',
+        term: 'Low-Pass Filter (LPF)',
+        aliases: ['LPF', 'low pass filter', 'Low-Pass Filter'],
+        shortDefinition: 'Allows frequencies below the cutoff to pass while attenuating higher frequencies.',
+        explanation: 'A low-pass filter keeps the warm bass and mid frequencies while rolling off the bright, fizzy highs. Lowering the cutoff makes the sound darker and smoother; raising it opens the brightness back up.',
+        vitalMapping: { control: 'Filter 1 → Analog 12dB / Cutoff', tip: 'Turn Filter 1 on and drag Cutoff from 20 kHz down to 300 Hz while holding a note.' },
+        lessons: [{ lessonId: 'lesson1', label: 'Lesson 1 · Filters' }, { lessonId: 'lesson2', label: 'Lesson 2 · Filter Slopes' }],
+        relatedTermIds: ['cutoff-frequency', 'resonance']
+      },
+      {
+        id: 'cutoff-frequency',
+        term: 'Cutoff Frequency',
+        aliases: ['Cutoff', 'cutoff point'],
+        shortDefinition: 'The threshold frequency where a filter begins attenuating the signal.',
+        explanation: 'The cutoff frequency is the dividing line for a filter. In a Low-Pass Filter, frequencies below the cutoff pass through untouched, while frequencies above it are progressively reduced.',
+        vitalMapping: { control: 'Filter 1 → Cutoff Knob', tip: 'Modulate Cutoff with ENV 2 or LFO 1 for moving synth sweeps.' },
+        lessons: [{ lessonId: 'lesson1', label: 'Lesson 1 · Filters' }],
+        relatedTermIds: ['low-pass-filter', 'resonance']
+      },
+      {
+        id: 'resonance',
+        term: 'Resonance (Q)',
+        aliases: ['Resonance', 'Filter Resonance'],
+        shortDefinition: 'Boosts a narrow band of frequencies right at the cutoff point.',
+        explanation: 'Turning up Resonance (Q) creates a sharp peak right where the filter starts cutting. At moderate settings it adds punch and character; at high settings it creates a squelchy, acid-style whistle.',
+        vitalMapping: { control: 'Filter 1 → Resonance Slider', tip: 'Set Resonance around 50% and slowly sweep Cutoff to hear the peak move.' },
+        lessons: [{ lessonId: 'lesson1', label: 'Lesson 1 · Filters' }],
+        relatedTermIds: ['low-pass-filter', 'cutoff-frequency']
+      }
+    ];
+
+    const SAMPLE_QUESTIONS = [
+      {
+        id: 'pq1',
+        termIds: ['sawtooth', 'oscillator'],
+        type: 'mcq',
+        typeLabel: 'Multiple Choice',
+        prompt: 'Why is a Sawtooth wave the classic starting waveform for subtractive synth brass and pads?',
+        options: [
+          'It contains all harmonics (odd and even), giving the filter plenty of frequencies to sculpt',
+          'It contains only the fundamental frequency with zero overtones',
+          'It automatically adds stereo chorus without using unison',
+          'It bypasses the amplifier stage'
+        ],
+        answer: 'It contains all harmonics (odd and even), giving the filter plenty of frequencies to sculpt',
+        theory: 'A Sawtooth wave contains both odd and even harmonics, making it bright and harmonically dense so a Low-Pass Filter can carve out warm pads or brassy swells.'
+      },
+      {
+        id: 'pq2',
+        termIds: ['low-pass-filter', 'cutoff-frequency'],
+        type: 'tf',
+        typeLabel: 'True / False',
+        prompt: 'True or False: Lowering the Cutoff Frequency on a Low-Pass Filter (LPF) makes the sound brighter.',
+        answer: 'False',
+        theory: 'Lowering the Cutoff Frequency on an LPF removes more high frequencies, making the sound darker and warmer.'
+      },
+      {
+        id: 'pq3',
+        termIds: ['resonance', 'cutoff-frequency'],
+        type: 'mcq',
+        typeLabel: 'Multiple Choice',
+        prompt: 'What does increasing Filter Resonance (Q) do?',
+        options: [
+          'Boosts a narrow band of frequencies right at the cutoff point',
+          'Slows down the Attack time of ENV 1',
+          'Doubles the oscillator pitch by one octave',
+          'Cuts all frequencies below 200 Hz'
+        ],
+        answer: 'Boosts a narrow band of frequencies right at the cutoff point',
+        theory: 'Resonance emphasises frequencies right at the cutoff threshold, creating a focused peak or squelchy sweep.'
+      },
+      {
+        id: 'pq4',
+        termIds: ['oscillator', 'low-pass-filter'],
+        type: 'order',
+        typeLabel: 'Signal Flow Order',
+        prompt: 'Put these subtractive synthesis stages in signal-flow order:',
+        items: ['Low-Pass Filter', 'Output', 'Oscillator', 'Amplifier'],
+        answer: ['Oscillator', 'Low-Pass Filter', 'Amplifier', 'Output'],
+        theory: 'The Oscillator generates the raw waveform, the Low-Pass Filter shapes its harmonic brightness, and the Amplifier shapes its level before Output.'
+      },
+      {
+        id: 'pq5',
+        termIds: ['low-pass-filter', 'cutoff-frequency', 'resonance'],
+        type: 'fill',
+        typeLabel: 'Fill-in-the-Blank',
+        prompt: 'Complete the filter summary using the dropdowns:',
+        parts: [
+          'A ',
+          { key: 'b1', options: ['Low-Pass Filter', 'High-Pass Filter'] },
+          ' attenuates frequencies above the ',
+          { key: 'b2', options: ['Cutoff Frequency', 'Attack Time'] },
+          ', while ',
+          { key: 'b3', options: ['Resonance (Q)', 'Sustain'] },
+          ' boosts the narrow band right at that threshold.'
+        ],
+        answer: { b1: 'Low-Pass Filter', b2: 'Cutoff Frequency', b3: 'Resonance (Q)' },
+        theory: 'LPF passes lows and cuts highs above Cutoff; Resonance boosts right at the Cutoff point.'
+      },
+      {
+        id: 'pq6',
+        termIds: ['oscillator', 'sawtooth', 'resonance'],
+        type: 'multi',
+        typeLabel: 'Multi-Select',
+        prompt: 'Select ALL true statements about oscillators and filters:',
+        options: [
+          'An oscillator generates the raw pitched waveform',
+          'A sawtooth wave contains both odd and even harmonics',
+          'Resonance boosts frequencies right at the filter cutoff point',
+          'A Low-Pass Filter removes all bass frequencies'
+        ],
+        answer: [
+          'An oscillator generates the raw pitched waveform',
+          'A sawtooth wave contains both odd and even harmonics',
+          'Resonance boosts frequencies right at the filter cutoff point'
+        ],
+        theory: 'Oscillators create raw waveforms, sawtooths have odd+even harmonics, and resonance boosts at cutoff. LPFs keep bass and cut highs.'
+      }
+    ];
+
+    // =========================================================================
+    // 2. SAMPLE SLIDES + LIVE WEB AUDIO SYNTH LAB
+    // =========================================================================
+    const SLIDES = [
+      {
+        title: 'Slide 1: From Raw Oscillator to Filtered Tone',
+        html: `
+          <p>Every subtractive synth patch starts with an Oscillator generating a harmonically rich waveform such as a Sawtooth Wave. On its own, a sawtooth sounds bright and buzzy because it contains every harmonic.</p>
+          <p>Next, the signal enters a Low-Pass Filter (LPF). By adjusting the Cutoff Frequency and adding a touch of Resonance (Q), you sculpt that raw buzz into a warm bass or expressive lead. Try hearing the difference in the live synth lab below—even while the Help me understand drawer is open!</p>
+          <div class="synth-lab" data-no-glossary="true">
+            <button class="btn primary" id="toggleAudioBtn" type="button">▶ Play Sawtooth + LPF Demo</button>
+            <label>Cutoff Frequency (<span id="cutoffVal">1200</span> Hz)
+              <input type="range" id="cutoffSlider" min="150" max="6000" value="1200" />
+            </label>
+            <label>Resonance Q (<span id="qVal">4.0</span>)
+              <input type="range" id="qSlider" min="0.5" max="15" step="0.5" value="4" />
+            </label>
+          </div>
+        `
+      },
+      {
+        title: 'Slide 2: Active Assessment Guard Demo',
+        html: `
+          <p>In lesson review slides, clicking Cutoff Frequency or Resonance opens the explanation drawer right away. However, inside an active graded assessment block (like the box below), the scanner intentionally skips terms so students do not get mid-test hints:</p>
+          <div class="quiz-guard" data-active-assessment="true">
+            <div class="quiz-guard-tag">Active Assessment Question (Scanner Skipped)</div>
+            <p style="margin:0;"><strong>Q:</strong> Which control on a Low-Pass Filter determines where high frequencies begin to roll off, and what does Resonance (Q) do at that Cutoff Frequency?</p>
+          </div>
+          <p style="margin-top:14px;">Notice that "Low-Pass Filter", "Resonance (Q)", and "Cutoff Frequency" inside the dashed yellow box are <em>not</em> highlighted, whereas outside the box they are clickable!</p>
+        `
+      }
+    ];
+
+    // =========================================================================
+    // 3. STATE & PURE HELPERS
+    // =========================================================================
+    const state = {
+      slideIndex: 0,
+      drawerOpen: false,
+      drawerMode: 'browse', // 'term' | 'browse' | 'quiz'
+      activeTermId: null,
+      trayTermIds: [],
+      quizQuestions: [],
+      quizAnswers: {},
+      quizSubmitted: false,
+      highlightedCount: 0,
+      audioPlaying: false
+    };
+
+    function assemblePracticeQuiz(termIds) {
+      const idSet = new Set(termIds);
+      const matching = SAMPLE_QUESTIONS.filter(q => q.termIds.some(t => idSet.has(t)));
+      // Prioritize questions covering more selected terms, then cap (5 for 1 term, 10 for multi)
+      const cap = termIds.length <= 1 ? 5 : 10;
+      const scored = matching.map(q => ({
+        q,
+        overlap: q.termIds.filter(t => idSet.has(t)).length,
+        rand: Math.random()
+      }));
+      scored.sort((a, b) => (b.overlap - a.overlap) || (a.rand - b.rand));
+      return scored.slice(0, cap).map(x => x.q);
+    }
+
+    // =========================================================================
+    // 4. CLIENT-SIDE GLOSSARY SCANNER (longest-first, 1st occurrence/slide)
+    // =========================================================================
+    function scanAndHighlight(rootEl) {
+      const patterns = [];
+      for (const item of SAMPLE_GLOSSARY) {
+        const names = [item.term, ...(item.aliases || [])];
+        for (const n of names) {
+          patterns.push({ termId: item.id, text: n });
+        }
+      }
+      patterns.sort((a, b) => b.text.length - a.text.length);
+      const escaped = patterns.map(p => p.text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+      const regex = new RegExp(`\\b(${escaped.join('|')})\\b`, 'gi');
+      const lookup = new Map(patterns.map(p => [p.text.toLowerCase(), p.termId]));
+
+      const seenOnSlide = new Set();
+      let highlighted = 0;
+
+      const walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT, {
+        acceptNode(node) {
+          if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+          const p = node.parentElement;
+          if (!p) return NodeFilter.FILTER_REJECT;
+          if (p.closest('script, style, button, a, input, select, textarea, code, [data-no-glossary="true"], [data-active-assessment="true"], .glossary-term')) {
+            return NodeFilter.FILTER_REJECT;
+          }
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+
+      const nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+
+      for (const textNode of nodes) {
+        const text = textNode.nodeValue;
+        regex.lastIndex = 0;
+        let match;
+        let lastIdx = 0;
+        const frag = document.createDocumentFragment();
+        let replaced = false;
+
+        while ((match = regex.exec(text)) !== null) {
+          const matchedText = match[0];
+          const termId = lookup.get(matchedText.toLowerCase());
+          if (!termId || seenOnSlide.has(termId)) continue;
+
+          seenOnSlide.add(termId);
+          replaced = true;
+          highlighted++;
+          if (match.index > lastIdx) {
+            frag.appendChild(document.createTextNode(text.slice(lastIdx, match.index)));
+          }
+          const span = document.createElement('span');
+          span.className = 'glossary-term';
+          span.dataset.termId = termId;
+          span.textContent = matchedText;
+          span.title = 'Click for explanation & practice';
+          frag.appendChild(span);
+          lastIdx = match.index + matchedText.length;
+        }
+
+        if (replaced) {
+          if (lastIdx < text.length) frag.appendChild(document.createTextNode(text.slice(lastIdx)));
+          textNode.parentNode.replaceChild(frag, textNode);
+        }
+      }
+      state.highlightedCount = highlighted;
+    }
+
+    // =========================================================================
+    // 5. RENDERING
+    // =========================================================================
+    function renderSlide() {
+      const slide = SLIDES[state.slideIndex];
+      document.getElementById('slideIndicator').textContent = `Slide ${state.slideIndex + 1} of ${SLIDES.length}`;
+      const body = document.getElementById('slideBody');
+      body.innerHTML = `<h2>${slide.title}</h2>${slide.html}`;
+      scanAndHighlight(body);
+      wireAudioControls();
+      renderInspector();
+    }
+
+    function renderTray() {
+      const count = state.trayTermIds.length;
+      document.getElementById('trayCountBadge').textContent = count;
+      document.getElementById('trayCountText').textContent = count;
+      const startBtn = document.getElementById('startTrayQuizBtn');
+      startBtn.disabled = count === 0;
+      startBtn.textContent = count > 0 ? `Start Multi-Term Quiz (${count})` : 'Start Practice Quiz';
+
+      const chipsEl = document.getElementById('trayChips');
+      chipsEl.innerHTML = '';
+      for (const id of state.trayTermIds) {
+        const term = SAMPLE_GLOSSARY.find(t => t.id === id);
+        if (!term) continue;
+        const chip = document.createElement('span');
+        chip.className = 'chip';
+        chip.innerHTML = `${term.term} <button type="button" data-remove-tray="${id}" title="Remove">×</button>`;
+        chipsEl.appendChild(chip);
+      }
+    }
+
+    function renderDrawer() {
+      const drawer = document.getElementById('helpDrawer');
+      drawer.classList.toggle('open', state.drawerOpen);
+      drawer.setAttribute('aria-hidden', String(!state.drawerOpen));
+      const body = document.getElementById('drawerBody');
+
+      if (state.drawerMode === 'term' && state.activeTermId) {
+        const t = SAMPLE_GLOSSARY.find(x => x.id === state.activeTermId);
+        document.getElementById('drawerTitle').textContent = '📖 Key Term';
+        const inTray = state.trayTermIds.includes(t.id);
+        body.innerHTML = `
+          <div>
+            <h2 style="margin:0 0 4px;">${t.term}</h2>
+            <div style="font-size:0.8rem; color:var(--muted);">Also known as: ${(t.aliases || []).join(', ')}</div>
+          </div>
+          <div style="background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:12px 14px;">
+            <div style="font-size:0.78rem; color:var(--cyan); font-weight:700; text-transform:uppercase;">In one line</div>
+            <p style="margin:4px 0 0;">${t.shortDefinition}</p>
+          </div>
+          <div>
+            <div style="font-size:0.78rem; color:var(--muted); font-weight:700; text-transform:uppercase;">Plain-English Explanation</div>
+            <p style="margin:4px 0 0;">${t.explanation}</p>
+          </div>
+          ${t.vitalMapping ? `
+            <div class="vital-box">
+              <strong>🎛️ In Vital: ${t.vitalMapping.control}</strong>
+              <div style="margin-top:4px; color:var(--muted);">${t.vitalMapping.tip}</div>
+            </div>
+          ` : ''}
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:4px;">
+            <button class="btn primary" type="button" data-practice-single="${t.id}">⚡ Practice this term</button>
+            <button class="btn ${inTray ? 'emerald' : ''}" type="button" data-toggle-tray="${t.id}">
+              ${inTray ? '✓ In Practice Tray' : '+ Add to Practice Tray'}
+            </button>
+          </div>
+          ${t.relatedTermIds?.length ? `
+            <div style="font-size:0.84rem; color:var(--muted);">
+              Related: ${t.relatedTermIds.map(rid => {
+                const rt = SAMPLE_GLOSSARY.find(x => x.id === rid);
+                return rt ? `<button class="btn small" type="button" data-open-term="${rt.id}">${rt.term}</button>` : '';
+              }).join(' ')}
+            </div>
+          ` : ''}
+        `;
+      } else if (state.drawerMode === 'quiz') {
+        document.getElementById('drawerTitle').textContent = `📝 Practice Quiz (${state.quizQuestions.length} questions)`;
+        let html = '';
+        if (state.quizQuestions.length === 0) {
+          html = '<p>No practice questions found for the selected term(s).</p>';
+        } else {
+          state.quizQuestions.forEach((q, idx) => {
+            html += `<div class="q-card" data-qid="${q.id}">`;
+            html += `<div style="display:flex; justify-content:space-between; align-items:center;"><span class="badge">${q.typeLabel}</span><span style="font-size:0.78rem; color:var(--muted);">Q${idx + 1}</span></div>`;
+            html += `<div><strong>${q.prompt}</strong></div>`;
+
+            if (q.type === 'mcq' || q.type === 'tf') {
+              const opts = q.type === 'tf' ? ['True', 'False'] : q.options;
+              opts.forEach(opt => {
+                const sel = state.quizAnswers[q.id] === opt;
+                let cls = 'opt-btn' + (sel ? ' selected' : '');
+                if (state.quizSubmitted) {
+                  if (opt === q.answer) cls += ' correct';
+                  else if (sel) cls += ' wrong';
+                }
+                html += `<button class="${cls}" type="button" data-ans-single="${q.id}" data-val="${encodeURIComponent(opt)}">${opt}</button>`;
+              });
+            } else if (q.type === 'multi') {
+              const picked = state.quizAnswers[q.id] || [];
+              q.options.forEach(opt => {
+                const sel = picked.includes(opt);
+                let cls = 'opt-btn' + (sel ? ' selected' : '');
+                if (state.quizSubmitted) {
+                  if (q.answer.includes(opt)) cls += ' correct';
+                  else if (sel) cls += ' wrong';
+                }
+                html += `<button class="${cls}" type="button" data-ans-multi="${q.id}" data-val="${encodeURIComponent(opt)}">${sel ? '☑' : '☐'} ${opt}</button>`;
+              });
+            } else if (q.type === 'fill') {
+              const vals = state.quizAnswers[q.id] || {};
+              html += '<div style="line-height:2;">' + q.parts.map(part => {
+                if (typeof part === 'string') return part;
+                const cur = vals[part.key] || '';
+                return `<select class="fill-select" data-ans-fill="${q.id}" data-key="${part.key}">
+                  <option value="">-- choose --</option>
+                  ${part.options.map(o => `<option value="${o}" ${cur === o ? 'selected' : ''}>${o}</option>`).join('')}
+                </select>`;
+              }).join('') + '</div>';
+            } else if (q.type === 'order') {
+              const picked = state.quizAnswers[q.id] || [];
+              const remaining = q.items.filter(it => !picked.includes(it));
+              html += `<div style="font-size:0.82rem; color:var(--muted);">Your order: ${picked.length ? picked.map((it, i) => `<button class="btn small" type="button" data-order-remove="${q.id}" data-val="${encodeURIComponent(it)}">${i + 1}. ${it} ×</button>`).join(' ') : '<em>click items below</em>'}</div>`;
+              html += `<div style="display:flex; flex-wrap:wrap; gap:6px;">${remaining.map(it => `<button class="btn small" type="button" data-order-add="${q.id}" data-val="${encodeURIComponent(it)}">+ ${it}</button>`).join('')}</div>`;
+            }
+
+            if (state.quizSubmitted) {
+              const ok = isQuestionCorrect(q, state.quizAnswers[q.id]);
+              html += `<div class="feedback-box ${ok ? 'ok' : 'bad'}"><strong>${ok ? '✓ Correct!' : '✕ Not quite.'}</strong> ${q.theory}</div>`;
+            }
+            html += `</div>`;
+          });
+
+          if (!state.quizSubmitted) {
+            html += `<button class="btn emerald" type="button" id="submitPracticeBtn">Check My Answers ✓</button>`;
+          } else {
+            const score = state.quizQuestions.filter(q => isQuestionCorrect(q, state.quizAnswers[q.id])).length;
+            html += `<div class="q-card"><strong>Score: ${score} / ${state.quizQuestions.length}</strong><button class="btn" type="button" id="retryPracticeBtn">↻ Try Another Shuffle</button></div>`;
+          }
+        }
+        body.innerHTML = html;
+      } else {
+        document.getElementById('drawerTitle').textContent = '📚 Glossary Terms';
+        body.innerHTML = SAMPLE_GLOSSARY.map(t => `
+          <div class="q-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <strong>${t.term}</strong>
+              <button class="btn small" type="button" data-open-term="${t.id}">Open</button>
+            </div>
+            <div style="font-size:0.86rem; color:var(--muted);">${t.shortDefinition}</div>
+          </div>
+        `).join('');
+      }
+      renderTray();
+      renderInspector();
+    }
+
+    function isQuestionCorrect(q, val) {
+      if (q.type === 'mcq' || q.type === 'tf') return val === q.answer;
+      if (q.type === 'multi') {
+        if (!Array.isArray(val)) return false;
+        return val.length === q.answer.length && q.answer.every(a => val.includes(a));
+      }
+      if (q.type === 'fill') {
+        if (!val) return false;
+        return Object.keys(q.answer).every(k => val[k] === q.answer[k]);
+      }
+      if (q.type === 'order') {
+        if (!Array.isArray(val) || val.length !== q.answer.length) return false;
+        return q.answer.every((a, i) => val[i] === a);
+      }
+      return false;
+    }
+
+    function renderInspector() {
+      document.getElementById('inspectorState').textContent =
+        `Slide ${state.slideIndex + 1}/${SLIDES.length} | Highlighted terms: ${state.highlightedCount} | Drawer: ${state.drawerOpen ? state.drawerMode : 'closed'} | Tray: [${state.trayTermIds.join(', ')}]`;
+      document.getElementById('audioState').textContent = `Web Audio: ${state.audioPlaying ? 'PLAYING (preserved across drawer open/close)' : 'stopped'}`;
+    }
+
+    // =========================================================================
+    // 6. WEB AUDIO SYNTH DEMO (preserved when drawer opens)
+    // =========================================================================
+    let audioCtx = null, osc = null, filter = null;
+    function wireAudioControls() {
+      const btn = document.getElementById('toggleAudioBtn');
+      const cutoff = document.getElementById('cutoffSlider');
+      const q = document.getElementById('qSlider');
+      if (!btn) return;
+      btn.textContent = state.audioPlaying ? '■ Stop Sawtooth Demo' : '▶ Play Sawtooth + LPF Demo';
+      btn.onclick = () => {
+        if (!state.audioPlaying) {
+          audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+          osc = audioCtx.createOscillator();
+          filter = audioCtx.createBiquadFilter();
+          const gain = audioCtx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.value = 110;
+          filter.type = 'lowpass';
+          filter.frequency.value = Number(cutoff.value);
+          filter.Q.value = Number(q.value);
+          gain.gain.value = 0.12;
+          osc.connect(filter).connect(gain).connect(audioCtx.destination);
+          osc.start();
+          state.audioPlaying = true;
+        } else {
+          osc?.stop();
+          state.audioPlaying = false;
+        }
+        btn.textContent = state.audioPlaying ? '■ Stop Sawtooth Demo' : '▶ Play Sawtooth + LPF Demo';
+        renderInspector();
+      };
+      cutoff.oninput = () => {
+        document.getElementById('cutoffVal').textContent = cutoff.value;
+        if (filter) filter.frequency.value = Number(cutoff.value);
+      };
+      q.oninput = () => {
+        document.getElementById('qVal').textContent = Number(q.value).toFixed(1);
+        if (filter) filter.Q.value = Number(q.value);
+      };
+    }
+
+    // =========================================================================
+    // 7. EVENT WIRING
+    // =========================================================================
+    document.addEventListener('click', (e) => {
+      const termSpan = e.target.closest('.glossary-term');
+      if (termSpan) {
+        state.activeTermId = termSpan.dataset.termId;
+        state.drawerMode = 'term';
+        state.drawerOpen = true;
+        renderDrawer();
+        return;
+      }
+      const openTerm = e.target.closest('[data-open-term]');
+      if (openTerm) {
+        state.activeTermId = openTerm.dataset.openTerm;
+        state.drawerMode = 'term';
+        state.drawerOpen = true;
+        renderDrawer();
+        return;
+      }
+      const toggleTray = e.target.closest('[data-toggle-tray]');
+      if (toggleTray) {
+        const id = toggleTray.dataset.toggleTray;
+        if (state.trayTermIds.includes(id)) state.trayTermIds = state.trayTermIds.filter(x => x !== id);
+        else state.trayTermIds.push(id);
+        renderDrawer();
+        return;
+      }
+      const removeTray = e.target.closest('[data-remove-tray]');
+      if (removeTray) {
+        const id = removeTray.dataset.removeTray;
+        state.trayTermIds = state.trayTermIds.filter(x => x !== id);
+        renderDrawer();
+        return;
+      }
+      const practiceSingle = e.target.closest('[data-practice-single]');
+      if (practiceSingle) {
+        const id = practiceSingle.dataset.practiceSingle;
+        state.quizQuestions = assemblePracticeQuiz([id]);
+        state.quizAnswers = {};
+        state.quizSubmitted = false;
+        state.drawerMode = 'quiz';
+        renderDrawer();
+        return;
+      }
+      const ansSingle = e.target.closest('[data-ans-single]');
+      if (ansSingle && !state.quizSubmitted) {
+        state.quizAnswers[ansSingle.dataset.ansSingle] = decodeURIComponent(ansSingle.dataset.val);
+        renderDrawer();
+        return;
+      }
+      const ansMulti = e.target.closest('[data-ans-multi]');
+      if (ansMulti && !state.quizSubmitted) {
+        const qid = ansMulti.dataset.ansMulti;
+        const val = decodeURIComponent(ansMulti.dataset.val);
+        const cur = state.quizAnswers[qid] || [];
+        state.quizAnswers[qid] = cur.includes(val) ? cur.filter(x => x !== val) : [...cur, val];
+        renderDrawer();
+        return;
+      }
+      const orderAdd = e.target.closest('[data-order-add]');
+      if (orderAdd && !state.quizSubmitted) {
+        const qid = orderAdd.dataset.orderAdd;
+        const val = decodeURIComponent(orderAdd.dataset.val);
+        state.quizAnswers[qid] = [...(state.quizAnswers[qid] || []), val];
+        renderDrawer();
+        return;
+      }
+      const orderRemove = e.target.closest('[data-order-remove]');
+      if (orderRemove && !state.quizSubmitted) {
+        const qid = orderRemove.dataset.orderRemove;
+        const val = decodeURIComponent(orderRemove.dataset.val);
+        state.quizAnswers[qid] = (state.quizAnswers[qid] || []).filter(x => x !== val);
+        renderDrawer();
+        return;
+      }
+      if (e.target.id === 'submitPracticeBtn') {
+        state.quizSubmitted = true;
+        renderDrawer();
+        return;
+      }
+      if (e.target.id === 'retryPracticeBtn') {
+        const ids = state.trayTermIds.length ? state.trayTermIds : [state.activeTermId];
+        state.quizQuestions = assemblePracticeQuiz(ids);
+        state.quizAnswers = {};
+        state.quizSubmitted = false;
+        renderDrawer();
+      }
+    });
+
+    document.addEventListener('change', (e) => {
+      const sel = e.target.closest('[data-ans-fill]');
+      if (sel && !state.quizSubmitted) {
+        const qid = sel.dataset.ansFill;
+        const key = sel.dataset.key;
+        state.quizAnswers[qid] = { ...(state.quizAnswers[qid] || {}), [key]: sel.value };
+      }
+    });
+
+    document.getElementById('openDrawerBtn').onclick = () => {
+      state.drawerOpen = !state.drawerOpen;
+      if (state.drawerOpen && !state.activeTermId) state.drawerMode = 'browse';
+      renderDrawer();
+    };
+    document.getElementById('closeDrawerBtn').onclick = () => { state.drawerOpen = false; renderDrawer(); };
+    document.getElementById('browseTermsBtn').onclick = () => { state.drawerMode = 'browse'; renderDrawer(); };
+    document.getElementById('startTrayQuizBtn').onclick = () => {
+      state.quizQuestions = assemblePracticeQuiz(state.trayTermIds);
+      state.quizAnswers = {};
+      state.quizSubmitted = false;
+      state.drawerMode = 'quiz';
+      renderDrawer();
+    };
+    document.getElementById('prevSlideBtn').onclick = () => {
+      state.slideIndex = (state.slideIndex - 1 + SLIDES.length) % SLIDES.length;
+      renderSlide();
+    };
+    document.getElementById('nextSlideBtn').onclick = () => {
+      state.slideIndex = (state.slideIndex + 1) % SLIDES.length;
+      renderSlide();
+    };
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && state.drawerOpen) {
+        state.drawerOpen = false;
+        renderDrawer();
+        return;
+      }
+      if (state.drawerOpen) return; // Trap slide navigation keys while drawer is open
+      if (e.key === 'ArrowRight') {
+        state.slideIndex = (state.slideIndex + 1) % SLIDES.length;
+        renderSlide();
+      } else if (e.key === 'ArrowLeft') {
+        state.slideIndex = (state.slideIndex - 1 + SLIDES.length) % SLIDES.length;
+        renderSlide();
+      }
+    });
+
+    renderSlide();
+    renderDrawer();
+  </script>
+</body>
+</html>
