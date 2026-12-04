@@ -534,30 +534,71 @@ test('Slice 5: validates HTML lessonKey/topicSlug attributes, embedded quiz conf
   }
 });
 
-test('Live repository manifests and canonical starter templates pass validateContent', () => {
-  const res = validateContent(process.cwd());
+test('Live repository manifests, Topics, Labs, and PDF assets pass validateContent in --strict mode with zero warnings', () => {
+  const res = validateContent(process.cwd(), { strict: true });
   assert.equal(res.ok, true, `Live repo errors: ${res.errors.join('; ')}`);
+  assert.equal(res.warnings.length, 0, `Unexpected warnings: ${res.warnings.join('; ')}`);
   assert.equal(res.stats.topics, 18);
-  assert.ok(res.stats.htmlFiles >= 2);
+  assert.ok(res.stats.items >= 5);
+  assert.ok(res.stats.htmlFiles >= 8);
 });
 
-test('Slice 5: rejects orphaned HTML files under topics/ missing from data/topics.json', () => {
+test('Ticket #25: _redirects maps all legacy Synthesis URLs cleanly and no root slides*.html shadows remain', () => {
+  const root = process.cwd();
+  const redirectsPath = path.join(root, '_redirects');
+  assert.equal(fs.existsSync(redirectsPath), true, 'Expected Cloudflare Pages _redirects file');
+
+  const lines = fs
+    .readFileSync(redirectsPath, 'utf8')
+    .split(/\r?\n/)
+    .map((l) => l.trim())
+    .filter((l) => l && !l.startsWith('#'));
+
+  const ruleMap = new Map();
+  for (const line of lines) {
+    const [src, dest, status] = line.split(/\s+/);
+    ruleMap.set(src, { dest, status });
+  }
+
+  const expectedRedirects = [
+    ['/slides', '/topics/synthesis/lesson-1.html'],
+    ['/slides.html', '/topics/synthesis/lesson-1.html'],
+    ['/slides2', '/topics/synthesis/lesson-2.html'],
+    ['/slides2.html', '/topics/synthesis/lesson-2.html'],
+    ['/slides3', '/topics/synthesis/lesson-3.html'],
+    ['/slides3.html', '/topics/synthesis/lesson-3.html'],
+    ['/slides-assessment', '/topics/synthesis/assessment.html'],
+    ['/slides-assessment.html', '/topics/synthesis/assessment.html']
+  ];
+
+  for (const [legacyPath, targetPath] of expectedRedirects) {
+    const rule = ruleMap.get(legacyPath);
+    assert.ok(rule, `Missing _redirects rule for ${legacyPath}`);
+    assert.equal(rule.dest, targetPath);
+    assert.equal(rule.status, '301');
+    assert.equal(fs.existsSync(path.join(root, targetPath.replace(/^\//, ''))), true);
+  }
+
+  for (const shadow of ['slides.html', 'slides2.html', 'slides3.html', 'slides-assessment.html']) {
+    assert.equal(fs.existsSync(path.join(root, shadow)), false, `Root shadow ${shadow} must be removed so _redirects fires on Cloudflare Pages`);
+  }
+});
+
+test('Slice 5: rejects orphaned HTML files under topics/ and unsafe readouts inside labs/', () => {
   const repoOrphan = createFixtureRepo({
     extraFiles: {
       'topics/acoustics/lesson-99.html':
-        '<!doctype html><html><body data-topic-slug="acoustics" data-lesson-key="acoustics:lesson-99">Orphan</body></html>'
+        '<!doctype html><html><body data-topic-slug="acoustics" data-lesson-key="acoustics:lesson-99">Orphan</body></html>',
+      'labs/bad-lab/index.html':
+        '<!doctype html><html><body><span class="readout-val">100%</span></body></html>'
     }
   });
   try {
     const res = validateContent(repoOrphan);
     assert.equal(res.ok, false);
     assert.ok(res.errors.some((e) => /orphaned/i.test(e) && /acoustics\/lesson-99\.html/.test(e)));
+    assert.ok(res.errors.some((e) => /bad-lab\/index\.html/.test(e) && /data-no-glossary="true"/.test(e)));
   } finally {
     fs.rmSync(repoOrphan, { recursive: true, force: true });
   }
 });
-
-
-
-
-

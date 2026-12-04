@@ -3,6 +3,7 @@ import {
   jsonResponse,
   normalizeStudentKey
 } from '../_lib/auth.js';
+import { normalizeLessonKey } from '../_lib/lesson-keys.js';
 import { ensureSchema } from '../_lib/schema.js';
 
 export async function onRequestGet(context) {
@@ -64,6 +65,7 @@ export async function onRequestGet(context) {
 
     const unmatchedMap = new Map();
     const responses = (respRows || []).map((row) => {
+      const canonicalLesson = normalizeLessonKey(row.lesson);
       let matched = null;
       if (row.student_id && studentById.has(row.student_id)) {
         matched = studentById.get(row.student_id);
@@ -88,7 +90,7 @@ export async function onRequestGet(context) {
           lessons: new Set()
         };
         existing.count += 1;
-        existing.lessons.add(row.lesson || 'lesson1');
+        existing.lessons.add(canonicalLesson);
         unmatchedMap.set(key, existing);
       }
 
@@ -97,7 +99,7 @@ export async function onRequestGet(context) {
 
       return {
         id: row.id,
-        lesson: row.lesson || 'lesson1',
+        lesson: canonicalLesson,
         studentName: row.student_name,
         matchedStudentId: matched ? matched.id : null,
         matchedStudentName: matched ? matched.name : null,

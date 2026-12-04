@@ -129,13 +129,40 @@
   ],
   "items": [
     {
-      "id": "lesson1",
-      "lessonKey": "lesson1",
+      "id": "recording-microphones:lesson-1",
+      "lessonKey": "recording-microphones:lesson-1",
+      "topicSlug": "recording-microphones",
+      "type": "lesson",
+      "order": 1,
+      "title": "Lesson 1 · Transducers, Polar Patterns & Placement",
+      "url": "/topics/recording-microphones/lesson-1.html",
+      "summary": "Compare moving-coil dynamic and condenser microphones, inspect 360° polar patterns and null points interactively, manage proximity effect, and justify 9MT0 choices.",
+      "tags": ["Dynamic", "Condenser", "Polar Patterns", "Off-Axis Rejection", "Proximity Effect"],
+      "keyTermIds": [
+        "dynamic-mic",
+        "condenser-mic",
+        "phantom-power",
+        "polar-pattern",
+        "cardioid",
+        "off-axis-rejection",
+        "proximity-effect",
+        "transient-response"
+      ],
+      "year": "Year 1",
+      "components": ["C1", "C3", "C4"],
+      "aos": ["AoS1"],
+      "status": "live",
+      "accent": "cyan",
+      "artType": "polar"
+    },
+    {
+      "id": "synthesis:lesson-1",
+      "lessonKey": "synthesis:lesson-1",
       "topicSlug": "synthesis",
       "type": "lesson",
       "order": 1,
       "title": "Lesson 1 · Subtractive Synthesis Basics",
-      "url": "/slides.html",
+      "url": "/topics/synthesis/lesson-1.html",
       "summary": "Core subtractive signal flow: oscillators, waveforms, Low-Pass / High-Pass / Band-Pass filters, ADSR envelopes, and LFO modulation.",
       "tags": ["Oscillators", "Waveforms", "Filters", "ADSR", "LFO"],
       "keyTermIds": [
@@ -154,18 +181,17 @@
       "components": ["C2", "C3", "C4"],
       "aos": ["AoS1", "AoS2"],
       "status": "live",
-      "legacy": true,
       "accent": "cyan",
       "artType": "saw"
     },
     {
-      "id": "lesson2",
-      "lessonKey": "lesson2",
+      "id": "synthesis:lesson-2",
+      "lessonKey": "synthesis:lesson-2",
       "topicSlug": "synthesis",
       "type": "lesson",
       "order": 2,
       "title": "Lesson 2 · Unison, Filter Slopes & Voicing",
-      "url": "/slides2.html",
+      "url": "/topics/synthesis/lesson-2.html",
       "summary": "Noise & SMP layering, unison detune and stereo spread, 12dB vs 24dB filter slopes, mono/legato glide, and velocity/mod-wheel expression.",
       "tags": ["Unison", "Filter Slopes", "Voicing", "Glide", "Expression"],
       "keyTermIds": [
@@ -179,18 +205,17 @@
       "components": ["C2", "C3", "C4"],
       "aos": ["AoS1", "AoS2"],
       "status": "live",
-      "legacy": true,
       "accent": "violet",
       "artType": "filter"
     },
     {
-      "id": "lesson3",
-      "lessonKey": "lesson3",
+      "id": "synthesis:lesson-3",
+      "lessonKey": "synthesis:lesson-3",
       "topicSlug": "synthesis",
       "type": "lesson",
       "order": 3,
       "title": "Lesson 3 · Wavetables, Macros & FX",
-      "url": "/slides3.html",
+      "url": "/topics/synthesis/lesson-3.html",
       "summary": "3D wavetable scanning, custom waveform drawing, Logic channel-strip routing, arpeggiators, macro controls, and onboard FX racks.",
       "tags": ["Wavetables", "Macros", "Arpeggiator", "Channel Strip", "FX Rack"],
       "keyTermIds": [
@@ -203,18 +228,17 @@
       "components": ["C2", "C3", "C4"],
       "aos": ["AoS1", "AoS2"],
       "status": "live",
-      "legacy": true,
       "accent": "emerald",
       "artType": "wave"
     },
     {
-      "id": "year1-eot",
-      "lessonKey": "year1-eot",
+      "id": "synthesis:assessment",
+      "lessonKey": "synthesis:assessment",
       "topicSlug": "synthesis",
       "type": "assessment",
       "order": 4,
       "title": "Year 1 Synthesis · End of Topic Assessment",
-      "url": "/slides-assessment.html",
+      "url": "/topics/synthesis/assessment.html",
       "summary": "18-question auto-marked assessment covering subtractive signal flow, waveforms, filters, envelopes, voicing, wavetables, and FX.",
       "tags": ["Assessment", "Signal Flow", "Exam Prep"],
       "keyTermIds": [
@@ -228,7 +252,6 @@
       "components": ["C2", "C3", "C4"],
       "aos": ["AoS1", "AoS2"],
       "status": "live",
-      "legacy": true,
       "accent": "amber",
       "artType": "check"
     }

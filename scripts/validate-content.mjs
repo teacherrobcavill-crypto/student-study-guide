@@ -615,6 +615,7 @@ function collectHtmlFilesToValidate(rootDir, itemByRelPath) {
     }
   }
   walkDirHtml(path.join(rootDir, 'topics'), rootDir, files);
+  walkDirHtml(path.join(rootDir, 'labs'), rootDir, files);
   for (const [relPath, item] of itemByRelPath.entries()) {
     if (item.legacy !== true && fs.existsSync(path.join(rootDir, relPath))) {
       files.add(relPath);

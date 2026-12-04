@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Year 1 Synthesis · End of Topic Assessment | RJC Audio Study Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/lesson-shell.css" />
+  <link rel="stylesheet" href="/assets/help-understand.css" />
+</head>
+<body
+  class="ssg-shell ssg-assessment-shell"
+  data-topic-slug="synthesis"
+  data-topic-name="Synthesis"
+  data-lesson-key="synthesis:assessment"
+  data-lesson-title="Year 1 Synthesis · End of Topic Assessment"
+  data-lesson-subtitle="9MT0 A-Level Music Technology · 18-Question Graded Assessment"
+>
+  <main class="assessment-container" id="assessmentRoot"></main>
+
+  <script type="application/json" id="assessment-config">
+    {
+      "lessonKey": "synthesis:assessment",
+      "eyebrow": "Year 1 Music Technology · End of Topic Assessment",
+      "title": "Year 1 Synthesis: End of Topic Questions",
+      "subtitle": "Test your understanding of subtractive synthesis and Vital across Lessons 1–3. Auto-marked across all 6 question types with full theory explanations.",
+      "allowAttachment": true,
+      "attachmentLabel": "Attach Vital Synth Preset (.vital • Optional)",
+      "attachmentAccept": ".vital,application/json",
+      "passPercent": 60,
+      "sections": [
+        {
+          "key": "1",
+          "badge": "Lesson 1 · 7 Qs",
+          "title": "Core Building Blocks",
+          "description": "Signal flow, basic waveforms, Low/High/Band-Pass filters, Resonance, ADSR envelopes, and LFOs."
+        },
+        {
+          "key": "2",
+          "badge": "Lesson 2 · 7 Qs",
+          "title": "Width, Slopes & Expression",
+          "description": "White Noise (SMP), Unison & Phase, 12 vs 24 dB/oct filter slopes, Mono/Legato/Poly, Glide, Velocity & Key Tracking."
+        },
+        {
+          "key": "3",
+          "badge": "Lesson 3 · 4 Qs",
+          "title": "Wavetables, Arp & FX",
+          "description": "Wavetables & Frame Slider, Logic Pro MIDI FX Arpeggiator, Vital Macros, and built-in FX signal order."
+        }
+      ],
+      "returnLinks": [
+        { "label": "← Back to Synthesis Hub", "href": "/?topic=synthesis" },
+        { "label": "Lesson 1", "href": "/topics/synthesis/lesson-1.html" },
+        { "label": "Lesson 2", "href": "/topics/synthesis/lesson-2.html" },
+        { "label": "Lesson 3", "href": "/topics/synthesis/lesson-3.html" }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "section": "1",
+          "sectionLabel": "Lesson 1 · Oscillators",
+          "type": "mcq",
+          "typeLabel": "Multiple Choice",
+          "prompt": "Which basic waveform contains ONLY the fundamental frequency with no harmonics, making it ideal for sub-bass?",
+          "options": ["Sine", "Sawtooth", "Square", "Triangle"],
+          "answer": "Sine",
+          "theory": "A Sine wave is a pure fundamental frequency with zero overtones/harmonics, producing a clean, smooth sub-bass. Sawtooth contains all harmonics (odd and even), while Square and Triangle contain odd harmonics."
+        },
+        {
+          "id": "q2",
+          "section": "1",
+          "sectionLabel": "Lesson 1 · Architecture",
+          "type": "order",
+          "typeLabel": "Signal Flow Order",
+          "prompt": "Put the four stages of a classic Subtractive Synthesis signal flow in the correct order from start to finish.",
+          "hint": "Click each stage below in order. Click a placed stage to remove it.",
+          "items": ["Filter (VCF)", "Output", "Oscillator (VCO)", "Amplifier (VCA)"],
+          "answer": ["Oscillator (VCO)", "Filter (VCF)", "Amplifier (VCA)", "Output"],
+          "theory": "Subtractive synthesis works like sculpting marble: the Oscillator (VCO) generates a harmonically rich raw waveform, the Filter (VCF) carves away unwanted frequencies, the Amplifier (VCA) controls output level, and the signal goes to the Output."
+        },
+        {
+          "id": "q3",
+          "section": "1",
+          "sectionLabel": "Lesson 1 · Waveforms",
+          "type": "match",
+          "typeLabel": "Click-to-Match",
+          "prompt": "Match each core waveform to its harmonic content and tone character.",
+          "hint": "Click a waveform on the left, then click its matching description on the right.",
+          "left": ["Sine", "Triangle", "Sawtooth", "Square"],
+          "right": [
+            "All harmonics (odd + even); bright, buzzy — leads, pads & brass",
+            "Pure fundamental frequency, no overtones — sub-bass",
+            "Odd harmonics only; woody, retro video-game / clarinet tone",
+            "Soft odd harmonics; hollow, flute-like tone"
+          ],
+          "answer": {
+            "Sine": "Pure fundamental frequency, no overtones — sub-bass",
+            "Triangle": "Soft odd harmonics; hollow, flute-like tone",
+            "Sawtooth": "All harmonics (odd + even); bright, buzzy — leads, pads & brass",
+            "Square": "Odd harmonics only; woody, retro video-game / clarinet tone"
+          },
+          "theory": "Each waveform has a distinct harmonic fingerprint. Choosing the right starting oscillator determines which overtones exist before you shape the brightness with a filter."
+        },
+        {
+          "id": "q4",
+          "section": "1",
+          "sectionLabel": "Lesson 1 · Filters",
+          "type": "mcq",
+          "typeLabel": "Multiple Choice",
+          "prompt": "What happens to a sound when you turn up Filter Resonance (Q)?",
+          "options": [
+            "It boosts frequencies right at the cutoff point, creating a sharp \"squelchy\" peak",
+            "It slows down the Attack time of the note",
+            "It removes all low frequencies below 100 Hz",
+            "It duplicates the oscillator into detuned stereo voices"
+          ],
+          "answer": "It boosts frequencies right at the cutoff point, creating a sharp \"squelchy\" peak",
+          "theory": "Cutoff Frequency sets the threshold where frequencies begin to be reduced, while Resonance (Q) emphasises and boosts the narrow band right at that cutoff point—creating a sharp, classic synth peak."
+        },
+        {
+          "id": "q5",
+          "section": "1",
+          "sectionLabel": "Lesson 1 · Filters",
+          "type": "tf",
+          "typeLabel": "True / False",
+          "prompt": "True or False: A Low-Pass Filter (LPF) removes low frequencies and lets high frequencies pass through.",
+          "answer": "False",
+          "theory": "It is the opposite: a Low-Pass Filter (LPF) keeps the lows and cuts the highs (used for warmth and classic synth sweeps). A High-Pass Filter (HPF) cuts the lows and lets the highs pass through."
+        },
+        {
+          "id": "q6",
+          "section": "1",
+          "sectionLabel": "Lesson 1 · Envelopes",
+          "type": "fill",
+          "typeLabel": "Fill-in-the-Blank",
+          "prompt": "Complete the statement about ADSR Envelopes using the dropdowns.",
+          "parts": [
+            "In an ADSR envelope, Attack, Decay, and Release are all ",
+            { "key": "b1", "options": ["times", "levels", "pitches"] },
+            ", whereas ",
+            { "key": "b2", "options": ["Attack", "Decay", "Sustain", "Release"] },
+            " is the held ",
+            { "key": "b3", "options": ["level", "speed", "frequency"] },
+            " while a key stays pressed. A ",
+            { "key": "b4", "options": ["Lush Pad", "Pluck / Arp"] },
+            " typically uses a slow Attack and a long Release."
+          ],
+          "answer": { "b1": "times", "b2": "Sustain", "b3": "level", "b4": "Lush Pad" },
+          "theory": "Attack is the time to rise to peak, Decay is the time to fall to Sustain, Sustain is the level held while the key is down, and Release is the time to fade to zero after key release. Pads use slow Attack and long Release to swell and fade, while Plucks use instant Attack and 0% Sustain."
+        },
+        {
+          "id": "q7",
+          "section": "1",
+          "sectionLabel": "Lesson 1 · LFOs",
+          "type": "match",
+          "typeLabel": "Click-to-Match",
+          "prompt": "Match each LFO destination to the classic musical effect it produces.",
+          "hint": "Click an LFO routing on the left, then click the effect it creates on the right.",
+          "left": ["LFO → Pitch", "LFO → Filter Cutoff", "LFO → Amplitude (Volume)"],
+          "right": [
+            "Tremolo (pulsing volume swell)",
+            "Vibrato (expressive pitch wobble)",
+            "Wah / Wobble (rhythmic brightness sweep)"
+          ],
+          "answer": {
+            "LFO → Pitch": "Vibrato (expressive pitch wobble)",
+            "LFO → Filter Cutoff": "Wah / Wobble (rhythmic brightness sweep)",
+            "LFO → Amplitude (Volume)": "Tremolo (pulsing volume swell)"
+          },
+          "theory": "Unlike an Envelope (triggered once per key press), an LFO (Low Frequency Oscillator) cycles continuously—usually below 20 Hz—to create repeating movement in Pitch (Vibrato), Filter Cutoff (Wobble/Wah), or Amplitude (Tremolo)."
+        },
+        {
+          "id": "q8",
+          "section": "2",
+          "sectionLabel": "Lesson 2 · White Noise",
+          "type": "fill",
+          "typeLabel": "Fill-in-the-Blank",
+          "prompt": "Complete the explanation of how White Noise works and how to route it in Vital.",
+          "parts": [
+            "White noise is ",
+            { "key": "b1", "options": ["aperiodic", "pitched", "monophonic"] },
+            " (contains equal energy across all frequencies with no pitch). In Vital, you enable the ",
+            { "key": "b2", "options": ["SMP (Sampler)", "LFO 1", "ENV 2"] },
+            " module, choose White Noise, and switch its default destination from ",
+            { "key": "b3", "options": ["EFFECTS", "OSC 1", "MASTER"] },
+            " to ",
+            { "key": "b4", "options": ["FILTER 1", "LFO 1", "UNISON"] },
+            " so the filter can shape it."
+          ],
+          "answer": { "b1": "aperiodic", "b2": "SMP (Sampler)", "b3": "EFFECTS", "b4": "FILTER 1" },
+          "theory": "Because white noise is aperiodic (non-repeating), it has no fundamental pitch—ideal for breath, snare snap, and hi-hats/cymbals. Vital’s SMP module routes straight to EFFECTS by default, so switching it to FILTER 1 lets you sculpt it (e.g., with a High-Pass Filter for hi-hats)."
+        },
+        {
+          "id": "q9",
+          "section": "2",
+          "sectionLabel": "Lesson 2 · Unison",
+          "type": "mcq",
+          "typeLabel": "Multiple Choice",
+          "prompt": "What does Unison Mode (Voices & Detune %) do to an oscillator?",
+          "options": [
+            "Duplicates the waveform into multiple slightly detuned voices panned across the stereo field",
+            "Limits the synthesizer to play only one note at a time",
+            "Switches the filter from 12 dB/oct to 24 dB/oct",
+            "Removes all high frequencies to create a sub-bass"
+          ],
+          "answer": "Duplicates the waveform into multiple slightly detuned voices panned across the stereo field",
+          "theory": "Unison stacks multiple copies of an oscillator (1–16 voices in Vital), slightly detunes their pitch, and pans them across the stereo field—turning a thin single sawtooth into a wide, thick supersaw."
+        },
+        {
+          "id": "q10",
+          "section": "2",
+          "sectionLabel": "Lesson 2 · Unison & Phase",
+          "type": "tf",
+          "typeLabel": "True / False",
+          "prompt": "True or False: Keeping Phase Randomisation high (100%) on a Unison oscillator helps stop all voices from starting at the exact same point and causing a harsh \"laser\" transient.",
+          "answer": "True",
+          "theory": "When multiple Unison voices all start at the exact same phase angle simultaneously, their peaks stack up into a sharp, clicky \"laser\" attack. High Phase Randomisation staggers their start points for a smoother sound."
+        },
+        {
+          "id": "q11",
+          "section": "2",
+          "sectionLabel": "Lesson 2 · Filter Slopes",
+          "type": "multi",
+          "typeLabel": "Multi-Select",
+          "prompt": "Select ALL statements that are TRUE about Filter Slopes (12 dB/oct vs 24 dB/oct).",
+          "hint": "More than one answer is correct — select every true statement.",
+          "options": [
+            "24 dB/oct (4-pole) has a steeper roll-off that removes upper harmonics more aggressively",
+            "12 dB/oct (2-pole) has a gentler roll-off, great for warm pads, strings, and brass",
+            "24 dB/oct is classic for punchy basses and squelchy acid leads",
+            "12 dB/oct cuts high frequencies more steeply than 24 dB/oct"
+          ],
+          "answer": [
+            "24 dB/oct (4-pole) has a steeper roll-off that removes upper harmonics more aggressively",
+            "12 dB/oct (2-pole) has a gentler roll-off, great for warm pads, strings, and brass",
+            "24 dB/oct is classic for punchy basses and squelchy acid leads"
+          ],
+          "theory": "Filter slope measures attenuation in decibels per octave beyond the cutoff frequency. A 24 dB/oct (4-pole, e.g. Ladder 24dB) slope cuts twice as steeply as a 12 dB/oct (2-pole, e.g. Analog 12dB) slope—making 24 dB/oct tight and focused for basses/leads, while 12 dB/oct lets airy upper harmonics bleed through for pads and brass."
+        },
+        {
+          "id": "q12",
+          "section": "2",
+          "sectionLabel": "Lesson 2 · Voicing",
+          "type": "match",
+          "typeLabel": "Click-to-Match",
+          "prompt": "Match each voicing mode to how it behaves when you play notes.",
+          "hint": "Click a voicing mode on the left, then click its matching behaviour on the right.",
+          "left": [
+            "Polyphony (Voices > 1)",
+            "Mono (Voices = 1, Legato OFF)",
+            "Legato (Voices = 1, Legato ON)"
+          ],
+          "right": [
+            "1 note at a time; overlapping notes change pitch without retriggering envelopes",
+            "Multiple independent notes ring together for chords and pads",
+            "1 note at a time; every new key press retriggers the Amp & Filter envelopes"
+          ],
+          "answer": {
+            "Polyphony (Voices > 1)": "Multiple independent notes ring together for chords and pads",
+            "Mono (Voices = 1, Legato OFF)": "1 note at a time; every new key press retriggers the Amp & Filter envelopes",
+            "Legato (Voices = 1, Legato ON)": "1 note at a time; overlapping notes change pitch without retriggering envelopes"
+          },
+          "theory": "Voicing controls how many notes can sound at once and whether overlapping notes restart the envelopes. Polyphony is essential for chords, Mono gives punchy retriggered basslines, and Legato creates smooth, vocal-like lead phrasing."
+        },
+        {
+          "id": "q13",
+          "section": "2",
+          "sectionLabel": "Lesson 2 · Glide / Portamento",
+          "type": "mcq",
+          "typeLabel": "Multiple Choice",
+          "prompt": "In Vital, how does Legato + Glide behave differently from turning on Always Glide?",
+          "options": [
+            "Legato + Glide only slides pitch when notes overlap, whereas Always Glide slides even when there is a gap between notes",
+            "Always Glide only works on chords, whereas Legato + Glide only works on white noise",
+            "Legato + Glide turns off the filter, whereas Always Glide turns on Unison",
+            "There is no difference — both slide on every note"
+          ],
+          "answer": "Legato + Glide only slides pitch when notes overlap, whereas Always Glide slides even when there is a gap between notes",
+          "theory": "Glide (Portamento) smoothly slides pitch from the previous note to the new note over a set time (e.g., 40–90 ms for tight bass slides or 150–280 ms for G-Funk leads). With Legato + Glide, playing detached staccato notes skips the slide; Always Glide slides from the last played note even across gaps."
+        },
+        {
+          "id": "q14",
+          "section": "2",
+          "sectionLabel": "Lesson 2 · Expression",
+          "type": "fill",
+          "typeLabel": "Fill-in-the-Blank",
+          "prompt": "Complete the explanation of Velocity and Key Tracking in Vital.",
+          "parts": [
+            "Dragging ",
+            { "key": "b1", "options": ["Velocity", "Glide", "SMP"] },
+            " onto Filter 1 Cutoff makes harder key hits sound ",
+            { "key": "b2", "options": ["brighter", "quieter", "slower"] },
+            ". Vital’s ",
+            { "key": "b3", "options": ["Note", "Macro 1", "Unison"] },
+            " modulator controls Key Tracking, opening the filter more on ",
+            { "key": "b4", "options": ["higher", "lower"] },
+            " notes so they keep consistent brightness across the keyboard."
+          ],
+          "answer": { "b1": "Velocity", "b2": "brighter", "b3": "Note", "b4": "higher" },
+          "theory": "Routing MIDI Velocity (how fast/hard a key is pressed) to Filter Cutoff adds dynamic expression. Without Key Tracking (called \"Note\" in Vital), high notes lose their upper harmonics below a fixed low-pass cutoff and sound duller than low notes."
+        },
+        {
+          "id": "q15",
+          "section": "3",
+          "sectionLabel": "Lesson 3 · Wavetables",
+          "type": "mcq",
+          "typeLabel": "Multiple Choice",
+          "prompt": "How is a Wavetable in Vital different from a single basic waveform like a static Sawtooth?",
+          "options": [
+            "It holds a stack of different wave shapes that you can smoothly glide through using the Frame Slider",
+            "It can only play a quiet sine wave with no harmonics",
+            "It automatically adds reverb and delay to every note",
+            "It replaces the need for MIDI notes in Logic Pro"
+          ],
+          "answer": "It holds a stack of different wave shapes that you can smoothly glide through using the Frame Slider",
+          "theory": "A wavetable acts like a flipbook of wave shapes inside one oscillator. Moving the Frame Slider (or attaching an LFO/Envelope to it) morphs smoothly between shapes, and Vital’s Pencil Editor lets you draw custom waves and keyframes."
+        },
+        {
+          "id": "q16",
+          "section": "3",
+          "sectionLabel": "Lesson 3 · Arpeggiator & MIDI FX",
+          "type": "order",
+          "typeLabel": "Channel Strip Order",
+          "prompt": "Vital does not have a built-in arpeggiator. Put the Logic Pro Channel Strip slots in the correct top-to-bottom order to arpeggiate Vital.",
+          "hint": "Click the slots in order from top (first) to bottom (last).",
+          "items": ["Audio FX & Sends", "Vital (Instrument Slot)", "Arp (MIDI FX Slot)"],
+          "answer": ["Arp (MIDI FX Slot)", "Vital (Instrument Slot)", "Audio FX & Sends"],
+          "theory": "An arpeggiator works with MIDI note instructions (Note On, Note Off, and Velocity 0–127)—not audio. It must sit in the MIDI FX slot above Vital so it turns your held chord into rhythmic MIDI notes before Vital generates audio and sends it to Audio FX."
+        },
+        {
+          "id": "q17",
+          "section": "3",
+          "sectionLabel": "Lesson 3 · Vital Macros",
+          "type": "tf",
+          "typeLabel": "True / False",
+          "prompt": "True or False: A single Macro knob in Vital can only control one parameter at a time, and all linked controls must move upwards together.",
+          "answer": "False",
+          "theory": "Vital’s 4 Macro knobs are master controls that can move multiple synth parameters at once—and in opposite directions (e.g., opening Filter Cutoff +80% and adding Distortion +100% while turning Reverb down -50%), making live Mod Wheel (CC 1) playing and Logic automation much faster."
+        },
+        {
+          "id": "q18",
+          "section": "3",
+          "sectionLabel": "Lesson 3 · Built-In FX Order",
+          "type": "mcq",
+          "typeLabel": "Multiple Choice",
+          "prompt": "Vital’s EFFECTS tab runs in series from top to bottom. What happens if you drag Distortion AFTER Reverb?",
+          "options": [
+            "The reverb tails themselves get distorted, creating a loud, gritty wall of sound",
+            "The reverb disappears completely",
+            "The synth automatically switches to Mono mode",
+            "Both effects sound identical regardless of their order"
+          ],
+          "answer": "The reverb tails themselves get distorted, creating a loud, gritty wall of sound",
+          "theory": "Because serial effects feed directly from one into the next, order matters. Distortion → Reverb gives a gritty synth wrapped in clean, smooth room space, whereas Reverb → Distortion distorts the echoing reverb tails into a heavy, noisy wall of sound."
+        }
+      ]
+    }
+  </script>
+
+  <script defer src="/assets/study-auth.js"></script>
+  <script defer src="/assets/help-understand.js"></script>
+  <script defer src="/assets/lesson-shell.js"></script>
+  <script defer src="/assets/assessment-engine.js"></script>
+</body>
+</html>

@@ -29,7 +29,7 @@
       return state.lessonTermIds;
     }
     try {
-      const res = await fetch('/data/topics.json');
+      const res = await fetch('/data/topics.json', { cache: 'no-cache' });
       if (!res.ok) {
         state.lessonTermIds = [];
         return state.lessonTermIds;
@@ -72,7 +72,7 @@
   async function ensureGlossary() {
     if (state.glossary.length > 0) return state.glossary;
     try {
-      const res = await fetch('/data/glossary.json');
+      const res = await fetch('/data/glossary.json', { cache: 'no-cache' });
       if (res.ok) state.glossary = await res.json();
     } catch {
       state.glossary = [];
@@ -83,7 +83,7 @@
   async function ensureQuestions() {
     if (Array.isArray(state.questions)) return state.questions;
     try {
-      const res = await fetch('/data/practice-questions.json');
+      const res = await fetch('/data/practice-questions.json', { cache: 'no-cache' });
       if (res.ok) state.questions = await res.json();
       else state.questions = [];
     } catch {
@@ -376,6 +376,12 @@
           <div class="hu-vital-box">
             <strong>🎛️ In Vital: ${escHtml(t.vitalMapping.control)}</strong>
             <div style="margin-top:4px; color:#cbd5e1;">${escHtml(t.vitalMapping.tip)}</div>
+          </div>
+        ` : ''}
+        ${t.examTip ? `
+          <div class="hu-exam-box">
+            <strong>🎯 9MT0 Exam Tip</strong>
+            <div class="hu-exam-tip-body">${escHtml(t.examTip)}</div>
           </div>
         ` : ''}
         <div style="display:flex; gap:8px; flex-wrap:wrap;">

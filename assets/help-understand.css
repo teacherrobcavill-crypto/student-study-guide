@@ -172,6 +172,17 @@
   padding: 12px 14px;
   font-size: 0.88rem;
 }
+.hu-exam-box {
+  background: rgba(251, 191, 36, 0.11);
+  border: 1px solid rgba(251, 191, 36, 0.38);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 0.88rem;
+}
+.hu-exam-tip-body {
+  margin-top: 4px;
+  color: #e2e8f0;
+}
 .hu-badge {
   display: inline-block;
   padding: 2px 8px;
@@ -343,6 +354,12 @@ body.light .hu-vital-box {
   color: #0f172a;
 }
 body.light .hu-vital-box div { color: #475569 !important; }
+body.light .hu-exam-box {
+  background: rgba(180, 83, 9, 0.09);
+  border-color: rgba(180, 83, 9, 0.38);
+  color: #0f172a;
+}
+body.light .hu-exam-tip-body { color: #334155 !important; }
 body.light .hu-badge,
 body.light .hu-section-label {
   color: #0369a1;

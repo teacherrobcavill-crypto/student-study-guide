@@ -6,7 +6,49 @@
     "size": "461 KB",
     "category": "Synth Preset",
     "topicSlugs": ["synthesis"],
-    "lessonKeys": ["lesson3"],
+    "lessonKeys": ["synthesis:lesson-3"],
     "url": "/downloads/Robs-vital-synth-preset.vital"
+  },
+  {
+    "id": "vid-mic-transducers",
+    "title": "Full Lesson Walkthrough: Transducers, Polar Patterns & Live Mic Shootout",
+    "description": "Recorded studio session comparing SM57, U87, KM184, and Coles 4038 on vocals, acoustic guitar, and snare.",
+    "duration": "54 min",
+    "category": "Video",
+    "provider": "youtube",
+    "embedUrl": "https://www.youtube-nocookie.com/embed/M7lc1UVf-VE",
+    "url": "https://www.youtube.com/watch?v=M7lc1UVf-VE",
+    "topicSlugs": ["recording-microphones"],
+    "lessonKeys": ["recording-microphones:lesson-1"]
+  },
+  {
+    "id": "pack-mic-shootout-logic",
+    "title": "Recording & Microphones — Logic Pro Shootout Project",
+    "description": "Pre-routed Logic Pro session with phase-aligned Dynamic, Condenser & Ribbon tracks ready to A/B.",
+    "size": "148 MB",
+    "category": "DAW Project",
+    "topicSlugs": ["recording-microphones"],
+    "lessonKeys": ["recording-microphones:lesson-1"],
+    "url": "https://media.rjcaudio.co.uk/recording-microphones/mic-shootout-logic.zip"
+  },
+  {
+    "id": "stems-polar-bleed",
+    "title": "Polar Pattern Off-Axis Rejection WAV Stems (24-bit / 48 kHz)",
+    "description": "Snare + hi-hat spill comparison across Omni, Cardioid, Hypercardioid, and Figure-of-8.",
+    "size": "42 MB",
+    "category": "Audio Stems",
+    "topicSlugs": ["recording-microphones"],
+    "lessonKeys": ["recording-microphones:lesson-1"],
+    "url": "https://media.rjcaudio.co.uk/recording-microphones/polar-bleed-stems.zip"
+  },
+  {
+    "id": "pdf-mic-cheatsheet",
+    "title": "9MT0 Microphones & Polar Patterns Revision Sheet",
+    "description": "Printable PDF diagram and revision sheet covering transducer physics, null angles, proximity effect, and 9MT0 exam tips.",
+    "size": "4 KB",
+    "category": "Cheat Sheet / PDF",
+    "topicSlugs": ["recording-microphones"],
+    "lessonKeys": ["recording-microphones:lesson-1"],
+    "url": "/downloads/recording-microphones-cheatsheet.pdf"
   }
 ]

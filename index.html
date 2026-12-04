@@ -554,6 +554,10 @@
     const THEME_STORAGE_KEY = 'ssg_theme_v1';
 
     const ART_MAP = {
+      polar: {
+        gradient: 'linear-gradient(135deg, rgba(56,189,248,0.22), rgba(19,26,38,0.92))',
+        svg: '<svg class="bg-art" viewBox="0 0 180 80" fill="none"><circle cx="132" cy="42" r="28" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="1.5"/><circle cx="132" cy="42" r="16" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.5"/><path d="M132 16 C152 16 156 44 132 52 C108 44 112 16 132 16 Z" stroke="#38bdf8" stroke-width="2.5" fill="rgba(56,189,248,0.18)"/></svg>'
+      },
       saw: {
         gradient: 'linear-gradient(135deg, rgba(56,189,248,0.18), rgba(19,26,38,0.9))',
         svg: '<svg class="bg-art" viewBox="0 0 180 80" fill="none"><path d="M5 60 L35 20 L35 60 L65 20 L65 60 L95 20 L95 60 L125 20 L125 60 L155 20 L155 60" stroke="#38bdf8" stroke-width="2.5"/></svg>'
@@ -619,9 +623,9 @@
 
     async function loadStaticData() {
       const [topicsRes, glossaryRes, resourcesRes] = await Promise.all([
-        fetch('/data/topics.json'),
-        fetch('/data/glossary.json'),
-        fetch('/data/resources.json')
+        fetch('/data/topics.json', { cache: 'no-cache' }),
+        fetch('/data/glossary.json', { cache: 'no-cache' }),
+        fetch('/data/resources.json', { cache: 'no-cache' })
       ]);
       const topicsData = topicsRes.ok ? await topicsRes.json() : { topics: [], items: [] };
       const rawTopics = Array.isArray(topicsData.topics) ? topicsData.topics : [];
@@ -667,7 +671,7 @@
           if (rRes.ok) {
             const rData = await rRes.json();
             for (const item of rData.responses || []) {
-              const key = item.lesson || 'lesson1';
+              const key = item.lesson || 'synthesis:lesson-1';
               if (!state.responsesByLesson[key]) state.responsesByLesson[key] = [];
               state.responsesByLesson[key].push(item);
             }

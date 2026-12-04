@@ -144,7 +144,7 @@
     presetName = null,
     presetData = null
   }) {
-    const key = String(lessonKey || '').trim() || 'lesson1';
+    const key = String(lessonKey || '').trim() || 'synthesis:lesson-1';
     const createdAt = new Date().toISOString();
     const record = {
       id: typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),
@@ -832,7 +832,7 @@
     if (!rootEl || !config || !Array.isArray(config.questions)) return null;
 
     const questions = config.questions;
-    const lessonKey = config.lessonKey || document.body?.dataset?.lessonKey || 'lesson1';
+    const lessonKey = config.lessonKey || document.body?.dataset?.lessonKey || 'unknown:lesson';
     const state = {
       responses: {},
       matchPickState: {},

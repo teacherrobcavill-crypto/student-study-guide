@@ -3,6 +3,7 @@ import {
   jsonResponse,
   normalizeStudentKey
 } from '../_lib/auth.js';
+import { normalizeLessonKey } from '../_lib/lesson-keys.js';
 import { ensureSchema } from '../_lib/schema.js';
 
 export async function onRequestGet(context) {
@@ -41,7 +42,7 @@ export async function onRequestGet(context) {
       try { answers = JSON.parse(row.answers_json); } catch (_) {}
       mine.push({
         id: row.id,
-        lesson: row.lesson || 'lesson1',
+        lesson: normalizeLessonKey(row.lesson),
         score: row.score,
         total: row.total,
         answers,

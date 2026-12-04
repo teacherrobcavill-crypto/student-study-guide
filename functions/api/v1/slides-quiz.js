@@ -4,6 +4,7 @@ import {
   isAuthenticatedTeacher,
   jsonResponse
 } from './_lib/auth.js';
+import { expandLessonKeyFilter, normalizeLessonKey } from './_lib/lesson-keys.js';
 import { ensureSchema } from './_lib/schema.js';
 
 export async function onRequestGet(context) {
@@ -40,28 +41,32 @@ export async function onRequestGet(context) {
     }
   }
 
-  const lessonFilter = (url.searchParams.get('lesson') || '').trim();
+  const filterKeys = expandLessonKeyFilter(url.searchParams.get('lesson') || '');
 
   try {
     await ensureSchema(env.DB);
-    const stmt = lessonFilter && lessonFilter !== 'all'
-      ? env.DB.prepare(
-          `SELECT id, lesson, student_name, student_id, score, total, answers_json, preset_name,
-                  CASE WHEN preset_data IS NOT NULL AND preset_data != '' THEN 1 ELSE 0 END AS has_preset,
-                  created_at
-           FROM slides_quiz_responses
-           WHERE lesson = ?
-           ORDER BY created_at DESC
-           LIMIT 500`
-        ).bind(lessonFilter)
-      : env.DB.prepare(
-          `SELECT id, lesson, student_name, student_id, score, total, answers_json, preset_name,
-                  CASE WHEN preset_data IS NOT NULL AND preset_data != '' THEN 1 ELSE 0 END AS has_preset,
-                  created_at
-           FROM slides_quiz_responses
-           ORDER BY created_at DESC
-           LIMIT 500`
-        );
+    let stmt;
+    if (filterKeys.length > 0) {
+      const placeholders = filterKeys.map(() => '?').join(', ');
+      stmt = env.DB.prepare(
+        `SELECT id, lesson, student_name, student_id, score, total, answers_json, preset_name,
+                CASE WHEN preset_data IS NOT NULL AND preset_data != '' THEN 1 ELSE 0 END AS has_preset,
+                created_at
+         FROM slides_quiz_responses
+         WHERE lesson IN (${placeholders})
+         ORDER BY created_at DESC
+         LIMIT 500`
+      ).bind(...filterKeys);
+    } else {
+      stmt = env.DB.prepare(
+        `SELECT id, lesson, student_name, student_id, score, total, answers_json, preset_name,
+                CASE WHEN preset_data IS NOT NULL AND preset_data != '' THEN 1 ELSE 0 END AS has_preset,
+                created_at
+         FROM slides_quiz_responses
+         ORDER BY created_at DESC
+         LIMIT 500`
+      );
+    }
     const { results } = await stmt.all();
 
     const responses = (results || []).map((row) => {
@@ -69,7 +74,7 @@ export async function onRequestGet(context) {
       try { answers = JSON.parse(row.answers_json); } catch (_) {}
       return {
         id: row.id,
-        lesson: row.lesson || 'lesson1',
+        lesson: normalizeLessonKey(row.lesson),
         studentName: row.student_name,
         studentId: row.student_id || null,
         score: row.score,
@@ -110,9 +115,7 @@ export async function onRequestPost(context) {
   const rawLesson = typeof body?.lesson === 'string' && body.lesson.trim()
     ? body.lesson
     : (typeof body?.lessonKey === 'string' ? body.lessonKey : '');
-  const lesson = rawLesson.trim()
-    ? rawLesson.trim().slice(0, 80)
-    : 'lesson1';
+  const lesson = normalizeLessonKey(rawLesson);
   const score = Number.isFinite(Number(body?.score)) ? Number(body.score) : 0;
   const total = Number.isFinite(Number(body?.total)) ? Number(body.total) : 5;
   const answers = body?.answers && typeof body.answers === 'object' ? body.answers : {};

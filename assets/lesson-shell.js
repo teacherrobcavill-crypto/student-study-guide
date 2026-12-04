@@ -58,6 +58,19 @@
     showToast._timer = setTimeout(() => { el.style.display = 'none'; }, 3500);
   }
 
+  function syncLabFrameThemes() {
+    document.querySelectorAll('iframe.lab-frame').forEach((iframe) => {
+      try {
+        if (iframe.contentWindow) {
+          iframe.contentWindow.postMessage(
+            { type: 'ssg:theme', light: state.lightMode },
+            window.location.origin
+          );
+        }
+      } catch {}
+    });
+  }
+
   function applyTheme(isLight) {
     state.lightMode = Boolean(isLight);
     document.body.classList.toggle('light', state.lightMode);
@@ -66,6 +79,29 @@
       btn.textContent = state.lightMode ? '☀️ Light Mode' : '🌙 Dark Mode';
       btn.setAttribute('aria-pressed', String(state.lightMode));
     }
+    syncLabFrameThemes();
+    window.dispatchEvent(new CustomEvent('ssg:theme-changed', { detail: { light: state.lightMode } }));
+  }
+
+  function openLightbox(src, caption = '') {
+    if (!src) return;
+    const lb = document.getElementById('shellLightbox');
+    const img = document.getElementById('shellLightboxImg');
+    const cap = document.getElementById('shellLightboxCap');
+    if (!lb || !img) return;
+    img.src = src;
+    img.alt = caption || 'Zoomed diagram';
+    if (cap) cap.textContent = caption || '';
+    lb.classList.add('open');
+    lb.setAttribute('aria-hidden', 'false');
+    document.getElementById('shellLightboxCloseBtn')?.focus();
+  }
+
+  function closeLightbox() {
+    const lb = document.getElementById('shellLightbox');
+    if (!lb || !lb.classList.contains('open')) return;
+    lb.classList.remove('open');
+    lb.setAttribute('aria-hidden', 'true');
   }
 
   function mountShellChrome() {
@@ -147,6 +183,29 @@
       document.getElementById('shellDrawerCloseBtn').onclick = closeResourcesDrawer;
     }
 
+    if (!document.getElementById('shellLightbox')) {
+      const lb = document.createElement('div');
+      lb.id = 'shellLightbox';
+      lb.className = 'shell-lightbox';
+      lb.setAttribute('data-no-glossary', 'true');
+      lb.setAttribute('role', 'dialog');
+      lb.setAttribute('aria-modal', 'true');
+      lb.setAttribute('aria-hidden', 'true');
+      lb.setAttribute('aria-label', 'Enlarged image preview');
+      lb.innerHTML = `
+        <button type="button" class="btn shell-lightbox-close" id="shellLightboxCloseBtn">✕ Close</button>
+        <img id="shellLightboxImg" src="" alt="" />
+        <div class="shell-lightbox-cap" id="shellLightboxCap"></div>
+      `;
+      document.body.appendChild(lb);
+
+      lb.addEventListener('click', (e) => {
+        if (e.target === lb || e.target.id === 'shellLightboxCloseBtn') {
+          closeLightbox();
+        }
+      });
+    }
+
     wireTopbarButtons();
   }
 
@@ -186,7 +245,11 @@
       resBtn.setAttribute('aria-expanded', String(state.resourcesDrawerOpen));
     }
 
-    applyTheme(state.lightMode);
+    const themeBtn = document.getElementById('shellThemeBtn');
+    if (themeBtn) {
+      themeBtn.textContent = state.lightMode ? '☀️ Light Mode' : '🌙 Dark Mode';
+      themeBtn.setAttribute('aria-pressed', String(state.lightMode));
+    }
   }
 
   function wireTopbarButtons() {
@@ -293,6 +356,14 @@
         return;
       }
       if (!iframe.getAttribute('src')) {
+        iframe.addEventListener('load', () => {
+          try {
+            iframe.contentWindow?.postMessage(
+              { type: 'ssg:theme', light: state.lightMode },
+              window.location.origin
+            );
+          } catch {}
+        }, { once: true });
         iframe.setAttribute('src', iframe.dataset.src);
       }
     });
@@ -431,6 +502,15 @@
 
     updateTopbarReadouts();
     updateBottomOutlineBar();
+    window.dispatchEvent(
+      new CustomEvent('ssg:slide-changed', {
+        detail: {
+          slideIndex: state.slideIndex,
+          viewMode: state.viewMode,
+          smartboardMode: state.smartboardMode
+        }
+      })
+    );
   }
 
   function goToSlide(index) {
@@ -537,7 +617,7 @@
   async function loadLinkedResources() {
     let all = [];
     try {
-      const res = await fetch('/data/resources.json');
+      const res = await fetch('/data/resources.json', { cache: 'no-cache' });
       if (res.ok) {
         const parsed = await res.json();
         if (Array.isArray(parsed)) all = parsed;
@@ -569,6 +649,11 @@
   }
 
   document.addEventListener('click', (e) => {
+    const zoomBtn = e.target.closest('[data-lightbox-src]');
+    if (zoomBtn) {
+      openLightbox(zoomBtn.dataset.lightboxSrc, zoomBtn.dataset.lightboxCaption || '');
+      return;
+    }
     const playBtn = e.target.closest('[data-shell-play-video]');
     if (playBtn) {
       state.loadedVideoIds.add(playBtn.dataset.shellPlayVideo);
@@ -585,7 +670,15 @@
 
   window.addEventListener('keydown', (e) => {
     const huOpen = Boolean(window.HelpUnderstand?.isOpen?.());
+    const lb = document.getElementById('shellLightbox');
+    const lbOpen = Boolean(lb && lb.classList.contains('open'));
+
     if (e.key === 'Escape' && !huOpen) {
+      if (lbOpen) {
+        e.preventDefault();
+        closeLightbox();
+        return;
+      }
       const fsLab = document.querySelector('.lab-embed.is-fullscreen');
       if (fsLab) {
         e.preventDefault();
@@ -609,7 +702,7 @@
       return;
     }
 
-    if (huOpen || state.resourcesDrawerOpen) return;
+    if (huOpen || state.resourcesDrawerOpen || lbOpen) return;
 
     if ((e.key === 'f' || e.key === 'F') && !e.metaKey && !e.ctrlKey && !e.altKey) {
       e.preventDefault();
@@ -659,6 +752,8 @@
     setViewMode,
     openResourcesDrawer,
     closeDrawer: closeResourcesDrawer,
+    openLightbox,
+    closeLightbox,
     getState: () => ({ ...state, slidesCount: state.slides.length })
   };
 

@@ -191,5 +191,104 @@
       "An Arpeggiator is a MIDI effect placed before the software instrument"
     ],
     "theory": "Macros link multiple parameters to one performance knob, while an Arpeggiator processes incoming MIDI chords before the synth."
+  },
+  {
+    "id": "pq-rec-1",
+    "termIds": ["condenser-mic", "phantom-power", "transient-response"],
+    "difficulty": "foundation",
+    "type": "mcq",
+    "typeLabel": "Multiple Choice",
+    "prompt": "Why does a small-diaphragm condenser capture acoustic guitar transients more accurately than a moving-coil dynamic?",
+    "options": [
+      "Its ultra-lightweight diaphragm has no attached voice coil, so it reacts faster to sudden pressure changes",
+      "It uses a heavier magnet that boosts high frequencies above 10 kHz",
+      "It operates without phantom power, reducing electrical noise",
+      "It has an omnidirectional null point at 180°"
+    ],
+    "answer": "Its ultra-lightweight diaphragm has no attached voice coil, so it reacts faster to sudden pressure changes",
+    "theory": "Lower diaphragm mass = faster transient response and extended high-frequency detail."
+  },
+  {
+    "id": "pq-rec-2",
+    "termIds": ["polar-pattern", "cardioid", "off-axis-rejection"],
+    "difficulty": "foundation",
+    "type": "mcq",
+    "typeLabel": "Multiple Choice",
+    "prompt": "Where is the maximum null point (greatest off-axis rejection) on a Figure-of-Eight microphone?",
+    "options": ["0° (front)", "180° (rear)", "90° and 270° (sides)", "120° and 240°"],
+    "answer": "90° and 270° (sides)",
+    "theory": "Figure-of-8 picks up equally at 0° and 180° and has deep side nulls at 90° and 270°."
+  },
+  {
+    "id": "pq-rec-3",
+    "termIds": ["proximity-effect", "polar-pattern"],
+    "difficulty": "foundation",
+    "type": "tf",
+    "typeLabel": "True / False",
+    "prompt": "True or False: A true omnidirectional microphone exhibits strong proximity effect when placed 5 cm from a vocalist.",
+    "answer": "False",
+    "theory": "Proximity effect only occurs in directional (pressure-gradient) microphones such as cardioid and figure-of-8, not in pressure-operated omnidirectional capsules."
+  },
+  {
+    "id": "pq-rec-4",
+    "termIds": ["dynamic-mic", "phantom-power"],
+    "difficulty": "foundation",
+    "type": "mcq",
+    "typeLabel": "Multiple Choice",
+    "prompt": "Which microphone type is best suited to close-miking a loud guitar amplifier cabinet without overloading?",
+    "options": [
+      "Moving-coil Dynamic Microphone",
+      "Vintage Ribbon Microphone without a pad",
+      "Unpadded Large-Diaphragm Condenser at 2 cm",
+      "Boundary PZM Microphone"
+    ],
+    "answer": "Moving-coil Dynamic Microphone",
+    "theory": "Moving-coil dynamics tolerate very high Sound Pressure Levels (SPL) cleanly and robustly without active electronics overloading."
+  },
+  {
+    "id": "pq-rec-5",
+    "termIds": ["polar-pattern", "cardioid", "off-axis-rejection"],
+    "difficulty": "exam",
+    "type": "match",
+    "typeLabel": "Click-to-Match",
+    "prompt": "Match each polar pattern to its null angle(s) and spill characteristics.",
+    "hint": "Click a polar pattern on the left, then click its null angle on the right.",
+    "left": ["Omnidirectional", "Cardioid", "Hypercardioid", "Figure-of-Eight"],
+    "right": [
+      "Nulls at 90° & 270°",
+      "No null points (360° equal pickup)",
+      "Null at 180° (rear)",
+      "Nulls at 110° & 250°"
+    ],
+    "answer": {
+      "Omnidirectional": "No null points (360° equal pickup)",
+      "Cardioid": "Null at 180° (rear)",
+      "Hypercardioid": "Nulls at 110° & 250°",
+      "Figure-of-Eight": "Nulls at 90° & 270°"
+    },
+    "theory": "Knowing exact null angles lets you physically reject spill from adjacent instruments before mixing."
+  },
+  {
+    "id": "pq-rec-6",
+    "termIds": ["proximity-effect", "high-pass-filter", "condenser-mic"],
+    "difficulty": "exam",
+    "type": "fill",
+    "typeLabel": "Fill-in-the-Blank",
+    "prompt": "Complete the 9MT0 exam fix for vocal proximity effect.",
+    "parts": [
+      "Moving within 5 cm of a ",
+      { "key": "b1", "options": ["cardioid", "omnidirectional"] },
+      " vocal mic causes excess low-end boom due to ",
+      { "key": "b2", "options": ["proximity effect", "aliasing"] },
+      ". Fix this by backing off to 15–20 cm or engaging an 80–100 Hz ",
+      { "key": "b3", "options": ["High-Pass Filter (HPF)", "Low-Pass Filter (LPF)"] },
+      "."
+    ],
+    "answer": {
+      "b1": "cardioid",
+      "b2": "proximity effect",
+      "b3": "High-Pass Filter (HPF)"
+    },
+    "theory": "Stepping back reduces pressure-gradient bass boost, while an 80–100 Hz HPF rolls off sub-vocal rumble cleanly."
   }
 ]

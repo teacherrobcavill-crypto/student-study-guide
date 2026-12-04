@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Polar Pattern &amp; Off-Axis Rejection Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #131a26;
+      --surface-2: #1b2436;
+      --border: #2a364f;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+      --amber: #fbbf24;
+    }
+    body.light {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --cyan: #0369a1;
+      --amber: #b45309;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 16px;
+      line-height: 1.45;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    :focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+    .lab-grid {
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      gap: 18px;
+      align-items: center;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    @media (max-width: 680px) {
+      .lab-grid { grid-template-columns: 1fr; }
+    }
+
+    .canvas-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    canvas.polar-canvas {
+      width: 250px;
+      height: 250px;
+      display: block;
+    }
+
+    .controls-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .group-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pill-btn {
+      min-height: 44px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.15s, background-color 0.15s, color 0.15s;
+    }
+    .pill-btn:hover { border-color: var(--cyan); }
+    .pill-btn.active {
+      background: #0369a1;
+      border-color: var(--cyan);
+      color: #ffffff;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--cyan);
+      min-height: 28px;
+      cursor: pointer;
+    }
+
+    .readout-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 480px) {
+      .readout-grid { grid-template-columns: 1fr; }
+    }
+    .readout-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+    }
+    .readout-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .readout-val {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--cyan);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body>
+  <main class="lab-grid" data-no-glossary="true">
+    <div class="canvas-wrap">
+      <canvas id="polarCanvas" class="polar-canvas" width="260" height="260" aria-label="Polar pattern sensitivity plot"></canvas>
+    </div>
+
+    <div class="controls-col">
+      <div>
+        <div class="group-label"><span>1. Select Polar Pattern</span></div>
+        <div class="pill-group" id="patternButtons" role="group" aria-label="Polar patterns"></div>
+      </div>
+
+      <div>
+        <label class="group-label" for="angleSlider">
+          <span>2. Sound Source Angle (0° = On-Axis)</span>
+          <span id="angleReadout" class="live-readout" data-no-glossary="true" style="color:var(--cyan); font-size:0.9rem;">180°</span>
+        </label>
+        <input id="angleSlider" type="range" min="0" max="359" value="180" />
+        <div class="pill-group" style="margin-top:8px;">
+          <button type="button" class="pill-btn" data-angle="0">0° Front</button>
+          <button type="button" class="pill-btn" data-angle="90">90° Side</button>
+          <button type="button" class="pill-btn" data-angle="180">180° Rear</button>
+          <button type="button" class="pill-btn" data-angle="270">270° Side</button>
+        </div>
+      </div>
+
+      <div class="readout-grid" data-no-glossary="true" aria-live="polite">
+        <div class="readout-box">
+          <div class="readout-label">Sensitivity</div>
+          <div class="readout-val" id="sensitivityVal">0%</div>
+        </div>
+        <div class="readout-box">
+          <div class="readout-label">Attenuation</div>
+          <div class="readout-val" id="attenuationVal">−∞ dB (Null)</div>
+        </div>
+        <div class="readout-box">
+          <div class="readout-label">Null Point(s)</div>
+          <div class="readout-val" id="nullVal" style="font-size:0.86rem;">180° (Rear)</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { POLAR_PATTERNS, polarGain, gainToDb, patternNullText } from './polar-math.js';
+
+    const state = {
+      pattern: 'cardioid',
+      angle: 180
+    };
+
+    function applyTheme(isLight) {
+      document.body.classList.toggle('light', Boolean(isLight));
+      drawPolarCanvas();
+    }
+
+    try {
+      applyTheme(localStorage.getItem('ssg_theme_v1') === 'light');
+    } catch {
+      applyTheme(false);
+    }
+
+    window.addEventListener('message', (event) => {
+      if (event.origin !== window.location.origin) return;
+      if (event.data && event.data.type === 'ssg:theme') {
+        applyTheme(event.data.light);
+      }
+    });
+
+    window.addEventListener('storage', (event) => {
+      if (event.key === 'ssg_theme_v1') {
+        applyTheme(event.newValue === 'light');
+      }
+    });
+
+    const patternContainer = document.getElementById('patternButtons');
+    const angleSlider = document.getElementById('angleSlider');
+    const angleReadout = document.getElementById('angleReadout');
+    const sensitivityVal = document.getElementById('sensitivityVal');
+    const attenuationVal = document.getElementById('attenuationVal');
+    const nullVal = document.getElementById('nullVal');
+
+    function renderPatternButtons() {
+      patternContainer.innerHTML = POLAR_PATTERNS.map((p) => {
+        const active = state.pattern === p.id;
+        return `<button type="button" class="pill-btn ${active ? 'active' : ''}" data-pattern="${p.id}" aria-pressed="${active}">${p.label}</button>`;
+      }).join('');
+    }
+
+    function updateReadouts() {
+      const gain = polarGain(state.pattern, state.angle);
+      angleSlider.value = String(state.angle);
+      angleReadout.textContent = `${state.angle}°`;
+      sensitivityVal.textContent = `${Math.round(gain * 100)}%`;
+      attenuationVal.textContent = gainToDb(gain);
+      nullVal.textContent = patternNullText(state.pattern);
+      document.querySelectorAll('[data-angle]').forEach((btn) => {
+        const match = Number(btn.dataset.angle) === state.angle;
+        btn.classList.toggle('active', match);
+        btn.setAttribute('aria-pressed', String(match));
+      });
+    }
+
+    function drawPolarCanvas() {
+      const canvas = document.getElementById('polarCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+      const cx = w / 2;
+      const cy = h / 2;
+      const rMax = 96;
+      ctx.clearRect(0, 0, w, h);
+
+      const isLight = document.body.classList.contains('light');
+      const gridColor = isLight ? '#cbd5e1' : '#2a364f';
+      const textColor = isLight ? '#475569' : '#94a3b8';
+
+      ctx.strokeStyle = gridColor;
+      ctx.lineWidth = 1;
+      [0.33, 0.66, 1].forEach((f) => {
+        ctx.beginPath();
+        ctx.arc(cx, cy, rMax * f, 0, Math.PI * 2);
+        ctx.stroke();
+      });
+
+      ctx.beginPath();
+      ctx.moveTo(cx - rMax - 8, cy);
+      ctx.lineTo(cx + rMax + 8, cy);
+      ctx.moveTo(cx, cy - rMax - 8);
+      ctx.lineTo(cx, cy + rMax + 8);
+      ctx.stroke();
+
+      ctx.fillStyle = textColor;
+      ctx.font = '700 11px Plus Jakarta Sans, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('0°', cx, cy - rMax - 12);
+      ctx.fillText('180°', cx, cy + rMax + 20);
+      ctx.fillText('90°', cx + rMax + 18, cy + 4);
+      ctx.fillText('270°', cx - rMax - 18, cy + 4);
+
+      ctx.beginPath();
+      for (let deg = 0; deg <= 360; deg += 2) {
+        const g = polarGain(state.pattern, deg);
+        const rad = ((deg - 90) * Math.PI) / 180;
+        const x = cx + Math.cos(rad) * (g * rMax);
+        const y = cy + Math.sin(rad) * (g * rMax);
+        if (deg === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+      ctx.fillStyle = isLight ? 'rgba(3, 105, 161, 0.18)' : 'rgba(56, 189, 248, 0.22)';
+      ctx.fill();
+      ctx.strokeStyle = isLight ? '#0369a1' : '#38bdf8';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      const sRad = ((state.angle - 90) * Math.PI) / 180;
+      const sx = cx + Math.cos(sRad) * (rMax + 4);
+      const sy = cy + Math.sin(sRad) * (rMax + 4);
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(sx, sy);
+      ctx.strokeStyle = isLight ? '#b45309' : '#fbbf24';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([4, 4]);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.beginPath();
+      ctx.arc(sx, sy, 6, 0, Math.PI * 2);
+      ctx.fillStyle = isLight ? '#b45309' : '#fbbf24';
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, 4.5, 0, Math.PI * 2);
+      ctx.fillStyle = isLight ? '#0f172a' : '#f8fafc';
+      ctx.fill();
+    }
+
+    function render() {
+      renderPatternButtons();
+      updateReadouts();
+      drawPolarCanvas();
+    }
+
+    patternContainer.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-pattern]');
+      if (!btn) return;
+      state.pattern = btn.dataset.pattern;
+      render();
+    });
+
+    angleSlider.addEventListener('input', (e) => {
+      state.angle = Number(e.target.value);
+      updateReadouts();
+      drawPolarCanvas();
+    });
+
+    document.addEventListener('click', (e) => {
+      const angleBtn = e.target.closest('[data-angle]');
+      if (!angleBtn) return;
+      state.angle = Number(angleBtn.dataset.angle);
+      updateReadouts();
+      drawPolarCanvas();
+    });
+
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Synthesis · Lesson 1: Subtractive Basics | RJC Audio Study Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/lesson-shell.css" />
+  <link rel="stylesheet" href="/assets/help-understand.css" />
+  <style>
+    .syn-list {
+      padding-left: 18px;
+      display: grid;
+      gap: 7px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .syn-list strong { color: var(--text); }
+    .c-cyan { color: var(--cyan); font-weight: 700; }
+    .c-violet { color: var(--violet); font-weight: 700; }
+    .c-emerald { color: var(--emerald); font-weight: 700; }
+    .c-amber { color: var(--amber); font-weight: 700; }
+    .sharepoint-card img {
+      width: 100%;
+      max-height: 210px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+  </style>
+</head>
+<body
+  class="ssg-shell ssg-lesson-shell"
+  data-topic-slug="synthesis"
+  data-topic-name="Synthesis"
+  data-lesson-key="synthesis:lesson-1"
+  data-lesson-title="Synthesis · Lesson 1: Subtractive Basics"
+  data-lesson-subtitle="Year 1 Music Technology · Oscillators, Filters, ADSR &amp; LFOs"
+>
+  <main class="lesson-stage">
+    <!-- SLIDE 1: LESSON CONTENT -->
+    <section class="slide" data-slide="1" data-outline="Lesson Content" data-badge="Sound Design · Core Blocks">
+      <div>
+        <div class="eyebrow">Music Technology · Year 1 Sound Design</div>
+        <h1>Sound Synthesis: Building Blocks of Electronic Sound</h1>
+        <p class="subtitle" style="margin-top:8px;">
+          How synthesizers create and shape sound from scratch using
+          <span class="c-cyan">Oscillators</span>,
+          <span class="c-violet">Filters</span>,
+          <span class="c-emerald">Envelopes</span>, and
+          <span class="c-amber">LFOs</span>.
+        </p>
+      </div>
+
+      <div class="grid-4">
+        <div class="card-2">
+          <span class="badge">1. Source</span>
+          <h3 style="margin-top:8px;">Oscillator</h3>
+          <p style="font-size:0.88rem; color:var(--muted); margin-top:4px;">Generates the raw pitch and harmonic waveforms.</p>
+        </div>
+        <div class="card-2">
+          <span class="badge violet">2. Tone</span>
+          <h3 style="margin-top:8px;">Filter</h3>
+          <p style="font-size:0.88rem; color:var(--muted); margin-top:4px;">Sculpts brightness by attenuating selected frequencies.</p>
+        </div>
+        <div class="card-2">
+          <span class="badge emerald">3. Contour</span>
+          <h3 style="margin-top:8px;">Envelope</h3>
+          <p style="font-size:0.88rem; color:var(--muted); margin-top:4px;">Shapes volume or filter contour per note (ADSR).</p>
+        </div>
+        <div class="card-2">
+          <span class="badge amber">4. Movement</span>
+          <h3 style="margin-top:8px;">LFO</h3>
+          <p style="font-size:0.88rem; color:var(--muted); margin-top:4px;">Adds repeating cyclical motion and modulation.</p>
+        </div>
+      </div>
+
+      <div class="callout cyan">
+        <strong>How to revise:</strong> Any dotted-underlined <strong>Key Term</strong> opens the plain-English glossary drawer with Vital mappings and ungraded <strong>Practice Quizzes</strong>.
+      </div>
+    </section>
+
+    <!-- SLIDE 2: SIGNAL FLOW -->
+    <section class="slide" data-slide="2" data-outline="Signal Flow" data-badge="Architecture">
+      <div>
+        <div class="eyebrow">Architecture</div>
+        <h2>Subtractive Synthesis Signal Flow</h2>
+        <p class="subtitle" style="margin-top:6px;">
+          Start with a harmonically rich waveform, then carve away frequencies you don't want — like sculpting a block of marble.
+        </p>
+      </div>
+
+      <div class="flow">
+        <div class="flow-node cyan">
+          <div class="title c-cyan">Oscillator (VCO)</div>
+          <div class="role">Raw waveform + pitch</div>
+        </div>
+        <div class="flow-arrow" aria-hidden="true">→</div>
+        <div class="flow-node violet">
+          <div class="title c-violet">Filter (VCF)</div>
+          <div class="role">Removes frequencies</div>
+        </div>
+        <div class="flow-arrow" aria-hidden="true">→</div>
+        <div class="flow-node emerald">
+          <div class="title c-emerald">Amplifier (VCA)</div>
+          <div class="role">Controls output level</div>
+        </div>
+        <div class="flow-arrow" aria-hidden="true">→</div>
+        <div class="flow-node">
+          <div class="title">Output</div>
+          <div class="role">Speakers / DAW track</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card-2">
+          <span class="badge emerald">Modulator · Per Key Press</span>
+          <h3 style="margin-top:8px;">Envelopes (ADSR)</h3>
+          <p style="font-size:0.9rem; color:var(--muted); margin-top:4px;">
+            Triggered once each time you press a key. Most commonly wired to the <strong>Amplifier</strong> (note shape) and <strong>Filter Cutoff</strong> (brightness pluck).
+          </p>
+        </div>
+        <div class="card-2">
+          <span class="badge amber">Modulator · Repeating Cycle</span>
+          <h3 style="margin-top:8px;">LFOs</h3>
+          <p style="font-size:0.9rem; color:var(--muted); margin-top:4px;">
+            Runs continuously in cycles (usually &lt; 20 Hz). Used for <strong>Vibrato</strong> (pitch), <strong>Wobble</strong> (filter), and <strong>Tremolo</strong> (volume).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: OSCILLATORS (INTERACTIVE) -->
+    <section class="slide" data-slide="3" data-outline="Oscillators" data-badge="1. Sound Source">
+      <div>
+        <div class="eyebrow">1. Sound Source</div>
+        <h2>Oscillators &amp; Waveforms</h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="card-2" style="display:flex; flex-direction:column; gap:12px;">
+          <h3>Core Waveforms</h3>
+          <ul class="syn-list">
+            <li><span class="c-cyan">Sine:</span> Pure fundamental frequency with no overtones. Ideal for clean sub-bass.</li>
+            <li><span class="c-emerald">Triangle:</span> Soft odd harmonics. Hollow, flute-like tone.</li>
+            <li><span class="c-amber">Sawtooth:</span> All harmonics (odd + even). Bright and buzzy — leads, pads &amp; brass.</li>
+            <li><span class="c-violet">Square / Pulse:</span> Odd harmonics only. Woody, hollow retro character.</li>
+          </ul>
+          <div class="vital-shot">
+            <div class="vital-shot-header">
+              <span>In Vital: OSC 1 → Click wavetable name (Init / Basic Shapes)</span>
+              <span>Click to zoom</span>
+            </div>
+            <button type="button" class="zoom-img-btn" data-lightbox-src="/slides-media/vital_osc.jpg" data-lightbox-caption="Vital — OSC 1: Choose Basic Shapes, adjust Pitch, Level, Unison &amp; Filter routing" aria-label="Zoom Vital OSC 1 screenshot">
+              <img src="/slides-media/vital_osc.jpg" alt="Vital OSC 1 panel" />
+            </button>
+          </div>
+        </div>
+
+        <div class="card-2" data-no-glossary="true" style="display:flex; flex-direction:column; gap:12px;">
+          <h3>Live Oscillator Demo</h3>
+          <div class="controls-row">
+            <button type="button" class="btn active" data-wave="sine">Sine</button>
+            <button type="button" class="btn" data-wave="triangle">Triangle</button>
+            <button type="button" class="btn" data-wave="sawtooth">Sawtooth</button>
+            <button type="button" class="btn" data-wave="square">Square</button>
+            <button type="button" class="btn emerald" id="oscPlayBtn">▶ Play Tone</button>
+          </div>
+          <div class="slider-group">
+            <div class="slider-label">
+              <label for="oscFreq">Pitch (Frequency)</label>
+              <span class="val" id="oscFreqVal">220 Hz (A3)</span>
+            </div>
+            <input type="range" id="oscFreq" min="80" max="660" value="220" />
+          </div>
+          <canvas id="oscCanvas" class="synth-scope" width="600" height="200" aria-label="Live oscillator waveform oscilloscope"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: FILTERS (INTERACTIVE) -->
+    <section class="slide" data-slide="4" data-outline="Filters (VCF)" data-badge="2. Tone Shaping">
+      <div>
+        <div class="eyebrow">2. Tone Shaping</div>
+        <h2>Filters (VCF)</h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="card-2" style="display:flex; flex-direction:column; gap:12px;">
+          <h3>Key Controls &amp; Types</h3>
+          <ul class="syn-list">
+            <li><span class="c-cyan">Cutoff Frequency:</span> The threshold where frequencies start getting attenuated.</li>
+            <li><span class="c-amber">Resonance (Q):</span> Boosts a narrow band right at the cutoff point — creates a sharp peak.</li>
+            <li><strong>Low-Pass Filter (LPF):</strong> Keeps lows, cuts highs (warmth &amp; classic synth sweeps).</li>
+            <li><strong>High-Pass Filter (HPF):</strong> Keeps highs, cuts lows (cleans mud, thins sound).</li>
+            <li><strong>Band-Pass Filter (BPF):</strong> Keeps a narrow slice around cutoff (nasal / telephone effect).</li>
+          </ul>
+          <div class="vital-shot">
+            <div class="vital-shot-header">
+              <span>In Vital: Filter 1 Blend (Left = LPF · Mid = BPF · Right = HPF)</span>
+              <span>Click any image to zoom</span>
+            </div>
+            <div class="vital-filter-grid">
+              <div class="vital-filter-tile active-flt" data-flt-tile="lowpass">
+                <button type="button" class="zoom-img-btn" data-lightbox-src="/slides-media/vital_filter.jpg" data-lightbox-caption="Vital — Low-Pass Filter (Blend slider left): keeps lows, cuts high frequencies" aria-label="Zoom Vital Low-Pass Filter screenshot">
+                  <img src="/slides-media/vital_filter.jpg" alt="Vital Low-Pass Filter" />
+                </button>
+                <span>Low-Pass (LPF)</span>
+              </div>
+              <div class="vital-filter-tile" data-flt-tile="bandpass">
+                <button type="button" class="zoom-img-btn" data-lightbox-src="/slides-media/vital_filter_bpf.jpg" data-lightbox-caption="Vital — Band-Pass Filter (Blend slider center): isolates a narrow band around cutoff" aria-label="Zoom Vital Band-Pass Filter screenshot">
+                  <img src="/slides-media/vital_filter_bpf.jpg" alt="Vital Band-Pass Filter" />
+                </button>
+                <span>Band-Pass (BPF)</span>
+              </div>
+              <div class="vital-filter-tile" data-flt-tile="highpass">
+                <button type="button" class="zoom-img-btn" data-lightbox-src="/slides-media/vital_filter_hpf.jpg" data-lightbox-caption="Vital — High-Pass Filter (Blend slider right): cuts lows, keeps high frequencies" aria-label="Zoom Vital High-Pass Filter screenshot">
+                  <img src="/slides-media/vital_filter_hpf.jpg" alt="Vital High-Pass Filter" />
+                </button>
+                <span>High-Pass (HPF)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-2" data-no-glossary="true" style="display:flex; flex-direction:column; gap:10px;">
+          <h3>Interactive Filter (110 Hz Sawtooth)</h3>
+          <div class="controls-row">
+            <button type="button" class="btn active" data-flt-type="lowpass">Low-Pass</button>
+            <button type="button" class="btn" data-flt-type="highpass">High-Pass</button>
+            <button type="button" class="btn" data-flt-type="bandpass">Band-Pass</button>
+            <button type="button" class="btn emerald" id="fltPlayBtn">▶ Play Saw</button>
+          </div>
+          <div class="slider-group">
+            <div class="slider-label"><label for="fltCutoff">Cutoff Frequency</label><span class="val" id="fltCutoffVal">1200 Hz</span></div>
+            <input type="range" id="fltCutoff" min="120" max="8000" value="1200" />
+          </div>
+          <div class="slider-group">
+            <div class="slider-label"><label for="fltRes">Resonance (Q)</label><span class="val" id="fltResVal">4.0</span></div>
+            <input type="range" id="fltRes" min="0.5" max="18" step="0.5" value="4" />
+          </div>
+          <div class="slider-label" style="font-size:0.78rem; color:var(--muted);">
+            <span>Filter Response Curve</span><span>80 Hz → 10 kHz (log)</span>
+          </div>
+          <canvas id="fltCanvas" class="synth-scope" width="600" height="120" style="height:120px;" aria-label="Filter frequency response curve"></canvas>
+          <div class="slider-label" style="font-size:0.78rem; color:var(--muted);">
+            <span>Sawtooth Harmonics (f₁ = 110 Hz)</span>
+            <span>Grey: Removed · Cyan: Remaining</span>
+          </div>
+          <canvas id="fltHarmonicsCanvas" class="synth-scope" width="600" height="125" style="height:125px;" aria-label="Filtered sawtooth harmonic bars"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: ADSR ENVELOPES (INTERACTIVE) -->
+    <section class="slide" data-slide="5" data-outline="ADSR Envelopes" data-badge="3. Contour Over Time">
+      <div>
+        <div class="eyebrow">3. Contour Over Time</div>
+        <h2>ADSR Envelopes</h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="card-2" style="display:flex; flex-direction:column; gap:12px;">
+          <h3>4 Stages of a Note</h3>
+          <ul class="syn-list">
+            <li><span class="c-cyan">Attack (A):</span> Time to rise from 0 to peak after key press.</li>
+            <li><span class="c-violet">Decay (D):</span> Time to fall from peak down to Sustain level.</li>
+            <li><span class="c-emerald">Sustain (S):</span> Level held while the key stays pressed.</li>
+            <li><span class="c-amber">Release (R):</span> Time to fade back to 0 after key release.</li>
+          </ul>
+          <div class="controls-row" data-no-glossary="true">
+            <button type="button" class="btn" data-adsr-preset="0.01,0.18,0.0,0.15">Pluck</button>
+            <button type="button" class="btn" data-adsr-preset="0.65,0.4,0.75,0.9">Pad</button>
+            <button type="button" class="btn" data-adsr-preset="0.08,0.25,0.6,0.2">Brass</button>
+            <button type="button" class="btn emerald" id="adsrPlayBtn">▶ Loop Note</button>
+          </div>
+          <div class="vital-shot">
+            <div class="vital-shot-header">
+              <span>In Vital: ENV 1 (Amp) &amp; ENV 2/3 (drag onto Filter Cutoff)</span>
+              <span>Click to zoom</span>
+            </div>
+            <button type="button" class="zoom-img-btn" data-lightbox-src="/slides-media/vital_env.jpg" data-lightbox-caption="Vital — ENV 1: Drag curve points or turn Attack, Decay, Sustain &amp; Release knobs" aria-label="Zoom Vital Envelope screenshot">
+              <img src="/slides-media/vital_env.jpg" alt="Vital ENV 1 panel" />
+            </button>
+          </div>
+        </div>
+
+        <div class="card-2" data-no-glossary="true" style="display:flex; flex-direction:column; gap:12px;">
+          <h3>Live ADSR Curve</h3>
+          <canvas id="adsrCanvas" class="synth-scope" width="600" height="175" aria-label="ADSR envelope curve"></canvas>
+          <div class="grid-2">
+            <div class="slider-group">
+              <div class="slider-label"><label for="aSlider">Attack</label><span class="val" id="aVal">0.05s</span></div>
+              <input type="range" id="aSlider" min="0.01" max="1.2" step="0.01" value="0.05" />
+            </div>
+            <div class="slider-group">
+              <div class="slider-label"><label for="dSlider">Decay</label><span class="val" id="dVal">0.25s</span></div>
+              <input type="range" id="dSlider" min="0.05" max="1.2" step="0.01" value="0.25" />
+            </div>
+            <div class="slider-group">
+              <div class="slider-label"><label for="sSlider">Sustain</label><span class="val" id="sVal">60%</span></div>
+              <input type="range" id="sSlider" min="0" max="1" step="0.02" value="0.6" />
+            </div>
+            <div class="slider-group">
+              <div class="slider-label"><label for="rSlider">Release</label><span class="val" id="rVal">0.35s</span></div>
+              <input type="range" id="rSlider" min="0.05" max="1.5" step="0.01" value="0.35" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: LFOs (INTERACTIVE) -->
+    <section class="slide" data-slide="6" data-outline="LFOs" data-badge="4. Continuous Movement">
+      <div>
+        <div class="eyebrow">4. Continuous Movement</div>
+        <h2>LFOs (Low-Frequency Oscillators)</h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="card-2" style="display:flex; flex-direction:column; gap:12px;">
+          <h3>Classic LFO Destinations</h3>
+          <ul class="syn-list">
+            <li><span class="c-cyan">LFO → Pitch = Vibrato:</span> Expressive pitch wobble (singers, strings).</li>
+            <li><span class="c-violet">LFO → Filter Cutoff = Wah / Wobble:</span> Rhythmic brightness sweep (dubstep, funk).</li>
+            <li><span class="c-emerald">LFO → Amplitude = Tremolo:</span> Pulsing volume swell.</li>
+          </ul>
+          <p style="font-size:0.9rem; color:var(--muted);">
+            Key parameters: <strong>Rate</strong> (speed in Hz or BPM sync) and <strong>Depth / Amount</strong> (how far it moves).
+          </p>
+          <div class="vital-shot">
+            <div class="vital-shot-header">
+              <span>In Vital: Drag LFO 1 handle onto Cutoff, Pitch, or Level</span>
+              <span>Click to zoom</span>
+            </div>
+            <button type="button" class="zoom-img-btn" data-lightbox-src="/slides-media/vital_lfo.jpg" data-lightbox-caption="Vital — LFO 1: Drag the LFO 1 handle onto Cutoff, Pitch, or Level; set Mode &amp; Tempo/Hz" aria-label="Zoom Vital LFO 1 screenshot">
+              <img src="/slides-media/vital_lfo.jpg" alt="Vital LFO 1 panel" />
+            </button>
+          </div>
+        </div>
+
+        <div class="card-2" data-no-glossary="true" style="display:flex; flex-direction:column; gap:12px;">
+          <h3>Live LFO Modulation Demo</h3>
+          <div class="controls-row">
+            <button type="button" class="btn active" data-lfo-target="filter">Filter Wobble</button>
+            <button type="button" class="btn" data-lfo-target="pitch">Pitch Vibrato</button>
+            <button type="button" class="btn" data-lfo-target="amp">Amp Tremolo</button>
+            <button type="button" class="btn emerald" id="lfoPlayBtn">▶ Play LFO</button>
+          </div>
+          <div class="slider-group">
+            <div class="slider-label"><label for="lfoRate">LFO Rate</label><span class="val" id="lfoRateVal">3.0 Hz</span></div>
+            <input type="range" id="lfoRate" min="0.5" max="12" step="0.5" value="3" />
+          </div>
+          <div class="slider-group">
+            <div class="slider-label"><label for="lfoDepth">LFO Depth</label><span class="val" id="lfoDepthVal">60%</span></div>
+            <input type="range" id="lfoDepth" min="0" max="100" step="5" value="60" />
+          </div>
+          <canvas id="lfoCanvas" class="synth-scope" width="600" height="160" aria-label="LFO modulation waveform"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: PATCH RECIPES -->
+    <section class="slide" data-slide="7" data-outline="Patch Recipes" data-badge="Practical Reference">
+      <div>
+        <div class="eyebrow">Practical Reference</div>
+        <h2>4 Classic Synth Patch Recipes</h2>
+      </div>
+
+      <div class="table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Sound Type</th>
+              <th>Oscillator</th>
+              <th>Filter (LPF)</th>
+              <th>Amp ADSR</th>
+              <th>Modulation / Extra</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="c-cyan">Sub / Synth Bass</span></td>
+              <td>Sawtooth + Sine sub (-1 oct)</td>
+              <td>Low cutoff, subtle resonance</td>
+              <td>Fast A, short-med D, low-mid S, short R</td>
+              <td>Filter envelope for punchy attack</td>
+            </tr>
+            <tr>
+              <td><span class="c-violet">Lush Pad</span></td>
+              <td>2× Detuned Sawtooth</td>
+              <td>Mid cutoff, gentle slope</td>
+              <td>Slow A (0.5–1.5s), high S, long R</td>
+              <td>Slow LFO on pitch/filter + Chorus/Reverb</td>
+            </tr>
+            <tr>
+              <td><span class="c-emerald">Pluck / Arp</span></td>
+              <td>Square Wave or Sawtooth</td>
+              <td>Closed cutoff + Env modulation</td>
+              <td>Instant A, fast D, 0% S, short R</td>
+              <td>Filter Env mimics Amp Env</td>
+            </tr>
+            <tr>
+              <td><span class="c-amber">Solo Lead</span></td>
+              <td>Saw + Square (unison/detune)</td>
+              <td>Mostly open cutoff</td>
+              <td>Fast A, high S, short R</td>
+              <td>Subtle Pitch LFO (vibrato) + Mono/Glide</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: CLASSROOM TASK -->
+    <section class="slide" data-slide="8" data-outline="Classroom Task" data-badge="Hands-On DAW">
+      <div>
+        <div class="eyebrow">Your Turn</div>
+        <h2>Classroom Task &amp; Quick Check</h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="card-2" style="display:flex; flex-direction:column; gap:10px;">
+          <span class="badge emerald">Practical · DAW Lab</span>
+          <h3>Build 2 Patches in Your DAW</h3>
+          <ul class="syn-list">
+            <li>Open <strong>Retro Synth</strong> or <strong>Vital</strong> on a new software instrument track.</li>
+            <li><strong>Patch 1 (Pluck Bass):</strong> Sawtooth oscillator, Low-Pass Filter, 0% Sustain, short Decay, route ENV 2 to Filter Cutoff.</li>
+            <li><strong>Patch 2 (Evolving Pad):</strong> Detuned Sawtooths, slow Attack (&gt; 0.6s), long Release, add a slow LFO to Filter Cutoff.</li>
+          </ul>
+        </div>
+        <div class="card-2" style="display:flex; flex-direction:column; gap:10px;">
+          <span class="badge amber">Recap · Check Understanding</span>
+          <h3>Discussion Questions</h3>
+          <ul class="syn-list">
+            <li>Which basic waveform contains <em>only</em> the fundamental frequency?</li>
+            <li>What happens to a sound when you turn up <strong>Filter Resonance</strong>?</li>
+            <li>What is the difference between an <strong>Envelope</strong> and an <strong>LFO</strong>?</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: GRADED END-OF-LESSON CHECK -->
+    <section class="slide" data-slide="9" data-outline="End-of-Lesson Check" data-badge="Graded Check (5 Qs)">
+      <div>
+        <div class="eyebrow">Check For Understanding</div>
+        <h2>Lesson 1 · End-of-Lesson Check</h2>
+        <p class="subtitle" style="margin-top:6px;">
+          Answer all 5 questions to check your understanding and record a <strong>Quiz Response</strong> to the Teacher Dashboard under <code>synthesis:lesson-1</code>.
+        </p>
+      </div>
+
+      <div data-lesson-check></div>
+    </section>
+
+    <!-- SLIDE 10: VITAL WALKTHROUGHS & RESOURCES -->
+    <section class="slide" data-slide="10" data-outline="Video &amp; Downloads" data-badge="Walkthroughs &amp; Next">
+      <div>
+        <div class="eyebrow">Vital Synth Walkthroughs</div>
+        <h2>Oscillators, Filters, Envelopes &amp; LFOs in Vital</h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="card-2 sharepoint-card" style="display:flex; flex-direction:column; gap:10px;">
+          <span class="badge">Part 1 · QMC SharePoint</span>
+          <h3>Oscillators, Filters &amp; LFO Basics</h3>
+          <img src="/slides-media/vital_full.jpg" alt="Vital synthesizer full overview" />
+          <p style="font-size:0.86rem; color:var(--muted);">Covers selecting Basic Shapes in OSC 1, enabling Filter 1, and shaping sound in Vital.</p>
+          <a class="btn primary" href="https://qmcollege-my.sharepoint.com/:v:/g/personal/rob_cavill_qmc_ac_uk/IQCe6BtYgyLDTpO_o49LrX_HAaXw6y6iriAWWqm4KEP155E?e=cHPW5G" target="_blank" rel="noopener noreferrer">
+            ▶ Watch Part 1 on SharePoint ↗
+          </a>
+        </div>
+        <div class="card-2 sharepoint-card" style="display:flex; flex-direction:column; gap:10px;">
+          <span class="badge amber">Part 2 · QMC SharePoint</span>
+          <h3>Using Modulators (Envelopes &amp; LFOs)</h3>
+          <img src="/slides-media/vital_lfo.jpg" alt="Vital LFO modulator view" />
+          <p style="font-size:0.86rem; color:var(--muted);">Covers dragging ENV and LFO handles onto Cutoff, Pitch, and Level knobs for dynamic movement.</p>
+          <a class="btn primary" href="https://qmcollege-my.sharepoint.com/:v:/g/personal/rob_cavill_qmc_ac_uk/IQDWCjr6lETDR5Yaic0Y05C1AR6F3yXgK8VqQQexSUWRYTg?e=MnvYPx" target="_blank" rel="noopener noreferrer">
+            ▶ Watch Part 2 on SharePoint ↗
+          </a>
+        </div>
+      </div>
+
+      <div data-lesson-resources></div>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap;" data-no-glossary="true">
+        <a class="btn emerald" href="/topics/synthesis/lesson-2.html">Next: Lesson 2 (Unison, Filter Slopes &amp; Voicing) →</a>
+        <a class="btn" href="/?topic=synthesis">← All Synthesis Lessons</a>
+      </div>
+    </section>
+  </main>
+
+  <script type="application/json" id="lesson-check-config">
+    {
+      "lessonKey": "synthesis:lesson-1",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "typeLabel": "Multiple Choice",
+          "prompt": "Which waveform has ONLY the fundamental frequency (no harmonics)?",
+          "options": ["Sine", "Sawtooth", "Square", "Triangle"],
+          "answer": "Sine",
+          "theory": "A Sine wave is a pure fundamental frequency with zero overtones or harmonics, ideal for sub-bass."
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "typeLabel": "Multiple Choice",
+          "prompt": "Which filter removes low frequencies and lets highs pass through?",
+          "options": ["Low-Pass (LPF)", "High-Pass (HPF)", "Band-Pass (BPF)"],
+          "answer": "High-Pass (HPF)",
+          "theory": "A High-Pass Filter attenuates low frequencies below the cutoff while allowing high frequencies to pass through."
+        },
+        {
+          "id": "q3",
+          "type": "mcq",
+          "typeLabel": "Multiple Choice",
+          "prompt": "What does turning up Filter Resonance (Q) do?",
+          "options": ["Makes the note longer", "Boosts frequencies at cutoff", "Changes the pitch"],
+          "answer": "Boosts frequencies at cutoff",
+          "theory": "Resonance (Q) emphasises a narrow band of frequencies right around the filter cutoff threshold."
+        },
+        {
+          "id": "q4",
+          "type": "mcq",
+          "typeLabel": "Multiple Choice",
+          "prompt": "In an ADSR envelope, which control is a LEVEL (not a time)?",
+          "options": ["Attack", "Decay", "Sustain", "Release"],
+          "answer": "Sustain",
+          "theory": "Attack, Decay, and Release are all times, whereas Sustain is the held amplitude or modulation level while a key stays down."
+        },
+        {
+          "id": "q5",
+          "type": "mcq",
+          "typeLabel": "Multiple Choice",
+          "prompt": "Routing an LFO to Oscillator Pitch creates which effect?",
+          "options": ["Tremolo", "Vibrato", "Filter Wobble", "Reverb"],
+          "answer": "Vibrato",
+          "theory": "Modulating pitch continuously with an LFO creates vibrato (amplitude LFO = tremolo; cutoff LFO = wobble)."
+        }
+      ]
+    }
+  </script>
+
+  <script>
+    (() => {
+      let ctx = null;
+      let activeNodes = [];
+      let animId = null;
+      let adsrLoopTimer = null;
+      let adsrRunning = false;
+      let adsrCycleStart = 0;
+
+      let oscWave = 'sine';
+      let oscFreq = 220;
+      let oscNode = null;
+
+      let fltType = 'lowpass';
+      let fltCutoff = 1200;
+      let fltRes = 4;
+      let fltFilter = null;
+      let fltOsc = null;
+
+      let lfoTarget = 'filter';
+      let lfoRate = 3;
+      let lfoDepth = 60;
+      let lfoOsc = null;
+      let lfoMod = null;
+      let lfoGain = null;
+
+      const oscPlayBtn = document.getElementById('oscPlayBtn');
+      const fltPlayBtn = document.getElementById('fltPlayBtn');
+      const adsrPlayBtn = document.getElementById('adsrPlayBtn');
+      const lfoPlayBtn = document.getElementById('lfoPlayBtn');
+
+      const aS = document.getElementById('aSlider');
+      const dS = document.getElementById('dSlider');
+      const sS = document.getElementById('sSlider');
+      const rS = document.getElementById('rSlider');
+
+      function ensureAudio() {
+        if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+        if (ctx.state === 'suspended') ctx.resume();
+      }
+
+      function stopAllAudio() {
+        if (adsrLoopTimer) {
+          clearTimeout(adsrLoopTimer);
+          adsrLoopTimer = null;
+        }
+        adsrRunning = false;
+        activeNodes.forEach((n) => {
+          try { if (n.stop) n.stop(); } catch {}
+          try { n.disconnect(); } catch {}
+        });
+        activeNodes = [];
+        if (animId) {
+          cancelAnimationFrame(animId);
+          animId = null;
+        }
+        oscNode = null;
+        fltOsc = null;
+        fltFilter = null;
+        lfoOsc = null;
+        lfoMod = null;
+        lfoGain = null;
+
+        if (oscPlayBtn) { oscPlayBtn.textContent = '▶ Play Tone'; oscPlayBtn.className = 'btn emerald'; }
+        if (fltPlayBtn) { fltPlayBtn.textContent = '▶ Play Saw'; fltPlayBtn.className = 'btn emerald'; }
+        if (adsrPlayBtn) { adsrPlayBtn.textContent = '▶ Loop Note'; adsrPlayBtn.className = 'btn emerald'; }
+        if (lfoPlayBtn) { lfoPlayBtn.textContent = '▶ Play LFO'; lfoPlayBtn.className = 'btn emerald'; }
+        drawAdsr();
+      }
+
+      function drawOscWave() {
+        const c = document.getElementById('oscCanvas');
+        if (!c) return;
+        const g = c.getContext('2d');
+        g.clearRect(0, 0, c.width, c.height);
+        g.strokeStyle = '#1e293b';
+        g.lineWidth = 1;
+        g.beginPath();
+        g.moveTo(0, c.height / 2);
+        g.lineTo(c.width, c.height / 2);
+        g.stroke();
+
+        const cycles = Math.max(1.5, oscFreq / 90);
+        g.strokeStyle = '#38bdf8';
+        g.lineWidth = 3.5;
+        g.beginPath();
+        for (let x = 0; x <= c.width; x++) {
+          const t = (x / c.width) * cycles;
+          const ph = t - Math.floor(t);
+          let y = 0;
+          if (oscWave === 'sine') y = Math.sin(ph * Math.PI * 2);
+          else if (oscWave === 'square') y = ph < 0.5 ? 1 : -1;
+          else if (oscWave === 'sawtooth') y = 2 * ph - 1;
+          else if (oscWave === 'triangle') y = 1 - 4 * Math.abs(Math.round(ph - 0.25) - (ph - 0.25));
+          const py = c.height / 2 - y * (c.height * 0.36);
+          if (x === 0) g.moveTo(x, py);
+          else g.lineTo(x, py);
+        }
+        g.stroke();
+      }
+
+      document.querySelectorAll('[data-wave]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-wave]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          oscWave = btn.dataset.wave;
+          if (oscNode) oscNode.type = oscWave;
+          drawOscWave();
+        });
+      });
+
+      document.getElementById('oscFreq')?.addEventListener('input', (e) => {
+        oscFreq = Number(e.target.value);
+        document.getElementById('oscFreqVal').textContent = `${oscFreq} Hz`;
+        if (oscNode && ctx) oscNode.frequency.setTargetAtTime(oscFreq, ctx.currentTime, 0.02);
+        drawOscWave();
+      });
+
+      oscPlayBtn?.addEventListener('click', () => {
+        if (oscNode) { stopAllAudio(); return; }
+        stopAllAudio();
+        ensureAudio();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = oscWave;
+        osc.frequency.value = oscFreq;
+        gain.gain.value = 0.16;
+        osc.connect(gain).connect(ctx.destination);
+        osc.start();
+        oscNode = osc;
+        activeNodes = [osc, gain];
+        oscPlayBtn.textContent = '■ Stop';
+        oscPlayBtn.className = 'btn stop';
+      });
+
+      function filterGainAt(freq) {
+        const r = freq / fltCutoff;
+        const r2 = r * r;
+        const q = Math.max(0.5, fltRes);
+        const denom = Math.sqrt(Math.pow(1 - r2, 2) + Math.pow(r / q, 2));
+        if (fltType === 'lowpass') return 1 / denom;
+        if (fltType === 'highpass') return r2 / denom;
+        return (r / q) / denom;
+      }
+
+      function freqToX(freq, width) {
+        const minLog = Math.log10(80);
+        const maxLog = Math.log10(10000);
+        return ((Math.log10(freq) - minLog) / (maxLog - minLog)) * width;
+      }
+
+      function drawHarmonicsChart() {
+        const c = document.getElementById('fltHarmonicsCanvas');
+        if (!c) return;
+        const g = c.getContext('2d');
+        g.clearRect(0, 0, c.width, c.height);
+
+        const baseF = 110;
+        const bottomY = c.height - 20;
+        const maxH = c.height - 30;
+        const ticks = [110, 250, 500, 1000, 2500, 5000, 8000];
+        g.strokeStyle = '#1e293b';
+        g.lineWidth = 1;
+        g.fillStyle = '#94a3b8';
+        g.font = '11px -apple-system, sans-serif';
+        ticks.forEach((f) => {
+          const x = freqToX(f, c.width);
+          g.beginPath();
+          g.moveTo(x, 0);
+          g.lineTo(x, bottomY);
+          g.stroke();
+          const label = f === 110 ? '110Hz (f₁)' : (f >= 1000 ? `${f / 1000}k` : String(f));
+          g.fillText(label, x + 3, c.height - 5);
+        });
+
+        for (let n = 1; n <= 85; n++) {
+          const f = baseF * n;
+          if (f > 9800) break;
+          const x = freqToX(f, c.width);
+          const rawAmp = 1 / Math.pow(n, 0.55);
+          const rawH = rawAmp * maxH;
+          const barW = n < 6 ? 7 : (n < 16 ? 5 : 3);
+          g.fillStyle = 'rgba(148, 163, 184, 0.35)';
+          g.fillRect(x - barW / 2, bottomY - rawH, barW, rawH);
+
+          const gain = filterGainAt(f);
+          const filtAmp = Math.min(1.18, rawAmp * Math.min(2.2, gain));
+          const filtH = filtAmp * maxH;
+          if (filtH > 1.5) {
+            g.fillStyle = gain > 1.25 ? '#fbbf24' : '#38bdf8';
+            g.fillRect(x - barW / 2, bottomY - filtH, barW, filtH);
+          }
+        }
+
+        const cutX = freqToX(fltCutoff, c.width);
+        g.strokeStyle = 'rgba(251, 191, 36, 0.7)';
+        g.lineWidth = 1.5;
+        g.setLineDash([4, 4]);
+        g.beginPath();
+        g.moveTo(cutX, 4);
+        g.lineTo(cutX, bottomY);
+        g.stroke();
+        g.setLineDash([]);
+      }
+
+      function drawFilterCurve() {
+        const c = document.getElementById('fltCanvas');
+        if (!c) return;
+        const g = c.getContext('2d');
+        g.clearRect(0, 0, c.width, c.height);
+
+        const zeroDbY = c.height * 0.42;
+        g.strokeStyle = '#1e293b';
+        g.lineWidth = 1;
+        g.beginPath();
+        g.moveTo(0, zeroDbY);
+        g.lineTo(c.width, zeroDbY);
+        g.stroke();
+
+        const ticks = [100, 250, 500, 1000, 2500, 5000];
+        g.fillStyle = '#94a3b8';
+        g.font = '11px -apple-system, sans-serif';
+        ticks.forEach((f) => {
+          const x = freqToX(f, c.width);
+          g.beginPath();
+          g.moveTo(x, 0);
+          g.lineTo(x, c.height);
+          g.stroke();
+          g.fillText(f >= 1000 ? `${f / 1000}k` : String(f), x + 3, c.height - 6);
+        });
+
+        const dbToY = (db) => {
+          const clamped = Math.max(-36, Math.min(18, db));
+          return ((18 - clamped) / 54) * (c.height - 16) + 6;
+        };
+
+        g.fillStyle = 'rgba(167, 139, 250, 0.18)';
+        g.strokeStyle = '#a78bfa';
+        g.lineWidth = 3;
+        g.beginPath();
+        g.moveTo(0, c.height);
+        const minLog = Math.log10(80);
+        const maxLog = Math.log10(10000);
+        for (let x = 0; x <= c.width; x += 2) {
+          const f = Math.pow(10, minLog + (x / c.width) * (maxLog - minLog));
+          const mag = Math.max(1e-4, filterGainAt(f));
+          const db = 20 * Math.log10(mag);
+          g.lineTo(x, dbToY(db));
+        }
+        g.lineTo(c.width, c.height);
+        g.closePath();
+        g.fill();
+        g.stroke();
+
+        const cutX = freqToX(fltCutoff, c.width);
+        g.strokeStyle = '#fbbf24';
+        g.lineWidth = 2;
+        g.setLineDash([5, 5]);
+        g.beginPath();
+        g.moveTo(cutX, 4);
+        g.lineTo(cutX, c.height - 18);
+        g.stroke();
+        g.setLineDash([]);
+
+        drawHarmonicsChart();
+      }
+
+      document.querySelectorAll('[data-flt-type]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-flt-type]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          fltType = btn.dataset.fltType;
+          document.querySelectorAll('[data-flt-tile]').forEach((t) => {
+            t.classList.toggle('active-flt', t.dataset.fltTile === fltType);
+          });
+          if (fltFilter) fltFilter.type = fltType;
+          drawFilterCurve();
+        });
+      });
+
+      document.getElementById('fltCutoff')?.addEventListener('input', (e) => {
+        fltCutoff = Number(e.target.value);
+        document.getElementById('fltCutoffVal').textContent = `${fltCutoff} Hz`;
+        if (fltFilter && ctx) fltFilter.frequency.setTargetAtTime(fltCutoff, ctx.currentTime, 0.02);
+        drawFilterCurve();
+      });
+
+      document.getElementById('fltRes')?.addEventListener('input', (e) => {
+        fltRes = Number(e.target.value);
+        document.getElementById('fltResVal').textContent = fltRes.toFixed(1);
+        if (fltFilter && ctx) fltFilter.Q.setTargetAtTime(fltRes, ctx.currentTime, 0.02);
+        drawFilterCurve();
+      });
+
+      fltPlayBtn?.addEventListener('click', () => {
+        if (fltOsc) { stopAllAudio(); return; }
+        stopAllAudio();
+        ensureAudio();
+        const osc = ctx.createOscillator();
+        const flt = ctx.createBiquadFilter();
+        const gain = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.value = 110;
+        flt.type = fltType;
+        flt.frequency.value = fltCutoff;
+        flt.Q.value = fltRes;
+        gain.gain.value = 0.22;
+        osc.connect(flt).connect(gain).connect(ctx.destination);
+        osc.start();
+        fltOsc = osc;
+        fltFilter = flt;
+        activeNodes = [osc, flt, gain];
+        fltPlayBtn.textContent = '■ Stop';
+        fltPlayBtn.className = 'btn stop';
+      });
+
+      function drawAdsr(playheadSec) {
+        if (!aS || !dS || !sS || !rS) return;
+        const a = Number(aS.value);
+        const d = Number(dS.value);
+        const s = Number(sS.value);
+        const r = Number(rS.value);
+        document.getElementById('aVal').textContent = `${a.toFixed(2)}s`;
+        document.getElementById('dVal').textContent = `${d.toFixed(2)}s`;
+        document.getElementById('sVal').textContent = `${Math.round(s * 100)}%`;
+        document.getElementById('rVal').textContent = `${r.toFixed(2)}s`;
+
+        const c = document.getElementById('adsrCanvas');
+        if (!c) return;
+        const g = c.getContext('2d');
+        g.clearRect(0, 0, c.width, c.height);
+        const pad = 18;
+        const W = c.width - pad * 2;
+        const H = c.height - pad * 2;
+        const hold = 0.5;
+        const total = a + d + hold + r;
+        const xA = pad + (a / total) * W;
+        const xD = xA + (d / total) * W;
+        const xS = xD + (hold / total) * W;
+        const xR = pad + W;
+        const yTop = pad;
+        const yBot = pad + H;
+        const ySus = yBot - s * H;
+
+        g.fillStyle = 'rgba(52, 211, 153, 0.16)';
+        g.strokeStyle = '#34d399';
+        g.lineWidth = 3.5;
+        g.beginPath();
+        g.moveTo(pad, yBot);
+        g.lineTo(xA, yTop);
+        g.lineTo(xD, ySus);
+        g.lineTo(xS, ySus);
+        g.lineTo(xR, yBot);
+        g.stroke();
+        g.lineTo(pad, yBot);
+        g.fill();
+
+        if (typeof playheadSec === 'number' && playheadSec >= 0 && playheadSec <= total) {
+          const px = pad + (playheadSec / total) * W;
+          let level = 0;
+          if (playheadSec < a) level = playheadSec / a;
+          else if (playheadSec < a + d) level = 1 - ((playheadSec - a) / d) * (1 - s);
+          else if (playheadSec < a + d + hold) level = s;
+          else level = s * (1 - (playheadSec - a - d - hold) / r);
+          const py = yBot - Math.max(0, Math.min(1, level)) * H;
+
+          g.strokeStyle = 'rgba(251, 191, 36, 0.55)';
+          g.lineWidth = 1.5;
+          g.beginPath();
+          g.moveTo(px, pad);
+          g.lineTo(px, yBot);
+          g.stroke();
+          g.fillStyle = '#fbbf24';
+          g.beginPath();
+          g.arc(px, py, 6.5, 0, Math.PI * 2);
+          g.fill();
+        }
+      }
+
+      document.querySelectorAll('[data-adsr-preset]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const [a, d, s, r] = btn.dataset.adsrPreset.split(',').map(Number);
+          aS.value = a;
+          dS.value = d;
+          sS.value = s;
+          rS.value = r;
+          drawAdsr();
+        });
+      });
+
+      [aS, dS, sS, rS].forEach((el) => el?.addEventListener('input', () => drawAdsr()));
+
+      function triggerAdsrCycle() {
+        if (!adsrRunning) return;
+        ensureAudio();
+        const a = Number(aS.value);
+        const d = Number(dS.value);
+        const s = Number(sS.value);
+        const r = Number(rS.value);
+        const hold = 0.5;
+        const gap = 0.22;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const flt = ctx.createBiquadFilter();
+        const gain = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.value = 196;
+        flt.type = 'lowpass';
+        flt.frequency.value = 2200;
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.24, now + a);
+        gain.gain.linearRampToValueAtTime(Math.max(0.0001, s * 0.24), now + a + d);
+        const relStart = now + a + d + hold;
+        gain.gain.setValueAtTime(Math.max(0.0001, s * 0.24), relStart);
+        gain.gain.exponentialRampToValueAtTime(0.0001, relStart + r);
+        osc.connect(flt).connect(gain).connect(ctx.destination);
+        osc.start(now);
+        osc.stop(relStart + r + 0.04);
+        activeNodes = [osc, flt, gain];
+
+        adsrCycleStart = performance.now();
+        adsrLoopTimer = setTimeout(triggerAdsrCycle, (a + d + hold + r + gap) * 1000);
+      }
+
+      function animateAdsrPlayhead() {
+        if (!adsrRunning) return;
+        drawAdsr((performance.now() - adsrCycleStart) / 1000);
+        animId = requestAnimationFrame(animateAdsrPlayhead);
+      }
+
+      adsrPlayBtn?.addEventListener('click', () => {
+        if (adsrRunning) { stopAllAudio(); return; }
+        stopAllAudio();
+        adsrRunning = true;
+        adsrPlayBtn.textContent = '■ Stop Loop';
+        adsrPlayBtn.className = 'btn stop';
+        triggerAdsrCycle();
+        animateAdsrPlayhead();
+      });
+
+      function drawLfoWave() {
+        const c = document.getElementById('lfoCanvas');
+        if (!c) return;
+        const g = c.getContext('2d');
+        g.clearRect(0, 0, c.width, c.height);
+        g.strokeStyle = '#1e293b';
+        g.lineWidth = 1;
+        g.beginPath();
+        g.moveTo(0, c.height / 2);
+        g.lineTo(c.width, c.height / 2);
+        g.stroke();
+
+        const amp = (lfoDepth / 100) * (c.height * 0.38);
+        g.strokeStyle = '#fbbf24';
+        g.lineWidth = 3.5;
+        g.beginPath();
+        for (let x = 0; x <= c.width; x++) {
+          const y = c.height / 2 - Math.sin((x / c.width) * lfoRate * Math.PI * 2) * amp;
+          if (x === 0) g.moveTo(x, y);
+          else g.lineTo(x, y);
+        }
+        g.stroke();
+      }
+
+      document.querySelectorAll('[data-lfo-target]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-lfo-target]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          lfoTarget = btn.dataset.lfoTarget;
+          if (lfoOsc) lfoPlayBtn?.click();
+          drawLfoWave();
+        });
+      });
+
+      document.getElementById('lfoRate')?.addEventListener('input', (e) => {
+        lfoRate = Number(e.target.value);
+        document.getElementById('lfoRateVal').textContent = `${lfoRate.toFixed(1)} Hz`;
+        if (lfoMod && ctx) lfoMod.frequency.setTargetAtTime(lfoRate, ctx.currentTime, 0.02);
+        drawLfoWave();
+      });
+
+      document.getElementById('lfoDepth')?.addEventListener('input', (e) => {
+        lfoDepth = Number(e.target.value);
+        document.getElementById('lfoDepthVal').textContent = `${lfoDepth}%`;
+        if (lfoGain && ctx) {
+          const scale = lfoTarget === 'filter' ? 900 : (lfoTarget === 'pitch' ? 35 : 0.14);
+          lfoGain.gain.setTargetAtTime((lfoDepth / 100) * scale, ctx.currentTime, 0.02);
+        }
+        drawLfoWave();
+      });
+
+      lfoPlayBtn?.addEventListener('click', () => {
+        if (lfoOsc) { stopAllAudio(); return; }
+        stopAllAudio();
+        ensureAudio();
+        const osc = ctx.createOscillator();
+        const flt = ctx.createBiquadFilter();
+        const vca = ctx.createGain();
+        const lfo = ctx.createOscillator();
+        const depth = ctx.createGain();
+
+        osc.type = 'sawtooth';
+        osc.frequency.value = 165;
+        flt.type = 'lowpass';
+        flt.frequency.value = 1100;
+        flt.Q.value = 5;
+        vca.gain.value = 0.18;
+        lfo.type = 'sine';
+        lfo.frequency.value = lfoRate;
+
+        if (lfoTarget === 'filter') {
+          depth.gain.value = (lfoDepth / 100) * 900;
+          lfo.connect(depth).connect(flt.frequency);
+        } else if (lfoTarget === 'pitch') {
+          depth.gain.value = (lfoDepth / 100) * 35;
+          lfo.connect(depth).connect(osc.frequency);
+        } else {
+          depth.gain.value = (lfoDepth / 100) * 0.14;
+          lfo.connect(depth).connect(vca.gain);
+        }
+
+        osc.connect(flt).connect(vca).connect(ctx.destination);
+        osc.start();
+        lfo.start();
+        lfoOsc = osc;
+        lfoMod = lfo;
+        lfoGain = depth;
+        activeNodes = [osc, lfo, flt, vca, depth];
+        lfoPlayBtn.textContent = '■ Stop';
+        lfoPlayBtn.className = 'btn stop';
+      });
+
+      function redrawAll() {
+        drawOscWave();
+        drawFilterCurve();
+        drawAdsr();
+        drawLfoWave();
+      }
+
+      window.addEventListener('ssg:slide-changed', () => {
+        stopAllAudio();
+        redrawAll();
+      });
+      window.addEventListener('ssg:theme-changed', redrawAll);
+      window.addEventListener('pagehide', stopAllAudio);
+      redrawAll();
+    })();
+  </script>
+
+  <script defer src="/assets/study-auth.js"></script>
+  <script defer src="/assets/help-understand.js"></script>
+  <script defer src="/assets/lesson-shell.js"></script>
+  <script defer src="/assets/assessment-engine.js"></script>
+</body>
+</html>

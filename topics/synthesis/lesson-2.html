@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Synthesis · Lesson 2: Unison, Filter Slopes &amp; Voicing | RJC Audio Study Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/lesson-shell.css" />
+  <link rel="stylesheet" href="/assets/help-understand.css" />
+  <style>
+    .syn-list {
+      padding-left: 18px;
+      display: grid;
+      gap: 7px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .syn-list strong { color: var(--text); }
+    .c-cyan { color: var(--cyan); font-weight: 700; }
+    .c-violet { color: var(--violet); font-weight: 700; }
+    .c-emerald { color: var(--emerald); font-weight: 700; }
+    .c-amber { color: var(--amber); font-weight: 700; }
+
+    .route-highlight {
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px dashed var(--amber);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.86rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .route-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 800;
+      font-size: 0.78rem;
+    }
+    .route-pill.old { background: rgba(251, 113, 133, 0.18); color: var(--rose); text-decoration: line-through; }
+    .route-pill.new { background: rgba(52, 211, 153, 0.2); color: var(--emerald); border: 1px solid var(--emerald); }
+
+    .unison-bars {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 8px;
+      height: 80px;
+      background: #080c13;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+    }
+    .u-bar {
+      width: 12px;
+      border-radius: 4px 4px 0 0;
+      background: #38bdf8;
+      transition: height 0.2s ease, opacity 0.2s ease;
+    }
+
+    .mini-kbd {
+      display: flex;
+      height: 76px;
+      background: #080c13;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px;
+      gap: 3px;
+    }
+    .kbd-key {
+      flex: 1;
+      background: #e2e8f0;
+      color: #0f172a;
+      border-radius: 0 0 6px 6px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 5px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      transition: background 0.08s ease, transform 0.08s ease;
+    }
+    .kbd-key.lit {
+      background: #38bdf8;
+      color: #07101d;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.65);
+      transform: translateY(1px);
+    }
+    .kbd-key.retrig {
+      background: #fbbf24;
+      color: #07101d;
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.65);
+    }
+  </style>
+</head>
+<body
+  class="ssg-shell ssg-lesson-shell"
+  data-topic-slug="synthesis"
+  data-topic-name="Synthesis"
+  data-lesson-key="synthesis:lesson-2"
+  data-lesson-title="Synthesis · Lesson 2: Unison, Slopes &amp; Expression"
+  data-lesson-subtitle="Year 1 Music Technology · White Noise, Unison, 12/24 dB Slopes, Voicing &amp; Glide"
+>
+  <main class="lesson-stage">
+    <!-- SLIDE 1: LESSON CONTENT -->
+    <section class="slide" data-slide="1" data-outline="Lesson Content" data-badge="Music Tech · Lesson 2">
+      <div>
+        <div class="eyebrow">Music Technology · Synthesis Lesson 2</div>
+        <h1>Width, Filter Slopes, Voicing &amp; Expression</h1>
+        <p class="subtitle" style="margin-top:8px;">
+          Taking subtractive synthesis further in <strong>Vital</strong>: adding texture with
+          <span class="c-amber">White Noise</span>, stereo thickness with
+          <span class="c-cyan">Unison Detune</span>, tone character with
+          <span class="c-violet">Filter Slopes</span>, and expressive performance with
+          <span class="c-emerald">Voicing, Glide &amp; Key Tracking</span>.
+        </p>
+      </div>
+
+      <div class="grid-4">
+        <div class="card-2">
+          <span class="badge amber">1. Texture</span>
+          <h3 style="margin-top:8px;">White Noise (SMP)</h3>
+          <p style="font-size:0.88rem; color:var(--muted); margin-top:4px;">Breath, snare snap &amp; percussive transients.</p>
+        </div>
+        <div class="card-2">
+          <span class="badge">2. Width</span>
+          <h3 style="margin-top:8px;">Unison Detune</h3>
+          <p style="font-size:0.88rem; color:var(--muted); margin-top:4px;">Stacked stereo detuned oscillator voices.</p>
+        </div>
+        <div class="card-2">
+          <span class="badge violet">3. Character</span>
+          <h3 style="margin-top:8px;">Filter Slopes</h3>
+          <p style="font-size:0.88rem; color:var(--muted); margin-top:4px;">12 dB/oct airy vs. 24 dB/oct steep roll-off.</p>
+        </div>
+        <div class="card-2">
+          <span class="badge emerald">4. Performance</span>
+          <h3 style="margin-top:8px;">Voicing &amp; Mod</h3>
+          <p style="font-size:0.88rem; color:var(--muted); margin-top:4px;">Mono/Legato, Glide, Velocity &amp; Key Tracking.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: WHITE NOISE GENERATOR (SMP) -->
+    <section class="slide" data-slide="2" data-outline="White Noise (SMP)" data-badge="1. Sound Source · Texture">
+      <div>
+        <div class="eyebrow">1. Sound Source · Texture</div>
+        <h2>White Noise Generator (Vital's SMP Module)</h2>
+        <p class="subtitle" style="margin-top:6px;">
+          White noise contains equal energy across all frequencies — no pitch, pure texture. Blend it behind oscillators for breath, attack bite, or snare/hi-hat transients.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card-2" data-no-glossary="true" style="display:flex; flex-direction:column; gap:12px;">
+          <h3>Hear Noise + Oscillator Layering</h3>
+          <div class="controls-row">
+            <button type="button" class="btn" id="noisePureBtn">Pure Sawtooth</button>
+            <button type="button" class="btn emerald" id="noiseLayerBtn">▶ Saw + White Noise</button>
+            <button type="button" class="btn" id="noiseOnlyBtn">White Noise Only</button>
+            <button type="button" class="btn stop" id="noiseStopBtn">■ Stop</button>
+          </div>
+          <div class="slider-group">
+            <div class="slider-label"><label for="noiseMixSlider">Noise Blend</label><span class="val" id="noiseMixVal">30%</span></div>
+            <input type="range" id="noiseMixSlider" min="0" max="100" value="30" />
+          </div>
+          <div class="callout cyan">
+            <strong>Exam point:</strong> White noise is <em>aperiodic</em> (non-repeating), so it has no fundamental pitch — ideal for percussive attacks and breathy pads.
+          </div>
+        </div>
+
+        <div class="card-2" style="display:flex; flex-direction:column; gap:10px;">
+          <span class="badge amber">In Vital · SMP Module</span>
+          <h3>Using &amp; Routing SMP</h3>
+          <ul class="syn-list">
+            <li>Find the <strong>SMP</strong> module at the bottom of the Oscillator section and switch it on.</li>
+            <li>Select <strong>White Noise</strong> from the sample dropdown.</li>
+            <li>Click the routing selector on the bottom-left of SMP and change <strong>EFFECTS</strong> → <strong>FILTER 1</strong> so the filter can shape it.</li>
+          </ul>
+          <div class="route-highlight" data-no-glossary="true">
+            <span><strong>SMP Routing:</strong></span>
+            <span><span class="route-pill old">EFFECTS (default)</span> → <span class="route-pill new">FILTER 1</span></span>
+          </div>
+          <div class="vital-shot">
+            <div class="vital-shot-header"><span>Vital · SMP Panel (Bottom-Left: EFFECTS → FILTER 1)</span><span>Click to zoom</span></div>
+            <button type="button" class="zoom-img-btn" data-lightbox-src="/slides-media/vital_smp.png" data-lightbox-caption="Vital — SMP Module: Select White Noise and switch routing from EFFECTS to FILTER 1" aria-label="Zoom Vital SMP White Noise screenshot">
+              <img src="/slides-media/vital_smp.png" alt="Vital SMP White Noise module" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: UNISON MODE -->
+    <section class="slide" data-slide="3" data-outline="Unison Mode" data-badge="2. Oscillator Width">
+      <div>
+        <div class="eyebrow">2. Oscillator Width · Thickness</div>
+        <h2>Unison Mode (Voices &amp; Detune)</h2>
+        <p class="subtitle" style="margin-top:6px;">
+          Unison duplicates an oscillator into multiple voices, slightly detunes their pitch, and pans them across the stereo field — turning a single saw into a wide supersaw.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card-2" data-no-glossary="true" style="display:flex; flex-direction:column; gap:12px;">
+          <h3>Hear Unison Stacking (Looping Saw)</h3>
+          <div class="controls-row">
+            <button type="button" class="btn active" data-uni="1">1 Voice</button>
+            <button type="button" class="btn" data-uni="3">3 Voices</button>
+            <button type="button" class="btn" data-uni="5">5 Voices</button>
+            <button type="button" class="btn" data-uni="7">7 Voices</button>
+            <button type="button" class="btn emerald" id="uniPlayBtn">▶ Play Loop</button>
+            <button type="button" class="btn stop" id="uniStopBtn">■ Stop</button>
+          </div>
+          <div class="slider-group">
+            <div class="slider-label"><label for="uniDetuneSlider">Detune Spread</label><span class="val" id="uniDetuneVal">18 cents</span></div>
+            <input type="range" id="uniDetuneSlider" min="0" max="50" value="18" />
+          </div>
+          <div class="unison-bars" id="unisonBars" aria-label="Unison voice spread meter"></div>
+        </div>
+
+        <div class="card-2" style="display:flex; flex-direction:column; gap:10px;">
+          <span class="badge">In Vital · OSC Unison</span>
+          <h3>OSC Unison &amp; Phase Controls</h3>
+          <ul class="syn-list">
+            <li><strong>Voices (1–16):</strong> Stacked copies per note. Odd counts keep a strong centred voice.</li>
+            <li><strong>Detune (%):</strong> Low (5–15%) gives chorus shimmer; high (25%+) builds wide EDM supersaws.</li>
+            <li><strong>Phase Randomisation (100%):</strong> Staggers voice start angles so they don't sum into a harsh "laser" transient.</li>
+          </ul>
+          <div class="vital-shot">
+            <div class="vital-shot-header"><span>Vital · OSC 1 Unison &amp; Phase Controls</span><span>Click to zoom</span></div>
+            <button type="button" class="zoom-img-btn" data-lightbox-src="/slides-media/vital_unison.jpg" data-lightbox-caption="Vital — OSC Unison (Voices &amp; Detune %) and Phase Randomisation %" aria-label="Zoom Vital Unison screenshot">
+              <img src="/slides-media/vital_unison.jpg" alt="Vital OSC 1 Unison and Phase controls" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: FILTER SLOPES -->
+    <section class="slide" data-slide="4" data-outline="Filter Slopes" data-badge="3. Filter Character">
+      <div>
+        <div class="eyebrow">3. Filter Character · Roll-Off Steepness</div>
+        <h2>Filter Slopes: 12 dB/oct vs. 24 dB/oct</h2>
+        <p class="subtitle" style="margin-top:6px;">
+          Filter slope measures how steeply frequencies beyond the cutoff point are attenuated per octave.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card-2" data-no-glossary="true" style="display:flex; flex-direction:column; gap:12px;">
+          <h3>Compare 12 dB/oct vs. 24 dB/oct Live</h3>
+          <div class="controls-row">
+            <button type="button" class="btn active" id="slope12Btn">12 dB/oct (2-Pole)</button>
+            <button type="button" class="btn" id="slope24Btn">24 dB/oct (4-Pole)</button>
+            <button type="button" class="btn emerald" id="slopePlayBtn">▶ Play Saw</button>
+            <button type="button" class="btn stop" id="slopeStopBtn">■ Stop</button>
+          </div>
+          <div class="slider-group">
+            <div class="slider-label"><label for="slopeCutSlider">Cutoff</label><span class="val" id="slopeCutVal">950 Hz</span></div>
+            <input type="range" id="slopeCutSlider" min="150" max="6000" value="950" />
+          </div>
+          <div class="slider-group">
+            <div class="slider-label"><label for="slopeResSlider">Resonance</label><span class="val" id="slopeResVal">5.0</span></div>
+            <input type="range" id="slopeResSlider" min="0" max="18" step="0.5" value="5" />
+          </div>
+          <canvas class="synth-scope" id="slopeCanvas" width="600" height="160" aria-label="12 dB vs 24 dB filter slope curve"></canvas>
+        </div>
+
+        <div class="card-2" style="display:flex; flex-direction:column; gap:10px;">
+          <span class="badge violet">Musical Uses &amp; Vital</span>
+          <h3>Choosing the Right Filter Type &amp; Slope</h3>
+          <ul class="syn-list">
+            <li><strong>12 dB/oct (2-Pole):</strong> Gentler roll-off letting upper harmonics bleed through — warm pads, strings &amp; brass.</li>
+            <li><strong>24 dB/oct (4-Pole):</strong> Steep roll-off — tight, punchy basses &amp; squelchy acid leads.</li>
+            <li><strong>In Vital:</strong> Click the Filter 1 model bar (e.g. <code>&lt; Analog : 12dB &gt;</code>) to pair circuit character (Analog, Dirty, Ladder) with slope (12dB or 24dB).</li>
+          </ul>
+          <div class="grid-2">
+            <div class="vital-shot">
+              <div class="vital-shot-header"><span>Analog : 12dB</span><span>Zoom</span></div>
+              <button type="button" class="zoom-img-btn" data-lightbox-src="/slides-media/vital_filter_12db.png" data-lightbox-caption="Vital — Filter 1: Analog 12dB (2-pole, gentler roll-off)" aria-label="Zoom Vital 12dB filter screenshot">
+                <img src="/slides-media/vital_filter_12db.png" alt="Vital Filter 1 Analog 12dB slope" />
+              </button>
+            </div>
+            <div class="vital-shot">
+              <div class="vital-shot-header"><span>Ladder : 24dB</span><span>Zoom</span></div>
+              <button type="button" class="zoom-img-btn" data-lightbox-src="/slides-media/vital_filter_24db.png" data-lightbox-caption="Vital — Filter 1: Ladder 24dB (4-pole, steeper roll-off)" aria-label="Zoom Vital 24dB filter screenshot">
+                <img src="/slides-media/vital_filter_24db.png" alt="Vital Filter 1 Ladder 24dB slope" />
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: MONO / LEGATO VS POLYPHONY -->
+    <section class="slide" data-slide="5" data-outline="Mono / Legato / Poly" data-badge="4. Voicing Architecture">
+      <div>
+        <div class="eyebrow">4. Voicing Architecture</div>
+        <h2>Mono / Legato vs. Polyphony</h2>
+        <p class="subtitle" style="margin-top:6px;">
+          Voicing determines how many notes can sound simultaneously and whether overlapping notes restart the envelopes.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card-2" data-no-glossary="true" style="display:flex; flex-direction:column; gap:12px;">
+          <h3>Hear Overlapping Notes</h3>
+          <div class="controls-row">
+            <button type="button" class="btn active" data-voicing="poly">Polyphony (Chords)</button>
+            <button type="button" class="btn" data-voicing="mono">Mono (Retriggers)</button>
+            <button type="button" class="btn" data-voicing="legato">Legato (Smooth)</button>
+          </div>
+          <div class="controls-row">
+            <button type="button" class="btn emerald" id="phrasePlayBtn">▶ Play Test Phrase</button>
+            <button type="button" class="btn stop" id="phraseStopBtn">■ Stop</button>
+          </div>
+          <div class="mini-kbd" id="voicingKbd" aria-hidden="true">
+            <div class="kbd-key" data-note="C4">C4</div>
+            <div class="kbd-key" data-note="D4">D4</div>
+            <div class="kbd-key" data-note="E4">E4</div>
+            <div class="kbd-key" data-note="F4">F4</div>
+            <div class="kbd-key" data-note="G4">G4</div>
+            <div class="kbd-key" data-note="A4">A4</div>
+            <div class="kbd-key" data-note="B4">B4</div>
+            <div class="kbd-key" data-note="C5">C5</div>
+          </div>
+          <div class="callout cyan" id="voicingDesc">
+            <strong>Polyphony:</strong> Multiple voices ring together — essential for chords and pads.
+          </div>
+        </div>
+
+        <div class="card-2" style="display:flex; flex-direction:column; gap:10px;">
+          <span class="badge emerald">In Vital · Bottom-Right</span>
+          <h3>Voices &amp; Legato Controls</h3>
+          <ul class="syn-list">
+            <li><strong>Polyphony (Voices &gt; 1, e.g. 8–16):</strong> Plays chords; each voice gets its own envelope.</li>
+            <li><strong>Mono (Voices = 1, Legato OFF):</strong> 1 note at a time; every new note retriggers Amp &amp; Filter envelopes.</li>
+            <li><strong>Legato (Voices = 1, Legato ON):</strong> Overlapping notes slide pitch without retriggering envelopes.</li>
+          </ul>
+          <div class="vital-shot">
+            <div class="vital-shot-header"><span>Vital · Voices &amp; Legato Strip</span><span>Click to zoom</span></div>
+            <button type="button" class="zoom-img-btn" data-lightbox-src="/slides-media/vital_voicing_glide.png" data-lightbox-caption="Vital — Bottom-Right Voicing: Set Voices (1 for Mono, 8+ for Poly) and toggle LEGATO" aria-label="Zoom Vital Voices and Legato screenshot">
+              <img src="/slides-media/vital_voicing_glide.png" alt="Vital Voices and Legato controls" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: GLIDE / PORTAMENTO -->
+    <section class="slide" data-slide="6" data-outline="Glide / Portamento" data-badge="5. Pitch Transitions">
+      <div>
+        <div class="eyebrow">5. Pitch Transitions</div>
+        <h2>Glide / Portamento</h2>
+        <p class="subtitle" style="margin-top:6px;">
+          Glide smoothly slides pitch from the previous note to the next note over a set duration — signature to G-Funk leads and 808 bass slides.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card-2" data-no-glossary="true" style="display:flex; flex-direction:column; gap:12px;">
+          <h3>Hear Glide Time in Action</h3>
+          <div class="slider-group">
+            <div class="slider-label"><label for="glideSlider">Glide Time</label><span class="val" id="glideVal">180 ms</span></div>
+            <input type="range" id="glideSlider" min="0" max="450" step="10" value="180" />
+          </div>
+          <div class="controls-row">
+            <button type="button" class="btn emerald" id="glideOctaveBtn">▶ Bass Octave (C2 → C3)</button>
+            <button type="button" class="btn emerald" id="glideGfunkBtn">▶ Loop G-Funk Bass</button>
+            <button type="button" class="btn stop" id="glideStopBtn">■ Stop</button>
+          </div>
+          <div class="callout">
+            <strong>Practical tip:</strong> Try <code>40–90 ms</code> for tight 808 bass slides, or <code>150–280 ms</code> for wide synth lead bends.
+          </div>
+        </div>
+
+        <div class="card-2" style="display:flex; flex-direction:column; gap:10px;">
+          <span class="badge emerald">In Vital · Glide &amp; Always</span>
+          <h3>Legato vs. Always Glide</h3>
+          <ul class="syn-list">
+            <li><strong>Glide Knob:</strong> Sets slide duration between notes.</li>
+            <li><strong>Legato + Glide:</strong> Slides pitch <em>only</em> when notes overlap (staccato notes skip the slide).</li>
+            <li><strong>Always Glide toggle:</strong> Slides pitch from the last played note even across gaps between detached notes.</li>
+          </ul>
+          <div class="vital-shot">
+            <div class="vital-shot-header"><span>Vital · Glide &amp; Always Glide</span><span>Click to zoom</span></div>
+            <button type="button" class="zoom-img-btn" data-lightbox-src="/slides-media/vital_voicing_glide.png" data-lightbox-caption="Vital — Glide / Portamento: Adjust GLIDE time, SLOPE, ALWAYS GLIDE, and LEGATO" aria-label="Zoom Vital Glide screenshot">
+              <img src="/slides-media/vital_voicing_glide.png" alt="Vital Glide and Always Glide controls" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: VELOCITY & KEY TRACKING -->
+    <section class="slide" data-slide="7" data-outline="Velocity &amp; Key Track" data-badge="6. Expressive Modulation">
+      <div>
+        <div class="eyebrow">6. Expressive Modulation</div>
+        <h2>Velocity &amp; Key Tracking</h2>
+        <p class="subtitle" style="margin-top:6px;">
+          Static patches sound robotic. Routing how hard you play (<strong>Velocity</strong>) and which pitch you play (<strong>Key Tracking</strong>) makes a synth react like an acoustic instrument.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card-2" data-no-glossary="true" style="display:flex; flex-direction:column; gap:12px;">
+          <h3>Audition Expression Routing</h3>
+          <div class="controls-row">
+            <button type="button" class="btn" id="velSoftBtn">▶ Soft Velocity (35)</button>
+            <button type="button" class="btn" id="velHardBtn">▶ Hard Velocity (120)</button>
+          </div>
+          <div class="controls-row">
+            <button type="button" class="btn" id="ktOffBtn">▶ High Note · Key Track OFF</button>
+            <button type="button" class="btn" id="ktOnBtn">▶ High Note · Key Track ON</button>
+          </div>
+          <div class="callout cyan">
+            <strong>Why Key Tracking matters:</strong> Without Key Tracking, high notes lose their harmonics below a fixed low-pass cutoff and sound duller than bass notes.
+          </div>
+        </div>
+
+        <div class="card-2" style="display:flex; flex-direction:column; gap:10px;">
+          <span class="badge amber">In Vital · Velocity &amp; Note</span>
+          <h3>Velocity &amp; Note (Key Tracking)</h3>
+          <ul class="syn-list">
+            <li><span class="badge amber">VELOCITY</span> Drag onto Filter 1 Cutoff so harder hits open the filter brighter.</li>
+            <li><span class="badge">NOTE</span> Vital's Key Tracking modulator. Lower Cutoff for a warm low-note sweet spot, then raise <code>Note → Cutoff</code> modulation so higher notes open proportionally.</li>
+          </ul>
+          <div class="vital-shot">
+            <div class="vital-shot-header"><span>Vital · Top-Left NOTE &amp; VELOCITY</span><span>Click to zoom</span></div>
+            <button type="button" class="zoom-img-btn" data-lightbox-src="/slides-media/vital_mod_expr.jpg" data-lightbox-caption="Vital — Drag NOTE (Key Tracking) or VELOCITY onto Filter 1 Cutoff" aria-label="Zoom Vital NOTE and VELOCITY screenshot">
+              <img src="/slides-media/vital_mod_expr.jpg" alt="Vital NOTE and VELOCITY mod sources" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: CLASSROOM TASK -->
+    <section class="slide" data-slide="8" data-outline="Classroom Task" data-badge="Hands-On DAW">
+      <div>
+        <div class="eyebrow">Hands-On Practice</div>
+        <h2>Classroom Task: Vital Sound Design</h2>
+        <p class="subtitle" style="margin-top:6px;">Open Vital on an Init preset and build these three patches:</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card-2" style="display:flex; flex-direction:column; gap:8px;">
+          <span class="badge">Part 1 · Wide Supersaw Pad</span>
+          <h3>Poly + Unison + 12 dB + Noise</h3>
+          <ul class="syn-list">
+            <li>Set Voices to <code>8+</code> (Polyphonic) for chords.</li>
+            <li>On OSC 1 (Sawtooth), set Unison = 5–7v, Detune = ~18%.</li>
+            <li>Enable SMP → White Noise and route to Filter 1.</li>
+            <li>Set Filter 1 to Analog 12dB and drag Velocity → Cutoff.</li>
+          </ul>
+        </div>
+        <div class="card-2" style="display:flex; flex-direction:column; gap:8px;">
+          <span class="badge emerald">Part 2 · Expressive Mono Lead</span>
+          <h3>Mono/Legato + Glide + 24 dB + Note</h3>
+          <ul class="syn-list">
+            <li>Set Voices = 1 and enable Legato.</li>
+            <li>Set Glide to ~180 ms (compare overlapping vs. detached notes).</li>
+            <li>Switch Filter 1 to Ladder 24dB for focus.</li>
+            <li>Drag Note (Key Tracking) → Cutoff so upper notes stay bright.</li>
+          </ul>
+        </div>
+        <div class="card-2" style="display:flex; flex-direction:column; gap:8px;">
+          <span class="badge amber">Part 3 · Hi-Hat &amp; Cymbal</span>
+          <h3>White Noise Percussion</h3>
+          <ul class="syn-list">
+            <li>Turn OSC 1 off and route SMP White Noise → Filter 1.</li>
+            <li>Set Filter 1 to High-Pass to remove low rumble.</li>
+            <li>On ENV 1: Attack = 0 ms, Sustain = 0%.</li>
+            <li>Use ~60 ms Decay for closed hi-hat, or 600+ ms for crash/open hat.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: GRADED END-OF-LESSON CHECK -->
+    <section class="slide" data-slide="9" data-outline="End-of-Lesson Check" data-badge="Graded Check (5 Qs)">
+      <div>
+        <div class="eyebrow">Check For Understanding</div>
+        <h2>Lesson 2 · End-of-Lesson Check</h2>
+        <p class="subtitle" style="margin-top:6px;">
+          Answer all 5 questions to check your understanding and record a <strong>Quiz Response</strong> to the Teacher Dashboard under <code>synthesis:lesson-2</code>.
+        </p>
+      </div>
+
+      <div data-lesson-check></div>
+    </section>
+
+    <!-- SLIDE 10: SUMMARY, RESOURCES & NEXT -->
+    <section class="slide" data-slide="10" data-outline="Video &amp; Downloads" data-badge="Terminology Map &amp; Next">
+      <div>
+        <div class="eyebrow">Summary &amp; Terminology Map</div>
+        <h2>Standard Synthesis Terms → Vital Controls</h2>
+      </div>
+
+      <div class="table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Standard Term</th>
+              <th>What It Does</th>
+              <th>Where in Vital</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>White Noise Generator</strong></td><td>Aperiodic texture for breath, hi-hats &amp; snare snap</td><td><strong>SMP</strong> module → White Noise → Filter 1</td></tr>
+            <tr><td><strong>Unison Detune</strong></td><td>Detuned stereo voice stacking</td><td><strong>OSC Unison</strong> (Voices &amp; Detune %)</td></tr>
+            <tr><td><strong>Filter Slope</strong></td><td>12 dB/oct (gentler) vs. 24 dB/oct (steep)</td><td><strong>Filter 1</strong> model (Analog 12dB / Ladder 24dB)</td></tr>
+            <tr><td><strong>Mono / Legato / Poly</strong></td><td>Voice count &amp; envelope retriggering</td><td>Bottom-right <strong>Voices</strong> &amp; <strong>Legato</strong></td></tr>
+            <tr><td><strong>Legato / Glide</strong></td><td>Smooth pitch slide between notes</td><td>Bottom-right <strong>Glide</strong> &amp; <strong>Always</strong></td></tr>
+            <tr><td><strong>Velocity &amp; Key Tracking</strong></td><td>Modulate filter brightness by key force &amp; pitch</td><td>Right mod strip: <strong>Velocity</strong> &amp; <strong>Note</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div data-lesson-resources></div>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap;" data-no-glossary="true">
+        <a class="btn" href="/topics/synthesis/lesson-1.html">← Lesson 1: Subtractive Basics</a>
+        <a class="btn emerald" href="/topics/synthesis/lesson-3.html">Next: Lesson 3 (Wavetables, Macros &amp; FX) →</a>
+        <a class="btn" href="/?topic=synthesis">All Synthesis Items</a>
+      </div>
+    </section>
+  </main>
+
+  <script type="application/json" id="lesson-check-config">
+    {
+      "lessonKey": "synthesis:lesson-2",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "typeLabel": "Multiple Choice",
+          "prompt": "How do you add & shape White Noise in Vital?",
+          "options": ["SMP (Sampler) routed to Filter 1", "OSC 1 Sine with Unison", "LFO 1 set to Audio Rate"],
+          "answer": "SMP (Sampler) routed to Filter 1",
+          "theory": "Vital generates white noise inside the SMP module, which must be switched from EFFECTS to FILTER 1 so you can filter it."
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "typeLabel": "Multiple Choice",
+          "prompt": "What does Unison Mode do to an oscillator?",
+          "options": ["Limits it to 1 voice only", "Stacks detuned stereo voices", "Removes all high harmonics"],
+          "answer": "Stacks detuned stereo voices",
+          "theory": "Unison duplicates the oscillator waveform across multiple voices, detunes them slightly, and spreads them stereo."
+        },
+        {
+          "id": "q3",
+          "type": "mcq",
+          "typeLabel": "Multiple Choice",
+          "prompt": "How does a 24 dB/oct filter differ from 12 dB/oct?",
+          "options": ["12 dB/oct cuts frequencies faster", "24 dB/oct attenuates more steeply", "24 dB/oct only works on noise"],
+          "answer": "24 dB/oct attenuates more steeply",
+          "theory": "A 24 dB/oct (4-pole) slope rolls off twice as steeply per octave as a 12 dB/oct (2-pole) filter."
+        },
+        {
+          "id": "q4",
+          "type": "mcq",
+          "typeLabel": "Multiple Choice",
+          "prompt": "On overlapping notes, how does Legato differ from Mono?",
+          "options": ["Legato plays full chords", "Legato avoids retriggering envelopes", "Mono disables Glide"],
+          "answer": "Legato avoids retriggering envelopes",
+          "theory": "In Mono with Legato OFF every new note restarts the envelope; with Legato ON overlapping notes change pitch smoothly without retriggering."
+        },
+        {
+          "id": "q5",
+          "type": "mcq",
+          "typeLabel": "Multiple Choice",
+          "prompt": "Which Vital mod source keeps high notes bright across the keyboard?",
+          "options": ["Note (Key Tracking)", "SMP White Noise", "Glide Time"],
+          "answer": "Note (Key Tracking)",
+          "theory": "Routing Note (Key Tracking) to Filter Cutoff raises the cutoff frequency as higher MIDI notes are played."
+        }
+      ]
+    }
+  </script>
+
+  <script>
+    (() => {
+      let ctx = null;
+      let activeNodes = [];
+      let activeTimers = [];
+      let activeIntervals = [];
+      let uniPlaying = false;
+      let uniOscList = [];
+      let slopeF1 = null;
+      let slopeF2 = null;
+      let gfunkRunning = false;
+      let unisonVoices = 1;
+      let slopeMode = 12;
+      let voicingMode = 'poly';
+
+      function ensureAudio() {
+        if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+        if (ctx.state === 'suspended') ctx.resume();
+        return ctx;
+      }
+
+      function clearKbd() {
+        document.querySelectorAll('#voicingKbd .kbd-key').forEach((k) => k.classList.remove('lit', 'retrig'));
+      }
+
+      function resetPlayButtons() {
+        const up = document.getElementById('uniPlayBtn');
+        if (up) { up.className = 'btn emerald'; up.textContent = '▶ Play Loop'; }
+        const sp = document.getElementById('slopePlayBtn');
+        if (sp) { sp.className = 'btn emerald'; sp.textContent = '▶ Play Saw'; }
+        const pp = document.getElementById('phrasePlayBtn');
+        if (pp) { pp.className = 'btn emerald'; pp.textContent = '▶ Play Test Phrase'; }
+        const gp = document.getElementById('glideGfunkBtn');
+        if (gp) { gp.className = 'btn emerald'; gp.textContent = '▶ Loop G-Funk Bass'; }
+        const go = document.getElementById('glideOctaveBtn');
+        if (go) { go.className = 'btn emerald'; }
+      }
+
+      function stopAllAudio() {
+        activeTimers.forEach((t) => clearTimeout(t));
+        activeTimers = [];
+        activeIntervals.forEach((iv) => clearInterval(iv));
+        activeIntervals = [];
+        activeNodes.forEach((n) => {
+          try { if (n.stop) n.stop(); } catch {}
+          try { n.disconnect(); } catch {}
+        });
+        activeNodes = [];
+        uniPlaying = false;
+        uniOscList = [];
+        slopeF1 = null;
+        slopeF2 = null;
+        gfunkRunning = false;
+        clearKbd();
+        resetPlayButtons();
+      }
+
+      function createNoiseBuffer(audioCtx) {
+        const len = audioCtx.sampleRate * 2;
+        const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+        return buf;
+      }
+
+      const noiseMixSlider = document.getElementById('noiseMixSlider');
+      const noiseMixVal = document.getElementById('noiseMixVal');
+      noiseMixSlider?.addEventListener('input', () => {
+        if (noiseMixVal) noiseMixVal.textContent = `${noiseMixSlider.value}%`;
+      });
+
+      function playNoiseDemo(mode) {
+        stopAllAudio();
+        const c = ensureAudio();
+        const now = c.currentTime;
+        const master = c.createGain();
+        master.gain.setValueAtTime(0.001, now);
+        master.gain.exponentialRampToValueAtTime(0.28, now + 0.02);
+        master.gain.exponentialRampToValueAtTime(0.001, now + 1.8);
+        master.connect(c.destination);
+        activeNodes.push(master);
+
+        if (mode !== 'noise') {
+          const osc = c.createOscillator();
+          osc.type = 'sawtooth';
+          osc.frequency.value = 130.81;
+          const oscGain = c.createGain();
+          oscGain.gain.value = 0.7;
+          osc.connect(oscGain).connect(master);
+          osc.start(now);
+          osc.stop(now + 1.85);
+          activeNodes.push(osc, oscGain);
+        }
+
+        if (mode !== 'saw') {
+          const src = c.createBufferSource();
+          src.buffer = createNoiseBuffer(c);
+          src.loop = true;
+          const nGain = c.createGain();
+          const mix = mode === 'noise' ? 0.55 : (Number(noiseMixSlider.value) / 100) * 0.65;
+          nGain.gain.value = mix;
+          src.connect(nGain).connect(master);
+          src.start(now);
+          src.stop(now + 1.85);
+          activeNodes.push(src, nGain);
+        }
+      }
+
+      document.getElementById('noisePureBtn')?.addEventListener('click', () => playNoiseDemo('saw'));
+      document.getElementById('noiseLayerBtn')?.addEventListener('click', () => playNoiseDemo('both'));
+      document.getElementById('noiseOnlyBtn')?.addEventListener('click', () => playNoiseDemo('noise'));
+      document.getElementById('noiseStopBtn')?.addEventListener('click', stopAllAudio);
+
+      const uniDetuneSlider = document.getElementById('uniDetuneSlider');
+      const uniDetuneVal = document.getElementById('uniDetuneVal');
+      const unisonBars = document.getElementById('unisonBars');
+
+      function renderUnisonBars() {
+        if (!unisonBars) return;
+        unisonBars.innerHTML = '';
+        const det = Number(uniDetuneSlider?.value || 18);
+        for (let i = 0; i < unisonVoices; i++) {
+          const bar = document.createElement('div');
+          bar.className = 'u-bar';
+          const center = (unisonVoices - 1) / 2;
+          const dist = Math.abs(i - center);
+          const h = Math.max(22, 60 - dist * (12 - det * 0.12));
+          bar.style.height = `${h}px`;
+          bar.style.opacity = dist === 0 ? '1' : '0.72';
+          unisonBars.appendChild(bar);
+        }
+      }
+
+      function playUnisonDemo() {
+        stopAllAudio();
+        const c = ensureAudio();
+        const now = c.currentTime;
+        const detuneMax = Number(uniDetuneSlider.value);
+        const master = c.createGain();
+        master.gain.setValueAtTime(0.001, now);
+        master.gain.exponentialRampToValueAtTime(0.22 / Math.sqrt(unisonVoices), now + 0.04);
+        master.connect(c.destination);
+        activeNodes.push(master);
+        uniOscList = [];
+
+        for (let i = 0; i < unisonVoices; i++) {
+          const osc = c.createOscillator();
+          osc.type = 'sawtooth';
+          osc.frequency.value = 130.81;
+          const norm = unisonVoices === 1 ? 0 : (i / (unisonVoices - 1)) * 2 - 1;
+          osc.detune.value = norm * detuneMax;
+          const panner = c.createStereoPanner();
+          panner.pan.value = norm * 0.85;
+          osc.connect(panner).connect(master);
+          osc.start(now);
+          activeNodes.push(osc, panner);
+          uniOscList.push({ osc, norm });
+        }
+        uniPlaying = true;
+        const up = document.getElementById('uniPlayBtn');
+        if (up) { up.className = 'btn stop'; up.textContent = '■ Playing Loop'; }
+      }
+
+      document.getElementById('uniPlayBtn')?.addEventListener('click', () => {
+        if (uniPlaying) stopAllAudio();
+        else playUnisonDemo();
+      });
+      document.getElementById('uniStopBtn')?.addEventListener('click', stopAllAudio);
+
+      document.querySelectorAll('[data-uni]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-uni]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          unisonVoices = Number(btn.dataset.uni);
+          renderUnisonBars();
+          playUnisonDemo();
+        });
+      });
+
+      uniDetuneSlider?.addEventListener('input', () => {
+        if (uniDetuneVal) uniDetuneVal.textContent = `${uniDetuneSlider.value} cents`;
+        const detuneMax = Number(uniDetuneSlider.value);
+        uniOscList.forEach(({ osc, norm }) => { osc.detune.value = norm * detuneMax; });
+        renderUnisonBars();
+      });
+
+      const slopeCutSlider = document.getElementById('slopeCutSlider');
+      const slopeCutVal = document.getElementById('slopeCutVal');
+      const slopeResSlider = document.getElementById('slopeResSlider');
+      const slopeResVal = document.getElementById('slopeResVal');
+
+      function drawSlopeCurve() {
+        const canvas = document.getElementById('slopeCanvas');
+        if (!canvas || !slopeCutSlider || !slopeResSlider) return;
+        const g = canvas.getContext('2d');
+        const cw = canvas.clientWidth || 600;
+        const ch = canvas.clientHeight || 160;
+        const w = (canvas.width = cw * 2);
+        const h = (canvas.height = ch * 2);
+        g.clearRect(0, 0, w, h);
+
+        const cut = Number(slopeCutSlider.value);
+        const res = Number(slopeResSlider.value);
+        const minF = 60;
+        const maxF = 12000;
+        const cutX = ((Math.log10(cut) - Math.log10(minF)) / (Math.log10(maxF) - Math.log10(minF))) * w;
+
+        g.strokeStyle = slopeMode === 12 ? '#38bdf8' : '#a78bfa';
+        g.lineWidth = 5;
+        g.beginPath();
+        for (let x = 0; x <= w; x += 4) {
+          const f = minF * Math.pow(maxF / minF, x / w);
+          const ratio = f / cut;
+          const poles = slopeMode === 12 ? 2 : 4;
+          let mag = 1 / Math.sqrt(1 + Math.pow(ratio, poles * 2));
+          const bump = Math.exp(-Math.pow((f - cut) / (cut * 0.22), 2)) * (res * 0.035);
+          mag = Math.min(1.45, mag + bump);
+          const y = h * 0.85 - mag * (h * 0.52);
+          if (x === 0) g.moveTo(x, y);
+          else g.lineTo(x, y);
+        }
+        g.stroke();
+
+        g.strokeStyle = 'rgba(255,255,255,0.24)';
+        g.setLineDash([6, 6]);
+        g.beginPath();
+        g.moveTo(cutX, 0);
+        g.lineTo(cutX, h);
+        g.stroke();
+        g.setLineDash([]);
+      }
+
+      function playSlopeDemo() {
+        if (slopeF1) { stopAllAudio(); return; }
+        stopAllAudio();
+        const c = ensureAudio();
+        const now = c.currentTime;
+        const osc = c.createOscillator();
+        osc.type = 'sawtooth';
+        osc.frequency.value = 110;
+        slopeF1 = c.createBiquadFilter();
+        slopeF1.type = 'lowpass';
+        slopeF1.frequency.value = Number(slopeCutSlider.value);
+        slopeF1.Q.value = Number(slopeResSlider.value);
+
+        slopeF2 = c.createBiquadFilter();
+        slopeF2.type = 'lowpass';
+        slopeF2.frequency.value = slopeMode === 24 ? Number(slopeCutSlider.value) : 20000;
+        slopeF2.Q.value = slopeMode === 24 ? Number(slopeResSlider.value) * 0.5 : 0.7;
+
+        const gain = c.createGain();
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.26, now + 0.03);
+        osc.connect(slopeF1).connect(slopeF2).connect(gain).connect(c.destination);
+        osc.start(now);
+        activeNodes.push(osc, slopeF1, slopeF2, gain);
+
+        const sp = document.getElementById('slopePlayBtn');
+        if (sp) { sp.className = 'btn stop'; sp.textContent = '■ Playing Saw'; }
+      }
+
+      document.getElementById('slope12Btn')?.addEventListener('click', () => {
+        slopeMode = 12;
+        document.getElementById('slope12Btn').classList.add('active');
+        document.getElementById('slope24Btn').classList.remove('active');
+        if (slopeF2) slopeF2.frequency.value = 20000;
+        drawSlopeCurve();
+      });
+
+      document.getElementById('slope24Btn')?.addEventListener('click', () => {
+        slopeMode = 24;
+        document.getElementById('slope24Btn').classList.add('active');
+        document.getElementById('slope12Btn').classList.remove('active');
+        if (slopeF2) slopeF2.frequency.value = Number(slopeCutSlider.value);
+        drawSlopeCurve();
+      });
+
+      document.getElementById('slopePlayBtn')?.addEventListener('click', playSlopeDemo);
+      document.getElementById('slopeStopBtn')?.addEventListener('click', stopAllAudio);
+
+      slopeCutSlider?.addEventListener('input', () => {
+        if (slopeCutVal) slopeCutVal.textContent = `${slopeCutSlider.value} Hz`;
+        if (slopeF1) slopeF1.frequency.value = Number(slopeCutSlider.value);
+        if (slopeF2 && slopeMode === 24) slopeF2.frequency.value = Number(slopeCutSlider.value);
+        drawSlopeCurve();
+      });
+
+      slopeResSlider?.addEventListener('input', () => {
+        if (slopeResVal) slopeResVal.textContent = Number(slopeResSlider.value).toFixed(1);
+        if (slopeF1) slopeF1.Q.value = Number(slopeResSlider.value);
+        if (slopeF2 && slopeMode === 24) slopeF2.Q.value = Number(slopeResSlider.value) * 0.5;
+        drawSlopeCurve();
+      });
+
+      const voicingDesc = document.getElementById('voicingDesc');
+      const voicingCopy = {
+        poly: '<strong>Polyphony:</strong> Multiple voices ring together — essential for chords and pads.',
+        mono: '<strong>Mono (Retrigger):</strong> Only 1 note sounds at a time; each new note restarts the filter &amp; amp envelope.',
+        legato: '<strong>Legato:</strong> 1 voice at a time, and overlapping notes change pitch <em>without</em> restarting the envelope.'
+      };
+
+      document.querySelectorAll('[data-voicing]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-voicing]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          voicingMode = btn.dataset.voicing;
+          if (voicingDesc) voicingDesc.innerHTML = voicingCopy[voicingMode];
+        });
+      });
+
+      function lightKey(noteName, cls, clearOthers) {
+        if (clearOthers) clearKbd();
+        document.querySelector(`#voicingKbd .kbd-key[data-note="${noteName}"]`)?.classList.add(cls);
+      }
+
+      document.getElementById('phrasePlayBtn')?.addEventListener('click', () => {
+        stopAllAudio();
+        const c = ensureAudio();
+        const now = c.currentTime;
+        const phrase = [
+          { note: 'C4', freq: 261.63 },
+          { note: 'E4', freq: 329.63 },
+          { note: 'G4', freq: 392.00 },
+          { note: 'C5', freq: 523.25 }
+        ];
+        const pp = document.getElementById('phrasePlayBtn');
+        if (pp) { pp.className = 'btn stop'; pp.textContent = '▶ Playing...'; }
+
+        if (voicingMode === 'poly') {
+          phrase.forEach((item, i) => {
+            const start = now + i * 0.32;
+            const osc = c.createOscillator();
+            osc.type = 'sawtooth';
+            osc.frequency.value = item.freq;
+            const f = c.createBiquadFilter();
+            f.type = 'lowpass';
+            f.frequency.setValueAtTime(2200, start);
+            f.frequency.exponentialRampToValueAtTime(450, start + 0.9);
+            const g = c.createGain();
+            g.gain.setValueAtTime(0.001, start);
+            g.gain.exponentialRampToValueAtTime(0.15, start + 0.02);
+            g.gain.exponentialRampToValueAtTime(0.001, start + 1.5);
+            osc.connect(f).connect(g).connect(c.destination);
+            osc.start(start);
+            osc.stop(start + 1.55);
+            activeNodes.push(osc, f, g);
+            activeTimers.push(setTimeout(() => lightKey(item.note, 'lit', false), i * 320));
+          });
+          activeTimers.push(setTimeout(() => { clearKbd(); resetPlayButtons(); }, 1850));
+        } else if (voicingMode === 'mono') {
+          phrase.forEach((item, i) => {
+            const start = now + i * 0.36;
+            const osc = c.createOscillator();
+            osc.type = 'sawtooth';
+            osc.frequency.value = item.freq;
+            const f = c.createBiquadFilter();
+            f.type = 'lowpass';
+            f.frequency.setValueAtTime(2800, start);
+            f.frequency.exponentialRampToValueAtTime(420, start + 0.3);
+            const g = c.createGain();
+            g.gain.setValueAtTime(0.001, start);
+            g.gain.exponentialRampToValueAtTime(0.24, start + 0.015);
+            g.gain.exponentialRampToValueAtTime(0.001, start + 0.34);
+            osc.connect(f).connect(g).connect(c.destination);
+            osc.start(start);
+            osc.stop(start + 0.35);
+            activeNodes.push(osc, f, g);
+            activeTimers.push(setTimeout(() => lightKey(item.note, 'retrig', true), i * 360));
+          });
+          activeTimers.push(setTimeout(() => { clearKbd(); resetPlayButtons(); }, 1500));
+        } else {
+          const osc = c.createOscillator();
+          osc.type = 'sawtooth';
+          phrase.forEach((item, i) => {
+            osc.frequency.setValueAtTime(item.freq, now + i * 0.36);
+            activeTimers.push(setTimeout(() => lightKey(item.note, 'lit', true), i * 360));
+          });
+          const f = c.createBiquadFilter();
+          f.type = 'lowpass';
+          f.frequency.setValueAtTime(2600, now);
+          f.frequency.exponentialRampToValueAtTime(520, now + 1.45);
+          const g = c.createGain();
+          g.gain.setValueAtTime(0.001, now);
+          g.gain.exponentialRampToValueAtTime(0.24, now + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 1.6);
+          osc.connect(f).connect(g).connect(c.destination);
+          osc.start(now);
+          osc.stop(now + 1.65);
+          activeNodes.push(osc, f, g);
+          activeTimers.push(setTimeout(() => { clearKbd(); resetPlayButtons(); }, 1650));
+        }
+      });
+
+      document.getElementById('phraseStopBtn')?.addEventListener('click', stopAllAudio);
+
+      const glideSlider = document.getElementById('glideSlider');
+      const glideVal = document.getElementById('glideVal');
+      glideSlider?.addEventListener('input', () => {
+        if (glideVal) glideVal.textContent = `${glideSlider.value} ms`;
+      });
+
+      function createBassVoice(c, startFreq) {
+        const osc1 = c.createOscillator();
+        osc1.type = 'sawtooth';
+        osc1.frequency.setValueAtTime(startFreq, c.currentTime);
+        const osc2 = c.createOscillator();
+        osc2.type = 'square';
+        osc2.frequency.setValueAtTime(startFreq * 0.5, c.currentTime);
+        const subGain = c.createGain();
+        subGain.gain.value = 0.55;
+        const f = c.createBiquadFilter();
+        f.type = 'lowpass';
+        f.frequency.value = 680;
+        f.Q.value = 4.2;
+        const g = c.createGain();
+        g.gain.setValueAtTime(0.001, c.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.32, c.currentTime + 0.02);
+        osc1.connect(f);
+        osc2.connect(subGain).connect(f);
+        f.connect(g).connect(c.destination);
+        osc1.start();
+        osc2.start();
+        activeNodes.push(osc1, osc2, subGain, f, g);
+        return { osc1, osc2, g };
+      }
+
+      document.getElementById('glideOctaveBtn')?.addEventListener('click', () => {
+        stopAllAudio();
+        const c = ensureAudio();
+        const now = c.currentTime;
+        const glideSec = Math.max(0.005, Number(glideSlider.value) / 1000);
+        const { osc1, osc2, g } = createBassVoice(c, 65.41);
+        osc1.frequency.setValueAtTime(65.41, now + 0.55);
+        osc1.frequency.exponentialRampToValueAtTime(130.81, now + 0.55 + glideSec);
+        osc2.frequency.setValueAtTime(32.705, now + 0.55);
+        osc2.frequency.exponentialRampToValueAtTime(65.405, now + 0.55 + glideSec);
+        g.gain.setValueAtTime(0.32, now + 1.45);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 1.65);
+        osc1.stop(now + 1.7);
+        osc2.stop(now + 1.7);
+        document.getElementById('glideOctaveBtn').className = 'btn active';
+        activeTimers.push(setTimeout(resetPlayButtons, 1700));
+      });
+
+      document.getElementById('glideGfunkBtn')?.addEventListener('click', () => {
+        if (gfunkRunning) { stopAllAudio(); return; }
+        stopAllAudio();
+        gfunkRunning = true;
+        const c = ensureAudio();
+        const pattern = [65.41, 65.41, 98.0, 116.54, 130.81, 98.0, 87.31, 98.0];
+        const { osc1, osc2 } = createBassVoice(c, pattern[0]);
+        let step = 0;
+        let prevFreq = pattern[0];
+        const gp = document.getElementById('glideGfunkBtn');
+        if (gp) { gp.className = 'btn stop'; gp.textContent = '■ Playing G-Funk Loop'; }
+
+        const iv = setInterval(() => {
+          if (!gfunkRunning) return;
+          step = (step + 1) % pattern.length;
+          const target = pattern[step];
+          const t = c.currentTime;
+          const glideSec = Math.max(0.005, Number(glideSlider.value) / 1000);
+          osc1.frequency.cancelScheduledValues(t);
+          osc2.frequency.cancelScheduledValues(t);
+          osc1.frequency.setValueAtTime(prevFreq, t);
+          osc1.frequency.exponentialRampToValueAtTime(target, t + glideSec);
+          osc2.frequency.setValueAtTime(prevFreq * 0.5, t);
+          osc2.frequency.exponentialRampToValueAtTime(target * 0.5, t + glideSec);
+          prevFreq = target;
+        }, 290);
+        activeIntervals.push(iv);
+      });
+
+      document.getElementById('glideStopBtn')?.addEventListener('click', stopAllAudio);
+
+      function playExprNote(freq, cutoff, amp) {
+        stopAllAudio();
+        const c = ensureAudio();
+        const now = c.currentTime;
+        const osc = c.createOscillator();
+        osc.type = 'sawtooth';
+        osc.frequency.value = freq;
+        const f = c.createBiquadFilter();
+        f.type = 'lowpass';
+        f.frequency.setValueAtTime(cutoff, now);
+        f.frequency.exponentialRampToValueAtTime(Math.max(180, cutoff * 0.35), now + 0.7);
+        f.Q.value = 2.5;
+        const g = c.createGain();
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.exponentialRampToValueAtTime(amp, now + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.9);
+        osc.connect(f).connect(g).connect(c.destination);
+        osc.start(now);
+        osc.stop(now + 0.95);
+        activeNodes.push(osc, f, g);
+      }
+
+      document.getElementById('velSoftBtn')?.addEventListener('click', () => playExprNote(220, 620, 0.14));
+      document.getElementById('velHardBtn')?.addEventListener('click', () => playExprNote(220, 4200, 0.32));
+      document.getElementById('ktOffBtn')?.addEventListener('click', () => playExprNote(880, 700, 0.24));
+      document.getElementById('ktOnBtn')?.addEventListener('click', () => playExprNote(880, 3800, 0.24));
+
+      function redrawAll() {
+        renderUnisonBars();
+        drawSlopeCurve();
+      }
+
+      window.addEventListener('ssg:slide-changed', () => {
+        stopAllAudio();
+        redrawAll();
+      });
+      window.addEventListener('ssg:theme-changed', redrawAll);
+      window.addEventListener('resize', drawSlopeCurve);
+      window.addEventListener('pagehide', stopAllAudio);
+      redrawAll();
+    })();
+  </script>
+
+  <script defer src="/assets/study-auth.js"></script>
+  <script defer src="/assets/help-understand.js"></script>
+  <script defer src="/assets/lesson-shell.js"></script>
+  <script defer src="/assets/assessment-engine.js"></script>
+</body>
+</html>
