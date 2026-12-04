@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teacher Dashboard | Student Study Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #131a26;
+      --surface-2: #1b2436;
+      --border: #2a364f;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+      --violet: #a78bfa;
+      --amber: #fbbf24;
+      --emerald: #34d399;
+      --rose: #fb7185;
+    }
+    body.light {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --cyan: #0284c7;
+      --violet: #7c3aed;
+      --amber: #d97706;
+      --emerald: #059669;
+      --rose: #e11d48;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.55;
+      padding-bottom: 48px;
+    }
+    .accent-bar { height: 4px; background: linear-gradient(90deg, var(--violet), var(--cyan), var(--emerald)); }
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .topbar h1 { font-size: 1.05rem; font-weight: 800; }
+    .topbar-right { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+    .btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover { border-color: var(--cyan); }
+    .btn.primary { background: #0284c7; border-color: #38bdf8; color: #fff; }
+    .btn.emerald { background: #059669; border-color: #34d399; color: #fff; }
+    .btn.rose { background: rgba(251,113,133,0.14); border-color: var(--rose); color: var(--rose); }
+    .btn.small { padding: 5px 10px; font-size: 0.78rem; }
+
+    .input, select {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      outline: none;
+    }
+    .input:focus, select:focus { border-color: var(--cyan); }
+
+    .container { max-width: 1180px; margin: 24px auto; padding: 0 20px; display: grid; gap: 20px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .filters { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
+
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+    .pill.high { background: rgba(52,211,153,0.16); color: var(--emerald); }
+    .pill.mid { background: rgba(251,191,36,0.16); color: var(--amber); }
+    .pill.low { background: rgba(251,113,133,0.16); color: var(--rose); }
+    .pill.neutral { background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); }
+
+    .detail-box {
+      background: var(--surface-2);
+      border-radius: 10px;
+      padding: 12px;
+      display: grid;
+      gap: 6px;
+      font-size: 0.82rem;
+    }
+
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      display: none;
+      place-items: center;
+      padding: 16px;
+      z-index: 60;
+    }
+    .modal-bg.open { display: grid; }
+    .modal {
+      width: min(440px, 100%);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      display: grid;
+      gap: 12px;
+    }
+    .pin-reveal {
+      background: rgba(52, 211, 153, 0.14);
+      border: 1px solid var(--emerald);
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: 0.25em;
+      color: var(--emerald);
+    }
+  </style>
+</head>
+<body>
+  <div class="accent-bar"></div>
+
+  <header class="topbar">
+    <h1>📊 Teacher Dashboard · Student Study Guide</h1>
+    <div class="topbar-right">
+      <a class="btn small" href="/">← Student Hub</a>
+      <button class="btn small" id="themeBtn" type="button">☀ Light</button>
+      <button class="btn small" id="refreshBtn" type="button" style="display:none;">↻ Refresh</button>
+      <button class="btn small rose" id="signOutBtn" type="button" style="display:none;">Sign Out</button>
+    </div>
+  </header>
+
+  <main class="container" id="appRoot"></main>
+
+  <!-- Reset PIN Modal -->
+  <div class="modal-bg" id="pinModalBg">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong id="pinModalTitle">Reset Student PIN</strong>
+        <button class="btn small" id="closePinModalBtn" type="button">✕</button>
+      </div>
+      <div id="pinModalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const state = {
+      authenticated: false,
+      activeTab: 'responses', // 'responses' | 'roster' | 'unmatched'
+      responses: [],
+      unmatchedNames: [],
+      students: [],
+      expandedResponseIds: new Set(),
+      filters: {
+        student: '',
+        lesson: 'all',
+        scoreBand: 'all',
+        rosterSearch: ''
+      },
+      importResult: null,
+      authError: ''
+    };
+
+    function escHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    async function checkAuth() {
+      const res = await fetch('/api/v1/auth/teacher', { credentials: 'same-origin' });
+      const data = res.ok ? await res.json() : { authenticated: false };
+      state.authenticated = Boolean(data.authenticated);
+      document.getElementById('refreshBtn').style.display = state.authenticated ? 'inline-flex' : 'none';
+      document.getElementById('signOutBtn').style.display = state.authenticated ? 'inline-flex' : 'none';
+    }
+
+    async function loadTeacherData() {
+      const [respRes, studRes] = await Promise.all([
+        fetch('/api/v1/teacher/responses', { credentials: 'same-origin' }),
+        fetch('/api/v1/teacher/students', { credentials: 'same-origin' })
+      ]);
+      if (respRes.status === 403 || studRes.status === 403) {
+        state.authenticated = false;
+        render();
+        return;
+      }
+      const respData = await respRes.json();
+      const studData = await studRes.json();
+      state.responses = respData.responses || [];
+      state.unmatchedNames = respData.unmatchedNames || [];
+      state.students = studData.students || [];
+    }
+
+    function getFilteredResponses() {
+      const q = state.filters.student.trim().toLowerCase();
+      return state.responses.filter((r) => {
+        if (state.filters.lesson !== 'all' && r.lesson !== state.filters.lesson) return false;
+        if (state.filters.scoreBand === 'lt50' && r.percentage >= 50) return false;
+        if (state.filters.scoreBand === '50to79' && (r.percentage < 50 || r.percentage >= 80)) return false;
+        if (state.filters.scoreBand === '80plus' && r.percentage < 80) return false;
+        if (q) {
+          const hay = [r.studentName, r.matchedStudentName || '', r.matchedStudentEmail || ''].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function exportFilteredCsv() {
+      const rows = getFilteredResponses();
+      const headers = [
+        'submitted_at',
+        'student_name',
+        'matched_student_email',
+        'lesson',
+        'score',
+        'total',
+        'percentage',
+        'attached_file',
+        'answers_summary'
+      ];
+      const csvEscape = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+
+      const lines = [headers.join(',')];
+      for (const r of rows) {
+        const summary = Object.entries(r.answers || {})
+          .map(([k, v]) => `${k}:${v?.correct ? 'OK' : 'X'}`)
+          .join(' | ');
+        lines.push([
+          csvEscape(r.createdAt),
+          csvEscape(r.matchedStudentName || r.studentName),
+          csvEscape(r.matchedStudentEmail || ''),
+          csvEscape(r.lesson),
+          r.score,
+          r.total,
+          `${r.percentage}%`,
+          csvEscape(r.presetName || ''),
+          csvEscape(summary)
+        ].join(','));
+      }
+
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `study-guide-responses-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function openResetPinModal(student) {
+      document.getElementById('pinModalTitle').textContent = `Reset PIN · ${student.name}`;
+      const body = document.getElementById('pinModalBody');
+      body.innerHTML = `
+        <div style="font-size:0.84rem; color:var(--muted);">Enter a new 4-digit PIN for <strong>${escHtml(student.name)}</strong>, or leave blank to generate a random 4-digit PIN.</div>
+        <input class="input" id="newPinInput" type="text" inputmode="numeric" maxlength="4" placeholder="e.g. 4821 (or leave blank for random)" />
+        <div id="pinResetErr" style="color:var(--rose); font-size:0.82rem; display:none;"></div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn primary" id="saveManualPinBtn" type="button">Save PIN</button>
+          <button class="btn emerald" id="genRandomPinBtn" type="button">Generate Random 4-Digit PIN</button>
+        </div>
+      `;
+
+      async function doReset(pinVal) {
+        const errEl = document.getElementById('pinResetErr');
+        errEl.style.display = 'none';
+        const res = await fetch(`/api/v1/teacher/students/${encodeURIComponent(student.id)}/reset-pin`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'same-origin',
+          body: JSON.stringify(pinVal ? { pin: pinVal } : {})
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          errEl.textContent = data.error || 'Failed to reset PIN.';
+          errEl.style.display = 'block';
+          return;
+        }
+        body.innerHTML = `
+          <div style="font-size:0.86rem;">New 4-digit PIN saved for <strong>${escHtml(student.name)}</strong>. Share this with the student now — it will not be shown again:</div>
+          <div class="pin-reveal">${escHtml(data.pin)}</div>
+          <button class="btn primary" type="button" id="donePinBtn">Done</button>
+        `;
+        document.getElementById('donePinBtn').onclick = () => {
+          document.getElementById('pinModalBg').classList.remove('open');
+        };
+      }
+
+      document.getElementById('saveManualPinBtn').onclick = () => {
+        doReset(document.getElementById('newPinInput').value.trim());
+      };
+      document.getElementById('genRandomPinBtn').onclick = () => doReset('');
+      document.getElementById('pinModalBg').classList.add('open');
+    }
+
+    function render() {
+      const root = document.getElementById('appRoot');
+
+      if (!state.authenticated) {
+        root.innerHTML = `
+          <section class="card" style="max-width:440px; margin:40px auto;">
+            <h2>Teacher Sign In</h2>
+            <p style="font-size:0.86rem; color:var(--muted);">Enter your Teacher Passcode to view student results, manage the roster, and link historical names.</p>
+            <form id="teacherLoginForm" style="display:grid; gap:12px;">
+              <input class="input" id="passcodeInput" type="password" placeholder="Teacher Passcode" required autofocus />
+              ${state.authError ? `<div style="color:var(--rose); font-size:0.82rem;">${escHtml(state.authError)}</div>` : ''}
+              <button class="btn primary" type="submit">Unlock Teacher Dashboard</button>
+            </form>
+          </section>
+        `;
+        document.getElementById('teacherLoginForm').onsubmit = async (e) => {
+          e.preventDefault();
+          state.authError = '';
+          const passcode = document.getElementById('passcodeInput').value.trim();
+          const res = await fetch('/api/v1/auth/teacher', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'same-origin',
+            body: JSON.stringify({ passcode })
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            state.authError = data.error || 'Invalid passcode.';
+            render();
+            return;
+          }
+          await checkAuth();
+          await loadTeacherData();
+          render();
+        };
+        return;
+      }
+
+      const tabsHtml = `
+        <div class="tabs">
+          <button class="tab-btn ${state.activeTab === 'responses' ? 'active' : ''}" data-tab="responses" type="button">
+            Responses &amp; Scores (${state.responses.length})
+          </button>
+          <button class="tab-btn ${state.activeTab === 'roster' ? 'active' : ''}" data-tab="roster" type="button">
+            Roster &amp; PINs (${state.students.length})
+          </button>
+          <button class="tab-btn ${state.activeTab === 'unmatched' ? 'active' : ''}" data-tab="unmatched" type="button">
+            Unmatched Names (${state.unmatchedNames.length})
+          </button>
+        </div>
+      `;
+
+      let tabContent = '';
+
+      if (state.activeTab === 'responses') {
+        const lessons = ['all', ...new Set(state.responses.map((r) => r.lesson))];
+        const filtered = getFilteredResponses();
+
+        tabContent = `
+          <section class="card">
+            <div class="filters">
+              <input class="input" id="respStudentFilter" type="search" placeholder="Filter by student name or email..." value="${escHtml(state.filters.student)}" style="min-width:230px;" />
+              <select id="respLessonFilter">
+                ${lessons.map((l) => `<option value="${escHtml(l)}" ${state.filters.lesson === l ? 'selected' : ''}>${l === 'all' ? 'All Lessons' : escHtml(l)}</option>`).join('')}
+              </select>
+              <select id="respScoreFilter">
+                <option value="all" ${state.filters.scoreBand === 'all' ? 'selected' : ''}>All Scores</option>
+                <option value="lt50" ${state.filters.scoreBand === 'lt50' ? 'selected' : ''}>Below 50%</option>
+                <option value="50to79" ${state.filters.scoreBand === '50to79' ? 'selected' : ''}>50% – 79%</option>
+                <option value="80plus" ${state.filters.scoreBand === '80plus' ? 'selected' : ''}>80%+</option>
+              </select>
+              <button class="btn emerald" id="exportCsvBtn" type="button">⬇ Export Filtered CSV (${filtered.length})</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Student</th>
+                    <th>Lesson</th>
+                    <th>Score</th>
+                    <th>Submitted</th>
+                    <th>Details</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${filtered.length === 0 ? `<tr><td colspan="5" style="color:var(--muted);">No responses match these filters.</td></tr>` : filtered.map((r) => {
+                    const band = r.percentage >= 80 ? 'high' : r.percentage >= 50 ? 'mid' : 'low';
+                    const expanded = state.expandedResponseIds.has(r.id);
+                    const detailRow = expanded ? `
+                      <tr>
+                        <td colspan="5">
+                          <div class="detail-box">
+                            ${r.hasPreset ? `<div><strong>Attached file:</strong> <a style="color:var(--cyan);" href="/api/v1/teacher/responses?downloadPreset=${encodeURIComponent(r.id)}">${escHtml(r.presetName || 'Download attachment')}</a></div>` : ''}
+                            ${Object.entries(r.answers || {}).map(([k, v]) => `
+                              <div><strong>${escHtml(k.toUpperCase())}:</strong> ${v?.correct ? '✓' : '✕'} ${escHtml(typeof v?.chosen === 'object' ? JSON.stringify(v.chosen) : String(v?.chosen ?? '—'))}${!v?.correct && v?.expected ? ` <span style="color:var(--muted);">(Expected: ${escHtml(typeof v.expected === 'object' ? JSON.stringify(v.expected) : String(v.expected))})</span>` : ''}</div>
+                            `).join('') || '<div style="color:var(--muted);">No per-question detail recorded.</div>'}
+                          </div>
+                        </td>
+                      </tr>
+                    ` : '';
+                    return `
+                      <tr>
+                        <td>
+                          <strong>${escHtml(r.matchedStudentName || r.studentName)}</strong>
+                          ${r.matchedStudentEmail ? `<div style="font-size:0.76rem; color:var(--muted);">${escHtml(r.matchedStudentEmail)}</div>` : `<div style="font-size:0.76rem; color:var(--amber);">Unmatched historical name</div>`}
+                        </td>
+                        <td><span class="pill neutral">${escHtml(r.lesson)}</span></td>
+                        <td><span class="pill ${band}">${r.score} / ${r.total} (${r.percentage}%)</span></td>
+                        <td style="color:var(--muted); font-size:0.8rem;">${escHtml(r.createdAt ? new Date(r.createdAt).toLocaleString() : '')}</td>
+                        <td><button class="btn small" type="button" data-toggle-expand="${escHtml(r.id)}">${expanded ? 'Hide' : 'Inspect'}</button></td>
+                      </tr>
+                      ${detailRow}
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        `;
+      } else if (state.activeTab === 'roster') {
+        const rq = state.filters.rosterSearch.trim().toLowerCase();
+        const filteredStudents = state.students.filter((s) =>
+          !rq || [s.name, s.email, ...(s.aliases || []).map((a) => a.rawName)].join(' ').toLowerCase().includes(rq)
+        );
+
+        tabContent = `
+          <section class="card">
+            <h3>Upload Student Roster CSV</h3>
+            <p style="font-size:0.84rem; color:var(--muted);">CSV format: <code>email,name,pin</code>. Re-importing updates names by email while preserving any in-app PIN resets unless you tick overwrite.</p>
+            <div class="filters">
+              <input type="file" id="csvFileInput" accept=".csv,text/csv" class="input" />
+              <label style="display:inline-flex; align-items:center; gap:6px; font-size:0.84rem;">
+                <input type="checkbox" id="overwritePinsChk" /> Overwrite existing PINs
+              </label>
+              <button class="btn primary" id="uploadCsvBtn" type="button">Upload &amp; Import CSV</button>
+            </div>
+            ${state.importResult ? `
+              <div class="detail-box">
+                <strong>Import summary:</strong> Inserted ${state.importResult.inserted}, Updated ${state.importResult.updated}.
+                ${(state.importResult.errors || []).length > 0
+                  ? `<div style="color:var(--amber);">Skipped ${state.importResult.errors.length} row(s): ${state.importResult.errors.map((e) => `Row ${e.row}: ${escHtml(e.message)}`).join(' · ')}</div>`
+                  : `<div style="color:var(--emerald);">All rows imported cleanly.</div>`
+                }
+              </div>
+            ` : ''}
+          </section>
+
+          <section class="card">
+            <div class="filters">
+              <input class="input" id="rosterSearchInput" type="search" placeholder="Search enrolled students..." value="${escHtml(state.filters.rosterSearch)}" style="min-width:240px;" />
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Linked Aliases</th>
+                    <th>PIN</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${filteredStudents.length === 0 ? `<tr><td colspan="4" style="color:var(--muted);">No students found. Upload a CSV above to seed the roster.</td></tr>` : filteredStudents.map((s) => `
+                    <tr>
+                      <td><strong>${escHtml(s.name)}</strong></td>
+                      <td style="color:var(--muted);">${escHtml(s.email)}</td>
+                      <td>
+                        ${(s.aliases || []).map((a) => `
+                          <span class="pill neutral" style="margin-right:4px;">
+                            ${escHtml(a.rawName)}
+                            <button type="button" data-delete-alias="${escHtml(a.id)}" style="background:none;border:none;color:var(--rose);cursor:pointer;margin-left:4px;">×</button>
+                          </span>
+                        `).join('') || '<span style="color:var(--muted); font-size:0.8rem;">None</span>'}
+                      </td>
+                      <td><button class="btn small" type="button" data-reset-pin="${escHtml(s.id)}">Reset PIN</button></td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        `;
+      } else {
+        tabContent = `
+          <section class="card">
+            <h3>Unmatched Historical Student Names</h3>
+            <p style="font-size:0.84rem; color:var(--muted);">These names appear in past <code>slides_quiz_responses</code> rows but do not match an enrolled student's canonical name yet. Link each one to a student to include those attempts in their history.</p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Historical Name</th>
+                    <th>Attempts</th>
+                    <th>Lessons</th>
+                    <th>Link to Student</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${state.unmatchedNames.length === 0 ? `<tr><td colspan="4" style="color:var(--emerald);">All historical responses are matched to enrolled students!</td></tr>` : state.unmatchedNames.map((u, idx) => `
+                    <tr>
+                      <td><strong>${escHtml(u.rawName)}</strong></td>
+                      <td>${u.count}</td>
+                      <td>${u.lessons.map((l) => `<span class="pill neutral">${escHtml(l)}</span>`).join(' ')}</td>
+                      <td>
+                        <div style="display:flex; gap:8px; align-items:center;">
+                          <select id="aliasTarget_${idx}">
+                            <option value="">-- Select student --</option>
+                            ${state.students.map((s) => `<option value="${escHtml(s.id)}">${escHtml(s.name)} (${escHtml(s.email)})</option>`).join('')}
+                          </select>
+                          <button class="btn primary small" type="button" data-link-alias="${idx}" data-raw-name="${encodeURIComponent(u.rawName)}">Link</button>
+                        </div>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        `;
+      }
+
+      root.innerHTML = tabsHtml + tabContent;
+
+      // Wire dynamic inputs
+      const rsf = document.getElementById('respStudentFilter');
+      if (rsf) rsf.oninput = (e) => { state.filters.student = e.target.value; render(); };
+      const rlf = document.getElementById('respLessonFilter');
+      if (rlf) rlf.onchange = (e) => { state.filters.lesson = e.target.value; render(); };
+      const rscf = document.getElementById('respScoreFilter');
+      if (rscf) rscf.onchange = (e) => { state.filters.scoreBand = e.target.value; render(); };
+      const ecb = document.getElementById('exportCsvBtn');
+      if (ecb) ecb.onclick = exportFilteredCsv;
+      const rsi = document.getElementById('rosterSearchInput');
+      if (rsi) rsi.oninput = (e) => { state.filters.rosterSearch = e.target.value; render(); };
+      const ucb = document.getElementById('uploadCsvBtn');
+      if (ucb) {
+        ucb.onclick = async () => {
+          const file = document.getElementById('csvFileInput')?.files?.[0];
+          if (!file) { alert('Choose a CSV file first.'); return; }
+          const csv = await file.text();
+          const overwritePins = Boolean(document.getElementById('overwritePinsChk')?.checked);
+          const res = await fetch('/api/v1/teacher/students/import', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'same-origin',
+            body: JSON.stringify({ csv, overwritePins })
+          });
+          state.importResult = await res.json();
+          await loadTeacherData();
+          render();
+        };
+      }
+    }
+
+    document.addEventListener('click', async (e) => {
+      if (e.target.dataset.tab) {
+        state.activeTab = e.target.dataset.tab;
+        render();
+      } else if (e.target.dataset.toggleExpand) {
+        const id = e.target.dataset.toggleExpand;
+        if (state.expandedResponseIds.has(id)) state.expandedResponseIds.delete(id);
+        else state.expandedResponseIds.add(id);
+        render();
+      } else if (e.target.dataset.resetPin) {
+        const student = state.students.find((s) => s.id === e.target.dataset.resetPin);
+        if (student) openResetPinModal(student);
+      } else if (e.target.dataset.linkAlias !== undefined) {
+        const idx = e.target.dataset.linkAlias;
+        const rawName = decodeURIComponent(e.target.dataset.rawName);
+        const studentId = document.getElementById(`aliasTarget_${idx}`)?.value;
+        if (!studentId) { alert('Select a student first.'); return; }
+        const res = await fetch('/api/v1/teacher/aliases', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'same-origin',
+          body: JSON.stringify({ rawName, studentId })
+        });
+        if (res.ok) {
+          await loadTeacherData();
+          render();
+        }
+      } else if (e.target.dataset.deleteAlias) {
+        const id = e.target.dataset.deleteAlias;
+        const res = await fetch(`/api/v1/teacher/aliases?id=${encodeURIComponent(id)}`, {
+          method: 'DELETE',
+          credentials: 'same-origin'
+        });
+        if (res.ok) {
+          await loadTeacherData();
+          render();
+        }
+      }
+    });
+
+    document.getElementById('closePinModalBtn').onclick = () => {
+      document.getElementById('pinModalBg').classList.remove('open');
+    };
+    document.getElementById('refreshBtn').onclick = async () => {
+      await loadTeacherData();
+      render();
+    };
+    document.getElementById('signOutBtn').onclick = async () => {
+      await fetch('/api/v1/auth/teacher', { method: 'DELETE', credentials: 'same-origin' });
+      await checkAuth();
+      render();
+    };
+    document.getElementById('themeBtn').onclick = () => {
+      document.body.classList.toggle('light');
+      document.getElementById('themeBtn').textContent = document.body.classList.contains('light') ? '☾ Dark' : '☀ Light';
+    };
+
+    (async () => {
+      await checkAuth();
+      if (state.authenticated) await loadTeacherData();
+      render();
+    })();
+  </script>
+</body>
+</html>

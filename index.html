@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Study Guide | RJC Audio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/help-understand.css" />
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #131a26;
+      --surface-2: #1b2436;
+      --border: #2a364f;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+      --violet: #a78bfa;
+      --amber: #fbbf24;
+      --emerald: #34d399;
+      --rose: #fb7185;
+    }
+    body.light {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --cyan: #0284c7;
+      --violet: #7c3aed;
+      --amber: #d97706;
+      --emerald: #059669;
+      --rose: #e11d48;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.55;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      padding-bottom: 84px;
+    }
+    .accent-bar {
+      height: 4px;
+      background: linear-gradient(90deg, var(--cyan), var(--violet), var(--emerald));
+      width: 100%;
+    }
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(56,189,248,0.22), rgba(167,139,250,0.22));
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+    }
+    .brand h1 { font-size: 1.05rem; font-weight: 800; letter-spacing: -0.01em; }
+    .brand span { font-size: 0.78rem; color: var(--muted); display: block; }
+    .topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.15s, transform 0.1s;
+    }
+    .btn:hover { border-color: var(--cyan); }
+    .btn.primary { background: #0284c7; border-color: #38bdf8; color: #fff; }
+    .btn.emerald { background: rgba(52,211,153,0.14); border-color: var(--emerald); color: var(--emerald); }
+    .btn.violet { background: rgba(167,139,250,0.14); border-color: var(--violet); color: var(--violet); }
+    .btn.small { padding: 6px 11px; font-size: 0.8rem; }
+
+    .container { max-width: 1120px; margin: 24px auto; padding: 0 20px; display: grid; gap: 24px; }
+
+    .hero-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .login-form { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .input {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      outline: none;
+    }
+    .input:focus { border-color: var(--cyan); }
+    .error-msg { color: var(--rose); font-size: 0.82rem; width: 100%; }
+
+    .progress-summary { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .progress-track {
+      width: 180px;
+      height: 10px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--cyan), var(--emerald));
+      transition: width 0.3s ease;
+    }
+
+    .filter-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .search-wrap { flex: 1; min-width: 240px; position: relative; }
+    .search-wrap input { width: 100%; padding-left: 34px; }
+    .search-icon { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--muted); }
+    .pill-group { display: flex; gap: 6px; flex-wrap: wrap; }
+    .pill {
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill.active {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .section-head h2 { font-size: 1.15rem; font-weight: 800; }
+    .section-head span { font-size: 0.82rem; color: var(--muted); }
+
+    .topic-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 18px;
+    }
+    .topic-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.18s, transform 0.15s;
+    }
+    .topic-card:hover { border-color: var(--cyan); transform: translateY(-2px); }
+    .card-visual {
+      height: 86px;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+    .card-visual svg.bg-art {
+      position: absolute;
+      right: -8px;
+      bottom: -8px;
+      width: 170px;
+      height: 82px;
+      opacity: 0.85;
+      pointer-events: none;
+    }
+    .subject-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(11,15,23,0.7);
+      border: 1px solid rgba(255,255,255,0.14);
+      color: #f8fafc;
+      z-index: 1;
+    }
+    .score-pill {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      z-index: 1;
+    }
+    .score-pill.done { background: rgba(52,211,153,0.18); color: var(--emerald); border: 1px solid var(--emerald); }
+    .score-pill.todo { background: rgba(148,163,184,0.14); color: var(--muted); border: 1px solid var(--border); }
+
+    .card-body { padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .card-body h3 { font-size: 1.02rem; font-weight: 700; }
+    .card-body p { font-size: 0.86rem; color: var(--muted); }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .mini-tag {
+      font-size: 0.74rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .mini-tag.term {
+      color: var(--cyan);
+      border-color: rgba(56,189,248,0.35);
+      cursor: pointer;
+    }
+    .card-actions {
+      margin-top: auto;
+      padding-top: 10px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .resource-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .resource-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .res-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .res-type {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(167,139,250,0.14);
+      color: var(--violet);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.75);
+      display: none;
+      place-items: center;
+      padding: 20px;
+      z-index: 60;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal {
+      width: min(680px, 100%);
+      max-height: 85vh;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .modal-body { padding: 20px; overflow-y: auto; display: grid; gap: 14px; }
+    .attempt-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: grid;
+      gap: 10px;
+    }
+    .q-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--surface);
+      font-size: 0.84rem;
+    }
+    .q-row.ok { border-left: 3px solid var(--emerald); }
+    .q-row.bad { border-left: 3px solid var(--rose); }
+  </style>
+</head>
+<body data-no-glossary="true">
+  <div class="accent-bar"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round">
+          <path d="M2 12h3l2-6 4 12 3-8 2 4h6" />
+        </svg>
+      </div>
+      <div>
+        <h1>RJC Audio · A-Level Music Tech</h1>
+        <span>Student Study Guide</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <button class="btn small" id="themeBtn" type="button">☀ Light</button>
+      <a class="btn small violet" href="/teacher.html">📊 Teacher View</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-panel" id="authPanel"></section>
+
+    <section class="filter-bar">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input class="input" id="searchInput" type="search" placeholder="Search lessons, topics, or key terms (e.g. Low-Pass Filter, ADSR, Wavetable)..." />
+      </div>
+      <div class="pill-group" id="lessonPills"></div>
+      <div class="pill-group" id="statusPills"></div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>Study Topics &amp; Assessments</h2>
+        <span id="topicCountLabel">Loading topics...</span>
+      </div>
+      <div class="topic-grid" id="topicGrid"></div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>Global Files &amp; Resources</h2>
+        <div class="pill-group" id="resourcePills"></div>
+      </div>
+      <div class="resource-grid" id="resourceGrid"></div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="answersModal">
+    <div class="modal">
+      <div class="modal-head">
+        <strong id="modalTitle">My Answers</strong>
+        <button class="btn small" id="closeModalBtn" type="button">✕ Close</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script defer src="/assets/help-understand.js"></script>
+  <script>
+    const ART_MAP = {
+      saw: {
+        gradient: 'linear-gradient(135deg, rgba(56,189,248,0.18), rgba(19,26,38,0.9))',
+        svg: '<svg class="bg-art" viewBox="0 0 180 80" fill="none"><path d="M5 60 L35 20 L35 60 L65 20 L65 60 L95 20 L95 60 L125 20 L125 60 L155 20 L155 60" stroke="#38bdf8" stroke-width="2.5"/></svg>'
+      },
+      filter: {
+        gradient: 'linear-gradient(135deg, rgba(167,139,250,0.2), rgba(19,26,38,0.9))',
+        svg: '<svg class="bg-art" viewBox="0 0 180 80" fill="none"><path d="M10 35 L85 35 Q105 35 112 20 Q118 35 145 72" stroke="#a78bfa" stroke-width="2.8"/></svg>'
+      },
+      wave: {
+        gradient: 'linear-gradient(135deg, rgba(52,211,153,0.18), rgba(19,26,38,0.9))',
+        svg: '<svg class="bg-art" viewBox="0 0 180 80" fill="none"><path d="M10 55 Q40 15 70 55 T130 55 T170 40" stroke="#34d399" stroke-width="2.5"/><path d="M10 65 Q40 28 70 65 T130 65 T170 50" stroke="#38bdf8" stroke-width="1.5" opacity="0.6"/></svg>'
+      },
+      check: {
+        gradient: 'linear-gradient(135deg, rgba(251,191,36,0.2), rgba(19,26,38,0.9))',
+        svg: '<svg class="bg-art" viewBox="0 0 180 80" fill="none"><circle cx="135" cy="44" r="24" stroke="#fbbf24" stroke-width="2.5"/><path d="M124 44 l7 7 14-15" stroke="#fbbf24" stroke-width="2.8" stroke-linecap="round"/></svg>'
+      }
+    };
+
+    const state = {
+      topics: [],
+      glossaryById: new Map(),
+      resources: [],
+      student: null,
+      responsesByLesson: {},
+      search: '',
+      lessonFilter: 'All',
+      statusFilter: 'All',
+      resourceFilter: 'All',
+      loginError: '',
+      needsEmail: false
+    };
+
+    function escHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    async function loadStaticData() {
+      const [topicsRes, glossaryRes, resourcesRes] = await Promise.all([
+        fetch('/data/topics.json'),
+        fetch('/data/glossary.json'),
+        fetch('/data/resources.json')
+      ]);
+      state.topics = topicsRes.ok ? await topicsRes.json() : [];
+      const glossary = glossaryRes.ok ? await glossaryRes.json() : [];
+      state.glossaryById = new Map(glossary.map((g) => [g.id, g]));
+      state.resources = resourcesRes.ok ? await resourcesRes.json() : [];
+    }
+
+    async function loadStudentSession() {
+      try {
+        const res = await fetch('/api/v1/auth/student', { credentials: 'same-origin' });
+        const data = res.ok ? await res.json() : { authenticated: false };
+        state.student = data.authenticated ? data.student : null;
+      } catch {
+        state.student = null;
+      }
+
+      state.responsesByLesson = {};
+      if (state.student) {
+        try {
+          const rRes = await fetch('/api/v1/student/responses', { credentials: 'same-origin' });
+          if (rRes.ok) {
+            const rData = await rRes.json();
+            for (const item of rData.responses || []) {
+              const key = item.lesson || 'lesson1';
+              if (!state.responsesByLesson[key]) state.responsesByLesson[key] = [];
+              state.responsesByLesson[key].push(item);
+            }
+          }
+        } catch {
+          // Non-fatal
+        }
+      }
+    }
+
+    function renderAuth() {
+      const panel = document.getElementById('authPanel');
+      if (!state.student) {
+        panel.innerHTML = `
+          <div>
+            <h2 style="font-size:1.1rem; font-weight:800;">Welcome to the Study Guide</h2>
+            <p style="font-size:0.86rem; color:var(--muted);">Browse any topic below, or sign in with your Name + 4-digit PIN to see your scores and completed answers.</p>
+          </div>
+          <form class="login-form" id="loginForm">
+            <input class="input" id="loginIdent" type="text" placeholder="Full Name or Email" required autocomplete="name" />
+            ${state.needsEmail ? `<input class="input" id="loginEmail" type="email" placeholder="School Email" required autocomplete="email" />` : ''}
+            <input class="input" id="loginPin" type="password" inputmode="numeric" maxlength="4" style="width:110px;" placeholder="4-digit PIN" required />
+            <button class="btn primary" type="submit">Sign In</button>
+            ${state.loginError ? `<div class="error-msg">${escHtml(state.loginError)}</div>` : ''}
+          </form>
+        `;
+        document.getElementById('loginForm').onsubmit = async (e) => {
+          e.preventDefault();
+          state.loginError = '';
+          const identifier = document.getElementById('loginIdent').value.trim();
+          const emailEl = document.getElementById('loginEmail');
+          const email = emailEl ? emailEl.value.trim() : '';
+          const pin = document.getElementById('loginPin').value.trim();
+
+          try {
+            const res = await fetch('/api/v1/auth/student', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              credentials: 'same-origin',
+              body: JSON.stringify({ identifier, email, pin })
+            });
+            const data = await res.json();
+            if (res.status === 409 && data.needsEmail) {
+              state.needsEmail = true;
+              state.loginError = data.error;
+              renderAuth();
+              return;
+            }
+            if (!res.ok) {
+              state.loginError = data.error || 'Sign in failed.';
+              renderAuth();
+              return;
+            }
+            state.needsEmail = false;
+            await loadStudentSession();
+            renderAll();
+          } catch {
+            state.loginError = 'Unable to reach sign-in service.';
+            renderAuth();
+          }
+        };
+      } else {
+        const totalTopics = state.topics.length || 1;
+        const completed = state.topics.filter((t) => (state.responsesByLesson[t.lessonKey] || []).length > 0).length;
+        const pct = Math.round((completed / totalTopics) * 100);
+        panel.innerHTML = `
+          <div>
+            <h2 style="font-size:1.1rem; font-weight:800;">👋 Signed in as ${escHtml(state.student.name)}</h2>
+            <p style="font-size:0.85rem; color:var(--muted);">Your completed quizzes and saved answers are unlocked below.</p>
+          </div>
+          <div class="progress-summary">
+            <div>
+              <div style="font-size:0.8rem; color:var(--muted); margin-bottom:4px;">Completed Topics: <strong>${completed} / ${state.topics.length}</strong> (${pct}%)</div>
+              <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+            </div>
+            <button class="btn small" id="signOutBtn" type="button">Sign Out</button>
+          </div>
+        `;
+        document.getElementById('signOutBtn').onclick = async () => {
+          await fetch('/api/v1/auth/student', { method: 'DELETE', credentials: 'same-origin' });
+          state.student = null;
+          state.responsesByLesson = {};
+          state.statusFilter = 'All';
+          renderAll();
+        };
+      }
+    }
+
+    function renderFilters() {
+      const lessonLabels = ['All', ...state.topics.map((t) => t.lessonKey)];
+      const labelMap = {
+        All: 'All',
+        lesson1: 'Lesson 1',
+        lesson2: 'Lesson 2',
+        lesson3: 'Lesson 3',
+        'year1-eot': 'Assessment'
+      };
+      document.getElementById('lessonPills').innerHTML = lessonLabels.map((lk) =>
+        `<button class="pill ${state.lessonFilter === lk ? 'active' : ''}" data-lesson-filter="${escHtml(lk)}" type="button">${escHtml(labelMap[lk] || lk)}</button>`
+      ).join('');
+
+      const statuses = ['All', 'Completed', 'Not Started'];
+      document.getElementById('statusPills').innerHTML = statuses.map((st) =>
+        `<button class="pill ${state.statusFilter === st ? 'active' : ''}" data-status-filter="${escHtml(st)}" type="button">${escHtml(st)}</button>`
+      ).join('');
+
+      const resTypes = ['All', ...new Set(state.resources.map((r) => r.type))];
+      document.getElementById('resourcePills').innerHTML = resTypes.map((rt) =>
+        `<button class="pill ${state.resourceFilter === rt ? 'active' : ''}" data-res-filter="${escHtml(rt)}" type="button">${escHtml(rt)}</button>`
+      ).join('');
+    }
+
+    function renderTopics() {
+      const q = state.search.trim().toLowerCase();
+
+      const filtered = state.topics.filter((t) => {
+        if (state.lessonFilter !== 'All' && t.lessonKey !== state.lessonFilter) return false;
+        const attempts = state.responsesByLesson[t.lessonKey] || [];
+        if (state.statusFilter === 'Completed' && attempts.length === 0) return false;
+        if (state.statusFilter === 'Not Started' && attempts.length > 0) return false;
+        if (q) {
+          const termTexts = (t.keyTermIds || []).map((id) => {
+            const g = state.glossaryById.get(id);
+            return g ? [g.term, ...(g.aliases || [])].join(' ') : id;
+          });
+          const haystack = [t.title, t.summary, t.subject || '', ...(t.topics || []), ...termTexts].join(' ').toLowerCase();
+          if (!haystack.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('topicCountLabel').textContent = `Showing ${filtered.length} of ${state.topics.length} topics`;
+      const grid = document.getElementById('topicGrid');
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div style="color:var(--muted); padding:20px;">No topics match your current search or filter.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((t) => {
+        const art = ART_MAP[t.artType] || ART_MAP.saw;
+        const attempts = state.responsesByLesson[t.lessonKey] || [];
+        let badge = `<span class="score-pill todo">Sign in for progress</span>`;
+        if (state.student) {
+          if (attempts.length > 0) {
+            const best = Math.max(...attempts.map((a) => a.score));
+            const latest = attempts[0].score;
+            const total = attempts[0].total;
+            badge = `<span class="score-pill done">Best ${best}/${total} · Latest ${latest}/${total}</span>`;
+          } else {
+            badge = `<span class="score-pill todo">Not started</span>`;
+          }
+        }
+
+        const keyTermsHtml = (t.keyTermIds || []).slice(0, 3).map((tid) => {
+          const g = state.glossaryById.get(tid);
+          if (!g) return '';
+          return `<button type="button" class="mini-tag term" data-open-glossary="${escHtml(tid)}">${escHtml(g.term)}</button>`;
+        }).join('');
+
+        return `
+          <article class="topic-card">
+            <div class="card-visual" style="background:${art.gradient}">
+              <span class="subject-tag">${escHtml(t.subject || 'Music Tech')}</span>
+              ${badge}
+              ${art.svg}
+            </div>
+            <div class="card-body">
+              <h3>${escHtml(t.title)}</h3>
+              <p>${escHtml(t.summary)}</p>
+              <div class="tag-row">
+                ${(t.topics || []).map((tag) => `<span class="mini-tag">#${escHtml(tag)}</span>`).join('')}
+                ${keyTermsHtml}
+              </div>
+              <div class="card-actions">
+                <a class="btn primary small" href="${escHtml(t.url)}">Open Slides →</a>
+                ${attempts.length > 0
+                  ? `<button class="btn emerald small" type="button" data-view-answers="${escHtml(t.lessonKey)}">View My Answers (${attempts.length})</button>`
+                  : ''
+                }
+                ${(t.keyTermIds || []).length > 0
+                  ? `<button class="btn small" type="button" data-practice-lesson="${escHtml(t.id)}">⚡ Practice Terms</button>`
+                  : ''
+                }
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderResources() {
+      const filtered = state.resources.filter((r) => state.resourceFilter === 'All' || r.type === state.resourceFilter);
+      const grid = document.getElementById('resourceGrid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div style="color:var(--muted);">No files available in this category yet.</div>`;
+        return;
+      }
+      grid.innerHTML = filtered.map((r) => `
+        <div class="resource-card">
+          <div class="res-top">
+            <span class="res-type">${escHtml(r.type)}</span>
+            <span style="font-size:0.75rem; color:var(--muted);">${escHtml(r.subject || '')}${r.size ? ` · ${escHtml(r.size)}` : ''}</span>
+          </div>
+          <strong style="font-size:0.9rem; word-break:break-word;">${escHtml(r.title)}</strong>
+          <p style="font-size:0.82rem; color:var(--muted);">${escHtml(r.description || '')}</p>
+          <a class="btn small" href="${escHtml(r.url)}" download>⬇ Download</a>
+        </div>
+      `).join('');
+    }
+
+    function openAnswersModal(lessonKey) {
+      const topic = state.topics.find((t) => t.lessonKey === lessonKey);
+      const attempts = state.responsesByLesson[lessonKey] || [];
+      document.getElementById('modalTitle').textContent = `My Answers · ${topic ? topic.title : lessonKey}`;
+
+      document.getElementById('modalBody').innerHTML = attempts.map((att, idx) => {
+        const when = att.createdAt ? new Date(att.createdAt).toLocaleString() : '';
+        const entries = Object.entries(att.answers || {});
+        const rowsHtml = entries.length > 0
+          ? entries.map(([qKey, detail]) => {
+              const ok = Boolean(detail?.correct);
+              const chosen = typeof detail?.chosen === 'object' ? JSON.stringify(detail.chosen) : String(detail?.chosen ?? '—');
+              const expected = detail?.expected !== undefined
+                ? (typeof detail.expected === 'object' ? JSON.stringify(detail.expected) : String(detail.expected))
+                : '';
+              return `
+                <div class="q-row ${ok ? 'ok' : 'bad'}">
+                  <div>
+                    <strong>${escHtml(qKey.toUpperCase())}</strong><br/>
+                    <span style="color:var(--muted);">Your answer: ${escHtml(chosen)}${!ok && expected ? ` · Expected: ${escHtml(expected)}` : ''}</span>
+                  </div>
+                  <span>${ok ? '✓' : '✕'}</span>
+                </div>
+              `;
+            }).join('')
+          : `<div style="color:var(--muted); font-size:0.84rem;">No per-question detail stored for this attempt.</div>`;
+
+        return `
+          <div class="attempt-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+              <strong>Attempt ${attempts.length - idx} · ${escHtml(when)}</strong>
+              <span class="score-pill done">${att.score} / ${att.total}</span>
+            </div>
+            ${rowsHtml}
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('answersModal').classList.add('open');
+    }
+
+    function renderAll() {
+      renderAuth();
+      renderFilters();
+      renderTopics();
+      renderResources();
+    }
+
+    document.addEventListener('click', (e) => {
+      if (e.target.dataset.lessonFilter) {
+        state.lessonFilter = e.target.dataset.lessonFilter;
+        renderAll();
+      } else if (e.target.dataset.statusFilter) {
+        state.statusFilter = e.target.dataset.statusFilter;
+        renderAll();
+      } else if (e.target.dataset.resFilter) {
+        state.resourceFilter = e.target.dataset.resFilter;
+        renderAll();
+      } else if (e.target.dataset.viewAnswers) {
+        openAnswersModal(e.target.dataset.viewAnswers);
+      } else if (e.target.dataset.openGlossary) {
+        window.HelpUnderstand?.openTerm(e.target.dataset.openGlossary);
+      } else if (e.target.dataset.practiceLesson) {
+        const t = state.topics.find((x) => x.id === e.target.dataset.practiceLesson);
+        if (t?.keyTermIds?.length) window.HelpUnderstand?.startQuiz(t.keyTermIds);
+      }
+    });
+
+    document.getElementById('searchInput').oninput = (e) => {
+      state.search = e.target.value;
+      renderTopics();
+    };
+    document.getElementById('closeModalBtn').onclick = () => {
+      document.getElementById('answersModal').classList.remove('open');
+    };
+    document.getElementById('themeBtn').onclick = () => {
+      document.body.classList.toggle('light');
+      document.getElementById('themeBtn').textContent = document.body.classList.contains('light') ? '☾ Dark' : '☀ Light';
+    };
+
+    (async () => {
+      await Promise.all([loadStaticData(), loadStudentSession()]);
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
