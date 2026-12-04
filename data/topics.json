@@ -146,7 +146,8 @@
         "cardioid",
         "off-axis-rejection",
         "proximity-effect",
-        "transient-response"
+        "transient-response",
+        "high-pass-filter"
       ],
       "year": "Year 1",
       "components": ["C1", "C3", "C4"],
@@ -172,6 +173,7 @@
         "sine-wave",
         "square-wave",
         "low-pass-filter",
+        "high-pass-filter",
         "cutoff-frequency",
         "resonance",
         "adsr-envelope",
@@ -198,6 +200,7 @@
         "unison-detune",
         "filter-slope",
         "legato-glide",
+        "low-pass-filter",
         "resonance",
         "cutoff-frequency"
       ],

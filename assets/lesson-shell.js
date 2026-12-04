@@ -58,17 +58,19 @@
     showToast._timer = setTimeout(() => { el.style.display = 'none'; }, 3500);
   }
 
+  function postThemeToFrame(iframe) {
+    try {
+      if (iframe?.contentWindow) {
+        iframe.contentWindow.postMessage(
+          { type: 'ssg:theme', light: state.lightMode },
+          window.location.origin
+        );
+      }
+    } catch {}
+  }
+
   function syncLabFrameThemes() {
-    document.querySelectorAll('iframe.lab-frame').forEach((iframe) => {
-      try {
-        if (iframe.contentWindow) {
-          iframe.contentWindow.postMessage(
-            { type: 'ssg:theme', light: state.lightMode },
-            window.location.origin
-          );
-        }
-      } catch {}
-    });
+    document.querySelectorAll('iframe.lab-frame').forEach(postThemeToFrame);
   }
 
   function applyTheme(isLight) {
@@ -356,14 +358,7 @@
         return;
       }
       if (!iframe.getAttribute('src')) {
-        iframe.addEventListener('load', () => {
-          try {
-            iframe.contentWindow?.postMessage(
-              { type: 'ssg:theme', light: state.lightMode },
-              window.location.origin
-            );
-          } catch {}
-        }, { once: true });
+        iframe.addEventListener('load', () => postThemeToFrame(iframe), { once: true });
         iframe.setAttribute('src', iframe.dataset.src);
       }
     });

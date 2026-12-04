@@ -47,9 +47,16 @@ function createMockDb(seedRows = []) {
             return { results: [] };
           }
           if (sql.includes('FROM slides_quiz_responses')) {
-            if (sql.includes('WHERE lesson IN')) {
+            if (sql.includes('lesson IN (')) {
               const allowed = new Set(boundArgs);
-              return { results: seedRows.filter((r) => allowed.has(r.lesson)) };
+              const includeBlank = sql.includes('lesson IS NULL OR TRIM(lesson)');
+              return {
+                results: seedRows.filter((r) => {
+                  if (allowed.has(r.lesson)) return true;
+                  if (includeBlank && (r.lesson == null || String(r.lesson).trim() === '')) return true;
+                  return false;
+                })
+              };
             }
             return { results: seedRows };
           }
@@ -169,6 +176,23 @@ test('slides-quiz POST preserves long canonical lessonKeys and canonicalizes leg
   const resLegacy = await slidesQuizPost({ request: reqLegacy, env });
   assert.equal(resLegacy.status, 201);
   assert.equal(env.DB.inserted[2].lesson, 'synthesis:lesson-2');
+
+  const reqBlank = new Request('https://example.com/api/v1/slides-quiz', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Cookie: `${STUDENT_COOKIE}=${encodeURIComponent(token)}`
+    },
+    body: JSON.stringify({
+      lesson: '   ',
+      score: 1,
+      total: 1,
+      answers: {}
+    })
+  });
+  const resBlank = await slidesQuizPost({ request: reqBlank, env });
+  assert.equal(resBlank.status, 400);
+  assert.equal(env.DB.inserted.length, 3);
 });
 
 test('student/responses, teacher/responses, and slides-quiz GET normalize historical Synthesis keys', async () => {
@@ -184,6 +208,18 @@ test('student/responses, teacher/responses, and slides-quiz GET normalize histor
       preset_name: null,
       has_preset: 0,
       created_at: '2026-10-01T10:00:00Z'
+    },
+    {
+      id: 'r1-blank',
+      lesson: '',
+      student_name: 'Ada Lovelace',
+      student_id: 'stu-123',
+      score: 3,
+      total: 5,
+      answers_json: '{}',
+      preset_name: null,
+      has_preset: 0,
+      created_at: '2026-10-01T09:00:00Z'
     },
     {
       id: 'r2',
@@ -232,7 +268,7 @@ test('student/responses, teacher/responses, and slides-quiz GET normalize histor
   const stuData = await stuRes.json();
   assert.deepEqual(
     stuData.responses.map((r) => r.lesson),
-    ['synthesis:lesson-1', 'synthesis:assessment', 'recording-microphones:lesson-1']
+    ['synthesis:lesson-1', 'synthesis:lesson-1', 'synthesis:assessment', 'recording-microphones:lesson-1']
   );
 
   const teaRes = await teacherResponsesGet({
@@ -245,7 +281,7 @@ test('student/responses, teacher/responses, and slides-quiz GET normalize histor
   const teaData = await teaRes.json();
   assert.deepEqual(
     teaData.responses.map((r) => r.lesson),
-    ['synthesis:lesson-1', 'synthesis:assessment', 'recording-microphones:lesson-1']
+    ['synthesis:lesson-1', 'synthesis:lesson-1', 'synthesis:assessment', 'recording-microphones:lesson-1']
   );
 
   const filteredGet = await slidesQuizGet({
@@ -254,8 +290,11 @@ test('student/responses, teacher/responses, and slides-quiz GET normalize histor
   });
   assert.equal(filteredGet.status, 200);
   const filteredData = await filteredGet.json();
-  assert.equal(filteredData.responses.length, 1);
-  assert.equal(filteredData.responses[0].lesson, 'synthesis:lesson-1');
+  assert.equal(filteredData.responses.length, 2);
+  assert.deepEqual(
+    filteredData.responses.map((r) => r.lesson),
+    ['synthesis:lesson-1', 'synthesis:lesson-1']
+  );
 });
 
 test('migrations/0002_remap_synthesis_keys.sql defines all 4 idempotent Synthesis key remaps', () => {

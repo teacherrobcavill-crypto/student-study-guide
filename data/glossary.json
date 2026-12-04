@@ -134,7 +134,8 @@
       "tip": "Raise Resonance to ~50% and sweep Cutoff slowly to hear the focused peak move through the harmonics."
     },
     "lessons": [
-      { "lessonId": "synthesis:lesson-1", "label": "Synthesis · Lesson 1" }
+      { "lessonId": "synthesis:lesson-1", "label": "Synthesis · Lesson 1" },
+      { "lessonId": "synthesis:lesson-2", "label": "Synthesis · Lesson 2" }
     ],
     "relatedTermIds": ["cutoff-frequency", "low-pass-filter"]
   },

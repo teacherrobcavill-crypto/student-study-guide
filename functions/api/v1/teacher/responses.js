@@ -124,7 +124,8 @@ export async function onRequestGet(context) {
       .sort((a, b) => b.count - a.count);
 
     return jsonResponse({ responses, unmatchedNames }, 200);
-  } catch {
+  } catch (err) {
+    console.error(JSON.stringify({ event: 'teacher_responses_get_error', error: err?.message || String(err) }));
     return jsonResponse({ error: 'Failed to load teacher responses' }, 500);
   }
 }

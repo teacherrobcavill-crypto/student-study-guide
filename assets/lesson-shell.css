@@ -238,7 +238,6 @@ h3 { font-size: 1.04rem; font-weight: 800; }
 .callout.cyan { border-left-color: var(--cyan); background: rgba(56, 189, 248, 0.09); }
 .callout.emerald { border-left-color: var(--emerald); background: rgba(52, 211, 153, 0.09); }
 .callout.violet { border-left-color: var(--violet); background: rgba(167, 139, 250, 0.09); }
-.callout.rose { border-left-color: var(--rose); background: rgba(251, 113, 133, 0.09); }
 
 /* Signal Flow Diagram */
 .flow {
@@ -311,7 +310,7 @@ body.light .btn.stop {
 input[type="range"] {
   width: 100%;
   accent-color: var(--cyan);
-  min-height: 28px;
+  min-height: 44px;
   cursor: pointer;
 }
 canvas.synth-scope {

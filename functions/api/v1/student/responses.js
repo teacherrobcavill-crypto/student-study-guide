@@ -58,7 +58,8 @@ export async function onRequestGet(context) {
       },
       responses: mine
     }, 200);
-  } catch {
+  } catch (err) {
+    console.error(JSON.stringify({ event: 'student_responses_get_error', error: err?.message || String(err) }));
     return jsonResponse({ error: 'Failed to load student responses' }, 500);
   }
 }
