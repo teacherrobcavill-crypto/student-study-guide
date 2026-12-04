@@ -48,12 +48,25 @@ _Avoid_: Quiz item, test question
 A client-side, ungraded set of **Practice Questions** assembled on demand from one or more **Key Terms** selected by a **Student**.
 _Avoid_: Assessment, graded quiz
 
+**Topic**:
+One of the 18 top-level curriculum areas of the A-Level Music Technology (9MT0) course (such as Recording & Microphones, Synthesis, or Acoustics), grouping related **Lessons** and **Assessments**.
+_Avoid_: Subject, module, unit
+
+**Lesson**:
+An ordered instructional slide deck within a **Topic** (numbered Lesson 1, Lesson 2, ...) that may embed interactive labs and end-of-lesson checks producing a **Quiz Response**.
+_Avoid_: Slide deck, chapter, unit
+
+**Assessment**:
+A graded end-of-topic or milestone test within a **Topic** whose submitted answers are recorded as a **Quiz Response** for teacher review (distinct from an ungraded **Practice Quiz**).
+_Avoid_: Exam, quiz, test
+
 **Topic Index**:
-The manifest of all study guide lessons and assessments, organizing subjects, sub-topic tags, and linked **Key Terms** for the student hub.
+The manifest of all study guide **Lessons** and **Assessments**, organizing **Topics**, sub-topic tags, exam metadata, and linked **Key Terms** for the student hub.
 _Avoid_: Lesson list, sitemap, navigation menu
 
 **Global Resources**:
-The shared, subject-agnostic files and downloads area (such as synth presets, DAW templates, audio stems, and PDFs) available across all study guide topics.
+The shared, **Topic**-agnostic files and downloads area (such as synth presets, DAW templates, audio stems, and PDFs) available across all study guide **Topics**.
 _Avoid_: Downloads page, Vital presets folder
+
 
 
