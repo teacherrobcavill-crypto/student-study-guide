@@ -48,3 +48,12 @@ _Avoid_: Quiz item, test question
 A client-side, ungraded set of **Practice Questions** assembled on demand from one or more **Key Terms** selected by a **Student**.
 _Avoid_: Assessment, graded quiz
 
+**Topic Index**:
+The manifest of all study guide lessons and assessments, organizing subjects, sub-topic tags, and linked **Key Terms** for the student hub.
+_Avoid_: Lesson list, sitemap, navigation menu
+
+**Global Resources**:
+The shared, subject-agnostic files and downloads area (such as synth presets, DAW templates, audio stems, and PDFs) available across all study guide topics.
+_Avoid_: Downloads page, Vital presets folder
+
+
