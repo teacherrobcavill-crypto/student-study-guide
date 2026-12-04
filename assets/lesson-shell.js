@@ -89,8 +89,8 @@
       if (state.isLesson) {
         controls.push(`<button type="button" class="btn cyan-soft" id="shellToggleViewBtn" title="Switch between Slide Mode and Study View"></button>`);
       }
-      controls.push(`<button type="button" class="btn violet-soft" id="shellOpenTermsBtn">💡 Key Terms &amp; Quiz</button>`);
-      controls.push(`<button type="button" class="btn amber-soft" id="shellOpenResBtn">📦 Resources</button>`);
+      controls.push(`<button type="button" class="btn violet-soft" id="shellOpenTermsBtn" aria-expanded="false">💡 Key Terms &amp; Quiz</button>`);
+      controls.push(`<button type="button" class="btn amber-soft" id="shellOpenResBtn" aria-expanded="false">📦 Resources</button>`);
       if (state.isLesson) {
         controls.push(`<button type="button" class="btn" id="shellSmartboardBtn" aria-pressed="false" title="Toggle 1024×768 classroom Smartboard fill"></button>`);
       }
@@ -171,10 +171,19 @@
       fsBtn.setAttribute('aria-pressed', String(state.isFullscreen));
     }
 
+    const termsBtn = document.getElementById('shellOpenTermsBtn');
+    if (termsBtn) {
+      const huOpen = Boolean(window.HelpUnderstand?.isOpen?.());
+      termsBtn.textContent = huOpen ? '💡 Key Terms & Practice Quiz: Open' : '💡 Key Terms & Practice Quiz';
+      termsBtn.setAttribute('aria-expanded', String(huOpen));
+    }
+
     const resBtn = document.getElementById('shellOpenResBtn');
     if (resBtn) {
       const n = state.matchedResources.length;
-      resBtn.textContent = n > 0 ? `📦 Resources (${n})` : '📦 Resources';
+      const base = n > 0 ? `📦 Resources (${n})` : '📦 Resources';
+      resBtn.textContent = state.resourcesDrawerOpen ? `${base}: Open` : base;
+      resBtn.setAttribute('aria-expanded', String(state.resourcesDrawerOpen));
     }
 
     applyTheme(state.lightMode);
@@ -187,7 +196,11 @@
 
     document.getElementById('shellOpenTermsBtn')?.addEventListener('click', () => {
       closeResourcesDrawer();
-      window.HelpUnderstand?.openDrawer?.();
+      if (window.HelpUnderstand?.isOpen?.()) {
+        window.HelpUnderstand.closeDrawer();
+      } else {
+        window.HelpUnderstand?.openDrawer?.();
+      }
     });
 
     document.getElementById('shellOpenResBtn')?.addEventListener('click', () => {
@@ -250,6 +263,7 @@
       drawer.setAttribute('aria-hidden', 'false');
     }
     if (backdrop) backdrop.classList.add('open');
+    updateTopbarReadouts();
     renderResourcesContainers();
   }
 
@@ -263,6 +277,7 @@
       drawer.setAttribute('aria-hidden', 'true');
     }
     if (backdrop) backdrop.classList.remove('open');
+    updateTopbarReadouts();
   }
 
   function hydrateLazyLabFrames(container) {
@@ -566,8 +581,10 @@
     updateTopbarReadouts();
   });
 
+  window.addEventListener('hu:drawer-changed', updateTopbarReadouts);
+
   window.addEventListener('keydown', (e) => {
-    const huOpen = document.getElementById('huDrawer')?.classList.contains('open');
+    const huOpen = Boolean(window.HelpUnderstand?.isOpen?.());
     if (e.key === 'Escape' && !huOpen) {
       const fsLab = document.querySelector('.lab-embed.is-fullscreen');
       if (fsLab) {

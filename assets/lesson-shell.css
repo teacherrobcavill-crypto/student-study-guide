@@ -247,7 +247,7 @@ details.exam-tip summary {
   cursor: pointer;
   font-weight: 700;
   color: var(--cyan);
-  min-height: 36px;
+  min-height: 44px;
   display: flex;
   align-items: center;
 }
@@ -325,7 +325,7 @@ body.smartboard-mode .deck-bottom-bar {
   padding: 6px 12px;
 }
 body.smartboard-mode .outline-chip {
-  min-height: 40px;
+  min-height: 44px;
   padding: 4px 10px;
   font-size: 0.75rem;
 }
@@ -395,6 +395,9 @@ body.light .outline-chip.active { background: rgba(3, 105, 161, 0.12); }
 }
 .outline-chip.active .outline-chip-num {
   background: var(--cyan);
+  color: #07101d;
+}
+body.light .outline-chip.active .outline-chip-num {
   color: #ffffff;
 }
 
@@ -509,6 +512,11 @@ iframe.lab-frame {
   padding: 18px;
   text-align: center;
   color: #f8fafc;
+}
+.video-frame .badge.violet {
+  background: rgba(167, 139, 250, 0.24);
+  color: #e9d5ff;
+  border: 1px solid rgba(196, 181, 253, 0.45);
 }
 .video-embed-wrap {
   aspect-ratio: 16 / 9;
@@ -661,6 +669,9 @@ iframe.lab-frame {
 .opt-btn.selected .opt-marker {
   background: var(--cyan);
   border-color: var(--cyan);
+  color: #07101d;
+}
+body.light .opt-btn.selected .opt-marker {
   color: #ffffff;
 }
 
@@ -674,7 +685,7 @@ iframe.lab-frame {
 }
 .check-q .fill-sentence { background: var(--surface); }
 .fill-select {
-  min-height: 40px;
+  min-height: 44px;
   font-family: inherit;
   font-size: 0.94rem;
   font-weight: 700;
@@ -775,8 +786,8 @@ iframe.lab-frame {
 }
 .q-dots { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
 .q-dot {
-  min-width: 38px;
-  min-height: 38px;
+  min-width: 44px;
+  min-height: 44px;
   padding: 0 8px;
   border-radius: 8px;
   border: 1px solid var(--border);
@@ -788,7 +799,8 @@ iframe.lab-frame {
   cursor: pointer;
 }
 .q-dot.answered { border-color: var(--emerald); color: var(--emerald); background: rgba(52, 211, 153, 0.12); }
-.q-dot.current { background: var(--cyan); border-color: var(--cyan); color: #ffffff; }
+.q-dot.current { background: var(--cyan); border-color: var(--cyan); color: #07101d; }
+body.light .q-dot.current { color: #ffffff; }
 
 .score-hero {
   display: flex;

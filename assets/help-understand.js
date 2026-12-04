@@ -235,6 +235,8 @@
           const span = document.createElement('span');
           span.className = 'hu-glossary-term';
           span.dataset.huTermId = termId;
+          span.tabIndex = 0;
+          span.setAttribute('role', 'button');
           span.textContent = matchedText;
           span.title = 'Click for Help me understand';
           frag.appendChild(span);
@@ -543,9 +545,22 @@
     }
 
     renderTray();
+    window.dispatchEvent(new CustomEvent('hu:drawer-changed', { detail: { open: state.drawerOpen } }));
   }
 
   // Global delegated click & keyboard handlers
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const termSpan = e.target.closest?.('.hu-glossary-term[data-hu-term-id]');
+    if (!termSpan) return;
+    e.preventDefault();
+    window.LessonShell?.closeDrawer?.();
+    state.activeTermId = termSpan.dataset.huTermId;
+    state.mode = 'term';
+    state.drawerOpen = true;
+    renderDrawer();
+  });
+
   document.addEventListener('click', (e) => {
     const termEl = e.target.closest('[data-hu-term-id], [data-hu-open-term]');
     if (termEl) {
@@ -688,6 +703,9 @@
       if (!state.drawerOpen) return;
       state.drawerOpen = false;
       renderDrawer();
+    },
+    isOpen() {
+      return state.drawerOpen;
     },
     openTerm(termId) {
       window.LessonShell?.closeDrawer?.();

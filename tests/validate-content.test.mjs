@@ -88,10 +88,14 @@ function createFixtureRepo(overrides = {}) {
   <main class="lesson-stage"><section class="slide" data-slide="1" data-outline="Lesson Content"><h1>Microphones</h1></section></main>
 </body>
 </html>`;
-  fs.writeFileSync(
-    path.join(dir, 'topics', 'recording-microphones', 'lesson-1.html'),
-    overrides.lessonHtml ?? defaultLessonHtml
-  );
+  const hasDefaultItem = Array.isArray(topicsManifest?.items) &&
+    topicsManifest.items.some((it) => it && it.url === '/topics/recording-microphones/lesson-1.html');
+  if (overrides.lessonHtml !== undefined || hasDefaultItem) {
+    fs.writeFileSync(
+      path.join(dir, 'topics', 'recording-microphones', 'lesson-1.html'),
+      overrides.lessonHtml ?? defaultLessonHtml
+    );
+  }
 
   if (overrides.extraFiles) {
     for (const [relPath, content] of Object.entries(overrides.extraFiles)) {
@@ -535,6 +539,22 @@ test('Live repository manifests and canonical starter templates pass validateCon
   assert.equal(res.ok, true, `Live repo errors: ${res.errors.join('; ')}`);
   assert.equal(res.stats.topics, 18);
   assert.ok(res.stats.htmlFiles >= 2);
+});
+
+test('Slice 5: rejects orphaned HTML files under topics/ missing from data/topics.json', () => {
+  const repoOrphan = createFixtureRepo({
+    extraFiles: {
+      'topics/acoustics/lesson-99.html':
+        '<!doctype html><html><body data-topic-slug="acoustics" data-lesson-key="acoustics:lesson-99">Orphan</body></html>'
+    }
+  });
+  try {
+    const res = validateContent(repoOrphan);
+    assert.equal(res.ok, false);
+    assert.ok(res.errors.some((e) => /orphaned/i.test(e) && /acoustics\/lesson-99\.html/.test(e)));
+  } finally {
+    fs.rmSync(repoOrphan, { recursive: true, force: true });
+  }
 });
 
 

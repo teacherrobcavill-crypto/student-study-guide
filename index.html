@@ -264,7 +264,7 @@
       opacity: 0.85;
       pointer-events: none;
     }
-    .subject-tag {
+    .topic-tag {
       font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
@@ -323,7 +323,8 @@
       color: var(--muted);
     }
     .mini-tag.term {
-      min-height: 36px;
+      min-height: 44px;
+      padding: 6px 10px;
       color: var(--cyan);
       border-color: rgba(56,189,248,0.35);
       cursor: pointer;
@@ -380,6 +381,11 @@
       padding: 12px;
       text-align: center;
       color: #f8fafc;
+    }
+    .video-facade .res-type {
+      background: rgba(167, 139, 250, 0.24);
+      color: #e9d5ff;
+      border: 1px solid rgba(196, 181, 253, 0.45);
     }
     .video-play-btn {
       width: 54px;
@@ -850,9 +856,9 @@
         if (state.yearFilter !== 'All' && item.year !== 'Both' && item.year !== state.yearFilter) return false;
         if (state.componentFilter !== 'All' && !(item.components || []).includes(state.componentFilter)) return false;
 
-        const attempts = state.responsesByLesson[item.lessonKey] || [];
-        if (state.statusFilter === 'Completed' && attempts.length === 0) return false;
-        if (state.statusFilter === 'Not Started' && attempts.length > 0) return false;
+        const quizResponses = state.responsesByLesson[item.lessonKey] || [];
+        if (state.statusFilter === 'Completed' && quizResponses.length === 0) return false;
+        if (state.statusFilter === 'Not Started' && quizResponses.length > 0) return false;
 
         if (q) {
           const topicObj = state.topicsBySlug.get(item.topicSlug);
@@ -889,14 +895,14 @@
         const art = ART_MAP[item.artType] || (item.type === 'assessment' ? ART_MAP.check : ART_MAP.saw);
         const topicObj = state.topicsBySlug.get(item.topicSlug);
         const topicName = topicObj ? topicObj.name : item.topicSlug;
-        const attempts = state.responsesByLesson[item.lessonKey] || [];
+        const quizResponses = state.responsesByLesson[item.lessonKey] || [];
 
         let badge = `<span class="score-pill todo">Sign in for progress</span>`;
         if (state.student) {
-          if (attempts.length > 0) {
-            const best = Math.max(...attempts.map((a) => a.score));
-            const latest = attempts[0].score;
-            const total = attempts[0].total;
+          if (quizResponses.length > 0) {
+            const best = Math.max(...quizResponses.map((a) => a.score));
+            const latest = quizResponses[0].score;
+            const total = quizResponses[0].total;
             badge = `<span class="score-pill done">Best ${best}/${total} · Latest ${latest}/${total}</span>`;
           } else {
             badge = `<span class="score-pill todo">Not started</span>`;
@@ -914,7 +920,7 @@
         return `
           <article class="topic-card">
             <div class="card-visual" style="background:${art.gradient}">
-              <span class="subject-tag">${escHtml(topicName)}</span>
+              <span class="topic-tag">${escHtml(topicName)}</span>
               ${badge}
               ${art.svg}
             </div>
@@ -932,8 +938,8 @@
               </div>
               <div class="card-actions">
                 <a class="btn primary small" href="${escHtml(item.url)}">${openLabel}</a>
-                ${attempts.length > 0
-                  ? `<button class="btn emerald small" type="button" data-view-answers="${escHtml(item.lessonKey)}">View My Answers (${attempts.length})</button>`
+                ${quizResponses.length > 0
+                  ? `<button class="btn emerald small" type="button" data-view-answers="${escHtml(item.lessonKey)}">View My Answers (${quizResponses.length})</button>`
                   : ''
                 }
                 ${(item.keyTermIds || []).length > 0

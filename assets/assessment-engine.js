@@ -124,7 +124,7 @@
     };
   }
 
-  function saveLocalAttempt(lessonKey, record) {
+  function saveLocalQuizResponse(lessonKey, record) {
     try {
       const storageKey = `ssg_quiz_responses_${lessonKey || 'default'}`;
       const existing = JSON.parse(localStorage.getItem(storageKey) || '[]');
@@ -159,7 +159,7 @@
       createdAt
     };
 
-    saveLocalAttempt(key, record);
+    saveLocalQuizResponse(key, record);
 
     try {
       const res = await fetch('/api/v1/slides-quiz', {
@@ -424,7 +424,7 @@
     }
   }
 
-  function renderSaveStatusHtml(result, retryFn) {
+  function renderSaveStatusHtml(result) {
     if (!result) return '';
     if (result.status === 'saved') {
       return `<div class="save-status ok">✓ Results recorded to Teacher Dashboard.</div>`;
@@ -439,21 +439,31 @@
   }
 
   function wireSaveRetry(rootEl, result, submitPayloadFn, onSaved) {
-    const retryBtn = rootEl.querySelector('[data-auth-retry]');
-    if (!retryBtn) return;
-    retryBtn.onclick = () => {
-      if (globalThis.StudyAuth?.openLoginModal) {
-        const handleAuth = async (ev) => {
-          if (ev.detail?.student) {
-            window.removeEventListener('ssg:auth-changed', handleAuth);
-            const res = await submitQuizResponse(submitPayloadFn(ev.detail.student.name));
-            onSaved(res);
-          }
-        };
-        window.addEventListener('ssg:auth-changed', handleAuth);
-        globalThis.StudyAuth.openLoginModal();
-      }
+    if (!result || result.status !== 'auth_required') return;
+    let active = true;
+    const handleAuth = (ev) => {
+      if (ev.detail?.student) doRetry(ev.detail.student);
     };
+    const doRetry = async (student) => {
+      if (!active || !student?.name) return;
+      active = false;
+      window.removeEventListener('ssg:auth-changed', handleAuth);
+      const res = await submitQuizResponse(submitPayloadFn(student.name));
+      onSaved(res);
+    };
+    window.addEventListener('ssg:auth-changed', handleAuth);
+
+    const retryBtn = rootEl.querySelector('[data-auth-retry]');
+    if (retryBtn) {
+      retryBtn.onclick = () => {
+        const existing = globalThis.StudyAuth?.getStudent?.();
+        if (existing?.name) {
+          doRetry(existing);
+        } else {
+          globalThis.StudyAuth?.openLoginModal?.();
+        }
+      };
+    }
   }
 
   function mountAssessment(rootEl, config) {

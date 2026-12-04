@@ -197,7 +197,7 @@
 .hu-opt.correct { border-color: #34d399; background: rgba(52, 211, 153, 0.18); }
 .hu-opt.wrong { border-color: #fb7185; background: rgba(251, 113, 133, 0.18); }
 .hu-select {
-  min-height: 40px;
+  min-height: 44px;
   background: #1b2436;
   color: #38bdf8;
   border: 1px solid #2a364f;

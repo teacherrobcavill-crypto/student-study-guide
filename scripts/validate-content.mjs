@@ -639,16 +639,20 @@ function validateHtmlFile(rootDir, relPath, manifestItem, errors) {
     bodyLessonKey = bodyAttrs['data-lesson-key'] || null;
     bodyTopicSlug = bodyAttrs['data-topic-slug'] || null;
 
-    if (manifestItem && relPath.startsWith('topics/')) {
-      if (bodyLessonKey !== manifestItem.lessonKey) {
-        errors.push(
-          `${relPath}: <body> data-lesson-key="${bodyLessonKey || ''}" must match topics.json lessonKey "${manifestItem.lessonKey}"`
-        );
-      }
-      if (bodyTopicSlug !== manifestItem.topicSlug) {
-        errors.push(
-          `${relPath}: <body> data-topic-slug="${bodyTopicSlug || ''}" must match topics.json topicSlug "${manifestItem.topicSlug}"`
-        );
+    if (relPath.startsWith('topics/')) {
+      if (!manifestItem) {
+        errors.push(`${relPath}: orphaned Topic HTML file is not registered in data/topics.json`);
+      } else {
+        if (bodyLessonKey !== manifestItem.lessonKey) {
+          errors.push(
+            `${relPath}: <body> data-lesson-key="${bodyLessonKey || ''}" must match topics.json lessonKey "${manifestItem.lessonKey}"`
+          );
+        }
+        if (bodyTopicSlug !== manifestItem.topicSlug) {
+          errors.push(
+            `${relPath}: <body> data-topic-slug="${bodyTopicSlug || ''}" must match topics.json topicSlug "${manifestItem.topicSlug}"`
+          );
+        }
       }
     }
   } else if (relPath.startsWith('topics/')) {
