@@ -1,50 +1,236 @@
-[
-  {
-    "id": "lesson1",
-    "lessonKey": "lesson1",
-    "subject": "Synthesis",
-    "title": "Lesson 1 · Subtractive Synthesis Basics",
-    "url": "/slides.html",
-    "summary": "Core subtractive signal flow: oscillators, waveforms, Low-Pass / High-Pass / Band-Pass filters, ADSR envelopes, and LFO modulation.",
-    "topics": ["Oscillators", "Waveforms", "Filters", "ADSR", "LFO"],
-    "keyTermIds": ["subtractive-synthesis", "oscillator", "sawtooth-wave", "sine-wave", "square-wave", "low-pass-filter", "cutoff-frequency", "resonance", "adsr-envelope", "lfo"],
-    "accent": "cyan",
-    "artType": "saw"
-  },
-  {
-    "id": "lesson2",
-    "lessonKey": "lesson2",
-    "subject": "Synthesis",
-    "title": "Lesson 2 · Unison, Filter Slopes & Voicing",
-    "url": "/slides2.html",
-    "summary": "Noise & SMP layering, unison detune and stereo spread, 12dB vs 24dB filter slopes, mono/legato glide, and velocity/mod-wheel expression.",
-    "topics": ["Unison", "Filter Slopes", "Voicing", "Glide", "Expression"],
-    "keyTermIds": ["unison-detune", "filter-slope", "legato-glide", "resonance", "cutoff-frequency"],
-    "accent": "violet",
-    "artType": "filter"
-  },
-  {
-    "id": "lesson3",
-    "lessonKey": "lesson3",
-    "subject": "Synthesis",
-    "title": "Lesson 3 · Wavetables, Macros & FX",
-    "url": "/slides3.html",
-    "summary": "3D wavetable scanning, custom waveform drawing, Logic channel-strip routing, arpeggiators, macro controls, and onboard FX racks.",
-    "topics": ["Wavetables", "Macros", "Arpeggiator", "Channel Strip", "FX Rack"],
-    "keyTermIds": ["wavetable", "macro-control", "arpeggiator", "lfo"],
-    "accent": "emerald",
-    "artType": "wave"
-  },
-  {
-    "id": "year1-eot",
-    "lessonKey": "year1-eot",
-    "subject": "Synthesis",
-    "title": "Year 1 Synthesis · End of Topic Assessment",
-    "url": "/slides-assessment.html",
-    "summary": "18-question auto-marked assessment covering subtractive signal flow, waveforms, filters, envelopes, voicing, wavetables, and FX.",
-    "topics": ["Assessment", "Signal Flow", "Exam Prep"],
-    "keyTermIds": ["subtractive-synthesis", "oscillator", "low-pass-filter", "adsr-envelope", "wavetable"],
-    "accent": "amber",
-    "artType": "check"
-  }
-]
+{
+  "topics": [
+    {
+      "slug": "recording-microphones",
+      "name": "Recording & Microphones",
+      "description": "Transducer physics (dynamic, condenser, ribbon), polar patterns, off-axis rejection, proximity effect, and stereo miking techniques.",
+      "accent": "cyan",
+      "order": 1
+    },
+    {
+      "slug": "sequencing-daws",
+      "name": "Sequencing & DAWs",
+      "description": "MIDI sequencing, quantization, track routing, aux sends, buses, MIDI FX, and Logic Pro workflow fundamentals.",
+      "accent": "violet",
+      "order": 2
+    },
+    {
+      "slug": "synthesis",
+      "name": "Synthesis",
+      "description": "Subtractive synthesis, waveforms, filter slopes, envelopes, LFOs, unison voicing, wavetables, macros, and FX routing.",
+      "accent": "emerald",
+      "order": 3
+    },
+    {
+      "slug": "sampling",
+      "name": "Sampling",
+      "description": "Multi-sampling, keyzones, velocity layers, loop points, time-stretching, pitch-shifting, and creative sample manipulation.",
+      "accent": "amber",
+      "order": 4
+    },
+    {
+      "slug": "frequency-control",
+      "name": "Frequency Control",
+      "description": "Parametric and graphic EQ, shelving/bell curves, Q factor, high-pass/low-pass filtering, masking, and corrective vs. tonal EQ.",
+      "accent": "cyan",
+      "order": 5
+    },
+    {
+      "slug": "dynamic-control",
+      "name": "Dynamic Control",
+      "description": "Compressors, limiters, gates, expanders, de-essers, sidechaining, parallel compression, and attack/release ballistics.",
+      "accent": "violet",
+      "order": 6
+    },
+    {
+      "slug": "audio-editing",
+      "name": "Audio Editing",
+      "description": "Comping, crossfades, zero-crossing edits, Flex Time/Pitch, transient detection, gain staging, and noise reduction.",
+      "accent": "emerald",
+      "order": 7
+    },
+    {
+      "slug": "studio-effects",
+      "name": "Studio Effects",
+      "description": "Reverb, delay, chorus, flanger, phaser, saturation, distortion, and creative send vs. insert processing.",
+      "accent": "amber",
+      "order": 8
+    },
+    {
+      "slug": "acoustics",
+      "name": "Acoustics",
+      "description": "Sound wave propagation, reflection, absorption, diffusion, standing waves, RT60, comb filtering, and studio room treatment.",
+      "accent": "cyan",
+      "order": 9
+    },
+    {
+      "slug": "leads-signals",
+      "name": "Leads & Signals",
+      "description": "Balanced vs. unbalanced lines, XLR/TRS/TS connectors, phantom power (+48V), DI boxes, impedance matching, and patchbays.",
+      "accent": "violet",
+      "order": 10
+    },
+    {
+      "slug": "monitoring",
+      "name": "Monitoring",
+      "description": "Nearfield studio monitors, speaker placement, headphone types (open vs. closed-back), cue mixes, and hearing protection.",
+      "accent": "emerald",
+      "order": 11
+    },
+    {
+      "slug": "digital-audio",
+      "name": "Digital Audio",
+      "description": "ADC/DAC conversion, sample rate, Nyquist theorem, bit depth, quantization noise, dithering, and dynamic range.",
+      "accent": "amber",
+      "order": 12
+    },
+    {
+      "slug": "numeracy",
+      "name": "Numeracy",
+      "description": "Decibel calculations, wavelength/frequency maths, file size calculations, delay-time BPM formulas, and bit-rate arithmetic.",
+      "accent": "cyan",
+      "order": 13
+    },
+    {
+      "slug": "mastering-formats",
+      "name": "Mastering & Formats",
+      "description": "LUFS loudness targets, true-peak limiting, stereo imaging, red book CD/vinyl/streaming delivery, WAV, FLAC, and lossy codecs.",
+      "accent": "violet",
+      "order": 14
+    },
+    {
+      "slug": "history-development-of-recording",
+      "name": "History & Development of Recording",
+      "description": "Evolution from acoustic/direct-to-disc and magnetic tape eras through digital multitrack, DAWs, and modern production milestones.",
+      "accent": "emerald",
+      "order": 15
+    },
+    {
+      "slug": "reverse-engineering",
+      "name": "Reverse Engineering (Q5 & Q6 Component 3)",
+      "description": "Deconstructing production techniques, signal chains, microphone/EQ choices, and era hallmarks for Component 3 Q5 & Q6 exam questions.",
+      "accent": "amber",
+      "order": 16
+    },
+    {
+      "slug": "instrument-technology",
+      "name": "Instrument Technology",
+      "description": "Electric guitars, pickups, amplifiers, drum machines, electromechanical keyboards, and acoustic/electronic timbre characteristics.",
+      "accent": "cyan",
+      "order": 17
+    },
+    {
+      "slug": "musical-styles",
+      "name": "Musical Styles",
+      "description": "Production signatures across Jazz, Rock, Pop, Funk, Reggae, Hip-Hop, EDM, and Metal in the 9MT0 specification.",
+      "accent": "violet",
+      "order": 18
+    }
+  ],
+  "items": [
+    {
+      "id": "lesson1",
+      "lessonKey": "lesson1",
+      "topicSlug": "synthesis",
+      "type": "lesson",
+      "order": 1,
+      "title": "Lesson 1 · Subtractive Synthesis Basics",
+      "url": "/slides.html",
+      "summary": "Core subtractive signal flow: oscillators, waveforms, Low-Pass / High-Pass / Band-Pass filters, ADSR envelopes, and LFO modulation.",
+      "tags": ["Oscillators", "Waveforms", "Filters", "ADSR", "LFO"],
+      "keyTermIds": [
+        "subtractive-synthesis",
+        "oscillator",
+        "sawtooth-wave",
+        "sine-wave",
+        "square-wave",
+        "low-pass-filter",
+        "cutoff-frequency",
+        "resonance",
+        "adsr-envelope",
+        "lfo"
+      ],
+      "year": "Year 1",
+      "components": ["C2", "C3", "C4"],
+      "aos": ["AoS1", "AoS2"],
+      "status": "live",
+      "legacy": true,
+      "accent": "cyan",
+      "artType": "saw"
+    },
+    {
+      "id": "lesson2",
+      "lessonKey": "lesson2",
+      "topicSlug": "synthesis",
+      "type": "lesson",
+      "order": 2,
+      "title": "Lesson 2 · Unison, Filter Slopes & Voicing",
+      "url": "/slides2.html",
+      "summary": "Noise & SMP layering, unison detune and stereo spread, 12dB vs 24dB filter slopes, mono/legato glide, and velocity/mod-wheel expression.",
+      "tags": ["Unison", "Filter Slopes", "Voicing", "Glide", "Expression"],
+      "keyTermIds": [
+        "unison-detune",
+        "filter-slope",
+        "legato-glide",
+        "resonance",
+        "cutoff-frequency"
+      ],
+      "year": "Year 1",
+      "components": ["C2", "C3", "C4"],
+      "aos": ["AoS1", "AoS2"],
+      "status": "live",
+      "legacy": true,
+      "accent": "violet",
+      "artType": "filter"
+    },
+    {
+      "id": "lesson3",
+      "lessonKey": "lesson3",
+      "topicSlug": "synthesis",
+      "type": "lesson",
+      "order": 3,
+      "title": "Lesson 3 · Wavetables, Macros & FX",
+      "url": "/slides3.html",
+      "summary": "3D wavetable scanning, custom waveform drawing, Logic channel-strip routing, arpeggiators, macro controls, and onboard FX racks.",
+      "tags": ["Wavetables", "Macros", "Arpeggiator", "Channel Strip", "FX Rack"],
+      "keyTermIds": [
+        "wavetable",
+        "macro-control",
+        "arpeggiator",
+        "lfo"
+      ],
+      "year": "Year 1",
+      "components": ["C2", "C3", "C4"],
+      "aos": ["AoS1", "AoS2"],
+      "status": "live",
+      "legacy": true,
+      "accent": "emerald",
+      "artType": "wave"
+    },
+    {
+      "id": "year1-eot",
+      "lessonKey": "year1-eot",
+      "topicSlug": "synthesis",
+      "type": "assessment",
+      "order": 4,
+      "title": "Year 1 Synthesis · End of Topic Assessment",
+      "url": "/slides-assessment.html",
+      "summary": "18-question auto-marked assessment covering subtractive signal flow, waveforms, filters, envelopes, voicing, wavetables, and FX.",
+      "tags": ["Assessment", "Signal Flow", "Exam Prep"],
+      "keyTermIds": [
+        "subtractive-synthesis",
+        "oscillator",
+        "low-pass-filter",
+        "adsr-envelope",
+        "wavetable"
+      ],
+      "year": "Year 1",
+      "components": ["C2", "C3", "C4"],
+      "aos": ["AoS1", "AoS2"],
+      "status": "live",
+      "legacy": true,
+      "accent": "amber",
+      "artType": "check"
+    }
+  ]
+}
