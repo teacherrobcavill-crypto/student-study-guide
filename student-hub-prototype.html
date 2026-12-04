@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PROTOTYPE — Student Study Guide Hub | RJC Audio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #131a26;
+      --surface-2: #1b2436;
+      --border: #2a364f;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+      --violet: #a78bfa;
+      --amber: #fbbf24;
+      --emerald: #34d399;
+      --rose: #fb7185;
+    }
+    body.light {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --cyan: #0284c7;
+      --violet: #7c3aed;
+      --amber: #d97706;
+      --emerald: #059669;
+      --rose: #e11d48;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.55;
+      transition: background-color 0.2s, color 0.2s;
+      padding-bottom: 48px;
+    }
+    .accent-bar {
+      height: 4px;
+      background: linear-gradient(90deg, var(--cyan), var(--violet), var(--emerald));
+      width: 100%;
+    }
+    .proto-strip {
+      background: #2e1065;
+      color: #f3e8ff;
+      font-size: 0.78rem;
+      padding: 6px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(56,189,248,0.22), rgba(167,139,250,0.22));
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+    }
+    .brand h1 { font-size: 1.05rem; font-weight: 800; letter-spacing: -0.01em; }
+    .brand span { font-size: 0.78rem; color: var(--muted); display: block; }
+    .topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.15s, transform 0.1s;
+    }
+    .btn:hover { border-color: var(--cyan); }
+    .btn.primary { background: #0284c7; border-color: #38bdf8; color: #fff; }
+    .btn.emerald { background: rgba(52,211,153,0.14); border-color: var(--emerald); color: var(--emerald); }
+    .btn.violet { background: rgba(167,139,250,0.14); border-color: var(--violet); color: var(--violet); }
+    .btn.small { padding: 6px 11px; font-size: 0.8rem; }
+
+    .container { max-width: 1120px; margin: 24px auto; padding: 0 20px; display: grid; gap: 24px; }
+
+    /* Auth / Progress Hero Card */
+    .hero-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .login-form { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .input {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      outline: none;
+    }
+    .input:focus { border-color: var(--cyan); }
+
+    .progress-summary { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .progress-track {
+      width: 180px;
+      height: 10px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--cyan), var(--emerald));
+      transition: width 0.3s ease;
+    }
+
+    /* Search & Filter Bar */
+    .filter-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .search-wrap { flex: 1; min-width: 240px; position: relative; }
+    .search-wrap input { width: 100%; padding-left: 34px; }
+    .search-icon { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--muted); }
+    .pill-group { display: flex; gap: 6px; flex-wrap: wrap; }
+    .pill {
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill.active {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    /* Graphical Topic Grid */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .section-head h2 { font-size: 1.15rem; font-weight: 800; }
+    .section-head span { font-size: 0.82rem; color: var(--muted); }
+
+    .topic-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 18px;
+    }
+    .topic-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.18s, transform 0.15s;
+    }
+    .topic-card:hover { border-color: var(--cyan); transform: translateY(-2px); }
+    .card-visual {
+      height: 88px;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+    .card-visual svg.bg-art {
+      position: absolute;
+      right: -8px;
+      bottom: -8px;
+      width: 170px;
+      height: 82px;
+      opacity: 0.85;
+      pointer-events: none;
+    }
+    .subject-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(11,15,23,0.65);
+      border: 1px solid rgba(255,255,255,0.14);
+      color: #f8fafc;
+      z-index: 1;
+    }
+    .score-pill {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      z-index: 1;
+    }
+    .score-pill.done { background: rgba(52,211,153,0.18); color: var(--emerald); border: 1px solid var(--emerald); }
+    .score-pill.todo { background: rgba(148,163,184,0.14); color: var(--muted); border: 1px solid var(--border); }
+    .score-pill.soon { background: rgba(251,191,36,0.14); color: var(--amber); border: 1px solid var(--amber); }
+
+    .card-body { padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .card-body h3 { font-size: 1.02rem; font-weight: 700; }
+    .card-body p { font-size: 0.86rem; color: var(--muted); }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .mini-tag {
+      font-size: 0.74rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .mini-tag.term { color: var(--cyan); border-color: rgba(56,189,248,0.3); }
+    .card-actions {
+      margin-top: auto;
+      padding-top: 10px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Global Resources Section */
+    .resource-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 14px;
+    }
+    .resource-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .res-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .res-type {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(167,139,250,0.14);
+      color: var(--violet);
+    }
+
+    /* View My Answers Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.75);
+      display: none;
+      place-items: center;
+      padding: 20px;
+      z-index: 60;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal {
+      width: min(680px, 100%);
+      max-height: 85vh;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .modal-body { padding: 20px; overflow-y: auto; display: grid; gap: 14px; }
+    .attempt-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: grid;
+      gap: 10px;
+    }
+    .q-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--surface);
+      font-size: 0.84rem;
+    }
+    .q-row.ok { border-left: 3px solid var(--emerald); }
+    .q-row.bad { border-left: 3px solid var(--rose); }
+  </style>
+</head>
+<body>
+  <div class="accent-bar"></div>
+  <div class="proto-strip">
+    <span><strong>THROW-AWAY PROTOTYPE</strong> — Issue #8: Student Hub, Graphical Topic Cards, Global Files &amp; View My Answers</span>
+    <span>Demo logins: <code>Rob Cavill</code> / PIN <code>4821</code> &nbsp;|&nbsp; <code>Alice Smith</code> / PIN <code>1234</code></span>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round">
+          <path d="M2 12h3l2-6 4 12 3-8 2 4h6" />
+        </svg>
+      </div>
+      <div>
+        <h1>RJC Audio · A-Level Music Tech</h1>
+        <span>Unified Student Study Guide</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <button class="btn small" id="themeBtn" type="button">☀ Light</button>
+      <button class="btn small violet" id="teacherLinkBtn" type="button">📊 Teacher View</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Auth / Progress Banner -->
+    <section class="hero-panel" id="authPanel"></section>
+
+    <!-- Search & Filter Bar -->
+    <section class="filter-bar">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input class="input" id="searchInput" type="search" placeholder="Search lessons, topics, or key terms (e.g. Low-Pass Filter, ADSR, Sampling)..." />
+      </div>
+      <div class="pill-group" id="subjectPills"></div>
+      <div class="pill-group" id="statusPills"></div>
+    </section>
+
+    <!-- Topic Index Grid -->
+    <section>
+      <div class="section-head">
+        <h2>Study Topics &amp; Assessments</h2>
+        <span id="topicCountLabel"></span>
+      </div>
+      <div class="topic-grid" id="topicGrid"></div>
+    </section>
+
+    <!-- Global Files & Resources -->
+    <section>
+      <div class="section-head">
+        <h2>Global Files &amp; Resources</h2>
+        <div class="pill-group" id="resourcePills"></div>
+      </div>
+      <div class="resource-grid" id="resourceGrid"></div>
+    </section>
+  </main>
+
+  <!-- View My Answers Modal -->
+  <div class="modal-backdrop" id="answersModal">
+    <div class="modal">
+      <div class="modal-head">
+        <strong id="modalTitle">My Answers</strong>
+        <button class="btn small" id="closeModalBtn" type="button">✕ Close</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    // Sample Students & Responses
+    const DEMO_STUDENTS = {
+      'rob cavill': {
+        name: 'Rob Cavill',
+        pin: '4821',
+        responses: {
+          lesson1: [
+            {
+              date: '2026-12-03 14:22',
+              score: 5,
+              total: 5,
+              answers: [
+                { q: 'Q1 · Sine wave fundamental', chosen: 'Sine', expected: 'Sine', correct: true },
+                { q: 'Q2 · LPF cutoff behaviour', chosen: 'Cuts highs, keeps lows', expected: 'Cuts highs, keeps lows', correct: true },
+                { q: 'Q3 · ADSR Sustain', chosen: 'Held level while key is down', expected: 'Held level while key is down', correct: true }
+              ]
+            },
+            {
+              date: '2026-12-01 10:05',
+              score: 4,
+              total: 5,
+              answers: [
+                { q: 'Q1 · Sine wave fundamental', chosen: 'Triangle', expected: 'Sine', correct: false },
+                { q: 'Q2 · LPF cutoff behaviour', chosen: 'Cuts highs, keeps lows', expected: 'Cuts highs, keeps lows', correct: true },
+                { q: 'Q3 · ADSR Sustain', chosen: 'Held level while key is down', expected: 'Held level while key is down', correct: true }
+              ]
+            }
+          ],
+          lesson2: [
+            {
+              date: '2026-12-03 15:10',
+              score: 4,
+              total: 5,
+              answers: [
+                { q: 'Q1 · 24dB vs 12dB slope', chosen: '24dB/oct is steeper', expected: '24dB/oct is steeper', correct: true },
+                { q: 'Q2 · Legato vs Mono', chosen: 'Mono always retriggers', expected: 'Legato glides without retriggering', correct: false }
+              ]
+            }
+          ]
+        }
+      },
+      'alice smith': {
+        name: 'Alice Smith',
+        pin: '1234',
+        responses: {
+          lesson1: [
+            {
+              date: '2026-12-02 11:30',
+              score: 5,
+              total: 5,
+              answers: [{ q: 'Q1 · Sine wave', chosen: 'Sine', expected: 'Sine', correct: true }]
+            }
+          ]
+        }
+      }
+    };
+
+    // Sample data/topics.json
+    const TOPICS = [
+      {
+        id: 'lesson1',
+        lessonKey: 'lesson1',
+        subject: 'Synthesis',
+        title: 'Lesson 1 · Subtractive Synthesis Basics',
+        summary: 'Oscillators, core waveforms, Low-Pass Filters, ADSR envelopes, and LFO modulation.',
+        topics: ['Oscillators', 'Waveforms', 'Filters', 'ADSR'],
+        keyTerms: ['Oscillator', 'Sawtooth', 'Low-Pass Filter (LPF)', 'Cutoff Frequency'],
+        gradient: 'linear-gradient(135deg, rgba(56,189,248,0.18), rgba(19,26,38,0.9))',
+        art: '<svg class="bg-art" viewBox="0 0 180 80" fill="none"><path d="M5 60 L35 20 L35 60 L65 20 L65 60 L95 20 L95 60 L125 20 L125 60 L155 20 L155 60" stroke="#38bdf8" stroke-width="2.5"/></svg>',
+        status: 'live'
+      },
+      {
+        id: 'lesson2',
+        lessonKey: 'lesson2',
+        subject: 'Synthesis',
+        title: 'Lesson 2 · Unison, Filter Slopes & Voicing',
+        summary: '12dB vs 24dB filter slopes, unison detune, mono/legato glide, and expression.',
+        topics: ['Unison', 'Filter Slopes', 'Glide', 'Voicing'],
+        keyTerms: ['Filter Slope', 'Unison Detune', 'Legato', 'Resonance (Q)'],
+        gradient: 'linear-gradient(135deg, rgba(167,139,250,0.2), rgba(19,26,38,0.9))',
+        art: '<svg class="bg-art" viewBox="0 0 180 80" fill="none"><path d="M10 35 L85 35 Q105 35 112 20 Q118 35 145 72" stroke="#a78bfa" stroke-width="2.8"/></svg>',
+        status: 'live'
+      },
+      {
+        id: 'lesson3',
+        lessonKey: 'lesson3',
+        subject: 'Synthesis',
+        title: 'Lesson 3 · Wavetables, Macros & FX',
+        summary: '3D wavetable scanning, custom pencil waveforms, macros, and channel-strip FX.',
+        topics: ['Wavetables', 'Macros', 'Arpeggiator', 'FX Rack'],
+        keyTerms: ['Wavetable', 'Macro Control', 'Arpeggiator'],
+        gradient: 'linear-gradient(135deg, rgba(52,211,153,0.18), rgba(19,26,38,0.9))',
+        art: '<svg class="bg-art" viewBox="0 0 180 80" fill="none"><path d="M10 55 Q40 15 70 55 T130 55 T170 40" stroke="#34d399" stroke-width="2.5"/><path d="M10 65 Q40 28 70 65 T130 65 T170 50" stroke="#38bdf8" stroke-width="1.5" opacity="0.6"/></svg>',
+        status: 'live'
+      },
+      {
+        id: 'year1-eot',
+        lessonKey: 'year1-eot',
+        subject: 'Synthesis',
+        title: 'Year 1 Synthesis · End of Topic Assessment',
+        summary: '18-question auto-marked assessment across all Year 1 subtractive and wavetable topics.',
+        topics: ['Assessment', 'Signal Flow', 'Exam Prep'],
+        keyTerms: ['Subtractive Synthesis', 'Signal Flow'],
+        gradient: 'linear-gradient(135deg, rgba(251,191,36,0.2), rgba(19,26,38,0.9))',
+        art: '<svg class="bg-art" viewBox="0 0 180 80" fill="none"><circle cx="135" cy="44" r="24" stroke="#fbbf24" stroke-width="2.5"/><path d="M124 44 l7 7 14-15" stroke="#fbbf24" stroke-width="2.8" stroke-linecap="round"/></svg>',
+        status: 'live'
+      },
+      {
+        id: 'sampling-1',
+        lessonKey: 'sampling-1',
+        subject: 'Sampling',
+        title: 'Sampling · Multi-Sampling & Keyzones',
+        summary: 'Future module example: velocity layers, loop points, and pitch mapping.',
+        topics: ['Sampling', 'Velocity Layers', 'Looping'],
+        keyTerms: ['Zero-Crossing', 'Keyzone'],
+        gradient: 'linear-gradient(135deg, rgba(251,113,133,0.16), rgba(19,26,38,0.9))',
+        art: '<svg class="bg-art" viewBox="0 0 180 80" fill="none"><rect x="30" y="34" width="12" height="32" rx="3" stroke="#fb7185" stroke-width="2"/><rect x="52" y="20" width="12" height="46" rx="3" stroke="#fb7185" stroke-width="2"/><rect x="74" y="42" width="12" height="24" rx="3" stroke="#fb7185" stroke-width="2"/></svg>',
+        status: 'soon'
+      }
+    ];
+
+    // Sample data/resources.json (Global Files & Resources)
+    const RESOURCES = [
+      { id: 'r1', title: 'Robs-vital-synth-preset.vital', type: 'Synth Preset', subject: 'Synthesis', size: '461 KB', desc: 'Starter Vital patch used in Lesson 3.' },
+      { id: 'r2', title: 'Year1-Synthesis-Revision-Sheet.pdf', type: 'PDF Guide', subject: 'Synthesis', size: '1.2 MB', desc: 'Printable A-Level formula & signal-flow summary.' },
+      { id: 'r3', title: 'Logic-Subtractive-Template.logicx.zip', type: 'DAW Template', subject: 'Synthesis', size: '3.4 MB', desc: 'Pre-routed Logic Pro project with channel strip.' },
+      { id: 'r4', title: 'Acoustic-Drum-Stems-120bpm.zip', type: 'Audio Stems', subject: 'Sampling', size: '18.5 MB', desc: 'Multi-track stems for upcoming Sampling & Mixing tasks.' }
+    ];
+
+    const state = {
+      studentKey: null,
+      search: '',
+      subjectFilter: 'All',
+      statusFilter: 'All',
+      resourceFilter: 'All'
+    };
+
+    function renderAuth() {
+      const panel = document.getElementById('authPanel');
+      if (!state.studentKey) {
+        panel.innerHTML = `
+          <div>
+            <h2 style="font-size:1.1rem; font-weight:800;">Welcome to the Study Guide</h2>
+            <p style="font-size:0.86rem; color:var(--muted);">Browse any topic below, or sign in with your Name + 4-digit PIN to see your scores and past answers.</p>
+          </div>
+          <form class="login-form" id="loginForm">
+            <input class="input" id="loginName" type="text" placeholder="Full name (e.g. Rob Cavill)" required />
+            <input class="input" id="loginPin" type="password" maxlength="4" style="width:110px;" placeholder="4-digit PIN" required />
+            <button class="btn primary" type="submit">Sign In</button>
+          </form>
+        `;
+        document.getElementById('loginForm').onsubmit = (e) => {
+          e.preventDefault();
+          const key = document.getElementById('loginName').value.trim().toLowerCase().replace(/\s+/g, ' ');
+          const pin = document.getElementById('loginPin').value.trim();
+          const student = DEMO_STUDENTS[key];
+          if (!student || student.pin !== pin) {
+            alert('Name or PIN not recognised. Try "Rob Cavill" + "4821" or "Alice Smith" + "1234".');
+            return;
+          }
+          state.studentKey = key;
+          renderAll();
+        };
+      } else {
+        const student = DEMO_STUDENTS[state.studentKey];
+        const liveTopics = TOPICS.filter(t => t.status === 'live');
+        const completedCount = liveTopics.filter(t => (student.responses[t.lessonKey] || []).length > 0).length;
+        const pct = Math.round((completedCount / liveTopics.length) * 100);
+        panel.innerHTML = `
+          <div>
+            <h2 style="font-size:1.1rem; font-weight:800;">👋 Signed in as ${student.name}</h2>
+            <p style="font-size:0.85rem; color:var(--muted);">Your completed quizzes and saved answers are unlocked below.</p>
+          </div>
+          <div class="progress-summary">
+            <div>
+              <div style="font-size:0.8rem; color:var(--muted); margin-bottom:4px;">Overall Progress: <strong>${completedCount} / ${liveTopics.length}</strong> (${pct}%)</div>
+              <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+            </div>
+            <button class="btn small" id="signOutBtn" type="button">Sign Out</button>
+          </div>
+        `;
+        document.getElementById('signOutBtn').onclick = () => {
+          state.studentKey = null;
+          state.statusFilter = 'All';
+          renderAll();
+        };
+      }
+    }
+
+    function renderFilters() {
+      const subjects = ['All', ...new Set(TOPICS.map(t => t.subject))];
+      document.getElementById('subjectPills').innerHTML = subjects.map(s =>
+        `<button class="pill ${state.subjectFilter === s ? 'active' : ''}" data-subj="${s}" type="button">${s}</button>`
+      ).join('');
+
+      const statuses = ['All', 'Completed', 'Not Started'];
+      document.getElementById('statusPills').innerHTML = statuses.map(st =>
+        `<button class="pill ${state.statusFilter === st ? 'active' : ''}" data-stat="${st}" type="button">${st}</button>`
+      ).join('');
+
+      const resTypes = ['All', ...new Set(RESOURCES.map(r => r.type))];
+      document.getElementById('resourcePills').innerHTML = resTypes.map(rt =>
+        `<button class="pill ${state.resourceFilter === rt ? 'active' : ''}" data-res="${rt}" type="button">${rt}</button>`
+      ).join('');
+    }
+
+    function renderTopics() {
+      const student = state.studentKey ? DEMO_STUDENTS[state.studentKey] : null;
+      const q = state.search.trim().toLowerCase();
+
+      const filtered = TOPICS.filter(t => {
+        if (state.subjectFilter !== 'All' && t.subject !== state.subjectFilter) return false;
+        const attempts = student ? (student.responses[t.lessonKey] || []) : [];
+        if (state.statusFilter === 'Completed' && attempts.length === 0) return false;
+        if (state.statusFilter === 'Not Started' && attempts.length > 0) return false;
+        if (q) {
+          const haystack = [t.title, t.summary, t.subject, ...t.topics, ...t.keyTerms].join(' ').toLowerCase();
+          if (!haystack.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('topicCountLabel').textContent = `Showing ${filtered.length} of ${TOPICS.length} items`;
+      const grid = document.getElementById('topicGrid');
+      grid.innerHTML = filtered.map(t => {
+        const attempts = student ? (student.responses[t.lessonKey] || []) : [];
+        let pillHtml = '';
+        if (t.status === 'soon') {
+          pillHtml = `<span class="score-pill soon">Coming Soon</span>`;
+        } else if (!student) {
+          pillHtml = `<span class="score-pill todo">Sign in for progress</span>`;
+        } else if (attempts.length > 0) {
+          const best = Math.max(...attempts.map(a => a.score));
+          const latest = attempts[0].score;
+          const total = attempts[0].total;
+          pillHtml = `<span class="score-pill done">Best ${best}/${total} · Latest ${latest}/${total}</span>`;
+        } else {
+          pillHtml = `<span class="score-pill todo">Not started</span>`;
+        }
+
+        return `
+          <article class="topic-card">
+            <div class="card-visual" style="background:${t.gradient}">
+              <span class="subject-tag">${t.subject}</span>
+              ${pillHtml}
+              ${t.art}
+            </div>
+            <div class="card-body">
+              <h3>${t.title}</h3>
+              <p>${t.summary}</p>
+              <div class="tag-row">
+                ${t.topics.map(tag => `<span class="mini-tag">#${tag}</span>`).join('')}
+                ${t.keyTerms.slice(0, 2).map(term => `<span class="mini-tag term">${term}</span>`).join('')}
+              </div>
+              <div class="card-actions">
+                ${t.status === 'live'
+                  ? `<button class="btn primary small" type="button" onclick="alert('Opens ${t.title}')">Open Lesson →</button>`
+                  : `<button class="btn small" type="button" disabled style="opacity:0.5;cursor:not-allowed;">Planned Module</button>`
+                }
+                ${attempts.length > 0
+                  ? `<button class="btn emerald small" type="button" data-view-answers="${t.lessonKey}">View My Answers (${attempts.length})</button>`
+                  : ''
+                }
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderResources() {
+      const filtered = RESOURCES.filter(r => state.resourceFilter === 'All' || r.type === state.resourceFilter);
+      document.getElementById('resourceGrid').innerHTML = filtered.map(r => `
+        <div class="resource-card">
+          <div class="res-top">
+            <span class="res-type">${r.type}</span>
+            <span style="font-size:0.75rem; color:var(--muted);">${r.subject} · ${r.size}</span>
+          </div>
+          <strong style="font-size:0.9rem; word-break:break-word;">${r.title}</strong>
+          <p style="font-size:0.82rem; color:var(--muted);">${r.desc}</p>
+          <button class="btn small" type="button" onclick="alert('Downloads ${r.title}')">⬇ Download</button>
+        </div>
+      `).join('');
+    }
+
+    function openAnswersModal(lessonKey) {
+      const student = DEMO_STUDENTS[state.studentKey];
+      const topic = TOPICS.find(t => t.lessonKey === lessonKey);
+      const attempts = student.responses[lessonKey] || [];
+      document.getElementById('modalTitle').textContent = `My Answers · ${topic.title}`;
+      document.getElementById('modalBody').innerHTML = attempts.map((att, idx) => `
+        <div class="attempt-box">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong>Attempt ${attempts.length - idx} (${att.date})</strong>
+            <span class="score-pill done">${att.score} / ${att.total}</span>
+          </div>
+          ${att.answers.map(a => `
+            <div class="q-row ${a.correct ? 'ok' : 'bad'}">
+              <div>
+                <strong>${a.q}</strong><br/>
+                <span style="color:var(--muted);">Your answer: ${a.chosen}${!a.correct ? ` · Expected: ${a.expected}` : ''}</span>
+              </div>
+              <span>${a.correct ? '✓' : '✕'}</span>
+            </div>
+          `).join('')}
+        </div>
+      `).join('');
+      document.getElementById('answersModal').classList.add('open');
+    }
+
+    function renderAll() {
+      renderAuth();
+      renderFilters();
+      renderTopics();
+      renderResources();
+    }
+
+    document.addEventListener('click', (e) => {
+      if (e.target.dataset.subj) { state.subjectFilter = e.target.dataset.subj; renderAll(); }
+      if (e.target.dataset.stat) { state.statusFilter = e.target.dataset.stat; renderAll(); }
+      if (e.target.dataset.res) { state.resourceFilter = e.target.dataset.res; renderAll(); }
+      if (e.target.dataset.viewAnswers) { openAnswersModal(e.target.dataset.viewAnswers); }
+    });
+    document.getElementById('searchInput').oninput = (e) => { state.search = e.target.value; renderTopics(); };
+    document.getElementById('closeModalBtn').onclick = () => document.getElementById('answersModal').classList.remove('open');
+    document.getElementById('themeBtn').onclick = () => {
+      document.body.classList.toggle('light');
+      document.getElementById('themeBtn').textContent = document.body.classList.contains('light') ? '☾ Dark' : '☀ Light';
+    };
+    document.getElementById('teacherLinkBtn').onclick = () => alert('Opens Teacher Dashboard (ticket #9)');
+
+    renderAll();
+  </script>
+</body>
+</html>
