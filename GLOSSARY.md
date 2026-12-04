@@ -31,3 +31,20 @@ _Avoid_: Teacher PIN, admin password
 **Quiz Response**:
 A submitted set of answers, score, and optional synth preset for a lesson or assessment, attributed to a **Student**.
 _Avoid_: Submission, attempt, test result
+
+**Key Term**:
+A synthesis or music technology concept in the clickable glossary, with plain-English explanation, matching aliases, optional **Vital Mapping**, and lesson links.
+_Avoid_: Glossary item, keyword, tag
+
+**Vital Mapping**:
+An optional pointer on a **Key Term** showing where to find and hear that concept inside the Vital synthesizer interface.
+_Avoid_: Synth tip, control hint
+
+**Practice Question**:
+An auto-marked question (multiple choice, true/false, multi-select, fill-in-the-blank, click-to-match, or order) pre-authored by the teacher's RAG service and tagged with one or more **Key Terms**.
+_Avoid_: Quiz item, test question
+
+**Practice Quiz**:
+A client-side, ungraded set of **Practice Questions** assembled on demand from one or more **Key Terms** selected by a **Student**.
+_Avoid_: Assessment, graded quiz
+
