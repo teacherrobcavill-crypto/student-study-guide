@@ -1,0 +1,33 @@
+# Student Study Guide
+
+Domain language for the A-Level Music Technology synthesis study guide and teacher review app.
+
+## Language
+
+**Student**:
+An A-Level Music Technology learner enrolled on the **Roster**, identified by their school email and authenticated with their name and a 4-digit **PIN**.
+_Avoid_: User, learner, pupil
+
+**Roster**:
+The authoritative list of enrolled **Students**, imported from a teacher-maintained CSV and never committed to source control.
+_Avoid_: Student list, user table, class list
+
+**Student Key**:
+The normalized form of a **Student**'s name (trimmed, lowercased, single-spaced) used to match typed login names and historical **Quiz Responses**.
+_Avoid_: Slug, username, normalized name
+
+**Student Alias**:
+A teacher-approved mapping from an alternate historical name (such as a nickname or partial name) on a **Quiz Response** to a canonical **Student**.
+_Avoid_: Nickname mapping, name override
+
+**PIN**:
+A 4-digit secret assigned to each **Student** for signing in, resettable by a teacher.
+_Avoid_: Password, passcode (reserve passcode for **Teacher Passcode**)
+
+**Teacher Passcode**:
+The shared secret that grants access to the teacher dashboard, **Roster** imports, and **PIN** resets.
+_Avoid_: Teacher PIN, admin password
+
+**Quiz Response**:
+A submitted set of answers, score, and optional synth preset for a lesson or assessment, attributed to a **Student**.
+_Avoid_: Submission, attempt, test result
