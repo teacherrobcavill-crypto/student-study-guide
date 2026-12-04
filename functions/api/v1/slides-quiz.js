@@ -107,8 +107,11 @@ export async function onRequestPost(context) {
     return jsonResponse({ error: 'Student name is required' }, 400);
   }
 
-  const lesson = typeof body?.lesson === 'string' && body.lesson.trim()
-    ? body.lesson.trim().slice(0, 32)
+  const rawLesson = typeof body?.lesson === 'string' && body.lesson.trim()
+    ? body.lesson
+    : (typeof body?.lessonKey === 'string' ? body.lessonKey : '');
+  const lesson = rawLesson.trim()
+    ? rawLesson.trim().slice(0, 80)
     : 'lesson1';
   const score = Number.isFinite(Number(body?.score)) ? Number(body.score) : 0;
   const total = Number.isFinite(Number(body?.total)) ? Number(body.total) : 5;

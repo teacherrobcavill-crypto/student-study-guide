@@ -15,8 +15,34 @@
     quizAnswers: {},
     quizSubmitted: false,
     matchPickLeft: {},
-    practicedTerms: loadPracticedTerms()
+    practicedTerms: loadPracticedTerms(),
+    lessonKey: null,
+    lessonTermIds: null
   };
+
+  async function ensureLessonTermIds() {
+    if (Array.isArray(state.lessonTermIds)) return state.lessonTermIds;
+    const lk = document.body?.dataset?.lessonKey || '';
+    state.lessonKey = lk || null;
+    if (!lk) {
+      state.lessonTermIds = [];
+      return state.lessonTermIds;
+    }
+    try {
+      const res = await fetch('/data/topics.json');
+      if (!res.ok) {
+        state.lessonTermIds = [];
+        return state.lessonTermIds;
+      }
+      const data = await res.json();
+      const items = Array.isArray(data?.items) ? data.items : (Array.isArray(data) ? data : []);
+      const match = items.find((it) => it && it.lessonKey === lk);
+      state.lessonTermIds = Array.isArray(match?.keyTermIds) ? match.keyTermIds : [];
+    } catch {
+      state.lessonTermIds = [];
+    }
+    return state.lessonTermIds;
+  }
 
   function loadPracticedTerms() {
     try {
@@ -176,7 +202,7 @@
           if (!p) return NodeFilter.FILTER_REJECT;
           if (
             p.closest(
-              'script, style, button, a, input, select, textarea, code, pre, svg, .hu-drawer, .hu-fab, .ssg-auth-banner, .ssg-auth-modal-bg, .hu-glossary-term, [data-no-glossary="true"], [data-active-assessment="true"], #quizView, #teacherModal'
+              'script, style, button, a, input, select, textarea, code, pre, svg, .hu-drawer, .hu-fab, .ssg-auth-banner, .ssg-auth-modal-bg, .hu-glossary-term, .topbar, .deck-bottom-bar, .shell-drawer, .lesson-check, .assessment-root, [data-no-glossary="true"], [data-active-assessment="true"], #quizView, #teacherModal'
             )
           ) {
             return NodeFilter.FILTER_REJECT;
@@ -258,7 +284,10 @@
 
     fab.onclick = () => {
       state.drawerOpen = !state.drawerOpen;
-      if (state.drawerOpen && !state.activeTermId) state.mode = 'browse';
+      if (state.drawerOpen) {
+        window.LessonShell?.closeDrawer?.();
+        if (!state.activeTermId) state.mode = 'browse';
+      }
       renderDrawer();
     };
     document.getElementById('huCloseBtn').onclick = () => {
@@ -273,6 +302,7 @@
   }
 
   async function startQuizForTerms(termIds) {
+    window.LessonShell?.closeDrawer?.();
     const allQuestions = await ensureQuestions();
     state.quizQuestions = assemblePracticeQuiz(allQuestions, termIds);
     state.quizAnswers = {};
@@ -458,30 +488,55 @@
         if (!q) return true;
         return [t.term, t.shortDefinition, ...(t.aliases || [])].join(' ').toLowerCase().includes(q);
       });
-      body.innerHTML = `
-        <input class="hu-search" id="huBrowseInput" type="search" placeholder="Filter key terms..." value="${escHtml(state.browseFilter)}" />
-        ${filtered.map((t) => {
-          const inTray = state.trayTermIds.includes(t.id);
-          return `
-            <div class="hu-card">
-              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-                <strong>${escHtml(t.term)}</strong>
-                <div style="display:flex; gap:6px;">
-                  <button class="hu-btn small ${inTray ? 'emerald' : ''}" type="button" data-hu-toggle-tray="${escHtml(t.id)}">${inTray ? '✓' : '+ Tray'}</button>
-                  <button class="hu-btn small" type="button" data-hu-open-term="${escHtml(t.id)}">Open</button>
-                </div>
+      const lessonIdSet = new Set(Array.isArray(state.lessonTermIds) ? state.lessonTermIds : []);
+      const inLesson = lessonIdSet.size > 0 ? filtered.filter((t) => lessonIdSet.has(t.id)) : [];
+      const restTerms = lessonIdSet.size > 0 ? filtered.filter((t) => !lessonIdSet.has(t.id)) : filtered;
+
+      const renderTermCard = (t) => {
+        const inTray = state.trayTermIds.includes(t.id);
+        return `
+          <div class="hu-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <strong>${escHtml(t.term)}</strong>
+              <div style="display:flex; gap:6px;">
+                <button class="hu-btn small ${inTray ? 'emerald' : ''}" type="button" data-hu-toggle-tray="${escHtml(t.id)}">${inTray ? '✓' : '+ Tray'}</button>
+                <button class="hu-btn small" type="button" data-hu-open-term="${escHtml(t.id)}">Open</button>
               </div>
-              <div style="font-size:0.84rem; color:#94a3b8;">${escHtml(t.shortDefinition)}</div>
             </div>
-          `;
-        }).join('')}
+            <div class="hu-card-sub" style="font-size:0.84rem; color:#94a3b8;">${escHtml(t.shortDefinition)}</div>
+          </div>
+        `;
+      };
+
+      const lessonShortcutHtml = lessonIdSet.size > 0
+        ? `<button class="hu-btn primary" type="button" data-hu-practice-lesson-terms="true">⚡ Practice This Lesson's Terms (${lessonIdSet.size})</button>`
+        : '';
+
+      const inLessonHtml = inLesson.length > 0
+        ? `<div class="hu-section-label">In This Lesson (${inLesson.length})</div>${inLesson.map(renderTermCard).join('')}`
+        : '';
+
+      const restLabel = inLesson.length > 0
+        ? `<div class="hu-section-label">Other Key Terms (${restTerms.length})</div>`
+        : '';
+
+      body.innerHTML = `
+        ${lessonShortcutHtml}
+        <input class="hu-search" id="huBrowseInput" type="search" placeholder="Filter key terms..." value="${escHtml(state.browseFilter)}" />
+        ${inLessonHtml}
+        ${restLabel}
+        ${restTerms.map(renderTermCard).join('')}
       `;
       const input = document.getElementById('huBrowseInput');
       if (input) {
-        input.focus();
-        input.setSelectionRange(input.value.length, input.value.length);
+        if (state.drawerOpen && state.refocusBrowseInput) {
+          input.focus();
+          input.setSelectionRange(input.value.length, input.value.length);
+        }
+        state.refocusBrowseInput = false;
         input.oninput = (e) => {
           state.browseFilter = e.target.value;
+          state.refocusBrowseInput = true;
           renderDrawer();
         };
       }
@@ -494,10 +549,18 @@
   document.addEventListener('click', (e) => {
     const termEl = e.target.closest('[data-hu-term-id], [data-hu-open-term]');
     if (termEl) {
+      window.LessonShell?.closeDrawer?.();
       state.activeTermId = termEl.dataset.huTermId || termEl.dataset.huOpenTerm;
       state.mode = 'term';
       state.drawerOpen = true;
       renderDrawer();
+      return;
+    }
+    const practiceLessonBtn = e.target.closest('[data-hu-practice-lesson-terms]');
+    if (practiceLessonBtn) {
+      if (Array.isArray(state.lessonTermIds) && state.lessonTermIds.length > 0) {
+        startQuizForTerms(state.lessonTermIds);
+      }
       return;
     }
     const toggleTray = e.target.closest('[data-hu-toggle-tray]');
@@ -609,17 +672,25 @@
 
   async function init() {
     mountUi();
-    await ensureGlossary();
+    await Promise.all([ensureGlossary(), ensureLessonTermIds()]);
     scanRoot(document.body);
     renderDrawer();
   }
 
   window.HelpUnderstand = {
     openDrawer() {
+      window.LessonShell?.closeDrawer?.();
+      if (!state.activeTermId) state.mode = 'browse';
       state.drawerOpen = true;
       renderDrawer();
     },
+    closeDrawer() {
+      if (!state.drawerOpen) return;
+      state.drawerOpen = false;
+      renderDrawer();
+    },
     openTerm(termId) {
+      window.LessonShell?.closeDrawer?.();
       state.activeTermId = termId;
       state.mode = 'term';
       state.drawerOpen = true;
