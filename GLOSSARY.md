@@ -68,5 +68,10 @@ _Avoid_: Lesson list, sitemap, navigation menu
 The shared, **Topic**-agnostic files and downloads area (such as synth presets, DAW templates, audio stems, and PDFs) available across all study guide **Topics**.
 _Avoid_: Downloads page, Vital presets folder
 
+**Source Pack**:
+A curated Markdown bundle exported from the Mac Studio RAG service containing teacher-selected source chunks, document citations, and target **Topic** / **Lesson** metadata used to author a **Lesson** or **Assessment**.
+_Avoid_: Context dump, RAG export, prompt file
+
+
 
 
