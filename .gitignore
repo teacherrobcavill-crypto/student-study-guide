@@ -1,0 +1,12 @@
+# Local secrets & wrangler state
+.dev.vars
+.wrangler/
+node_modules/
+
+# Never commit student roster CSVs or exported student reports
+*.csv
+!data/examples/*.csv
+
+# OS artifacts
+.DS_Store
+Thumbs.db

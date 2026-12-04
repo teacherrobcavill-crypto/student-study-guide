@@ -1,0 +1,195 @@
+[
+  {
+    "id": "pq-sine-1",
+    "termIds": ["sine-wave", "oscillator"],
+    "difficulty": "foundation",
+    "type": "mcq",
+    "typeLabel": "Multiple Choice",
+    "prompt": "Which basic waveform contains ONLY the fundamental frequency with no harmonics, making it ideal for clean sub-bass?",
+    "options": ["Sine", "Sawtooth", "Square", "Triangle"],
+    "answer": "Sine",
+    "theory": "A Sine wave is a pure fundamental frequency with zero overtones/harmonics, producing a clean, smooth sub-bass."
+  },
+  {
+    "id": "pq-signal-flow-1",
+    "termIds": ["subtractive-synthesis", "oscillator", "low-pass-filter"],
+    "difficulty": "foundation",
+    "type": "order",
+    "typeLabel": "Signal Flow Order",
+    "prompt": "Put the four stages of a classic Subtractive Synthesis signal flow in the correct order from start to finish.",
+    "hint": "Click each stage in order. Click a placed stage to remove it.",
+    "items": ["Filter (VCF)", "Output", "Oscillator (VCO)", "Amplifier (VCA)"],
+    "answer": ["Oscillator (VCO)", "Filter (VCF)", "Amplifier (VCA)", "Output"],
+    "theory": "The Oscillator (VCO) generates a harmonically rich waveform, the Filter (VCF) removes unwanted frequencies, and the Amplifier (VCA) shapes output level before Output."
+  },
+  {
+    "id": "pq-waveforms-match-1",
+    "termIds": ["sine-wave", "sawtooth-wave", "square-wave", "oscillator"],
+    "difficulty": "exam",
+    "type": "match",
+    "typeLabel": "Click-to-Match",
+    "prompt": "Match each core waveform to its harmonic content and tone character.",
+    "hint": "Click a waveform on the left, then click its matching description on the right.",
+    "left": ["Sine", "Sawtooth", "Square"],
+    "right": [
+      "All harmonics (odd + even); bright, buzzy — leads, pads & brass",
+      "Pure fundamental frequency, no overtones — sub-bass",
+      "Odd harmonics only; hollow, woody / retro tone"
+    ],
+    "answer": {
+      "Sine": "Pure fundamental frequency, no overtones — sub-bass",
+      "Sawtooth": "All harmonics (odd + even); bright, buzzy — leads, pads & brass",
+      "Square": "Odd harmonics only; hollow, woody / retro tone"
+    },
+    "theory": "Each waveform has a distinct harmonic fingerprint that determines which overtones exist before filtering."
+  },
+  {
+    "id": "pq-lpf-tf-1",
+    "termIds": ["low-pass-filter", "cutoff-frequency", "high-pass-filter"],
+    "difficulty": "foundation",
+    "type": "tf",
+    "typeLabel": "True / False",
+    "prompt": "True or False: A Low-Pass Filter (LPF) removes low frequencies and lets high frequencies pass through.",
+    "answer": "False",
+    "theory": "It is the opposite: a Low-Pass Filter (LPF) keeps the lows and cuts the highs. A High-Pass Filter (HPF) cuts the lows and lets the highs pass."
+  },
+  {
+    "id": "pq-resonance-1",
+    "termIds": ["resonance", "cutoff-frequency", "low-pass-filter"],
+    "difficulty": "foundation",
+    "type": "mcq",
+    "typeLabel": "Multiple Choice",
+    "prompt": "What happens to a sound when you turn up Filter Resonance (Q)?",
+    "options": [
+      "It boosts a narrow band of frequencies right at the cutoff point",
+      "It slows down the Attack time of the amplitude envelope",
+      "It removes all low frequencies below 100 Hz",
+      "It duplicates the oscillator into detuned stereo voices"
+    ],
+    "answer": "It boosts a narrow band of frequencies right at the cutoff point",
+    "theory": "Resonance (Q) emphasises frequencies right at the filter cutoff threshold, creating a focused peak or squelchy sweep."
+  },
+  {
+    "id": "pq-filter-fill-1",
+    "termIds": ["low-pass-filter", "cutoff-frequency", "resonance", "filter-slope"],
+    "difficulty": "exam",
+    "type": "fill",
+    "typeLabel": "Fill-in-the-Blank",
+    "prompt": "Complete the filter summary using the dropdowns.",
+    "parts": [
+      "A ",
+      { "key": "b1", "options": ["Low-Pass Filter", "High-Pass Filter"] },
+      " attenuates frequencies above the ",
+      { "key": "b2", "options": ["Cutoff Frequency", "Release Time"] },
+      ", while a ",
+      { "key": "b3", "options": ["24 dB/oct", "12 dB/oct"] },
+      " slope cuts more steeply than a 12 dB/oct slope."
+    ],
+    "answer": { "b1": "Low-Pass Filter", "b2": "Cutoff Frequency", "b3": "24 dB/oct" },
+    "theory": "LPFs attenuate highs above the Cutoff Frequency, and 24 dB/oct (4-pole) filters roll off twice as steeply as 12 dB/oct (2-pole) filters."
+  },
+  {
+    "id": "pq-adsr-fill-1",
+    "termIds": ["adsr-envelope"],
+    "difficulty": "foundation",
+    "type": "fill",
+    "typeLabel": "Fill-in-the-Blank",
+    "prompt": "Complete the statement about ADSR Envelopes using the dropdowns.",
+    "parts": [
+      "In an ADSR envelope, Attack, Decay, and Release are all ",
+      { "key": "b1", "options": ["times", "levels", "pitches"] },
+      ", whereas ",
+      { "key": "b2", "options": ["Attack", "Decay", "Sustain", "Release"] },
+      " is the held ",
+      { "key": "b3", "options": ["level", "speed", "frequency"] },
+      " while a key stays pressed."
+    ],
+    "answer": { "b1": "times", "b2": "Sustain", "b3": "level" },
+    "theory": "Attack, Decay, and Release measure time, while Sustain is the amplitude/modulation level held as long as the key remains down."
+  },
+  {
+    "id": "pq-lfo-mcq-1",
+    "termIds": ["lfo", "cutoff-frequency"],
+    "difficulty": "foundation",
+    "type": "mcq",
+    "typeLabel": "Multiple Choice",
+    "prompt": "Which modulation source is best suited for creating a continuous, repeating vibrato or rhythmic filter wobble?",
+    "options": ["LFO (Low-Frequency Oscillator)", "Unison Detune", "High-Pass Filter", "Legato Glide"],
+    "answer": "LFO (Low-Frequency Oscillator)",
+    "theory": "An LFO cycles continuously at sub-audio rates to modulate pitch (vibrato), amplitude (tremolo), or filter cutoff (wobble)."
+  },
+  {
+    "id": "pq-unison-multi-1",
+    "termIds": ["unison-detune", "sawtooth-wave", "filter-slope"],
+    "difficulty": "exam",
+    "type": "multi",
+    "typeLabel": "Multi-Select",
+    "prompt": "Select ALL true statements about Unison Detune and Filter Slopes:",
+    "hint": "More than one answer is correct.",
+    "options": [
+      "Unison stacks multiple oscillator voices and detunes them for a wider, thicker sound",
+      "A 24 dB/oct filter slope rolls off highs more steeply than a 12 dB/oct slope",
+      "Sawtooth waves contain both odd and even harmonics",
+      "Unison removes all stereo width from a patch"
+    ],
+    "answer": [
+      "Unison stacks multiple oscillator voices and detunes them for a wider, thicker sound",
+      "A 24 dB/oct filter slope rolls off highs more steeply than a 12 dB/oct slope",
+      "Sawtooth waves contain both odd and even harmonics"
+    ],
+    "theory": "Unison thickens and widens the stereo image, 24 dB/oct is steeper than 12 dB/oct, and sawtooths have odd and even harmonics."
+  },
+  {
+    "id": "pq-legato-mcq-1",
+    "termIds": ["legato-glide", "adsr-envelope"],
+    "difficulty": "exam",
+    "type": "mcq",
+    "typeLabel": "Multiple Choice",
+    "prompt": "In monophonic mode, what does enabling Legato alongside Glide do when you play overlapping notes?",
+    "options": [
+      "Slides pitch smoothly to the new note without retriggering the envelope",
+      "Plays up to 8 notes simultaneously as a chord",
+      "Doubles the filter cutoff frequency on every note",
+      "Adds a tempo-synced arpeggio pattern"
+    ],
+    "answer": "Slides pitch smoothly to the new note without retriggering the envelope",
+    "theory": "Legato prevents the envelope from retriggering on overlapping notes while Glide smoothly slides the pitch between them."
+  },
+  {
+    "id": "pq-wavetable-mcq-1",
+    "termIds": ["wavetable", "macro-control", "lfo"],
+    "difficulty": "foundation",
+    "type": "mcq",
+    "typeLabel": "Multiple Choice",
+    "prompt": "How does a Wavetable oscillator differ from a classic single-waveform analog oscillator?",
+    "options": [
+      "It stores a sequence of waveform frames that can be smoothly scanned over time",
+      "It can only output a pure sine wave",
+      "It replaces the need for an amplifier stage",
+      "It automatically records live microphone audio"
+    ],
+    "answer": "It stores a sequence of waveform frames that can be smoothly scanned over time",
+    "theory": "Wavetable synthesis lets you scan through multiple single-cycle waveforms using an LFO, envelope, or Macro for evolving timbres."
+  },
+  {
+    "id": "pq-macro-arp-multi-1",
+    "termIds": ["macro-control", "arpeggiator"],
+    "difficulty": "foundation",
+    "type": "multi",
+    "typeLabel": "Multi-Select",
+    "prompt": "Select ALL true statements about Macro Controls and Arpeggiators:",
+    "hint": "More than one answer is correct.",
+    "options": [
+      "A single Macro knob can modulate multiple synth parameters at the same time",
+      "An Arpeggiator turns held chords into rhythmic, tempo-synced note sequences",
+      "An Arpeggiator is a MIDI effect placed before the software instrument",
+      "Macros can only control master volume"
+    ],
+    "answer": [
+      "A single Macro knob can modulate multiple synth parameters at the same time",
+      "An Arpeggiator turns held chords into rhythmic, tempo-synced note sequences",
+      "An Arpeggiator is a MIDI effect placed before the software instrument"
+    ],
+    "theory": "Macros link multiple parameters to one performance knob, while an Arpeggiator processes incoming MIDI chords before the synth."
+  }
+]

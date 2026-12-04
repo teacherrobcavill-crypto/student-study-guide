@@ -1,0 +1,50 @@
+[
+  {
+    "id": "lesson1",
+    "lessonKey": "lesson1",
+    "subject": "Synthesis",
+    "title": "Lesson 1 · Subtractive Synthesis Basics",
+    "url": "/slides.html",
+    "summary": "Core subtractive signal flow: oscillators, waveforms, Low-Pass / High-Pass / Band-Pass filters, ADSR envelopes, and LFO modulation.",
+    "topics": ["Oscillators", "Waveforms", "Filters", "ADSR", "LFO"],
+    "keyTermIds": ["subtractive-synthesis", "oscillator", "sawtooth-wave", "sine-wave", "square-wave", "low-pass-filter", "cutoff-frequency", "resonance", "adsr-envelope", "lfo"],
+    "accent": "cyan",
+    "artType": "saw"
+  },
+  {
+    "id": "lesson2",
+    "lessonKey": "lesson2",
+    "subject": "Synthesis",
+    "title": "Lesson 2 · Unison, Filter Slopes & Voicing",
+    "url": "/slides2.html",
+    "summary": "Noise & SMP layering, unison detune and stereo spread, 12dB vs 24dB filter slopes, mono/legato glide, and velocity/mod-wheel expression.",
+    "topics": ["Unison", "Filter Slopes", "Voicing", "Glide", "Expression"],
+    "keyTermIds": ["unison-detune", "filter-slope", "legato-glide", "resonance", "cutoff-frequency"],
+    "accent": "violet",
+    "artType": "filter"
+  },
+  {
+    "id": "lesson3",
+    "lessonKey": "lesson3",
+    "subject": "Synthesis",
+    "title": "Lesson 3 · Wavetables, Macros & FX",
+    "url": "/slides3.html",
+    "summary": "3D wavetable scanning, custom waveform drawing, Logic channel-strip routing, arpeggiators, macro controls, and onboard FX racks.",
+    "topics": ["Wavetables", "Macros", "Arpeggiator", "Channel Strip", "FX Rack"],
+    "keyTermIds": ["wavetable", "macro-control", "arpeggiator", "lfo"],
+    "accent": "emerald",
+    "artType": "wave"
+  },
+  {
+    "id": "year1-eot",
+    "lessonKey": "year1-eot",
+    "subject": "Synthesis",
+    "title": "Year 1 Synthesis · End of Topic Assessment",
+    "url": "/slides-assessment.html",
+    "summary": "18-question auto-marked assessment covering subtractive signal flow, waveforms, filters, envelopes, voicing, wavetables, and FX.",
+    "topics": ["Assessment", "Signal Flow", "Exam Prep"],
+    "keyTermIds": ["subtractive-synthesis", "oscillator", "low-pass-filter", "adsr-envelope", "wavetable"],
+    "accent": "amber",
+    "artType": "check"
+  }
+]

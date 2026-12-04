@@ -1,0 +1,12 @@
+name = "student-study-guide"
+compatibility_date = "2026-01-01"
+pages_build_output_dir = "."
+
+# Bind the shared Cloudflare D1 database used by synthesis.rjcaudio.co.uk.
+# Replace database_name / database_id with your Cloudflare D1 values if running
+# wrangler CLI commands locally; in Cloudflare Pages production, bind `DB`
+# under Settings -> Functions -> D1 database bindings.
+[[d1_databases]]
+binding = "DB"
+database_name = "synthesis-db"
+database_id = "REPLACE_WITH_SHARED_D1_DATABASE_ID"

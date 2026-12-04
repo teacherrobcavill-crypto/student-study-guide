@@ -1,0 +1,261 @@
+[
+  {
+    "id": "subtractive-synthesis",
+    "term": "Subtractive Synthesis",
+    "aliases": ["subtractive", "signal flow"],
+    "shortDefinition": "Sculpting a harmonically rich oscillator waveform by filtering away unwanted frequencies.",
+    "explanation": "Subtractive synthesis starts with a bright raw waveform from an oscillator (such as a sawtooth or square wave), removes frequencies with a filter (VCF), and shapes the volume over time with an amplifier (VCA) and envelope.",
+    "vitalMapping": {
+      "control": "OSC 1 → Filter 1 → ENV 1 (Amp)",
+      "tip": "Start from the Init preset: OSC 1 produces a bright sawtooth, then switch on Filter 1 to carve away high frequencies."
+    },
+    "lessons": [
+      { "lessonId": "lesson1", "label": "Lesson 1 · Subtractive Basics" },
+      { "lessonId": "year1-eot", "label": "Year 1 Assessment" }
+    ],
+    "relatedTermIds": ["oscillator", "low-pass-filter", "adsr-envelope"]
+  },
+  {
+    "id": "oscillator",
+    "term": "Oscillator",
+    "aliases": ["Oscillator (VCO)", "VCO", "oscillators"],
+    "shortDefinition": "Generates the raw repeating waveform and fundamental pitch at the start of a synth patch.",
+    "explanation": "Think of the oscillator as the string or vocal cord of a synthesizer. It creates a continuous pitched tone with a specific harmonic fingerprint (Sine, Triangle, Sawtooth, Square, or Wavetable) before filtering.",
+    "vitalMapping": {
+      "control": "OSC 1 / OSC 2 / OSC 3",
+      "tip": "Cycle through Basic Shapes in OSC 1 to hear how each waveform's harmonic content changes."
+    },
+    "lessons": [
+      { "lessonId": "lesson1", "label": "Lesson 1 · Oscillators" }
+    ],
+    "relatedTermIds": ["sawtooth-wave", "sine-wave", "square-wave", "wavetable"]
+  },
+  {
+    "id": "sine-wave",
+    "term": "Sine Wave",
+    "aliases": ["Sine"],
+    "shortDefinition": "A pure fundamental frequency with zero overtones or harmonics, ideal for sub-bass.",
+    "explanation": "A sine wave has no harmonics above its fundamental pitch, producing a smooth, clean, round sound. Because there are no upper harmonics, filtering a sine wave only changes its overall volume rather than its timbre.",
+    "vitalMapping": {
+      "control": "OSC 1 → Basic Shapes → Sine",
+      "tip": "Drop the pitch by -12 or -24 semitones to layer a clean sub-bass underneath a brighter lead or bass."
+    },
+    "lessons": [
+      { "lessonId": "lesson1", "label": "Lesson 1 · Waveforms" }
+    ],
+    "relatedTermIds": ["oscillator", "sawtooth-wave", "square-wave"]
+  },
+  {
+    "id": "sawtooth-wave",
+    "term": "Sawtooth Wave",
+    "aliases": ["Sawtooth", "saw wave"],
+    "shortDefinition": "A bright, buzzy waveform containing all harmonics (both odd and even).",
+    "explanation": "A sawtooth wave ramps steadily up and drops sharply down, packing both odd and even harmonics into the spectrum. That harmonic richness makes it the classic starting point for warm pads, brass, strings, and bold synth basses.",
+    "vitalMapping": {
+      "control": "OSC 1 → Init Sawtooth",
+      "tip": "Play a low chord on the Init sawtooth and slowly lower Filter 1 Cutoff to hear classic subtractive warmth."
+    },
+    "lessons": [
+      { "lessonId": "lesson1", "label": "Lesson 1 · Waveforms" }
+    ],
+    "relatedTermIds": ["oscillator", "low-pass-filter", "unison-detune"]
+  },
+  {
+    "id": "square-wave",
+    "term": "Square Wave",
+    "aliases": ["Square", "pulse wave"],
+    "shortDefinition": "A hollow, woody waveform containing only odd harmonics.",
+    "explanation": "A square wave flips symmetrically between high and low states, generating only odd-numbered harmonics (1st, 3rd, 5th, etc.). This gives it a distinctive retro video-game, clarinet-like, or punchy hollow bass timbre.",
+    "vitalMapping": {
+      "control": "OSC 1 → Basic Shapes → Square",
+      "tip": "Try adjusting the Pulse Width frame to thin out the tone for classic synth-pop leads."
+    },
+    "lessons": [
+      { "lessonId": "lesson1", "label": "Lesson 1 · Waveforms" }
+    ],
+    "relatedTermIds": ["oscillator", "sawtooth-wave", "sine-wave"]
+  },
+  {
+    "id": "low-pass-filter",
+    "term": "Low-Pass Filter (LPF)",
+    "aliases": ["Low-Pass Filter", "LPF", "low pass filter"],
+    "shortDefinition": "Allows frequencies below the cutoff to pass while attenuating higher frequencies.",
+    "explanation": "A low-pass filter keeps warm bass and mid frequencies while rolling off bright, fizzy high frequencies. Sweeping the cutoff frequency down darkens the tone; opening it back up restores brightness.",
+    "vitalMapping": {
+      "control": "Filter 1 → Analog 12dB / 24dB",
+      "tip": "Turn Filter 1 on and sweep Cutoff from 20 kHz down to 300 Hz while holding a sawtooth chord."
+    },
+    "lessons": [
+      { "lessonId": "lesson1", "label": "Lesson 1 · Filters" },
+      { "lessonId": "lesson2", "label": "Lesson 2 · Filter Slopes" }
+    ],
+    "relatedTermIds": ["cutoff-frequency", "resonance", "filter-slope", "high-pass-filter"]
+  },
+  {
+    "id": "high-pass-filter",
+    "term": "High-Pass Filter (HPF)",
+    "aliases": ["High-Pass Filter", "HPF", "high pass filter"],
+    "shortDefinition": "Attenuates frequencies below the cutoff while allowing higher frequencies to pass.",
+    "explanation": "A high-pass filter removes low-end rumble and bass weight, letting treble and upper-mid frequencies through. It is commonly used to clean up pads, hi-hats, and layered synths so they do not clash with sub-bass.",
+    "vitalMapping": {
+      "control": "Filter 1 → Blend slider all the way right (HPF)",
+      "tip": "Slide the Filter Blend control right to morph from Low-Pass through Band-Pass into High-Pass."
+    },
+    "lessons": [
+      { "lessonId": "lesson1", "label": "Lesson 1 · Filters" }
+    ],
+    "relatedTermIds": ["low-pass-filter", "cutoff-frequency"]
+  },
+  {
+    "id": "cutoff-frequency",
+    "term": "Cutoff Frequency",
+    "aliases": ["Cutoff", "cutoff point"],
+    "shortDefinition": "The threshold frequency where a filter begins attenuating the audio signal.",
+    "explanation": "Cutoff frequency marks the dividing point of a filter. On a Low-Pass Filter, frequencies above the cutoff are progressively reduced; on a High-Pass Filter, frequencies below the cutoff are reduced.",
+    "vitalMapping": {
+      "control": "Filter 1 → Cutoff Slider",
+      "tip": "Drag ENV 2 onto the Cutoff slider to make each note start bright and decay into warmth."
+    },
+    "lessons": [
+      { "lessonId": "lesson1", "label": "Lesson 1 · Filters" },
+      { "lessonId": "lesson2", "label": "Lesson 2 · Filter Slopes" }
+    ],
+    "relatedTermIds": ["low-pass-filter", "resonance", "filter-slope"]
+  },
+  {
+    "id": "resonance",
+    "term": "Resonance (Q)",
+    "aliases": ["Resonance", "Filter Resonance"],
+    "shortDefinition": "Boosts a narrow band of frequencies right at the filter's cutoff point.",
+    "explanation": "Turning up Resonance (Q) emphasises frequencies right around the cutoff threshold. Moderate resonance adds bite and character to synth sweeps; extreme resonance creates a sharp whistling or acid-style peak.",
+    "vitalMapping": {
+      "control": "Filter 1 → Resonance Vertical Slider",
+      "tip": "Raise Resonance to ~50% and sweep Cutoff slowly to hear the focused peak move through the harmonics."
+    },
+    "lessons": [
+      { "lessonId": "lesson1", "label": "Lesson 1 · Filters" }
+    ],
+    "relatedTermIds": ["cutoff-frequency", "low-pass-filter"]
+  },
+  {
+    "id": "filter-slope",
+    "term": "Filter Slope",
+    "aliases": ["12dB", "24dB", "12 dB/oct", "24 dB/oct", "filter slopes"],
+    "shortDefinition": "How steeply a filter reduces frequencies beyond the cutoff, measured in dB per octave.",
+    "explanation": "A 12 dB/octave (2-pole) filter rolls off gently and sounds smooth and airy. A 24 dB/octave (4-pole) filter cuts twice as steeply, creating a tighter, punchier, more dramatic classic synth sweep.",
+    "vitalMapping": {
+      "control": "Filter 1 → Analog 12dB vs Analog 24dB",
+      "tip": "Compare Analog 12dB and 24dB at the same cutoff frequency to hear how much more top-end 24dB removes."
+    },
+    "lessons": [
+      { "lessonId": "lesson2", "label": "Lesson 2 · Filter Slopes" }
+    ],
+    "relatedTermIds": ["low-pass-filter", "cutoff-frequency"]
+  },
+  {
+    "id": "adsr-envelope",
+    "term": "ADSR Envelope",
+    "aliases": ["ADSR", "Envelope", "Envelopes"],
+    "shortDefinition": "Shapes how a parameter (usually volume or filter cutoff) evolves over Attack, Decay, Sustain, and Release.",
+    "explanation": "Attack, Decay, and Release are times: how fast the sound rises, falls to the held level, and fades after you let go of the key. Sustain is the held level while the key stays pressed. Pads use slow Attack and long Release; plucks use instant Attack and 0% Sustain.",
+    "vitalMapping": {
+      "control": "ENV 1 (Amplitude) / ENV 2 (Modulation)",
+      "tip": "Set ENV 1 Attack to 0 ms, Sustain to 0%, and Decay to 250 ms to turn a sustained sawtooth into a snappy pluck."
+    },
+    "lessons": [
+      { "lessonId": "lesson1", "label": "Lesson 1 · Envelopes" }
+    ],
+    "relatedTermIds": ["lfo", "subtractive-synthesis"]
+  },
+  {
+    "id": "lfo",
+    "term": "LFO",
+    "aliases": ["Low-Frequency Oscillator", "LFOs"],
+    "shortDefinition": "A slow, repeating modulation wave used to add movement like vibrato, tremolo, or wobble.",
+    "explanation": "An LFO (Low-Frequency Oscillator) oscillates too slowly to be heard as a musical pitch on its own (typically 0.1–20 Hz). Instead, routing it to pitch creates vibrato, to volume creates tremolo, and to filter cutoff creates rhythmic synth wobbles.",
+    "vitalMapping": {
+      "control": "LFO 1 → Drag crosshair onto Cutoff or Pitch",
+      "tip": "Sync LFO 1 to Tempo (1/4 or 1/8) and drag it onto Filter 1 Cutoff for a rhythmic bass movement."
+    },
+    "lessons": [
+      { "lessonId": "lesson1", "label": "Lesson 1 · LFOs" },
+      { "lessonId": "lesson3", "label": "Lesson 3 · Modulation" }
+    ],
+    "relatedTermIds": ["adsr-envelope", "cutoff-frequency"]
+  },
+  {
+    "id": "unison-detune",
+    "term": "Unison Detune",
+    "aliases": ["Unison", "Detune"],
+    "shortDefinition": "Stacks multiple slightly detuned copies of an oscillator and spreads them across the stereo field.",
+    "explanation": "Increasing Unison voices duplicates the oscillator, and Detune shifts each voice slightly sharp or flat. The small pitch differences create thick, wide, shimmering supersaw leads and lush pads.",
+    "vitalMapping": {
+      "control": "OSC 1 → Voices & Detune %",
+      "tip": "Set OSC 1 to 7 voices and 15–20% Detune on a sawtooth wave for an instant wide supersaw."
+    },
+    "lessons": [
+      { "lessonId": "lesson2", "label": "Lesson 2 · Unison" }
+    ],
+    "relatedTermIds": ["sawtooth-wave", "oscillator"]
+  },
+  {
+    "id": "legato-glide",
+    "term": "Legato / Glide",
+    "aliases": ["Legato", "Glide", "Portamento"],
+    "shortDefinition": "Smoothly slides pitch between overlapping notes without retriggering the envelope.",
+    "explanation": "Glide (portamento) sets the time it takes for pitch to slide from one note to the next. When Legato is enabled in monophonic mode, playing overlapping notes glides seamlessly without restarting the attack transient.",
+    "vitalMapping": {
+      "control": "Voices → 1 (Mono) + Legato + Glide Knob",
+      "tip": "Set Voices to 1, enable Legato, and turn Glide to 0.08s for expressive lead bends."
+    },
+    "lessons": [
+      { "lessonId": "lesson2", "label": "Lesson 2 · Voicing & Glide" }
+    ],
+    "relatedTermIds": ["adsr-envelope"]
+  },
+  {
+    "id": "wavetable",
+    "term": "Wavetable",
+    "aliases": ["Wavetables", "Wavetable Synthesis"],
+    "shortDefinition": "A collection of single-cycle waveform frames that an oscillator can smoothly scan through.",
+    "explanation": "Instead of staying locked to one static shape like a sawtooth, a wavetable oscillator stores dozens of waveform frames in a 3D table. Modulating the frame position with an LFO or envelope creates evolving, modern timbres.",
+    "vitalMapping": {
+      "control": "OSC 1 → Wavetable Frame Slider (right side of display)",
+      "tip": "Drag LFO 1 onto the vertical Wavetable Frame slider to hear the timbre morph continuously."
+    },
+    "lessons": [
+      { "lessonId": "lesson3", "label": "Lesson 3 · Wavetables" }
+    ],
+    "relatedTermIds": ["oscillator", "macro-control", "lfo"]
+  },
+  {
+    "id": "macro-control",
+    "term": "Macro Control",
+    "aliases": ["Macro", "Macros"],
+    "shortDefinition": "A single performance knob mapped to adjust multiple synth parameters simultaneously.",
+    "explanation": "Macros let a producer or performer control complex timbral changes—such as opening filter cutoff, increasing wavetable position, and adding reverb wet mix—with a single automatable knob.",
+    "vitalMapping": {
+      "control": "Macros 1–4 (Left Panel)",
+      "tip": "Drag Macro 1 onto both Filter Cutoff and Chorus Mix to build a one-knob 'Energy' control."
+    },
+    "lessons": [
+      { "lessonId": "lesson3", "label": "Lesson 3 · Macros" }
+    ],
+    "relatedTermIds": ["wavetable", "cutoff-frequency"]
+  },
+  {
+    "id": "arpeggiator",
+    "term": "Arpeggiator",
+    "aliases": ["Arp"],
+    "shortDefinition": "A MIDI effect that automatically splits held chords into rhythmic, repeating note patterns.",
+    "explanation": "Instead of playing all notes of a chord at once, an arpeggiator steps through the held notes in a chosen order (Up, Down, Up/Down, Random) synced to the DAW's tempo grid.",
+    "vitalMapping": {
+      "control": "Logic Pro Channel Strip → MIDI FX → Arpeggiator",
+      "tip": "Place Logic's Arpeggiator in the MIDI FX slot above Vital and hold a triad to generate 1/16th synth patterns."
+    },
+    "lessons": [
+      { "lessonId": "lesson3", "label": "Lesson 3 · Arpeggiator" }
+    ],
+    "relatedTermIds": ["adsr-envelope", "lfo"]
+  }
+]
