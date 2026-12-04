@@ -1,0 +1,2134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PROTOTYPE: Recording &amp; Microphones — Lesson 1 Pilot | RJC Audio</title>
+  <style>
+    /*
+     * PROTOTYPE PLAN (Ticket #20):
+     * Three structurally distinct variants of the Recording & Microphones Lesson 1 pilot,
+     * switchable via ?variant=A|B|C and the floating bottom bar:
+     *   A — Classroom Deck + Slide-Over Drawer (projector-first, full-bleed canvas)
+     *   B — Split Studio Workbench (main lesson + always-on right Revision & Resources rail)
+     *   C — Guided Learning Spine (left chapter outline + inline Key Term popovers + top Resource Strip)
+     */
+
+    :root {
+      --bg: #0b0f17;
+      --surface: #131a26;
+      --surface-2: #1b2436;
+      --surface-3: #222e44;
+      --border: #2a364f;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+      --violet: #a78bfa;
+      --amber: #fbbf24;
+      --emerald: #34d399;
+      --rose: #fb7185;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    body.light {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --surface-3: #e2e8f0;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --cyan: #0284c7;
+      --violet: #7c3aed;
+      --amber: #d97706;
+      --emerald: #059669;
+      --rose: #e11d48;
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      line-height: 1.55;
+      user-select: text;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+
+    /* Progress Bar */
+    .progress-bar {
+      height: 4px;
+      background: var(--surface-2);
+      width: 100%;
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 80;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--cyan), var(--violet));
+      transition: width 0.25s ease;
+      width: 14%;
+    }
+
+    /* Top Bar */
+    .topbar {
+      min-height: 62px;
+      margin-top: 4px;
+      padding: 8px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      position: sticky;
+      top: 4px;
+      z-index: 60;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+    .topic-pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--cyan), var(--violet));
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #0b0f17;
+      flex-shrink: 0;
+    }
+    .brand-title { font-size: 0.94rem; font-weight: 800; line-height: 1.2; }
+    .brand-sub { font-size: 0.76rem; color: var(--muted); }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons (min 44px touch target friendly) */
+    .btn {
+      min-height: 40px;
+      padding: 0 13px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.1s ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn:hover:not(:disabled) { border-color: var(--cyan); }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn.primary { background: var(--cyan); border-color: var(--cyan); color: #07101d; }
+    .btn.emerald { background: var(--emerald); border-color: var(--emerald); color: #052e1e; }
+    .btn.violet-soft { background: rgba(167, 139, 250, 0.14); border-color: var(--violet); color: var(--violet); }
+    .btn.amber-soft { background: rgba(251, 191, 36, 0.14); border-color: var(--amber); color: var(--amber); }
+    .btn.cyan-soft { background: rgba(56, 189, 248, 0.14); border-color: var(--cyan); color: var(--cyan); }
+    body.light .btn.primary, body.light .btn.emerald { color: #ffffff; }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 0.2rem 0.62rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--cyan);
+      width: fit-content;
+    }
+    .badge.violet { background: rgba(167, 139, 250, 0.15); color: var(--violet); }
+    .badge.amber { background: rgba(251, 191, 36, 0.15); color: var(--amber); }
+    .badge.emerald { background: rgba(52, 211, 153, 0.15); color: var(--emerald); }
+    .badge.rose { background: rgba(251, 113, 133, 0.15); color: var(--rose); }
+
+    /* Key Term Highlight */
+    .kt {
+      color: var(--cyan);
+      font-weight: 700;
+      border-bottom: 2px dotted var(--cyan);
+      cursor: pointer;
+      padding: 0 1px;
+      border-radius: 3px;
+      background: transparent;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+      font-family: inherit;
+      font-size: inherit;
+      line-height: inherit;
+    }
+    .kt:hover { background: rgba(56, 189, 248, 0.14); }
+
+    /* Shared Typography & Cards */
+    .eyebrow {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 6px;
+    }
+    h1 { font-size: clamp(1.75rem, 3.4vw, 2.6rem); line-height: 1.12; font-weight: 800; letter-spacing: -0.02em; }
+    h2 { font-size: clamp(1.35rem, 2.5vw, 1.95rem); line-height: 1.18; font-weight: 800; letter-spacing: -0.015em; }
+    h3 { font-size: 1.05rem; font-weight: 800; }
+    .subtitle { font-size: 1.02rem; color: var(--muted); max-width: 68ch; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+    }
+    .card-2 {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 17px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+
+    /* Slide Card */
+    .slide-shell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: clamp(20px, 3vw, 34px);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .slide-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .slide-num {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* Spec Table */
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    .spec-table th, .spec-table td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .spec-table th {
+      color: var(--muted);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      background: var(--surface-2);
+    }
+
+    /* Callout */
+    .callout {
+      border-left: 4px solid var(--amber);
+      background: rgba(251, 191, 36, 0.09);
+      padding: 13px 16px;
+      border-radius: 0 10px 10px 0;
+      font-size: 0.92rem;
+    }
+    .callout.cyan { border-left-color: var(--cyan); background: rgba(56, 189, 248, 0.09); }
+    .callout.emerald { border-left-color: var(--emerald); background: rgba(52, 211, 153, 0.09); }
+
+    /* Interactive Polar Pattern Lab */
+    .lab-wrap {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .lab-wrap.is-fullscreen {
+      position: fixed;
+      inset: 16px;
+      z-index: 120;
+      background: var(--surface);
+      box-shadow: 0 24px 64px rgba(0,0,0,0.65);
+      overflow-y: auto;
+    }
+    .lab-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .lab-body {
+      display: grid;
+      grid-template-columns: minmax(220px, 280px) 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+    @media (max-width: 720px) {
+      .lab-body { grid-template-columns: 1fr; }
+    }
+    .polar-canvas {
+      width: 100%;
+      max-width: 260px;
+      aspect-ratio: 1;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: block;
+      margin: 0 auto;
+    }
+    .lab-controls { display: flex; flex-direction: column; gap: 12px; }
+    .pill-group { display: flex; gap: 6px; flex-wrap: wrap; }
+    .pill-btn {
+      min-height: 36px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pill-btn.active {
+      background: var(--cyan);
+      border-color: var(--cyan);
+      color: #07101d;
+    }
+    body.light .pill-btn.active { color: #fff; }
+    .readout-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .readout-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+    }
+    .readout-label { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; font-weight: 700; }
+    .readout-val { font-size: 1.05rem; font-weight: 800; color: var(--cyan); margin-top: 2px; }
+
+    /* End-of-Lesson Check */
+    .check-q {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .check-opts { display: grid; gap: 8px; }
+    .opt-btn {
+      text-align: left;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+    .opt-btn:hover { border-color: var(--cyan); }
+    .opt-btn.selected { border-color: var(--cyan); background: rgba(56, 189, 248, 0.15); }
+    .opt-btn.correct { border-color: var(--emerald); background: rgba(52, 211, 153, 0.16); }
+    .opt-btn.wrong { border-color: var(--rose); background: rgba(251, 113, 133, 0.16); }
+
+    .payload-preview {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      color: var(--emerald);
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    /* Video & Resources */
+    .video-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .video-frame {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: linear-gradient(135deg, #0f172a, #1e1b4b);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 20px;
+      text-align: center;
+      color: #f8fafc;
+    }
+    .play-circle {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: rgba(56, 189, 248, 0.92);
+      color: #07101d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 900;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(56, 189, 248, 0.4);
+    }
+    .resource-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      flex-wrap: wrap;
+    }
+
+    /* Slide Navigation Bar */
+    .deck-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 16px;
+      padding: 12px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    /* Variant A: Pinned Classroom Bottom Bar with Clickable Slide Outline */
+    .deck-bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 70;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.28);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .outline-strip {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 2px 2px;
+      scrollbar-width: thin;
+    }
+    .outline-chip {
+      flex: 0 0 auto;
+      min-height: 40px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: border-color 0.15s, background-color 0.15s, color 0.15s;
+    }
+    .outline-chip:hover {
+      border-color: var(--cyan);
+      color: var(--text);
+    }
+    .outline-chip.active {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+    .outline-chip-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: var(--surface);
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--text);
+      flex-shrink: 0;
+    }
+    .outline-chip.active .outline-chip-num {
+      background: var(--cyan);
+      color: #07101d;
+    }
+    body.light .outline-chip.active .outline-chip-num {
+      color: #ffffff;
+    }
+
+    /* === VARIANT A: Classroom Deck + Bottom Outline Bar + Slide-Over Drawer === */
+    .layout-a {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 20px 140px;
+    }
+    body.variant-a.slide-mode .layout-a .slide-shell {
+      min-height: calc(100vh - 185px);
+      justify-content: center;
+    }
+
+    /* Smartboard 1024x768 Fill Mode: full-bleed 4:3 fit with zero wasted side margins */
+    body.smartboard-mode .topbar {
+      min-height: 52px;
+      padding: 6px 14px;
+    }
+    body.smartboard-mode .layout-a {
+      max-width: 100%;
+      width: 100%;
+      padding: 10px 12px 76px;
+    }
+    body.smartboard-mode.slide-mode .layout-a .slide-shell {
+      min-height: calc(100vh - 134px);
+      border-radius: 12px;
+      padding: 20px 26px;
+      gap: 14px;
+    }
+    body.smartboard-mode .deck-bottom-bar {
+      padding: 8px 12px;
+    }
+    body.smartboard-mode .outline-chip {
+      min-height: 36px;
+      padding: 4px 10px;
+      font-size: 0.75rem;
+    }
+    body.smartboard-mode .proto-switcher {
+      bottom: 64px;
+      opacity: 0.88;
+    }
+
+    /* === VARIANT B: Split Studio Workbench === */
+    .layout-b {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 18px 20px 105px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 360px;
+      gap: 18px;
+      align-items: start;
+    }
+    .layout-b.rail-collapsed {
+      grid-template-columns: minmax(0, 1fr);
+      max-width: 1040px;
+    }
+    @media (max-width: 1020px) {
+      .layout-b { grid-template-columns: 1fr; }
+    }
+    .workbench-rail {
+      position: sticky;
+      top: 80px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      max-height: calc(100vh - 160px);
+    }
+    .rail-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+    .rail-tab {
+      min-height: 44px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+    }
+    .rail-tab.active {
+      color: var(--cyan);
+      border-bottom-color: var(--cyan);
+      background: var(--surface);
+    }
+    .rail-body {
+      padding: 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* === VARIANT C: Guided Learning Spine === */
+    .layout-c {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 18px 20px 105px;
+      display: grid;
+      grid-template-columns: 250px minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 920px) {
+      .layout-c { grid-template-columns: 1fr; }
+    }
+    .spine-nav {
+      position: sticky;
+      top: 80px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .spine-item {
+      width: 100%;
+      text-align: left;
+      min-height: 42px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .spine-item:hover { background: var(--surface-2); color: var(--text); }
+    .spine-item.active {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+    .resource-strip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .inline-popover {
+      background: var(--surface-2);
+      border: 1px solid var(--cyan);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-top: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* Slide-Over Drawer (Variant A & Quiz Modal) */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 100;
+      display: none;
+    }
+    .drawer-backdrop.open { display: block; }
+    .drawer {
+      position: fixed;
+      top: 0; right: 0; bottom: 0;
+      width: min(440px, 100vw);
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      z-index: 110;
+      display: none;
+      flex-direction: column;
+      box-shadow: -12px 0 36px rgba(0,0,0,0.45);
+    }
+    .drawer.open { display: flex; }
+    .drawer-head {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .drawer-body {
+      padding: 16px 18px 90px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Floating Prototype Switcher (Per prototype/UI.md) */
+    .proto-switcher {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 150;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 2px solid #fbbf24;
+      border-radius: 999px;
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      font-size: 0.82rem;
+      font-weight: 800;
+      max-width: calc(100vw - 24px);
+    }
+    body.variant-a .proto-switcher {
+      bottom: 72px;
+    }
+    .proto-tag {
+      background: #fbbf24;
+      color: #0f172a;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .proto-arrow {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(255,255,255,0.08);
+      color: #f8fafc;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .proto-arrow:hover { background: #38bdf8; color: #07101d; border-color: #38bdf8; }
+    .proto-label {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 340px;
+    }
+
+    /* Study/Scroll View Stack */
+    .study-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    details.exam-tip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 11px 14px;
+    }
+    details.exam-tip summary {
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 0.88rem;
+      color: var(--amber);
+    }
+    details.exam-tip p { margin-top: 8px; font-size: 0.88rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="topic-pill">Topic</span>
+      <div>
+        <div class="brand-title">Recording &amp; Microphones · Lesson 1</div>
+        <div class="brand-sub" id="stateBanner">Transducers &amp; Polar Patterns · AoS1 · C3/C4</div>
+      </div>
+    </div>
+    <div class="topbar-actions" id="topbarActions"></div>
+  </header>
+
+  <!-- Main App Mount -->
+  <main id="appMount"></main>
+
+  <!-- Slide-Over Drawer (used by Variant A, and Practice Quiz / Resources from any variant) -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="drawer" aria-label="Study Drawer">
+    <div class="drawer-head">
+      <h3 id="drawerTitle">Key Terms</h3>
+      <button class="btn" id="drawerClose" aria-label="Close drawer">✕ Close</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+
+  <!-- Floating Prototype Switcher -->
+  <div class="proto-switcher" role="region" aria-label="Prototype Variant Switcher">
+    <span class="proto-tag">Prototype</span>
+    <button class="proto-arrow" id="prevVariant" title="Previous variant ([)">←</button>
+    <span class="proto-label" id="variantLabel">A (Classroom Deck + Drawer)</span>
+    <button class="proto-arrow" id="nextVariant" title="Next variant (])">→</button>
+  </div>
+
+  <script>
+    /* ============================================================
+     * DATA: Recording & Microphones — Lesson 1 Pilot (9MT0 AoS1)
+     * ============================================================ */
+    const VARIANTS = [
+      { key: 'A', name: 'Classroom Deck + Slide-Over Drawer' },
+      { key: 'B', name: 'Split Studio Workbench' },
+      { key: 'C', name: 'Guided Learning Spine' }
+    ];
+
+    const KEY_TERMS = {
+      'dynamic-mic': {
+        id: 'dynamic-mic',
+        term: 'Dynamic Microphone',
+        short: 'Uses a diaphragm attached to a moving coil inside a magnetic field; rugged and handles high SPL.',
+        explanation: 'Sound waves vibrate a lightweight diaphragm attached to a copper coil suspended around a permanent magnet (electromagnetic induction). Needs no phantom power, tolerates very loud sources (snare, kick, guitar cab), and has a slightly slower transient response than a condenser.',
+        examTip: 'In 9MT0 C3/C4, pair Dynamic mics with high-SPL close-miking (e.g., SM57 on snare/guitar cab, D112/Beta 52 on kick).',
+        slides: [2, 5]
+      },
+      'condenser-mic': {
+        id: 'condenser-mic',
+        term: 'Condenser Microphone',
+        short: 'Uses a charged capacitor (diaphragm + backplate) requiring +48V phantom power; fast transient response.',
+        explanation: 'A very thin conductive diaphragm sits close to a fixed metal backplate forming a capacitor. Sound pressure changes the capacitance, creating an electrical signal boosted by an internal preamp powered by +48V phantom power. Captures crisp high frequencies and fine detail.',
+        examTip: 'Great for drum overheads, acoustic guitar, hi-hat, and studio vocals where high-frequency detail and fast transients matter.',
+        slides: [2, 5]
+      },
+      'phantom-power': {
+        id: 'phantom-power',
+        term: 'Phantom Power (+48V)',
+        short: 'DC voltage supplied down a balanced XLR cable from a preamp/interface to power condenser electronics.',
+        explanation: 'Supplied equally on pins 2 and 3 relative to pin 1 of an XLR cable. Required by active condenser microphones and active DI boxes; safely ignored by modern moving-coil dynamic mics.',
+        examTip: 'Never hot-plug vintage ribbon mics with +48V enabled unless you are certain they are phantom-safe.',
+        slides: [2]
+      },
+      'polar-pattern': {
+        id: 'polar-pattern',
+        term: 'Polar Pattern',
+        short: 'A 360° map showing how sensitive a microphone is to sound arriving from different angles.',
+        explanation: 'Plotted in decibels around the capsule (0° = on-axis, 180° = rear). Choosing the right polar pattern controls bleed/spill from nearby instruments and room ambience.',
+        examTip: 'Always state the null point angle in exam answers (e.g., Cardioid = 180°, Figure-of-8 = 90° & 270°).',
+        slides: [3, 4]
+      },
+      'cardioid': {
+        id: 'cardioid',
+        term: 'Cardioid',
+        short: 'Heart-shaped directional pattern: most sensitive at 0° (front) with maximum rejection at 180° (rear).',
+        explanation: 'The studio workhorse pattern. Rejects sound arriving from directly behind the capsule (180° null), making it ideal for isolating instruments in live rooms or rejecting stage monitors.',
+        examTip: 'Point the 180° null of a snare mic toward the hi-hat to minimise hi-hat spill.',
+        slides: [3, 4]
+      },
+      'off-axis-rejection': {
+        id: 'off-axis-rejection',
+        term: 'Off-Axis Rejection',
+        short: 'Attenuation of unwanted sound arriving from the sides or rear of a directional microphone.',
+        explanation: 'Using a mic’s null points to reject spill from adjacent instruments is cleaner than trying to fix bleed with EQ or gating during the mix.',
+        examTip: 'Name the specific angle of the null point for full AoS1 marks.',
+        slides: [3, 4]
+      },
+      'proximity-effect': {
+        id: 'proximity-effect',
+        term: 'Proximity Effect',
+        short: 'Boost in low-frequency response when a directional microphone is placed very close to a sound source.',
+        explanation: 'Occurs in pressure-gradient (directional) microphones such as cardioid and figure-of-8 — NOT in true omnidirectional pressure mics. Useful for adding warmth to vocals, or controlled with a High-Pass Filter (HPF) or backing off the mic.',
+        examTip: 'Classic 9MT0 exam favourite: "Why did the vocal become boomy when the singer moved closer, and how can you fix it?"',
+        slides: [5]
+      },
+      'transient-response': {
+        id: 'transient-response',
+        term: 'Transient Response',
+        short: 'How quickly and accurately a microphone diaphragm reacts to sudden, sharp bursts of sound energy.',
+        explanation: 'Because a condenser’s diaphragm has very low mass (no heavy voice coil attached), it reacts much faster to sharp attacks like acoustic guitar picks, hi-hats, and drum stick hits.',
+        examTip: 'Link low diaphragm mass → fast transient response → clearer high-frequency detail.',
+        slides: [2, 5]
+      }
+    };
+
+    const PRACTICE_QUESTIONS = [
+      {
+        id: 'pq-1',
+        termIds: ['condenser-mic', 'phantom-power', 'transient-response'],
+        type: 'MCQ',
+        prompt: 'Why does a small-diaphragm condenser capture acoustic guitar transients more accurately than a moving-coil dynamic?',
+        options: [
+          'Its ultra-lightweight diaphragm has no attached voice coil, so it reacts faster to sudden pressure changes',
+          'It uses a heavier magnet that boosts high frequencies above 10 kHz',
+          'It operates without phantom power, reducing electrical noise',
+          'It has an omnidirectional null point at 180°'
+        ],
+        answer: 0,
+        theory: 'Lower diaphragm mass = faster transient response and extended high-frequency detail.'
+      },
+      {
+        id: 'pq-2',
+        termIds: ['polar-pattern', 'cardioid', 'off-axis-rejection'],
+        type: 'MCQ',
+        prompt: 'Where is the maximum null point (greatest off-axis rejection) on a Figure-of-Eight microphone?',
+        options: ['0° (front)', '180° (rear)', '90° and 270° (sides)', '120° and 240°'],
+        answer: 2,
+        theory: 'Figure-of-8 picks up equally at 0° and 180° and has deep nulls at 90° and 270°.'
+      },
+      {
+        id: 'pq-3',
+        termIds: ['proximity-effect', 'polar-pattern'],
+        type: 'True / False',
+        prompt: 'True or False: A true omnidirectional microphone exhibits strong proximity effect when placed 5 cm from a vocalist.',
+        options: ['True', 'False'],
+        answer: 1,
+        theory: 'False! Proximity effect only occurs in directional (pressure-gradient) mics such as cardioid and figure-of-8.'
+      },
+      {
+        id: 'pq-4',
+        termIds: ['dynamic-mic', 'phantom-power'],
+        type: 'MCQ',
+        prompt: 'Which microphone type is best suited to close-miking a loud guitar amplifier cabinet without overloading?',
+        options: [
+          'Moving-coil Dynamic Microphone',
+          'Vintage Ribbon Microphone without a pad',
+          'Unpadded Large-Diaphragm Condenser at 2 cm',
+          'Boundary PZM Microphone'
+        ],
+        answer: 0,
+        theory: 'Moving-coil dynamics handle very high Sound Pressure Levels (SPL) cleanly and robustly.'
+      }
+    ];
+
+    const LESSON_CHECK = [
+      {
+        id: 'lc-1',
+        q: '1. You need to close-mic a loud snare drum while rejecting spill from the nearby hi-hat. Which choice and placement is best?',
+        opts: [
+          'Cardioid dynamic mic, aiming the 180° rear null toward the hi-hat',
+          'Omnidirectional condenser mic placed equidistant between snare and hi-hat',
+          'Figure-of-8 ribbon mic with 0° pointing at the hi-hat'
+        ],
+        ans: 0,
+        explain: 'A cardioid dynamic handles high SPL and places its 180° null toward the hi-hat for maximum off-axis rejection.'
+      },
+      {
+        id: 'lc-2',
+        q: '2. A singer steps from 25 cm to 5 cm away from a cardioid vocal mic and the recording becomes muddy/boomy. What phenomenon is this?',
+        opts: ['Phase cancellation', 'Proximity effect', 'Aliasing'],
+        ans: 1,
+        explain: 'Directional mics boost bass frequencies at very close distances (proximity effect). Engage a High-Pass Filter or move back to ~15–20 cm.'
+      },
+      {
+        id: 'lc-3',
+        q: '3. Why do condenser microphones require +48V phantom power?',
+        opts: [
+          'To energise the internal impedance-matching preamp and polarise the capsule',
+          'To magnetise the moving copper voice coil',
+          'To convert analogue audio into 24-bit PCM digital audio'
+        ],
+        ans: 0,
+        explain: 'Condenser capsules produce a tiny high-impedance signal and require +48V DC for capsule polarisation and internal preamp circuitry.'
+      },
+      {
+        id: 'lc-4',
+        q: '4. Which polar pattern has deep side nulls at 90° and 270°, making it ideal for singing-and-strumming isolation or Mid-Side recording?',
+        opts: ['Omnidirectional', 'Cardioid', 'Figure-of-Eight (Bi-directional)'],
+        ans: 2,
+        explain: 'Figure-of-8 rejects sound at 90° and 270° with deep nulls — essential for Mid-Side stereo and simultaneous vocal/guitar isolation.'
+      }
+    ];
+
+    const RESOURCES = [
+      {
+        id: 'vid-mic-transducers',
+        category: 'Video',
+        provider: 'youtube',
+        title: 'Full Lesson Walkthrough: Transducers, Polar Patterns & Live Mic Shootout',
+        duration: '54 min',
+        description: 'Recorded studio session comparing SM57, U87, KM184, and Coles 4038 on vocals, acoustic guitar, and snare.',
+        embedUrl: 'https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ',
+        hostBadge: 'YouTube (youtube-nocookie.com · $0)'
+      },
+      {
+        id: 'pack-mic-shootout-logic',
+        category: 'DAW Project',
+        size: '148 MB',
+        title: 'Recording & Microphones — Logic Pro Shootout Project',
+        description: 'Pre-routed Logic Pro session with phase-aligned Dynamic, Condenser & Ribbon tracks ready to A/B.',
+        url: 'https://media.rjcaudio.co.uk/recording-microphones/mic-shootout-logic.zip',
+        hostBadge: 'Cloudflare R2 (media.rjcaudio.co.uk)'
+      },
+      {
+        id: 'stems-polar-bleed',
+        category: 'Audio Stems',
+        size: '42 MB',
+        title: 'Polar Pattern Off-Axis Rejection WAV Stems (24-bit / 48 kHz)',
+        description: 'Snare + hi-hat spill comparison across Omni, Cardioid, Hypercardioid, and Figure-of-8.',
+        url: 'https://media.rjcaudio.co.uk/recording-microphones/polar-bleed-stems.zip',
+        hostBadge: 'Cloudflare R2 (media.rjcaudio.co.uk)'
+      },
+      {
+        id: 'pdf-mic-cheatsheet',
+        category: 'Cheat Sheet / PDF',
+        size: '1.2 MB',
+        title: '9MT0 Microphones & Polar Patterns Revision Sheet',
+        description: 'One-page printable diagram of transducer types, null angles, and exam command-word phrases.',
+        url: '/downloads/recording-microphones-cheatsheet.pdf',
+        hostBadge: 'Cloudflare Pages (/downloads/)'
+      }
+    ];
+
+    const SLIDES = [
+      {
+        num: 1,
+        shortTitle: 'Lesson Content',
+        badge: 'AoS1 · C3 & C4',
+        title: 'Recording & Microphones: Transducers & Polar Patterns',
+        subtitle: 'How a microphone converts acoustic energy into voltage — and how choosing the right capsule and polar pattern solves mix problems before you even hit record.',
+        terms: ['dynamic-mic', 'condenser-mic', 'polar-pattern']
+      },
+      {
+        num: 2,
+        shortTitle: 'Dynamic vs Condenser',
+        badge: 'Transducer Types',
+        title: 'Moving-Coil Dynamic vs. Condenser Microphones',
+        subtitle: 'Compare construction, power requirements, transient response, and SPL handling.',
+        terms: ['dynamic-mic', 'condenser-mic', 'phantom-power', 'transient-response']
+      },
+      {
+        num: 3,
+        shortTitle: 'Polar Patterns & Nulls',
+        badge: 'Directional Control',
+        title: 'Polar Patterns & Off-Axis Rejection',
+        subtitle: 'Aim the null point at the sound you want to reject, not just the front at the sound you want to capture.',
+        terms: ['polar-pattern', 'cardioid', 'off-axis-rejection']
+      },
+      {
+        num: 4,
+        shortTitle: 'Interactive Mic Lab',
+        badge: 'Interactive Lab',
+        title: 'Explore Polar Patterns & Off-Axis Attenuation',
+        subtitle: 'Rotate the sound source around the microphone capsule to observe real-time sensitivity and null points.',
+        terms: ['polar-pattern', 'cardioid', 'off-axis-rejection']
+      },
+      {
+        num: 5,
+        shortTitle: 'Proximity & Placement',
+        badge: 'Studio Technique',
+        title: 'Proximity Effect & Practical 9MT0 Mic Choices',
+        subtitle: 'Managing low-end build-up and justifying microphone selection in Component 3 & 4 exams.',
+        terms: ['proximity-effect', 'dynamic-mic', 'condenser-mic', 'transient-response']
+      },
+      {
+        num: 6,
+        shortTitle: 'End-of-Lesson Check',
+        badge: 'Graded Check (4 Qs)',
+        title: 'End-of-Lesson Check · Recording & Microphones',
+        subtitle: 'Answer all 4 questions to preview the graded Quiz Response recorded to D1 for Teacher Review.',
+        terms: ['cardioid', 'proximity-effect', 'phantom-power']
+      },
+      {
+        num: 7,
+        shortTitle: 'Video & Downloads',
+        badge: 'Linked Resources',
+        title: 'Watch Again & Studio Downloads',
+        subtitle: 'Linked 1-hour studio walkthrough video (YouTube) and multi-track packs (Cloudflare R2 & Pages).',
+        terms: []
+      }
+    ];
+
+    /* ============================================================
+     * STATE (sandbox-safe: never crashes when localStorage/history is blocked)
+     * ============================================================ */
+    function safeGetStorage(key) {
+      try { return window.localStorage.getItem(key); } catch { return null; }
+    }
+    function safeSetStorage(key, val) {
+      try { window.localStorage.setItem(key, val); } catch {}
+    }
+    function safeGetVariantParam() {
+      try {
+        const v = new URLSearchParams(window.location.search).get('variant');
+        return ['A', 'B', 'C'].includes(v) ? v : 'A';
+      } catch {
+        return 'A';
+      }
+    }
+
+    const state = {
+      variant: safeGetVariantParam(),
+      viewMode: 'slide', // 'slide' | 'study'
+      slideIndex: 0,
+      lightMode: safeGetStorage('ssg_proto_theme') === 'light',
+      smartboardMode: false,
+      isFullscreen: false,
+      toastMsg: null,
+      // Variant B rail
+      railCollapsed: false,
+      railTab: 'terms', // 'terms' | 'resources' | 'outline'
+      // Variant C inline popover & resource strip
+      inlineTermId: null,
+      resourceStripOpen: false,
+      // Drawer
+      drawerOpen: false,
+      drawerMode: 'terms', // 'terms' | 'term-detail' | 'quiz' | 'resources'
+      activeTermId: null,
+      // Practice quiz
+      quizAnswers: {},
+      quizSubmitted: false,
+      // End-of-lesson check
+      checkAnswers: {},
+      checkSubmitted: false,
+      // Polar lab
+      polarPattern: 'cardioid', // 'omni' | 'cardioid' | 'hypercardioid' | 'fig8'
+      sourceAngle: 180,
+      labFullscreen: false,
+      // Video demo
+      videoLoaded: false
+    };
+
+    if (state.lightMode) document.body.classList.add('light');
+
+    /* ============================================================
+     * HELPERS
+     * ============================================================ */
+    function kt(id, label) {
+      const t = KEY_TERMS[id];
+      return `<button type="button" class="kt" data-term="${id}">${label || (t ? t.term : id)}</button>`;
+    }
+
+    function polarGain(pattern, deg) {
+      const rad = (deg * Math.PI) / 180;
+      const c = Math.cos(rad);
+      if (pattern === 'omni') return 1;
+      if (pattern === 'cardioid') return 0.5 + 0.5 * c;
+      if (pattern === 'hypercardioid') return Math.abs(0.25 + 0.75 * c);
+      if (pattern === 'fig8') return Math.abs(c);
+      return 1;
+    }
+
+    function gainToDb(g) {
+      if (g < 0.015) return '−∞ dB (Null)';
+      const db = 20 * Math.log10(g);
+      return `${db > -0.05 ? '0.0' : db.toFixed(1)} dB`;
+    }
+
+    function patternNullText(pattern) {
+      if (pattern === 'omni') return 'None (360°)';
+      if (pattern === 'cardioid') return '180° (Rear)';
+      if (pattern === 'hypercardioid') return '110° & 250°';
+      if (pattern === 'fig8') return '90° & 270°';
+      return '—';
+    }
+
+    /* ============================================================
+     * SLIDE CONTENT RENDERER (shared content, distinct chrome per variant)
+     * ============================================================ */
+    function renderSlideInner(slide) {
+      if (slide.num === 1) {
+        return `
+          <div class="grid-3">
+            <div class="card-2">
+              <div class="badge" style="margin-bottom:8px;">Learning Outcome 1</div>
+              <h3>Compare Transducers</h3>
+              <p style="font-size:0.88rem;color:var(--muted);margin-top:6px;">Explain how ${kt('dynamic-mic', 'Dynamic')} and ${kt('condenser-mic', 'Condenser')} microphones convert sound pressure into voltage.</p>
+            </div>
+            <div class="card-2">
+              <div class="badge violet" style="margin-bottom:8px;">Learning Outcome 2</div>
+              <h3>Control Spill with Nulls</h3>
+              <p style="font-size:0.88rem;color:var(--muted);margin-top:6px;">Use ${kt('polar-pattern', 'Polar Patterns')} and null points to achieve clean ${kt('off-axis-rejection', 'Off-Axis Rejection')}.</p>
+            </div>
+            <div class="card-2">
+              <div class="badge emerald" style="margin-bottom:8px;">Learning Outcome 3</div>
+              <h3>Justify Studio Choices</h3>
+              <p style="font-size:0.88rem;color:var(--muted);margin-top:6px;">Select and position mics for 9MT0 Component 3 &amp; 4 recording scenarios.</p>
+            </div>
+          </div>
+          <div class="callout cyan">
+            <strong>Tip for Students:</strong> Any <span style="border-bottom:2px dotted var(--cyan);color:var(--cyan);font-weight:700;">dotted-underlined Key Term</span> is clickable — inspect its plain-English definition or launch an ungraded <strong>Practice Quiz</strong> anytime.
+          </div>
+        `;
+      }
+
+      if (slide.num === 2) {
+        return `
+          <div style="overflow-x:auto;">
+            <table class="spec-table">
+              <thead>
+                <tr>
+                  <th>Property</th>
+                  <th>${kt('dynamic-mic', 'Dynamic (Moving-Coil)')}</th>
+                  <th>${kt('condenser-mic', 'Condenser (Capacitor)')}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Mechanism</strong></td>
+                  <td>Diaphragm + copper voice coil moving in a magnetic field</td>
+                  <td>Ultra-thin diaphragm + charged backplate forming a capacitor</td>
+                </tr>
+                <tr>
+                  <td><strong>Power Required</strong></td>
+                  <td>None (passive)</td>
+                  <td>${kt('phantom-power', '+48V Phantom Power')} (via XLR)</td>
+                </tr>
+                <tr>
+                  <td><strong>${kt('transient-response', 'Transient Response')}</strong></td>
+                  <td>Slightly slower (higher diaphragm + coil mass)</td>
+                  <td>Very fast &amp; detailed (ultra-low diaphragm mass)</td>
+                </tr>
+                <tr>
+                  <td><strong>Max SPL / Durability</strong></td>
+                  <td>Very high SPL; rugged (snare, kick, guitar cab)</td>
+                  <td>Sensitive; often needs a −10 dB pad on loud sources</td>
+                </tr>
+                <tr>
+                  <td><strong>Classic 9MT0 Examples</strong></td>
+                  <td>Shure SM57, SM58, Sennheiser MD421, AKG D112</td>
+                  <td>Neumann U87, KM184, AKG C414, Rode NT1</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <details class="exam-tip">
+            <summary>9MT0 Mark-Scheme Phrasing (Click to expand)</summary>
+            <p>Don’t just write "condensers sound better." Link <strong>physics → sound</strong>: "A condenser uses a lightweight diaphragm with no attached voice coil, giving a faster transient response and extended high-frequency detail for acoustic guitar."</p>
+          </details>
+        `;
+      }
+
+      if (slide.num === 3) {
+        return `
+          <div class="grid-2">
+            <div class="card-2">
+              <div class="badge">Omnidirectional</div>
+              <h3 style="margin-top:6px;">360° Equal Pickup</h3>
+              <p style="font-size:0.88rem;color:var(--muted);margin-top:4px;">Captures natural room sound with zero ${kt('proximity-effect', 'Proximity Effect')}. No null points, so high spill in live rooms.</p>
+            </div>
+            <div class="card-2">
+              <div class="badge violet">${kt('cardioid', 'Cardioid')}</div>
+              <h3 style="margin-top:6px;">Heart-Shaped · Null at 180°</h3>
+              <p style="font-size:0.88rem;color:var(--muted);margin-top:4px;">Maximum pickup at 0° (front), maximum ${kt('off-axis-rejection', 'Off-Axis Rejection')} at 180° (rear). Studio workhorse.</p>
+            </div>
+            <div class="card-2">
+              <div class="badge amber">Hypercardioid</div>
+              <h3 style="margin-top:6px;">Tighter Front · Nulls at 110° / 250°</h3>
+              <p style="font-size:0.88rem;color:var(--muted);margin-top:4px;">Stronger side rejection than cardioid, with a small rear lobe at 180°.</p>
+            </div>
+            <div class="card-2">
+              <div class="badge emerald">Figure-of-Eight</div>
+              <h3 style="margin-top:6px;">Front &amp; Rear · Nulls at 90° / 270°</h3>
+              <p style="font-size:0.88rem;color:var(--muted);margin-top:4px;">Equal sensitivity at 0° and 180°, deep side nulls. Used in Mid-Side &amp; Blumlein stereo.</p>
+            </div>
+          </div>
+        `;
+      }
+
+      if (slide.num === 4) {
+        const gain = polarGain(state.polarPattern, state.sourceAngle);
+        const pct = Math.round(gain * 100);
+        return `
+          <div class="lab-wrap ${state.labFullscreen ? 'is-fullscreen' : ''}" id="polarLab">
+            <div class="lab-header">
+              <div>
+                <span class="badge emerald">Interactive Lab · Embedded Module</span>
+                <div style="font-size:0.82rem;color:var(--muted);margin-top:3px;">Only included where pedagogy needs it · <code>data-no-glossary="true"</code> on live readouts</div>
+              </div>
+              <button type="button" class="btn" id="toggleLabFs">${state.labFullscreen ? '✕ Exit Fullscreen' : '⛶ Fullscreen Lab'}</button>
+            </div>
+            <div class="lab-body">
+              <canvas id="polarCanvas" class="polar-canvas" width="260" height="260" aria-label="Polar pattern visualization"></canvas>
+              <div class="lab-controls">
+                <div>
+                  <div style="font-size:0.76rem;font-weight:800;color:var(--muted);text-transform:uppercase;margin-bottom:6px;">1. Select Polar Pattern</div>
+                  <div class="pill-group">
+                    ${[
+                      ['omni', 'Omni'],
+                      ['cardioid', 'Cardioid'],
+                      ['hypercardioid', 'Hypercardioid'],
+                      ['fig8', 'Figure-of-8']
+                    ].map(([k, lbl]) => `<button type="button" class="pill-btn ${state.polarPattern === k ? 'active' : ''}" data-pattern="${k}">${lbl}</button>`).join('')}
+                  </div>
+                </div>
+                <div>
+                  <label for="angleSlider" style="display:flex;justify-content:space-between;font-size:0.82rem;font-weight:700;margin-bottom:6px;">
+                    <span>2. Sound Source Angle (0° = On-Axis)</span>
+                    <span data-no-glossary="true" style="color:var(--cyan);">${state.sourceAngle}°</span>
+                  </label>
+                  <input id="angleSlider" type="range" min="0" max="359" value="${state.sourceAngle}" style="width:100%;accent-color:var(--cyan);cursor:pointer;" />
+                  <div class="pill-group" style="margin-top:6px;">
+                    <button type="button" class="pill-btn" data-angle="0">0° Front</button>
+                    <button type="button" class="pill-btn" data-angle="90">90° Side</button>
+                    <button type="button" class="pill-btn" data-angle="180">180° Rear</button>
+                    <button type="button" class="pill-btn" data-angle="270">270° Side</button>
+                  </div>
+                </div>
+                <div class="readout-grid" data-no-glossary="true">
+                  <div class="readout-box">
+                    <div class="readout-label">Sensitivity</div>
+                    <div class="readout-val">${pct}%</div>
+                  </div>
+                  <div class="readout-box">
+                    <div class="readout-label">Attenuation</div>
+                    <div class="readout-val">${gainToDb(gain)}</div>
+                  </div>
+                  <div class="readout-box">
+                    <div class="readout-label">Null Point(s)</div>
+                    <div class="readout-val" style="font-size:0.88rem;">${patternNullText(state.polarPattern)}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (slide.num === 5) {
+        return `
+          <div class="grid-2">
+            <div class="card-2">
+              <div class="badge amber">Watch Out</div>
+              <h3 style="margin-top:6px;">${kt('proximity-effect', 'Proximity Effect')}</h3>
+              <p style="font-size:0.9rem;color:var(--muted);margin-top:6px;">Moving closer to a directional mic boosts bass frequencies (100–300 Hz). Fix by backing the performer off to 15–20 cm, switching on the mic’s <strong>High-Pass Filter (80–100 Hz)</strong>, or using an omnidirectional mic.</p>
+            </div>
+            <div class="card-2">
+              <div class="badge emerald">9MT0 Scenario Checklist</div>
+              <ul style="font-size:0.88rem;color:var(--muted);margin-top:8px;padding-left:18px;display:grid;gap:6px;">
+                <li><strong>Snare top:</strong> ${kt('dynamic-mic', 'Cardioid Dynamic')} (high SPL, 180° null aimed at hi-hat).</li>
+                <li><strong>Acoustic guitar:</strong> Small-diaphragm ${kt('condenser-mic', 'Condenser')} aimed at 12th fret (fast ${kt('transient-response', 'Transient Response')}, avoids boominess of soundhole).</li>
+                <li><strong>Lead vocal:</strong> Large-diaphragm Condenser + pop shield at 15–20 cm.</li>
+              </ul>
+            </div>
+          </div>
+          <details class="exam-tip">
+            <summary>Self-Check Question Before Moving On</summary>
+            <p>If a student records a vocalist singing and playing acoustic guitar simultaneously, how can two <strong>Figure-of-8</strong> mics isolate the two sources? <em>Answer:</em> Aim the vocal mic’s 90°/270° null downward at the guitar, and aim the guitar mic’s 90°/270° null upward at the mouth.</p>
+          </details>
+        `;
+      }
+
+      if (slide.num === 6) {
+        const answeredCount = Object.keys(state.checkAnswers).length;
+        let score = 0;
+        if (state.checkSubmitted) {
+          LESSON_CHECK.forEach(item => {
+            if (state.checkAnswers[item.id] === item.ans) score++;
+          });
+        }
+        const payload = {
+          endpoint: 'POST /api/v1/slides-quiz',
+          lessonKey: 'recording-microphones:lesson-1',
+          studentKey: 'alex taylor',
+          score: `${score}/${LESSON_CHECK.length}`,
+          submittedAt: new Date().toISOString()
+        };
+        return `
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            ${LESSON_CHECK.map(item => {
+              const picked = state.checkAnswers[item.id];
+              return `
+                <div class="check-q">
+                  <div style="font-weight:700;font-size:0.93rem;">${item.q}</div>
+                  <div class="check-opts">
+                    ${item.opts.map((opt, idx) => {
+                      let cls = 'opt-btn';
+                      if (state.checkSubmitted) {
+                        if (idx === item.ans) cls += ' correct';
+                        else if (picked === idx) cls += ' wrong';
+                      } else if (picked === idx) {
+                        cls += ' selected';
+                      }
+                      return `<button type="button" class="${cls}" data-check-q="${item.id}" data-check-opt="${idx}">${opt}</button>`;
+                    }).join('')}
+                  </div>
+                  ${state.checkSubmitted ? `<div style="font-size:0.84rem;color:${picked === item.ans ? 'var(--emerald)' : 'var(--amber)'};">${picked === item.ans ? '✓ Correct — ' : '✗ Review — '}${item.explain}</div>` : ''}
+                </div>
+              `;
+            }).join('')}
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+              <span style="font-size:0.86rem;color:var(--muted);">${answeredCount} of ${LESSON_CHECK.length} answered</span>
+              <div style="display:flex;gap:8px;">
+                ${state.checkSubmitted ? `<button type="button" class="btn" id="resetCheckBtn">Reset Check</button>` : ''}
+                <button type="button" class="btn emerald" id="submitCheckBtn" ${answeredCount < LESSON_CHECK.length ? 'disabled' : ''}>Submit Quiz Response</button>
+              </div>
+            </div>
+            ${state.checkSubmitted ? `
+              <div class="callout emerald">
+                <strong>Score: ${score}/${LESSON_CHECK.length}</strong> — Simulated D1 payload (proving <code>lessonKey</code> contract for Teacher Dashboard):
+                <div class="payload-preview" style="margin-top:8px;">${JSON.stringify(payload, null, 2)}</div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }
+
+      if (slide.num === 7) {
+        return renderResourcesBlock();
+      }
+      return '';
+    }
+
+    function renderResourcesBlock(compact = false) {
+      const video = RESOURCES.find(r => r.category === 'Video');
+      const files = RESOURCES.filter(r => r.category !== 'Video');
+      return `
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div class="video-card">
+            <div class="video-frame" style="${compact ? 'aspect-ratio:16/10;padding:14px;' : ''}">
+              <span class="badge violet">${video.hostBadge} · ${video.duration}</span>
+              <div style="font-weight:800;font-size:${compact ? '0.92rem' : '1.1rem'};max-width:36ch;">${video.title}</div>
+              ${state.videoLoaded
+                ? `<div style="font-size:0.84rem;color:#34d399;background:rgba(52,211,153,0.14);padding:8px 12px;border-radius:8px;border:1px solid #34d399;">▶ Privacy-enhanced <code>youtube-nocookie.com</code> embed active (click-to-play, never autoplay; preserves HTTP Referer)</div>`
+                : `<button type="button" class="play-circle" id="loadVideoBtn" aria-label="Load 1-hour walkthrough video">▶</button>
+                   <div style="font-size:0.78rem;color:#cbd5e1;">Click-to-play embed (accessible, zero autoplay)</div>`
+              }
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            ${files.map(f => `
+              <div class="resource-row">
+                <div style="min-width:0;">
+                  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px;">
+                    <span class="badge ${f.category === 'DAW Project' ? 'violet' : f.category === 'Audio Stems' ? 'amber' : 'emerald'}">${f.category}</span>
+                    <span style="font-size:0.75rem;color:var(--muted);font-weight:700;">${f.size} · ${f.hostBadge}</span>
+                  </div>
+                  <div style="font-weight:800;font-size:0.9rem;">${f.title}</div>
+                  ${compact ? '' : `<div style="font-size:0.82rem;color:var(--muted);">${f.description}</div>`}
+                </div>
+                <button type="button" class="btn cyan-soft" data-download-url="${f.url}" data-download-title="${f.title}">⬇ Download</button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSlideCard(slide) {
+      return `
+        <article class="slide-shell" id="slide-${slide.num}">
+          <div class="slide-meta">
+            <span class="badge">${slide.badge}</span>
+            <span class="slide-num">Slide ${slide.num} of ${SLIDES.length}</span>
+          </div>
+          <div>
+            ${slide.num === 1 ? `<h1>${slide.title}</h1>` : `<h2>${slide.title}</h2>`}
+            <p class="subtitle" style="margin-top:8px;">${slide.subtitle}</p>
+          </div>
+          ${renderSlideInner(slide)}
+          ${state.variant === 'C' && state.inlineTermId && (state.viewMode === 'study' || SLIDES[state.slideIndex].num === slide.num)
+            ? renderInlineTermPopover(state.inlineTermId)
+            : ''}
+        </article>
+      `;
+    }
+
+    function renderInlineTermPopover(termId) {
+      const t = KEY_TERMS[termId];
+      if (!t) return '';
+      return `
+        <div class="inline-popover" role="region" aria-label="Key Term Definition">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <div>
+              <span class="badge">Key Term Popover (Variant C)</span>
+              <h3 style="margin-top:4px;">${t.term}</h3>
+            </div>
+            <button type="button" class="btn" id="closeInlinePopover">✕</button>
+          </div>
+          <p style="font-size:0.9rem;">${t.explanation}</p>
+          <div style="font-size:0.83rem;color:var(--amber);"><strong>Exam Tip:</strong> ${t.examTip}</div>
+          <div style="display:flex;gap:8px;margin-top:4px;flex-wrap:wrap;">
+            <button type="button" class="btn violet-soft" data-start-quiz="${t.id}">⚡ Launch Practice Quiz</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderBottomOutlineBar() {
+      const isStudy = state.viewMode === 'study';
+      return `
+        <nav class="deck-bottom-bar" aria-label="Presentation outline and slide navigation">
+          <button type="button" class="btn" id="prevSlideBtn" ${isStudy || state.slideIndex === 0 ? 'disabled' : ''}>← Previous</button>
+          <div class="outline-strip" role="tablist" aria-label="Slides outline">
+            ${SLIDES.map((s, i) => `
+              <button
+                type="button"
+                role="tab"
+                aria-selected="${i === state.slideIndex ? 'true' : 'false'}"
+                class="outline-chip ${i === state.slideIndex ? 'active' : ''}"
+                data-jump-slide="${i}"
+                title="Slide ${s.num}: ${s.title}"
+              >
+                <span class="outline-chip-num">${s.num}</span>
+                <span>${s.shortTitle}</span>
+              </button>
+            `).join('')}
+          </div>
+          <button type="button" class="btn primary" id="nextSlideBtn" ${isStudy || state.slideIndex === SLIDES.length - 1 ? 'disabled' : ''}>Next →</button>
+        </nav>
+      `;
+    }
+
+    function renderDeckNav() {
+      if (state.viewMode === 'study') return '';
+      return `
+        <nav class="deck-nav" aria-label="Slide navigation">
+          <button type="button" class="btn" id="prevSlideBtn" ${state.slideIndex === 0 ? 'disabled' : ''}>← Previous</button>
+          <div style="font-size:0.86rem;font-weight:800;color:var(--muted);">
+            Slide ${state.slideIndex + 1} / ${SLIDES.length} · <span style="color:var(--text);">${SLIDES[state.slideIndex].shortTitle}</span>
+          </div>
+          <button type="button" class="btn primary" id="nextSlideBtn" ${state.slideIndex === SLIDES.length - 1 ? 'disabled' : ''}>Next →</button>
+        </nav>
+      `;
+    }
+
+    /* ============================================================
+     * PRACTICE QUIZ & KEY TERMS RENDERER (shared between Drawer & Rail)
+     * ============================================================ */
+    function renderKeyTermsList(filterSlideNum = null) {
+      const all = Object.values(KEY_TERMS);
+      const onSlide = filterSlideNum ? all.filter(t => t.slides.includes(filterSlideNum)) : [];
+      const rest = filterSlideNum ? all.filter(t => !t.slides.includes(filterSlideNum)) : all;
+
+      const cardHtml = (t) => `
+        <div class="card-2" style="display:flex;flex-direction:column;gap:6px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <strong style="color:var(--cyan);font-size:0.92rem;">${t.term}</strong>
+            <button type="button" class="pill-btn" data-open-term="${t.id}">Explain</button>
+          </div>
+          <div style="font-size:0.82rem;color:var(--muted);">${t.short}</div>
+        </div>
+      `;
+
+      return `
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <button type="button" class="btn violet-soft" style="width:100%;" data-start-quiz="all">⚡ Start Ungraded Practice Quiz (4 Qs)</button>
+          ${onSlide.length ? `<div style="font-size:0.74rem;font-weight:800;color:var(--emerald);text-transform:uppercase;letter-spacing:0.08em;margin-top:4px;">On This Slide (${onSlide.length})</div>${onSlide.map(cardHtml).join('')}` : ''}
+          <div style="font-size:0.74rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;margin-top:4px;">${onSlide.length ? 'Other Lesson Terms' : 'All Lesson Key Terms'} (${rest.length})</div>
+          ${rest.map(cardHtml).join('')}
+        </div>
+      `;
+    }
+
+    function renderTermDetail(termId) {
+      const t = KEY_TERMS[termId];
+      if (!t) return renderKeyTermsList();
+      return `
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <button type="button" class="btn" style="width:fit-content;" id="backToTermsBtn">← All Key Terms</button>
+          <span class="badge">Key Term</span>
+          <h2>${t.term}</h2>
+          <p style="font-size:0.92rem;">${t.explanation}</p>
+          <div class="callout">
+            <strong>9MT0 Exam Tip:</strong> ${t.examTip}
+          </div>
+          <button type="button" class="btn violet-soft" data-start-quiz="${t.id}">⚡ Practice Questions on This Term</button>
+        </div>
+      `;
+    }
+
+    function renderPracticeQuiz() {
+      let score = 0;
+      if (state.quizSubmitted) {
+        PRACTICE_QUESTIONS.forEach(q => {
+          if (state.quizAnswers[q.id] === q.answer) score++;
+        });
+      }
+      return `
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <span class="badge violet">Ungraded Practice Quiz</span>
+            <button type="button" class="btn" id="backToTermsBtn">← Key Terms</button>
+          </div>
+          <p style="font-size:0.83rem;color:var(--muted);">Client-side revision — never recorded to Teacher Dashboard.</p>
+          ${PRACTICE_QUESTIONS.map((q, qi) => {
+            const picked = state.quizAnswers[q.id];
+            return `
+              <div class="check-q">
+                <span class="badge" style="font-size:0.66rem;">${q.type}</span>
+                <div style="font-weight:700;font-size:0.88rem;">Q${qi + 1}. ${q.prompt}</div>
+                <div class="check-opts">
+                  ${q.options.map((o, oi) => {
+                    let cls = 'opt-btn';
+                    if (state.quizSubmitted) {
+                      if (oi === q.answer) cls += ' correct';
+                      else if (picked === oi) cls += ' wrong';
+                    } else if (picked === oi) cls += ' selected';
+                    return `<button type="button" class="${cls}" style="font-size:0.82rem;padding:8px 11px;" data-pq="${q.id}" data-pq-opt="${oi}">${o}</button>`;
+                  }).join('')}
+                </div>
+                ${state.quizSubmitted ? `<div style="font-size:0.8rem;color:var(--muted);">${q.theory}</div>` : ''}
+              </div>
+            `;
+          }).join('')}
+          ${state.quizSubmitted
+            ? `<div class="callout emerald"><strong>Practice Score: ${score}/${PRACTICE_QUESTIONS.length}</strong></div>
+               <button type="button" class="btn" id="resetPqBtn">Try Again</button>`
+            : `<button type="button" class="btn primary" id="submitPqBtn">Check Practice Answers</button>`
+          }
+        </div>
+      `;
+    }
+
+    /* ============================================================
+     * MAIN RENDER
+     * ============================================================ */
+    function render() {
+      // Progress bar
+      const pct = state.viewMode === 'study' ? 100 : Math.round(((state.slideIndex + 1) / SLIDES.length) * 100);
+      document.getElementById('progressFill').style.width = `${pct}%`;
+
+      // Variant label & URL
+      const vObj = VARIANTS.find(v => v.key === state.variant);
+      document.getElementById('variantLabel').textContent = `${vObj.key} (${vObj.name})`;
+      document.getElementById('stateBanner').textContent = `Variant ${vObj.key} · ${state.viewMode === 'slide' ? `Slide ${state.slideIndex + 1}/${SLIDES.length}` : 'Study/Scroll View'} · ${state.lightMode ? 'Light' : 'Dark'} Mode`;
+
+      // Topbar actions (each toggle displays the currently active state)
+      const actions = [];
+      actions.push(`<button type="button" class="btn cyan-soft" id="toggleViewBtn" title="Click to switch between Slide Mode and Study View">${state.viewMode === 'slide' ? '🖥️ Slide Mode' : '📄 Study View'}</button>`);
+
+      if (state.variant === 'A') {
+        actions.push(`<button type="button" class="btn violet-soft" id="openTermsDrawerBtn">💡 Key Terms &amp; Quiz</button>`);
+        actions.push(`<button type="button" class="btn amber-soft" id="openResDrawerBtn">📦 Resources (4)</button>`);
+      } else if (state.variant === 'B') {
+        actions.push(`<button type="button" class="btn violet-soft" id="toggleRailBtn">${state.railCollapsed ? '⛶ Projector Focus' : '◨ Study Rail: On'}</button>`);
+      } else if (state.variant === 'C') {
+        actions.push(`<button type="button" class="btn violet-soft" id="openQuizDrawerBtn">⚡ Practice Quiz</button>`);
+      }
+
+      actions.push(`<button type="button" class="btn ${state.smartboardMode ? 'cyan-soft' : ''}" id="toggleSmartboardBtn" aria-pressed="${state.smartboardMode}" title="Toggle 1024×768 classroom smartboard fill">${state.smartboardMode ? '🖥️ 1024×768 Fill: On' : '🖥️ 1024×768 Fill: Off'}</button>`);
+      actions.push(`<button type="button" class="btn ${state.isFullscreen ? 'cyan-soft' : ''}" id="toggleFullscreenBtn" aria-pressed="${state.isFullscreen}" title="Toggle Fullscreen (F)">${state.isFullscreen ? '⛶ Fullscreen: On' : '⛶ Fullscreen: Off'}</button>`);
+      actions.push(`<button type="button" class="btn" id="toggleThemeBtn" aria-label="Toggle Light or Dark mode" title="Click to switch between Light Mode and Dark Mode">${state.lightMode ? '☀️ Light Mode' : '🌙 Dark Mode'}</button>`);
+      document.getElementById('topbarActions').innerHTML = actions.join('');
+
+      // Toggle body layout classes
+      document.body.classList.toggle('variant-a', state.variant === 'A');
+      document.body.classList.toggle('slide-mode', state.viewMode === 'slide');
+      document.body.classList.toggle('smartboard-mode', state.smartboardMode);
+
+      // Main layout by Variant
+      const mount = document.getElementById('appMount');
+      const lessonBody = state.viewMode === 'slide'
+        ? `${renderSlideCard(SLIDES[state.slideIndex])}${state.variant === 'A' ? '' : renderDeckNav()}`
+        : `<div class="study-stack">${SLIDES.map(s => renderSlideCard(s)).join('')}</div>`;
+
+      if (state.variant === 'A') {
+        mount.innerHTML = `<div class="layout-a">${lessonBody}</div>${renderBottomOutlineBar()}`;
+      } else if (state.variant === 'B') {
+        let railContent = '';
+        if (state.railTab === 'terms') {
+          if (state.drawerMode === 'term-detail' && state.activeTermId) railContent = renderTermDetail(state.activeTermId);
+          else if (state.drawerMode === 'quiz') railContent = renderPracticeQuiz();
+          else railContent = renderKeyTermsList(SLIDES[state.slideIndex].num);
+        } else if (state.railTab === 'resources') {
+          railContent = renderResourcesBlock(true);
+        } else {
+          railContent = `
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              ${SLIDES.map((s, i) => `
+                <button type="button" class="spine-item ${i === state.slideIndex && state.viewMode === 'slide' ? 'active' : ''}" data-jump-slide="${i}">
+                  <span>${s.num}.</span> <span>${s.shortTitle}</span>
+                </button>
+              `).join('')}
+            </div>
+          `;
+        }
+        mount.innerHTML = `
+          <div class="layout-b ${state.railCollapsed ? 'rail-collapsed' : ''}">
+            <div>${lessonBody}</div>
+            ${state.railCollapsed ? '' : `
+              <aside class="workbench-rail" aria-label="Docked Study & Resources Rail">
+                <div class="rail-tabs">
+                  <button type="button" class="rail-tab ${state.railTab === 'terms' ? 'active' : ''}" data-rail-tab="terms">Key Terms</button>
+                  <button type="button" class="rail-tab ${state.railTab === 'resources' ? 'active' : ''}" data-rail-tab="resources">Video &amp; Files</button>
+                  <button type="button" class="rail-tab ${state.railTab === 'outline' ? 'active' : ''}" data-rail-tab="outline">Outline</button>
+                </div>
+                <div class="rail-body">${railContent}</div>
+              </aside>
+            `}
+          </div>
+        `;
+      } else if (state.variant === 'C') {
+        mount.innerHTML = `
+          <div class="layout-c">
+            <aside class="spine-nav" aria-label="Lesson Chapter Outline">
+              <div class="eyebrow" style="padding:4px 8px;">Lesson Spine</div>
+              ${SLIDES.map((s, i) => `
+                <button type="button" class="spine-item ${i === state.slideIndex && state.viewMode === 'slide' ? 'active' : ''}" data-jump-slide="${i}">
+                  <span style="opacity:0.65;">${s.num}.</span>
+                  <span>${s.shortTitle}</span>
+                </button>
+              `).join('')}
+              <hr style="border:none;border-top:1px solid var(--border);margin:6px 0;" />
+              <div style="font-size:0.75rem;color:var(--muted);padding:4px 8px;">
+                <strong>Key Terms on page:</strong> Click any dotted term to pop open an inline definition card.
+              </div>
+            </aside>
+            <div>
+              <div class="resource-strip">
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                  <span class="badge amber">Linked Video &amp; Downloads</span>
+                  <span style="font-size:0.84rem;color:var(--muted);">54-min YouTube walkthrough · 148 MB Logic Project (R2) · PDF Cheat Sheet</span>
+                </div>
+                <button type="button" class="btn amber-soft" id="toggleStripBtn">${state.resourceStripOpen ? '▲ Hide Resources' : '▼ Expand Resources'}</button>
+              </div>
+              ${state.resourceStripOpen ? `<div class="card" style="margin-bottom:16px;">${renderResourcesBlock(false)}</div>` : ''}
+              ${lessonBody}
+            </div>
+          </div>
+        `;
+      }
+
+      // Drawer (used in Variant A, or for Practice Quiz modal in Variant C)
+      const drawerEl = document.getElementById('drawer');
+      const backdropEl = document.getElementById('drawerBackdrop');
+      drawerEl.classList.toggle('open', state.drawerOpen);
+      backdropEl.classList.toggle('open', state.drawerOpen);
+      if (state.drawerOpen) {
+        const titleEl = document.getElementById('drawerTitle');
+        const bodyEl = document.getElementById('drawerBody');
+        if (state.drawerMode === 'term-detail') {
+          titleEl.textContent = 'Key Term';
+          bodyEl.innerHTML = renderTermDetail(state.activeTermId);
+        } else if (state.drawerMode === 'quiz') {
+          titleEl.textContent = 'Practice Quiz';
+          bodyEl.innerHTML = renderPracticeQuiz();
+        } else if (state.drawerMode === 'resources') {
+          titleEl.textContent = 'Linked Video & Downloads';
+          bodyEl.innerHTML = renderResourcesBlock(true);
+        } else {
+          titleEl.textContent = 'Key Terms & Revision';
+          bodyEl.innerHTML = renderKeyTermsList(SLIDES[state.slideIndex].num);
+        }
+      }
+
+      drawPolarCanvas();
+      bindEvents();
+    }
+
+    function drawPolarCanvas() {
+      const canvas = document.getElementById('polarCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width, h = canvas.height;
+      const cx = w / 2, cy = h / 2, rMax = 96;
+      ctx.clearRect(0, 0, w, h);
+
+      const isLight = document.body.classList.contains('light');
+      const gridColor = isLight ? '#cbd5e1' : '#2a364f';
+      const textColor = isLight ? '#475569' : '#94a3b8';
+
+      // Concentric rings
+      ctx.strokeStyle = gridColor;
+      ctx.lineWidth = 1;
+      [0.33, 0.66, 1].forEach(f => {
+        ctx.beginPath();
+        ctx.arc(cx, cy, rMax * f, 0, Math.PI * 2);
+        ctx.stroke();
+      });
+
+      // Crosshairs
+      ctx.beginPath();
+      ctx.moveTo(cx - rMax - 8, cy); ctx.lineTo(cx + rMax + 8, cy);
+      ctx.moveTo(cx, cy - rMax - 8); ctx.lineTo(cx, cy + rMax + 8);
+      ctx.stroke();
+
+      // Angle labels
+      ctx.fillStyle = textColor;
+      ctx.font = '700 11px Plus Jakarta Sans, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('0°', cx, cy - rMax - 12);
+      ctx.fillText('180°', cx, cy + rMax + 20);
+      ctx.fillText('90°', cx + rMax + 18, cy + 4);
+      ctx.fillText('270°', cx - rMax - 18, cy + 4);
+
+      // Polar curve
+      ctx.beginPath();
+      for (let deg = 0; deg <= 360; deg += 2) {
+        const g = polarGain(state.polarPattern, deg);
+        const rad = ((deg - 90) * Math.PI) / 180;
+        const x = cx + Math.cos(rad) * (g * rMax);
+        const y = cy + Math.sin(rad) * (g * rMax);
+        if (deg === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(56, 189, 248, 0.22)';
+      ctx.fill();
+      ctx.strokeStyle = isLight ? '#0284c7' : '#38bdf8';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      // Source ray + dot
+      const sRad = ((state.sourceAngle - 90) * Math.PI) / 180;
+      const sx = cx + Math.cos(sRad) * (rMax + 4);
+      const sy = cy + Math.sin(sRad) * (rMax + 4);
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(sx, sy);
+      ctx.strokeStyle = '#fbbf24';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([4, 4]);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.beginPath();
+      ctx.arc(sx, sy, 6, 0, Math.PI * 2);
+      ctx.fillStyle = '#fbbf24';
+      ctx.fill();
+
+      // Capsule center
+      ctx.beginPath();
+      ctx.arc(cx, cy, 4.5, 0, Math.PI * 2);
+      ctx.fillStyle = isLight ? '#0f172a' : '#f8fafc';
+      ctx.fill();
+    }
+
+    function bindEvents() {
+      const byId = (id) => document.getElementById(id);
+
+      byId('toggleViewBtn')?.addEventListener('click', () => {
+        state.viewMode = state.viewMode === 'slide' ? 'study' : 'slide';
+        render();
+      });
+
+      byId('toggleSmartboardBtn')?.addEventListener('click', () => {
+        state.smartboardMode = !state.smartboardMode;
+        if (state.smartboardMode) state.viewMode = 'slide';
+        render();
+      });
+
+      byId('toggleFullscreenBtn')?.addEventListener('click', async () => {
+        try {
+          if (!document.fullscreenElement) {
+            await document.documentElement.requestFullscreen();
+            state.isFullscreen = true;
+            state.smartboardMode = true;
+            render();
+          } else {
+            await document.exitFullscreen();
+            state.isFullscreen = false;
+            render();
+          }
+        } catch {
+          // Graceful fallback inside sandboxed preview frames
+          state.smartboardMode = !state.smartboardMode;
+          showToast('Browser Fullscreen is restricted in preview iframe — toggled 1024×768 full-bleed fill instead (works natively in production!).');
+          render();
+        }
+      });
+
+      byId('toggleThemeBtn')?.addEventListener('click', () => {
+        state.lightMode = !state.lightMode;
+        document.body.classList.toggle('light', state.lightMode);
+        safeSetStorage('ssg_proto_theme', state.lightMode ? 'light' : 'dark');
+        render();
+      });
+
+      document.querySelectorAll('[data-download-url]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          showToast(`Prototype download target: ${btn.dataset.downloadUrl}`);
+        });
+      });
+
+      byId('openTermsDrawerBtn')?.addEventListener('click', () => {
+        state.drawerMode = 'terms';
+        state.drawerOpen = true;
+        render();
+      });
+
+      byId('openResDrawerBtn')?.addEventListener('click', () => {
+        state.drawerMode = 'resources';
+        state.drawerOpen = true;
+        render();
+      });
+
+      byId('openQuizDrawerBtn')?.addEventListener('click', () => {
+        state.drawerMode = 'quiz';
+        state.drawerOpen = true;
+        render();
+      });
+
+      byId('toggleRailBtn')?.addEventListener('click', () => {
+        state.railCollapsed = !state.railCollapsed;
+        render();
+      });
+
+      byId('toggleStripBtn')?.addEventListener('click', () => {
+        state.resourceStripOpen = !state.resourceStripOpen;
+        render();
+      });
+
+      byId('prevSlideBtn')?.addEventListener('click', () => {
+        if (state.slideIndex > 0) { state.slideIndex--; state.inlineTermId = null; render(); }
+      });
+
+      byId('nextSlideBtn')?.addEventListener('click', () => {
+        if (state.slideIndex < SLIDES.length - 1) { state.slideIndex++; state.inlineTermId = null; render(); }
+      });
+
+      document.querySelectorAll('[data-jump-slide]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.jumpSlide);
+          state.slideIndex = idx;
+          state.inlineTermId = null;
+          if (state.viewMode === 'study') {
+            document.getElementById(`slide-${idx + 1}`)?.scrollIntoView({ behavior: 'smooth' });
+          } else {
+            render();
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-rail-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.railTab = btn.dataset.railTab;
+          if (state.railTab === 'terms') state.drawerMode = 'terms';
+          render();
+        });
+      });
+
+      // Clickable Key Terms inside slides
+      document.querySelectorAll('.kt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.term;
+          state.activeTermId = id;
+          if (state.variant === 'A') {
+            state.drawerMode = 'term-detail';
+            state.drawerOpen = true;
+          } else if (state.variant === 'B') {
+            state.railCollapsed = false;
+            state.railTab = 'terms';
+            state.drawerMode = 'term-detail';
+          } else {
+            state.inlineTermId = id;
+          }
+          render();
+        });
+      });
+
+      byId('closeInlinePopover')?.addEventListener('click', () => {
+        state.inlineTermId = null;
+        render();
+      });
+
+      document.querySelectorAll('[data-open-term]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeTermId = btn.dataset.openTerm;
+          state.drawerMode = 'term-detail';
+          render();
+        });
+      });
+
+      document.querySelectorAll('[data-start-quiz]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.drawerMode = 'quiz';
+          if (state.variant !== 'B') state.drawerOpen = true;
+          else { state.railTab = 'terms'; state.railCollapsed = false; }
+          render();
+        });
+      });
+
+      byId('backToTermsBtn')?.addEventListener('click', () => {
+        state.drawerMode = 'terms';
+        render();
+      });
+
+      // Polar Lab controls
+      document.querySelectorAll('[data-pattern]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.polarPattern = btn.dataset.pattern;
+          render();
+        });
+      });
+      document.querySelectorAll('[data-angle]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.sourceAngle = Number(btn.dataset.angle);
+          render();
+        });
+      });
+      byId('angleSlider')?.addEventListener('input', (e) => {
+        state.sourceAngle = Number(e.target.value);
+        render();
+      });
+      byId('toggleLabFs')?.addEventListener('click', () => {
+        state.labFullscreen = !state.labFullscreen;
+        render();
+      });
+
+      // End-of-lesson check
+      document.querySelectorAll('[data-check-q]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (state.checkSubmitted) return;
+          state.checkAnswers[btn.dataset.checkQ] = Number(btn.dataset.checkOpt);
+          render();
+        });
+      });
+      byId('submitCheckBtn')?.addEventListener('click', () => {
+        state.checkSubmitted = true;
+        render();
+      });
+      byId('resetCheckBtn')?.addEventListener('click', () => {
+        state.checkAnswers = {};
+        state.checkSubmitted = false;
+        render();
+      });
+
+      // Practice Quiz
+      document.querySelectorAll('[data-pq]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (state.quizSubmitted) return;
+          state.quizAnswers[btn.dataset.pq] = Number(btn.dataset.pqOpt);
+          render();
+        });
+      });
+      byId('submitPqBtn')?.addEventListener('click', () => {
+        state.quizSubmitted = true;
+        render();
+      });
+      byId('resetPqBtn')?.addEventListener('click', () => {
+        state.quizAnswers = {};
+        state.quizSubmitted = false;
+        render();
+      });
+
+      // Video click-to-play
+      byId('loadVideoBtn')?.addEventListener('click', () => {
+        state.videoLoaded = true;
+        render();
+      });
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      let el = document.getElementById('protoToast');
+      if (!el) {
+        el = document.createElement('div');
+        el.id = 'protoToast';
+        el.style.cssText = 'position:fixed;bottom:72px;left:50%;transform:translateX(-50%);z-index:160;background:#1e293b;color:#f8fafc;border:1px solid #38bdf8;border-radius:10px;padding:10px 16px;font-size:0.82rem;font-weight:700;box-shadow:0 10px 28px rgba(0,0,0,0.45);max-width:90vw;text-align:center;';
+        document.body.appendChild(el);
+      }
+      el.textContent = msg;
+      el.style.display = 'block';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.style.display = 'none'; }, 3500);
+    }
+
+    function switchVariant(delta) {
+      const idx = VARIANTS.findIndex(v => v.key === state.variant);
+      const next = VARIANTS[(idx + delta + VARIANTS.length) % VARIANTS.length];
+      state.variant = next.key;
+      state.drawerOpen = false;
+      state.inlineTermId = null;
+      try {
+        const u = new URL(window.location.href);
+        u.searchParams.set('variant', next.key);
+        window.history.replaceState({}, '', u);
+      } catch {}
+      render();
+    }
+
+    document.getElementById('prevVariant').addEventListener('click', () => switchVariant(-1));
+    document.getElementById('nextVariant').addEventListener('click', () => switchVariant(1));
+    document.getElementById('drawerClose').addEventListener('click', () => { state.drawerOpen = false; render(); });
+    document.getElementById('drawerBackdrop').addEventListener('click', () => { state.drawerOpen = false; render(); });
+
+    // Keyboard shortcuts: Left/Right for slides in Slide Mode; [ and ] for Prototype Variant switching
+    window.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+      if (e.key === '[') { switchVariant(-1); return; }
+      if (e.key === ']') { switchVariant(1); return; }
+      if (e.key === 'Escape') {
+        if (state.labFullscreen) { state.labFullscreen = false; render(); }
+        else if (state.drawerOpen) { state.drawerOpen = false; render(); }
+        return;
+      }
+      if (state.viewMode === 'slide') {
+        if (e.key === 'ArrowRight' && state.slideIndex < SLIDES.length - 1) { state.slideIndex++; state.inlineTermId = null; render(); }
+        if (e.key === 'ArrowLeft' && state.slideIndex > 0) { state.slideIndex--; state.inlineTermId = null; render(); }
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
