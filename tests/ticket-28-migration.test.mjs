@@ -30,6 +30,11 @@ test('Ticket #28: all 7 audio-editing labs exist with data-no-glossary and are e
     assert.equal(fs.existsSync(diskPath), true, `Missing migrated lab ${labUrl}`);
     const labHtml = fs.readFileSync(diskPath, 'utf8');
     assert.match(labHtml, /data-no-glossary="true"/, `${labUrl} must protect live readouts with data-no-glossary="true"`);
+    assert.doesNotMatch(
+      labHtml,
+      /href=["']\/(?:bass_di_amp_phase_alignment|drum_phase_alignment|vocal_comping_crossfades|drum_time_correction|vocal_pitch_correction|audio_editing_flashcards)?["']/,
+      `${labUrl} must not contain broken legacy routes or iframe-trapping href="/"`
+    );
     assert.ok(
       lessonHtml.includes(`data-src="${labUrl}"`),
       `Expected ${labUrl} to be embedded via lazy <iframe class="lab-frame"> in Audio Editing lessons`

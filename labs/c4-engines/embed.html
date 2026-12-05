@@ -242,9 +242,18 @@
       });
     }
 
-    let audioBtn = null;
+    function resetControls(spec, instance) {
+      (spec.controls || []).forEach((c) => {
+        instance.setParam(c.key, c.default);
+        const inp = document.getElementById(`ctrl-${c.key}`);
+        const lbl = document.getElementById(`val-${c.key}`);
+        if (inp) inp.value = c.default;
+        if (lbl) lbl.textContent = `${c.default}${c.unit || ''}`;
+      });
+    }
+
     function mountAudioButton(getParamsFn) {
-      audioBtn = addButton('▶ Audition Web Audio Demo', (btn) => {
+      addButton('▶ Audition Web Audio Demo', (btn) => {
         if (btn.classList.contains('playing')) {
           stopAudioDemo();
           btn.classList.remove('playing');
@@ -271,23 +280,30 @@
         btn.classList.toggle('active', active);
         btn.textContent = active ? '✓ Reveal Axes' : 'Axis-Recall Quiz';
       });
-      addButton('Reset', () => {
-        (spec.controls || []).forEach((c) => {
-          plotter.setParam(c.key, c.default);
-          const inp = document.getElementById(`ctrl-${c.key}`);
-          const lbl = document.getElementById(`val-${c.key}`);
-          if (inp) inp.value = c.default;
-          if (lbl) lbl.textContent = `${c.default}${c.unit || ''}`;
-        });
-      });
+      addButton('Reset', () => resetControls(spec, plotter));
       mountAudioButton(() => plotter.params);
     } else if (mode === 'audio') {
-      const spec = GRAPHS_2D[key] || SCENES_3D[key];
-      titleEl.textContent = `Web Audio Lab Demo · ${key} (${spec?.title || 'Component 4'})`;
+      const spec = GRAPHS_2D[key] || SCENES_3D[key] || GRAPHS_2D.L01;
+      titleEl.textContent = `Web Audio Lab Demo · ${key} (${spec.title || 'Component 4'})`;
       stageWrap.style.display = 'none';
-      controlsEl.style.display = 'none';
-      mountAudioButton(() => ({}));
-      renderReadouts([{ label: 'Lesson Demo', value: key }, { label: 'Mode', value: 'Web Audio API (Click-to-Play)' }]);
+      const audioParams = {};
+      (spec.controls || []).forEach((c) => { audioParams[c.key] = c.default; });
+      const audioState = {
+        params: audioParams,
+        setParam(k, v) {
+          audioParams[k] = v;
+          if (spec.getReadouts) renderReadouts(spec.getReadouts(audioParams));
+        },
+        applyPreset(pr) {
+          Object.assign(audioParams, pr.values || {});
+          if (spec.getReadouts) renderReadouts(spec.getReadouts(audioParams));
+        }
+      };
+      mountControls(spec, audioState);
+      if (spec.getReadouts) renderReadouts(spec.getReadouts(audioParams));
+      else renderReadouts([{ label: 'Lesson Demo', value: key }, { label: 'Mode', value: 'Web Audio API (Click-to-Play)' }]);
+      addButton('Reset', () => resetControls(spec, audioState));
+      mountAudioButton(() => ({ ...audioParams }));
     } else {
       const spec = SCENES_3D[key] || SCENES_3D.L01;
       titleEl.textContent = spec.title || `3D Studio Scene (${key})`;
@@ -300,13 +316,7 @@
       });
       addButton('Reset View', () => {
         viewport.resetCamera();
-        (spec.controls || []).forEach((c) => {
-          viewport.setParam(c.key, c.default);
-          const inp = document.getElementById(`ctrl-${c.key}`);
-          const lbl = document.getElementById(`val-${c.key}`);
-          if (inp) inp.value = c.default;
-          if (lbl) lbl.textContent = `${c.default}${c.unit || ''}`;
-        });
+        resetControls(spec, viewport);
       });
       mountAudioButton(() => viewport.params);
     }
