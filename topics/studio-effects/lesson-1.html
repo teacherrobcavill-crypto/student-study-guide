@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studio Effects · Lesson 1: Plate, Spring &amp; Digital Reverb | RJC Audio Study Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/lesson-shell.css" />
+  <link rel="stylesheet" href="/assets/help-understand.css" />
+</head>
+<body
+  class="ssg-shell ssg-lesson-shell"
+  data-topic-slug="studio-effects"
+  data-topic-name="Studio Effects"
+  data-lesson-key="studio-effects:lesson-1"
+  data-lesson-title="Studio Effects · Lesson 1"
+  data-lesson-subtitle="Electro-Mechanical Plate &amp; Spring Reverbs vs. 1978 Lexicon 224 Digital Reverb"
+>
+  <main class="lesson-stage">
+    <section class="slide" data-slide="1" data-outline="Lesson Content" data-badge="9MT0 Studio Effects · L1">
+      <div>
+        <div class="eyebrow">Component 3 &amp; Component 4 · Spatial Processing</div>
+        <h1>Electro-Mechanical Reverbs (Plate &amp; Spring) vs. Algorithmic Digital Reverb</h1>
+        <p class="subtitle" style="margin-top:8px;">
+          Before convolution plugins, studios generated artificial reverberation using physical metal plates (EMT-140 Plate Reverb),
+          coiled springs (Spring Reverb), and pioneering digital processors such as the Lexicon 224. Compare their transduction physics,
+          dispersion character, and Aux Send / Return routing.
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Reverb Type</th>
+              <th>Physical / DSP Mechanism</th>
+              <th>Sonic Signature &amp; 9MT0 Context</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>EMT-140 Plate Reverb</strong></td>
+              <td>2 m × 1 m tensioned steel sheet excited by a driver coil; felt damper pad adjusts decay time (0.5–5 s).</td>
+              <td>Dense, bright, smooth dispersion with instant build-up—classic on 1960s–70s vocals and snare drums.</td>
+            </tr>
+            <tr>
+              <td><strong>Spring Reverb</strong></td>
+              <td>Mechanical helical springs inside a tank driven by magnetic transducers (e.g. Fender guitar amps, dub consoles).</td>
+              <td>Metallic "boing" and boomy mid-range resonances; iconic in 1960s surf rock and 1970s Jamaican dub.</td>
+            </tr>
+            <tr>
+              <td><strong>Lexicon 224 Digital Reverb</strong></td>
+              <td>Early 12-bit algorithmic DSP using modulated all-pass / delay networks with split bass &amp; mid decay sliders.</td>
+              <td>Lush, expansive halls and plates with warm 12-bit converter character—defined late-1970s &amp; 1980s pop.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <details class="exam-tip">
+        <summary>9MT0 Mark-Scheme Tip: Aux Send Routing &amp; Pre-Delay (Click to expand)</summary>
+        <p>
+          Always place reverb on a dedicated <strong>Aux Return set to 100% Wet</strong> fed via <strong>Post-Fader sends</strong> so multiple tracks share one cohesive acoustic space. Adding <strong>20–40 ms Pre-Delay</strong> separates dry vocal consonants from the wet reverb tail.
+        </p>
+      </details>
+    </section>
+
+    <section class="slide" data-slide="2" data-outline="EMT-140 Plate Lab" data-badge="Interactive Lab 1">
+      <div>
+        <h2>Interactive Simulator: 1960s EMT-140 Physical Plate Reverb</h2>
+        <p class="subtitle" style="margin-top:6px;">
+          Adjust damper pad distance, plate damping, and stereo pickup placement to hear how physical plate dispersion shapes vocals and percussion.
+        </p>
+      </div>
+      <div class="lab-embed">
+        <div class="lab-header">
+          <div>
+            <span class="badge emerald">Embedded Simulator · EMT-140 Plate</span>
+            <span style="font-size:0.82rem; color:var(--muted); margin-left:8px;">Click Fullscreen for Smartboard projection</span>
+          </div>
+          <button type="button" class="btn" data-lab-fullscreen aria-pressed="false">⛶ Fullscreen Lab</button>
+        </div>
+        <iframe
+          class="lab-frame"
+          data-src="/labs/emt140-plate/index.html"
+          loading="lazy"
+          title="EMT-140 Physical Plate Reverb Simulator"
+        ></iframe>
+      </div>
+    </section>
+
+    <section class="slide" data-slide="3" data-outline="Plate vs Spring Lab" data-badge="Interactive Lab 2">
+      <div>
+        <h2>Interactive Simulator: Electro-Mechanical Plate &amp; Spring Tanks</h2>
+        <p class="subtitle" style="margin-top:6px;">
+          Compare steel plate dispersion directly against helical spring tank resonances using live Web Audio AudioWorklets.
+        </p>
+      </div>
+      <div class="lab-embed">
+        <div class="lab-header">
+          <div>
+            <span class="badge emerald">Embedded Simulator · Plate &amp; Spring Tanks</span>
+            <span style="font-size:0.82rem; color:var(--muted); margin-left:8px;">Lazy-loaded when slide is shown</span>
+          </div>
+          <button type="button" class="btn" data-lab-fullscreen aria-pressed="false">⛶ Fullscreen Lab</button>
+        </div>
+        <iframe
+          class="lab-frame"
+          data-src="/labs/plate-reverb/index.html"
+          loading="lazy"
+          title="Electro-Mechanical Plate and Spring Tank Reverb Simulator"
+        ></iframe>
+      </div>
+    </section>
+
+    <section class="slide" data-slide="4" data-outline="Lexicon 224 Lab" data-badge="Interactive Lab 3">
+      <div>
+        <h2>Interactive Simulator: 1978 Lexicon 224 Digital Reverberator</h2>
+        <p class="subtitle" style="margin-top:6px;">
+          Explore algorithmic Hall, Plate, and Chamber programs, split Bass/Mid RT60 multipliers, Crossover frequency, and Pre-Delay on the iconic LARC controller.
+        </p>
+      </div>
+      <div class="lab-embed">
+        <div class="lab-header">
+          <div>
+            <span class="badge emerald">Embedded Simulator · Lexicon 224 DSP</span>
+            <span style="font-size:0.82rem; color:var(--muted); margin-left:8px;">Zero-build Web AudioWorklet</span>
+          </div>
+          <button type="button" class="btn" data-lab-fullscreen aria-pressed="false">⛶ Fullscreen Lab</button>
+        </div>
+        <iframe
+          class="lab-frame"
+          data-src="/labs/lexicon-224/index.html"
+          loading="lazy"
+          title="1978 Lexicon 224 Digital Reverberator Simulator"
+        ></iframe>
+      </div>
+    </section>
+
+    <section class="slide" data-slide="5" data-outline="End-of-Lesson Check" data-badge="Graded Check">
+      <div>
+        <h2>End-of-Lesson Check</h2>
+        <p class="subtitle" style="margin-top:6px;">
+          Auto-marked check recording your <strong>Quiz Response</strong> to the Teacher Dashboard under <code>studio-effects:lesson-1</code>.
+        </p>
+      </div>
+      <div data-lesson-check></div>
+    </section>
+  </main>
+
+  <script type="application/json" id="lesson-check-config">
+    {
+      "lessonKey": "studio-effects:lesson-1",
+      "questions": [
+        {
+          "id": "se1-q1",
+          "type": "mcq",
+          "typeLabel": "Multiple Choice",
+          "prompt": "How is the decay time (RT60) physically shortened on a classic EMT-140 Plate Reverb?",
+          "options": [
+            "By moving an acoustic felt damper pad closer to the vibrating steel plate",
+            "By doubling the tape transport speed to 30 ips",
+            "By inverting polarity on the stereo return bus"
+          ],
+          "answer": "By moving an acoustic felt damper pad closer to the vibrating steel plate",
+          "theory": "The EMT-140 uses a mechanically adjustable damping pad parallel to the steel sheet to absorb vibrations and shorten decay."
+        },
+        {
+          "id": "se1-q2",
+          "type": "mcq",
+          "typeLabel": "Multiple Choice",
+          "prompt": "Why do engineers add 20–40 ms of Pre-Delay to a vocal reverb on an Aux bus?",
+          "options": [
+            "To separate initial dry vocal consonants from the onset of the wet reverb tail, preserving clarity",
+            "To convert a plate reverb into a spring tank",
+            "To force the reverb return to run at 50% dry / 50% wet"
+          ],
+          "answer": "To separate initial dry vocal consonants from the onset of the wet reverb tail, preserving clarity",
+          "theory": "Pre-delay introduces a short gap before early reflections/tail begin so the dry vocal sits forward in the mix."
+        },
+        {
+          "id": "se1-q3",
+          "type": "tf",
+          "typeLabel": "True / False",
+          "prompt": "True or False: The 1978 Lexicon 224 pioneered algorithmic digital reverberation with independent bass and mid-frequency decay controls.",
+          "answer": "True",
+          "theory": "Unlike fixed-size chambers or plates, the Lexicon 224 allowed engineers to sculpt bass vs. mid decay times independently around a crossover frequency."
+        }
+      ]
+    }
+  </script>
+
+  <script defer src="/assets/study-auth.js"></script>
+  <script defer src="/assets/help-understand.js"></script>
+  <script defer src="/assets/lesson-shell.js"></script>
+  <script defer src="/assets/assessment-engine.js"></script>
+</body>
+</html>

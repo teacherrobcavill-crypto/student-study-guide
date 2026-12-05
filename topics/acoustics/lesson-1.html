@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Acoustics · Lesson 1: 3D Room Acoustics, RT60 &amp; Reflection Ray-Tracing | RJC Audio Study Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/lesson-shell.css" />
+  <link rel="stylesheet" href="/assets/help-understand.css" />
+</head>
+<body
+  class="ssg-shell ssg-lesson-shell"
+  data-topic-slug="acoustics"
+  data-topic-name="Acoustics"
+  data-lesson-key="acoustics:lesson-1"
+  data-lesson-title="Acoustics · Lesson 1"
+  data-lesson-subtitle="Room Modes, Absorption vs. Diffusion, RT60 &amp; 3D Acoustic Ray-Tracing"
+>
+  <main class="lesson-stage">
+    <section class="slide" data-slide="1" data-outline="Lesson Content" data-badge="9MT0 Acoustics · L1">
+      <div>
+        <div class="eyebrow">Component 3 &amp; Component 4 · Studio Acoustics</div>
+        <h1>Room Reflections, Standing Waves, RT60 &amp; Surface Treatment</h1>
+        <p class="subtitle" style="margin-top:8px;">
+          Every recording and mixing room colours sound via direct waves, early reflections, and late reverberant decay (RT60).
+          Explore how room dimensions drive axial standing waves and how porous absorbers, bass traps, and wood diffusers shape acoustic response.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card-2">
+          <span class="badge">Acoustic Physics</span>
+          <h3 style="margin-top:8px;">Standing Waves &amp; RT60</h3>
+          <ul style="margin-top:8px; padding-left:18px; color:var(--muted); font-size:0.92rem; display:grid; gap:6px;">
+            <li><strong>Axial Room Mode Formula:</strong> <code>f₁ = c / (2L)</code> (with <code>c ≈ 343 m/s</code>). Parallel walls reinforce resonant peaks and deep nulls.</li>
+            <li><strong>RT60:</strong> Time taken for reverberant sound to decay by 60 dB after the source stops.</li>
+          </ul>
+        </div>
+        <div class="card-2">
+          <span class="badge violet">Studio Treatment</span>
+          <h3 style="margin-top:8px;">Absorption vs. Diffusion</h3>
+          <ul style="margin-top:8px; padding-left:18px; color:var(--muted); font-size:0.92rem; display:grid; gap:6px;">
+            <li><strong>Porous Absorbers / Bass Traps:</strong> Convert acoustic velocity into heat; thin foam only absorbs HF (&gt;2 kHz), whereas deep corner mineral wool controls bass modes.</li>
+            <li><strong>Diffusers:</strong> Scatter reflections evenly in time and space, preventing flutter echo while keeping a live room natural.</li>
+          </ul>
+        </div>
+      </div>
+
+      <details class="exam-tip">
+        <summary>9MT0 Mark-Scheme Tip: Why Thin Foam Fails on Bass (Click to expand)</summary>
+        <p>
+          Porous absorbers work best at a quarter wavelength (<code>λ / 4</code>) from a wall. At 100 Hz (<code>λ ≈ 3.43 m</code>), <code>λ / 4 ≈ 0.86 m</code>—so 25 mm egg-crate foam leaves bass standing waves untouched while deadening cymbal air.
+        </p>
+      </details>
+    </section>
+
+    <section class="slide" data-slide="2" data-outline="3D Acoustics Lab" data-badge="Interactive Lab">
+      <div>
+        <h2>Interactive Simulator: 3D Physics-Driven Acoustic Room &amp; Ray-Tracer</h2>
+        <p class="subtitle" style="margin-top:6px;">
+          Change room dimensions, swap wall materials (concrete, glass, mineral wool, wood diffuser), reposition the source and listener, and audition the live room impulse response.
+        </p>
+      </div>
+      <div class="lab-embed">
+        <div class="lab-header">
+          <div>
+            <span class="badge emerald">Embedded Simulator · 3D Acoustics (Three.js ESM)</span>
+            <span style="font-size:0.82rem; color:var(--muted); margin-left:8px;">Click Fullscreen for Smartboard projection</span>
+          </div>
+          <button type="button" class="btn" data-lab-fullscreen aria-pressed="false">⛶ Fullscreen Lab</button>
+        </div>
+        <iframe
+          class="lab-frame"
+          data-src="/labs/3d-acoustics/index.html"
+          loading="lazy"
+          title="3D Physics-Driven Acoustic Room Simulator"
+        ></iframe>
+      </div>
+    </section>
+
+    <section class="slide" data-slide="3" data-outline="End-of-Lesson Check" data-badge="Graded Check">
+      <div>
+        <h2>End-of-Lesson Check</h2>
+        <p class="subtitle" style="margin-top:6px;">
+          Auto-marked check recording your <strong>Quiz Response</strong> to the Teacher Dashboard under <code>acoustics:lesson-1</code>.
+        </p>
+      </div>
+      <div data-lesson-check></div>
+    </section>
+  </main>
+
+  <script type="application/json" id="lesson-check-config">
+    {
+      "lessonKey": "acoustics:lesson-1",
+      "questions": [
+        {
+          "id": "ac1-q1",
+          "type": "mcq",
+          "typeLabel": "Multiple Choice",
+          "prompt": "What does RT60 measure in studio acoustics?",
+          "options": [
+            "The time in seconds for reverberant sound level to decay by 60 dB after the source stops",
+            "The maximum SPL a condenser microphone can handle at 60 Hz",
+            "The delay time in milliseconds between two stereo overheads"
+          ],
+          "answer": "The time in seconds for reverberant sound level to decay by 60 dB after the source stops",
+          "theory": "RT60 (Reverberation Time) quantifies how live or dead a room sounds."
+        },
+        {
+          "id": "ac1-q2",
+          "type": "mcq",
+          "typeLabel": "Multiple Choice",
+          "prompt": "Why does lining a small studio exclusively with 20 mm acoustic foam create an unbalanced, muddy sound?",
+          "options": [
+            "Thin foam absorbs high frequencies (>2 kHz) while failing to damp long-wavelength low-frequency standing waves",
+            "Thin foam amplifies frequencies above 10 kHz",
+            "Foam absorbs only frequencies below 50 Hz"
+          ],
+          "answer": "Thin foam absorbs high frequencies (>2 kHz) while failing to damp long-wavelength low-frequency standing waves",
+          "theory": "Controlling low frequencies requires deep broadband corner bass traps or tuned resonant traps rather than thin surface foam."
+        },
+        {
+          "id": "ac1-q3",
+          "type": "tf",
+          "typeLabel": "True / False",
+          "prompt": "True or False: Acoustic diffusers scatter reflections across time and space to prevent flutter echo without making a live room sound unnaturally dead.",
+          "answer": "True",
+          "theory": "Diffusers preserve acoustic energy and spaciousness while breaking up harsh coherent reflections between parallel walls."
+        }
+      ]
+    }
+  </script>
+
+  <script defer src="/assets/study-auth.js"></script>
+  <script defer src="/assets/help-understand.js"></script>
+  <script defer src="/assets/lesson-shell.js"></script>
+  <script defer src="/assets/assessment-engine.js"></script>
+</body>
+</html>

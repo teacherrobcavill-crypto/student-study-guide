@@ -137,7 +137,13 @@
       "title": "Lesson 1 · Transducers, Polar Patterns & Placement",
       "url": "/topics/recording-microphones/lesson-1.html",
       "summary": "Compare moving-coil dynamic and condenser microphones, inspect 360° polar patterns and null points interactively, manage proximity effect, and justify 9MT0 choices.",
-      "tags": ["Dynamic", "Condenser", "Polar Patterns", "Off-Axis Rejection", "Proximity Effect"],
+      "tags": [
+        "Dynamic",
+        "Condenser",
+        "Polar Patterns",
+        "Off-Axis Rejection",
+        "Proximity Effect"
+      ],
       "keyTermIds": [
         "dynamic-mic",
         "condenser-mic",
@@ -150,8 +156,14 @@
         "high-pass-filter"
       ],
       "year": "Year 1",
-      "components": ["C1", "C3", "C4"],
-      "aos": ["AoS1"],
+      "components": [
+        "C1",
+        "C3",
+        "C4"
+      ],
+      "aos": [
+        "AoS1"
+      ],
       "status": "live",
       "accent": "cyan",
       "artType": "polar"
@@ -165,7 +177,13 @@
       "title": "Lesson 1 · Subtractive Synthesis Basics",
       "url": "/topics/synthesis/lesson-1.html",
       "summary": "Core subtractive signal flow: oscillators, waveforms, Low-Pass / High-Pass / Band-Pass filters, ADSR envelopes, and LFO modulation.",
-      "tags": ["Oscillators", "Waveforms", "Filters", "ADSR", "LFO"],
+      "tags": [
+        "Oscillators",
+        "Waveforms",
+        "Filters",
+        "ADSR",
+        "LFO"
+      ],
       "keyTermIds": [
         "subtractive-synthesis",
         "oscillator",
@@ -180,8 +198,15 @@
         "lfo"
       ],
       "year": "Year 1",
-      "components": ["C2", "C3", "C4"],
-      "aos": ["AoS1", "AoS2"],
+      "components": [
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "aos": [
+        "AoS1",
+        "AoS2"
+      ],
       "status": "live",
       "accent": "cyan",
       "artType": "saw"
@@ -195,7 +220,13 @@
       "title": "Lesson 2 · Unison, Filter Slopes & Voicing",
       "url": "/topics/synthesis/lesson-2.html",
       "summary": "Noise & SMP layering, unison detune and stereo spread, 12dB vs 24dB filter slopes, mono/legato glide, and velocity/mod-wheel expression.",
-      "tags": ["Unison", "Filter Slopes", "Voicing", "Glide", "Expression"],
+      "tags": [
+        "Unison",
+        "Filter Slopes",
+        "Voicing",
+        "Glide",
+        "Expression"
+      ],
       "keyTermIds": [
         "unison-detune",
         "filter-slope",
@@ -205,8 +236,15 @@
         "cutoff-frequency"
       ],
       "year": "Year 1",
-      "components": ["C2", "C3", "C4"],
-      "aos": ["AoS1", "AoS2"],
+      "components": [
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "aos": [
+        "AoS1",
+        "AoS2"
+      ],
       "status": "live",
       "accent": "violet",
       "artType": "filter"
@@ -220,7 +258,13 @@
       "title": "Lesson 3 · Wavetables, Macros & FX",
       "url": "/topics/synthesis/lesson-3.html",
       "summary": "3D wavetable scanning, custom waveform drawing, Logic channel-strip routing, arpeggiators, macro controls, and onboard FX racks.",
-      "tags": ["Wavetables", "Macros", "Arpeggiator", "Channel Strip", "FX Rack"],
+      "tags": [
+        "Wavetables",
+        "Macros",
+        "Arpeggiator",
+        "Channel Strip",
+        "FX Rack"
+      ],
       "keyTermIds": [
         "wavetable",
         "macro-control",
@@ -228,8 +272,15 @@
         "lfo"
       ],
       "year": "Year 1",
-      "components": ["C2", "C3", "C4"],
-      "aos": ["AoS1", "AoS2"],
+      "components": [
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "aos": [
+        "AoS1",
+        "AoS2"
+      ],
       "status": "live",
       "accent": "emerald",
       "artType": "wave"
@@ -243,7 +294,11 @@
       "title": "Year 1 Synthesis · End of Topic Assessment",
       "url": "/topics/synthesis/assessment.html",
       "summary": "18-question auto-marked assessment covering subtractive signal flow, waveforms, filters, envelopes, voicing, wavetables, and FX.",
-      "tags": ["Assessment", "Signal Flow", "Exam Prep"],
+      "tags": [
+        "Assessment",
+        "Signal Flow",
+        "Exam Prep"
+      ],
       "keyTermIds": [
         "subtractive-synthesis",
         "oscillator",
@@ -252,11 +307,189 @@
         "wavetable"
       ],
       "year": "Year 1",
-      "components": ["C2", "C3", "C4"],
-      "aos": ["AoS1", "AoS2"],
+      "components": [
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "aos": [
+        "AoS1",
+        "AoS2"
+      ],
       "status": "live",
       "accent": "amber",
       "artType": "check"
+    },
+    {
+      "id": "studio-effects:lesson-1",
+      "lessonKey": "studio-effects:lesson-1",
+      "topicSlug": "studio-effects",
+      "type": "lesson",
+      "order": 1,
+      "title": "Lesson 1 · Plate, Spring & Digital Reverb (EMT-140 & Lexicon 224)",
+      "url": "/topics/studio-effects/lesson-1.html",
+      "summary": "Compare physical EMT-140 steel plates, spring tanks, and the 1978 Lexicon 224 algorithmic digital reverb using three zero-build Web Audio simulators.",
+      "tags": [
+        "EMT-140 Plate",
+        "Spring Reverb",
+        "Lexicon 224",
+        "Aux Send",
+        "Pre-Delay"
+      ],
+      "keyTermIds": [
+        "plate-reverb",
+        "spring-reverb",
+        "lexicon-224",
+        "rt60"
+      ],
+      "year": "Both",
+      "components": [
+        "C3",
+        "C4"
+      ],
+      "aos": [
+        "AoS1",
+        "AoS2",
+        "AoS3"
+      ],
+      "status": "live",
+      "accent": "amber",
+      "artType": "wave"
+    },
+    {
+      "id": "studio-effects:lesson-2",
+      "lessonKey": "studio-effects:lesson-2",
+      "topicSlug": "studio-effects",
+      "type": "lesson",
+      "order": 2,
+      "title": "Lesson 2 · Tape Echoes, ADT & Through-the-Zero Flanging",
+      "url": "/topics/studio-effects/lesson-2.html",
+      "summary": "Audition multi-head Roland RE-201 Space Echo & Watkins Copicat loops alongside 1960s Studer J37 Through-the-Zero Flanging and Abbey Road ADT.",
+      "tags": [
+        "Tape Echo",
+        "RE-201",
+        "Tape Flanging",
+        "ADT",
+        "Modulation"
+      ],
+      "keyTermIds": [
+        "tape-echo",
+        "tape-flanging",
+        "tape-saturation"
+      ],
+      "year": "Both",
+      "components": [
+        "C3",
+        "C4"
+      ],
+      "aos": [
+        "AoS1",
+        "AoS2",
+        "AoS3"
+      ],
+      "status": "live",
+      "accent": "amber",
+      "artType": "wave"
+    },
+    {
+      "id": "acoustics:lesson-1",
+      "lessonKey": "acoustics:lesson-1",
+      "topicSlug": "acoustics",
+      "type": "lesson",
+      "order": 1,
+      "title": "Lesson 1 · 3D Room Acoustics, RT60 & Reflection Ray-Tracing",
+      "url": "/topics/acoustics/lesson-1.html",
+      "summary": "Explore axial standing waves, RT60 decay, absorption vs. diffusion, and real-time 3D acoustic ray-tracing with swappable studio wall materials.",
+      "tags": [
+        "RT60",
+        "Standing Waves",
+        "Absorption",
+        "Diffusion",
+        "3D Ray-Tracing"
+      ],
+      "keyTermIds": [
+        "rt60"
+      ],
+      "year": "Both",
+      "components": [
+        "C3",
+        "C4"
+      ],
+      "aos": [
+        "AoS2"
+      ],
+      "status": "live",
+      "accent": "cyan",
+      "artType": "polar"
+    },
+    {
+      "id": "history-development-of-recording:lesson-1",
+      "lessonKey": "history-development-of-recording:lesson-1",
+      "topicSlug": "history-development-of-recording",
+      "type": "lesson",
+      "order": 1,
+      "title": "Lesson 1 · 1950s Studio Signal Chain (Acoustic, Tube, Tape & Lathe)",
+      "url": "/topics/history-development-of-recording/lesson-1.html",
+      "summary": "Step through an interactive 1950s studio chain—live room placement, Vari-Mu tube limiting, Pultec EQ, 15 ips tape saturation, and vinyl cutting lathe.",
+      "tags": [
+        "1950s Studio",
+        "Vari-Mu",
+        "Pultec EQ",
+        "15 ips Tape",
+        "Vinyl Lathe"
+      ],
+      "keyTermIds": [
+        "tape-saturation",
+        "dynamic-mic",
+        "condenser-mic"
+      ],
+      "year": "Year 1",
+      "components": [
+        "C3"
+      ],
+      "aos": [
+        "AoS3"
+      ],
+      "status": "live",
+      "accent": "emerald",
+      "artType": "wave"
+    },
+    {
+      "id": "history-development-of-recording:lesson-2",
+      "lessonKey": "history-development-of-recording:lesson-2",
+      "topicSlug": "history-development-of-recording",
+      "type": "lesson",
+      "order": 2,
+      "title": "Lesson 2 · Era 2 (1970–1995): Tape, SSL Automation & Digital Dawn",
+      "url": "/topics/history-development-of-recording/lesson-2.html",
+      "summary": "Master Era 2 pop production—24-track tape, Dolby A/SR, SMPTE sync, SSL 4000 VCA automation, gated reverb, drum machines, Fairlight CMI, Sony 3348 & hybrid workflows.",
+      "tags": [
+        "Era 2",
+        "Dolby A",
+        "SMPTE",
+        "SSL 4000",
+        "Gated Reverb",
+        "TR-808",
+        "Sony 3348"
+      ],
+      "keyTermIds": [
+        "dolby-noise-reduction",
+        "smpte-timecode",
+        "vca-automation",
+        "gated-reverb",
+        "lexicon-224",
+        "tape-saturation"
+      ],
+      "year": "Both",
+      "components": [
+        "C3"
+      ],
+      "aos": [
+        "AoS3"
+      ],
+      "status": "live",
+      "accent": "emerald",
+      "artType": "wave"
     }
   ]
 }
