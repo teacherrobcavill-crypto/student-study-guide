@@ -937,5 +937,242 @@
     "relatedTermIds": [
       "non-destructive-editing"
     ]
+  },
+  {
+    "id": "plate-reverb",
+    "term": "Plate Reverb",
+    "aliases": [
+      "EMT-140",
+      "EMT 140",
+      "EMT-140 Plate Reverb"
+    ],
+    "shortDefinition": "An electro-mechanical reverb using a suspended vibrating steel sheet and adjustable felt damper pad.",
+    "explanation": "A driver transducer vibrates a large tensioned steel plate while contact pickups capture dense, bright, smooth reverberation—classic on 1960s–70s vocals and snares.",
+    "lessons": [
+      {
+        "lessonId": "studio-effects:lesson-1",
+        "label": "Studio Effects · Lesson 1"
+      }
+    ],
+    "relatedTermIds": [
+      "spring-reverb",
+      "lexicon-224"
+    ]
+  },
+  {
+    "id": "spring-reverb",
+    "term": "Spring Reverb",
+    "aliases": [
+      "Spring Tank"
+    ],
+    "shortDefinition": "An electro-mechanical reverb that sends audio through coiled metal springs for a bright, metallic decay.",
+    "explanation": "Compact and affordable, spring tanks impart a distinctive twangy mid-range bounce iconic in 1960s surf guitar amps and 1970s Jamaican dub.",
+    "lessons": [
+      {
+        "lessonId": "studio-effects:lesson-1",
+        "label": "Studio Effects · Lesson 1"
+      }
+    ],
+    "relatedTermIds": [
+      "plate-reverb",
+      "tape-echo"
+    ]
+  },
+  {
+    "id": "lexicon-224",
+    "term": "Lexicon 224",
+    "aliases": [
+      "Lexicon 224 Digital Reverb",
+      "Algorithmic Reverb"
+    ],
+    "shortDefinition": "Pioneering 1978 digital reverberator using modulated delay networks and split bass/mid RT60 controls.",
+    "explanation": "The Lexicon 224 brought lush, programmable digital halls and plates to Era 2 studios with warm 12-bit converter character and a desktop LARC controller.",
+    "lessons": [
+      {
+        "lessonId": "studio-effects:lesson-1",
+        "label": "Studio Effects · Lesson 1"
+      },
+      {
+        "lessonId": "history-development-of-recording:lesson-2",
+        "label": "History & Development of Recording · Lesson 2"
+      }
+    ],
+    "relatedTermIds": [
+      "plate-reverb",
+      "gated-reverb"
+    ]
+  },
+  {
+    "id": "tape-echo",
+    "term": "Tape Echo",
+    "aliases": [
+      "Space Echo",
+      "Roland RE-201",
+      "Watkins Copicat"
+    ],
+    "shortDefinition": "Analogue delay using a continuous magnetic tape loop passing spaced record and playback heads.",
+    "explanation": "Successive feedback repeats naturally lose high frequencies and accumulate gentle tape saturation and capstan wow/flutter.",
+    "lessons": [
+      {
+        "lessonId": "studio-effects:lesson-2",
+        "label": "Studio Effects · Lesson 2"
+      }
+    ],
+    "relatedTermIds": [
+      "tape-flanging",
+      "tape-saturation"
+    ]
+  },
+  {
+    "id": "tape-flanging",
+    "term": "Tape Flanging",
+    "aliases": [
+      "Through-the-Zero Flanging",
+      "ADT",
+      "Automatic Double Tracking"
+    ],
+    "shortDefinition": "Modulation created by summing two synchronised tape machines while varying one reel's speed across 0 ms delay.",
+    "explanation": "Crossing through zero delay (Δt = 0 ms) produces deep harmonic comb-filter sweeps; widening the delay to 15–40 ms yields Abbey Road Automatic Double Tracking (ADT).",
+    "lessons": [
+      {
+        "lessonId": "studio-effects:lesson-2",
+        "label": "Studio Effects · Lesson 2"
+      }
+    ],
+    "relatedTermIds": [
+      "tape-echo",
+      "tape-saturation"
+    ]
+  },
+  {
+    "id": "rt60",
+    "term": "RT60",
+    "aliases": [
+      "Reverberation Time"
+    ],
+    "shortDefinition": "The time in seconds for reverberant sound energy in a room to decay by 60 dB after the source stops.",
+    "explanation": "Larger, more reflective rooms have longer RT60 values; control rooms typically target a tight, balanced RT60 (~0.25–0.35 s) across frequencies.",
+    "lessons": [
+      {
+        "lessonId": "acoustics:lesson-1",
+        "label": "Acoustics · Lesson 1"
+      },
+      {
+        "lessonId": "studio-effects:lesson-1",
+        "label": "Studio Effects · Lesson 1"
+      }
+    ],
+    "relatedTermIds": [
+      "plate-reverb",
+      "lexicon-224"
+    ]
+  },
+  {
+    "id": "dolby-noise-reduction",
+    "term": "Dolby Noise Reduction",
+    "aliases": [
+      "Dolby A",
+      "Dolby SR",
+      "Companding"
+    ],
+    "shortDefinition": "Analogue encode/decode companding that boosts quiet high frequencies on record and attenuates them on playback to mask tape hiss.",
+    "explanation": "Dolby A (and later Dolby SR in 1986) dramatically improved the signal-to-noise ratio of 24-track analogue tape without dulling bright instruments.",
+    "lessons": [
+      {
+        "lessonId": "history-development-of-recording:lesson-2",
+        "label": "History & Development of Recording · Lesson 2"
+      }
+    ],
+    "relatedTermIds": [
+      "smpte-timecode",
+      "tape-saturation"
+    ]
+  },
+  {
+    "id": "smpte-timecode",
+    "term": "SMPTE Timecode",
+    "aliases": [
+      "SMPTE",
+      "Timecode"
+    ],
+    "shortDefinition": "An audible synchronisation signal striped onto tape to lock multiple tape machines, drum machines, and sequencers together.",
+    "explanation": "Enabled two 24-track machines to run in frame-accurate sync (46 usable audio tracks) and bridged analogue tape with MIDI sequencers in Era 2.",
+    "lessons": [
+      {
+        "lessonId": "history-development-of-recording:lesson-2",
+        "label": "History & Development of Recording · Lesson 2"
+      }
+    ],
+    "relatedTermIds": [
+      "dolby-noise-reduction",
+      "vca-automation"
+    ]
+  },
+  {
+    "id": "vca-automation",
+    "term": "VCA Automation",
+    "aliases": [
+      "Total Recall",
+      "SSL 4000"
+    ],
+    "shortDefinition": "Computer-assisted recording and playback of console fader movements introduced on SSL 4000 Series desks.",
+    "explanation": "Replaced chaotic multi-engineer manual mix passes; paired with Total Recall, engineers could save and restore complex pop mixes days later.",
+    "lessons": [
+      {
+        "lessonId": "history-development-of-recording:lesson-2",
+        "label": "History & Development of Recording · Lesson 2"
+      }
+    ],
+    "relatedTermIds": [
+      "gated-reverb",
+      "smpte-timecode"
+    ]
+  },
+  {
+    "id": "gated-reverb",
+    "term": "Gated Reverb",
+    "aliases": [
+      "SSL Gated Reverb"
+    ],
+    "shortDefinition": "A huge, heavily compressed reverb abruptly cut off by a noise gate before its natural decay tail finishes.",
+    "explanation": "Pioneered with the SSL 4000 listen-mic compressor and channel gate (and digital units like the AMS RMX16), creating the punchy, explosive 1980s snare sound.",
+    "lessons": [
+      {
+        "lessonId": "history-development-of-recording:lesson-2",
+        "label": "History & Development of Recording · Lesson 2"
+      }
+    ],
+    "relatedTermIds": [
+      "vca-automation",
+      "lexicon-224"
+    ]
+  },
+  {
+    "id": "tape-saturation",
+    "term": "Tape Saturation",
+    "aliases": [
+      "Analogue Tape Saturation",
+      "Magnetic Saturation"
+    ],
+    "shortDefinition": "Warm harmonic distortion and gentle peak compression produced by driving magnetic tape levels into the red.",
+    "explanation": "Still prized in modern hybrid workflows where engineers track drums and bass to 24-track tape before transferring into a DAW for editing.",
+    "lessons": [
+      {
+        "lessonId": "history-development-of-recording:lesson-1",
+        "label": "History & Development of Recording · Lesson 1"
+      },
+      {
+        "lessonId": "history-development-of-recording:lesson-2",
+        "label": "History & Development of Recording · Lesson 2"
+      },
+      {
+        "lessonId": "studio-effects:lesson-2",
+        "label": "Studio Effects · Lesson 2"
+      }
+    ],
+    "relatedTermIds": [
+      "dolby-noise-reduction",
+      "tape-echo"
+    ]
   }
 ]

@@ -597,5 +597,127 @@
       "Dither adds low-level noise once at final export when reducing 24-bit mixes down to 16-bit WAV"
     ],
     "theory": "Keep Formant Preservation ON and preserve natural Pitch Drift for transparent tuning, and apply dither once when truncating 24-bit audio to 16-bit."
+  },
+  {
+    "id": "pq-se-reverb-match-1",
+    "termIds": [
+      "plate-reverb",
+      "spring-reverb",
+      "lexicon-224"
+    ],
+    "difficulty": "foundation",
+    "type": "match",
+    "typeLabel": "Click-to-Match",
+    "prompt": "Match each classic reverb technology to its physical or DSP mechanism.",
+    "hint": "Select a reverb type on the left, then click its matching mechanism on the right.",
+    "left": [
+      "EMT-140 Plate Reverb",
+      "Spring Reverb",
+      "Lexicon 224"
+    ],
+    "right": [
+      "Algorithmic 12-bit digital delay network with split bass/mid RT60 sliders",
+      "Tensioned vibrating steel sheet damped by an adjustable felt pad",
+      "Helical metal springs inside a tank producing twangy mid-range resonances"
+    ],
+    "answer": {
+      "EMT-140 Plate Reverb": "Tensioned vibrating steel sheet damped by an adjustable felt pad",
+      "Spring Reverb": "Helical metal springs inside a tank producing twangy mid-range resonances",
+      "Lexicon 224": "Algorithmic 12-bit digital delay network with split bass/mid RT60 sliders"
+    },
+    "theory": "Understanding transduction physics explains why plates sound smooth/dense, springs sound metallic, and the Lexicon 224 offered programmable decay."
+  },
+  {
+    "id": "pq-se-tape-fx-1",
+    "termIds": [
+      "tape-echo",
+      "tape-flanging"
+    ],
+    "difficulty": "foundation",
+    "type": "mcq",
+    "typeLabel": "Multiple Choice",
+    "prompt": "Which delay range produces Through-the-Zero Tape Flanging rather than rhythmic Tape Echo?",
+    "options": [
+      "1–10 ms sweeping across 0 ms",
+      "250–600 ms with multi-head feedback",
+      "2,000–4,000 ms"
+    ],
+    "answer": "1–10 ms sweeping across 0 ms",
+    "theory": "Short 1–10 ms delays crossing through Δt = 0 ms create sweeping harmonic comb notches (flanging); longer 80–600 ms delays create distinct echoes."
+  },
+  {
+    "id": "pq-ac-rt60-1",
+    "termIds": [
+      "rt60"
+    ],
+    "difficulty": "foundation",
+    "type": "mcq",
+    "typeLabel": "Multiple Choice",
+    "prompt": "RT60 is defined as the time required for reverberant sound energy in a room to drop by how many decibels?",
+    "options": [
+      "60 dB",
+      "6 dB",
+      "12 dB",
+      "30 dB"
+    ],
+    "answer": "60 dB",
+    "theory": "RT60 literally stands for Reverberation Time for a 60 dB decay after the sound source stops."
+  },
+  {
+    "id": "pq-era2-dolby-smpte-1",
+    "termIds": [
+      "dolby-noise-reduction",
+      "smpte-timecode",
+      "tape-saturation"
+    ],
+    "difficulty": "exam",
+    "type": "multi",
+    "typeLabel": "Multi-Select",
+    "prompt": "Select BOTH accurate statements about Era 2 (1970–1995) analogue multitrack tape workflows.",
+    "options": [
+      "Dolby A/SR boosted quiet high frequencies on record and attenuated them symmetrically on playback to mask tape hiss",
+      "SMPTE timecode striped onto one track synchronised two 24-track tape machines or locked tape to MIDI sequencers",
+      "Driving analogue tape into saturation removes all harmonic distortion"
+    ],
+    "answer": [
+      "Dolby A/SR boosted quiet high frequencies on record and attenuated them symmetrically on playback to mask tape hiss",
+      "SMPTE timecode striped onto one track synchronised two 24-track tape machines or locked tape to MIDI sequencers"
+    ],
+    "theory": "Dolby companding solved tape hiss, SMPTE solved track-count and sequencer sync, and driving tape hot adds warm harmonic saturation."
+  },
+  {
+    "id": "pq-era2-ssl-gated-1",
+    "termIds": [
+      "vca-automation",
+      "gated-reverb"
+    ],
+    "difficulty": "foundation",
+    "type": "fill",
+    "typeLabel": "Fill-in-the-Blank",
+    "prompt": "Complete the summary of the 1980s SSL 4000 control room.",
+    "parts": [
+      "SSL 4000 consoles introduced computer-assisted ",
+      {
+        "key": "b1",
+        "options": [
+          "VCA automation & Total Recall",
+          "razor-blade tape splicing"
+        ]
+      },
+      ", while combining heavy reverb with a fast noise gate produced the explosive 1980s ",
+      {
+        "key": "b2",
+        "options": [
+          "gated reverb",
+          "varispeed"
+        ]
+      },
+      " snare sound."
+    ],
+    "answer": {
+      "b1": "VCA automation & Total Recall",
+      "b2": "gated reverb"
+    },
+    "theory": "VCA automation and Total Recall revolutionised repeatable pop mixing, and gated reverb became a signature 1980s drum sound."
   }
 ]
