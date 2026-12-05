@@ -35,7 +35,7 @@ Zero-build static HTML/CSS/vanilla JS + Cloudflare Pages Functions + shared Clou
   ```
   *(Add `--overwrite-pins` to overwrite existing in-app PIN resets; omit it to preserve them.)*
 
-## Updating Content & RAG Exports
+## Updating Content & Source Packs
 
 - **Export a curated Source Pack from Mac Studio RAG (`mac-studio-automarker`):** Run `node scripts/export-source-pack.mjs --ui` (or CLI mode) to browse sources (`GET /api/v1/rag/sources`), filter chunks (`POST /api/v1/rag/query`), and export a `.md` **Source Pack**. See [`docs/rag-source-pack-workflow.md`](docs/rag-source-pack-workflow.md) for the API contract and setup instructions.
 - **Author a new Lesson or Assessment from a Source Pack:** Invoke the reusable `author-lesson` repo skill ([`.agents/skills/author-lesson/SKILL.md`](.agents/skills/author-lesson/SKILL.md)), which populates `templates/lesson.html` or `templates/assessment.html` directly into `/topics/<topic-slug>/lesson-<n>.html` (or `assessment.html`), updates `data/topics.json`, deduplicates `data/glossary.json`, appends `data/practice-questions.json`, runs strict content validation, and opens a PR for Cloudflare Pages Preview review.

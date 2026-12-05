@@ -72,6 +72,8 @@ class RagSourceSummary(BaseModel):
     tier: int | None = None
     component: str | None = None
     aos: str | None = None
+    components: list[str] = Field(default_factory=list)
+    aos_list: list[str] = Field(default_factory=list)
     chunk_count: int
 
 
@@ -108,32 +110,66 @@ async def list_rag_sources(
     if tier is not None:
         ref = ref.where("tier", "==", tier)
 
-    grouped: dict[tuple, dict] = {}
+    grouped: dict[str, dict] = {}
     for snap in ref.stream():
         doc = snap.to_dict() or {}
-        key = (doc.get("source"), doc.get("tier"), doc.get("component"), doc.get("aos"))
-        if key not in grouped:
-            grouped[key] = {
-                "source": doc.get("source") or "unknown",
+        src = doc.get("source") or "unknown"
+        if src not in grouped:
+            grouped[src] = {
+                "source": src,
                 "tier": doc.get("tier"),
-                "component": doc.get("component"),
-                "aos": doc.get("aos"),
+                "components": set(),
+                "aos_list": set(),
                 "chunk_count": 0,
             }
-        grouped[key]["chunk_count"] += 1
-    rows = sorted(grouped.values(), key=lambda r: (r["tier"] if r["tier"] is not None else 99, r["source"]))
-    return RagSourcesResponse(
-        total_sources=len(rows),
-        sources=[RagSourceSummary(**r) for r in rows],
-    )
+        entry = grouped[src]
+        if doc.get("tier") is not None and (entry["tier"] is None or doc["tier"] < entry["tier"]):
+            entry["tier"] = doc["tier"]
+        if doc.get("component"):
+            entry["components"].add(doc["component"])
+        if doc.get("aos"):
+            entry["aos_list"].add(doc["aos"])
+        entry["chunk_count"] += 1
+
+    rows = []
+    for entry in grouped.values():
+        comps = sorted(entry["components"])
+        aos_vals = sorted(entry["aos_list"])
+        rows.append(
+            RagSourceSummary(
+                source=entry["source"],
+                tier=entry["tier"],
+                component=comps[0] if len(comps) == 1 else (",".join(comps) if comps else None),
+                aos=aos_vals[0] if len(aos_vals) == 1 else (",".join(aos_vals) if aos_vals else None),
+                components=comps,
+                aos_list=aos_vals,
+                chunk_count=entry["chunk_count"],
+            )
+        )
+    rows.sort(key=lambda r: (r.tier if r.tier is not None else 99, r.source))
+    return RagSourcesResponse(total_sources=len(rows), sources=rows)
 ```
 
-In `POST /api/v1/rag/query`, apply the optional `sources` filter only when non-empty (preserving existing automarker behavior when omitted):
+In `POST /api/v1/rag/query`, apply the optional `sources` filter **before** slicing top-`per_tier_limit` candidates (preserving existing automarker behavior when omitted) and recompute `by_tier` / `total_chunks`:
 
 ```python
 allowed_sources = {s.strip() for s in (req.sources or []) if s.strip()}
+
+# Inside your per-tier retrieval function, filter BEFORE taking top per_tier_limit:
+# If using Firestore/vector pre-filtering (max 30 values for Firestore "in"):
+#   if allowed_sources and len(allowed_sources) <= 30:
+#       tier_query = tier_query.where("source", "in", sorted(allowed_sources))
+# Or filter scored candidates for each tier before slicing [:req.per_tier_limit]:
 if allowed_sources:
-    chunks = [c for c in chunks if c.source in allowed_sources]
+    tier_candidates = [c for c in tier_candidates if c.source in allowed_sources]
+tier_chunks = tier_candidates[: req.per_tier_limit]
+
+# Recompute response summary counts from the final filtered chunks:
+by_tier: dict[str, int] = {}
+for c in chunks:
+    key = str(c.tier)
+    by_tier[key] = by_tier.get(key, 0) + 1
+total_chunks = len(chunks)
 ```
 
 ---

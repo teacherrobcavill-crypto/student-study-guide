@@ -691,8 +691,8 @@ export async function startExporterServer({
           apiKey,
           query: body.query,
           sources: body.sources,
-          component: body.component || (Array.isArray(body.components) && body.components.length === 1 ? body.components[0] : undefined),
-          aos: body.aosFilter || (Array.isArray(body.aos) && body.aos.length === 1 ? body.aos[0] : undefined),
+          component: body.filterComponent || undefined,
+          aos: body.filterAos || undefined,
           tiers: body.tiers,
           perTierLimit: body.perTierLimit,
           fetchImpl
@@ -708,6 +708,10 @@ export async function startExporterServer({
       if (req.method === 'POST' && reqUrl.pathname === '/api/export') {
         const body = await readJsonBody(req);
         const queryResponse = await queryFromRequestBody(body);
+        const chunks = normalizeChunks(queryResponse);
+        if (chunks.length === 0) {
+          throw new Error('RAG query returned 0 chunks; broaden your query or selected sources before exporting.');
+        }
         const markdown = formatSourcePackMarkdown({ meta: body, queryResponse });
         const filename = defaultExportFilename(body);
         let savedPath = null;
@@ -829,6 +833,11 @@ async function runCli() {
     tiers: tiers.length > 0 ? tiers : undefined,
     perTierLimit: perTierLimit ? Number(perTierLimit) : undefined
   });
+
+  const chunks = normalizeChunks(queryResponse);
+  if (chunks.length === 0) {
+    throw new Error('RAG query returned 0 chunks; broaden your query or selected sources before exporting.');
+  }
 
   const md = formatSourcePackMarkdown({
     meta: { topicSlug, type, lessonNumber, title, year, components, aos, query, sources, teacherNotes },
