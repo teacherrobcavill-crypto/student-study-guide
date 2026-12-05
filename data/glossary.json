@@ -617,6 +617,328 @@
     ]
   },
   {
+    "id": "zero-crossing-point",
+    "term": "Zero-Crossing Point",
+    "aliases": [
+      "Zero-Crossing",
+      "Zero Crossings"
+    ],
+    "shortDefinition": "The exact point where an audio waveform's amplitude passes through 0 V.",
+    "explanation": "Cutting audio regions at a zero-crossing point (0 V) prevents instantaneous DC voltage discontinuities that produce audible clicks or pops.",
+    "lessons": [
+      {
+        "lessonId": "audio-editing:lesson-1",
+        "label": "Audio Editing · Lesson 1"
+      }
+    ],
+    "relatedTermIds": [
+      "equal-power-crossfade",
+      "top-and-tailing",
+      "comping"
+    ]
+  },
+  {
+    "id": "equal-power-crossfade",
+    "term": "Equal-Power Crossfade",
+    "aliases": [
+      "Equal-Power",
+      "S-Curve Crossfade"
+    ],
+    "shortDefinition": "A curved (logarithmic/S-curve) fade-out and fade-in that maintains constant perceived loudness across an edit boundary.",
+    "explanation": "Essential when comping uncorrelated vocal takes to avoid the -3 dB mid-fade volume dip caused by a linear crossfade.",
+    "lessons": [
+      {
+        "lessonId": "audio-editing:lesson-1",
+        "label": "Audio Editing · Lesson 1"
+      }
+    ],
+    "relatedTermIds": [
+      "zero-crossing-point",
+      "comping"
+    ]
+  },
+  {
+    "id": "comping",
+    "term": "Comping",
+    "aliases": [
+      "Composite Editing",
+      "Quick Swipe Comping"
+    ],
+    "shortDefinition": "Selecting and assembling the best phrases from multiple recorded takes into one seamless master performance.",
+    "explanation": "Place comp cuts in natural breaths or pauses, level-match takes using clip gain, and bridge every splice with an equal-power crossfade.",
+    "lessons": [
+      {
+        "lessonId": "audio-editing:lesson-1",
+        "label": "Audio Editing · Lesson 1"
+      }
+    ],
+    "relatedTermIds": [
+      "equal-power-crossfade",
+      "zero-crossing-point",
+      "non-destructive-editing"
+    ]
+  },
+  {
+    "id": "top-and-tailing",
+    "term": "Top & Tailing",
+    "aliases": [
+      "Top and Tail",
+      "Top and Tailing"
+    ],
+    "shortDefinition": "Trimming unwanted silence, count-ins, breath noise, or spill from the start and end of an audio region.",
+    "explanation": "Always follow top & tailing with short 5–15 ms fade-ins and fade-outs at zero-crossing points so regions enter and exit cleanly without clicks.",
+    "lessons": [
+      {
+        "lessonId": "audio-editing:lesson-1",
+        "label": "Audio Editing · Lesson 1"
+      }
+    ],
+    "relatedTermIds": [
+      "zero-crossing-point",
+      "non-destructive-editing"
+    ]
+  },
+  {
+    "id": "comb-filtering",
+    "term": "Comb Filtering",
+    "aliases": [
+      "Comb Filter",
+      "Phase Cancellation"
+    ],
+    "shortDefinition": "Regular notches and peaks in the frequency spectrum caused by summing a signal with a slightly delayed copy of itself.",
+    "explanation": "Produces a thin, hollow tone when multi-mic drum tracks or DI + mic'd amp signals arrive at slightly different times without alignment.",
+    "lessons": [
+      {
+        "lessonId": "audio-editing:lesson-1",
+        "label": "Audio Editing · Lesson 1"
+      },
+      {
+        "lessonId": "audio-editing:lesson-2",
+        "label": "Audio Editing · Lesson 2"
+      }
+    ],
+    "relatedTermIds": [
+      "sample-accurate-alignment",
+      "polarity-inversion",
+      "three-to-one-rule"
+    ]
+  },
+  {
+    "id": "polarity-inversion",
+    "term": "Polarity Inversion",
+    "aliases": [
+      "Polarity Invert",
+      "180° Polarity"
+    ],
+    "shortDefinition": "Flipping a waveform's positive and negative voltage values across all frequencies without shifting it in time.",
+    "explanation": "Fixes opposite-facing microphones such as Snare Top vs. Snare Bottom where drum skins move toward one capsule while moving away from the other.",
+    "lessons": [
+      {
+        "lessonId": "audio-editing:lesson-2",
+        "label": "Audio Editing · Lesson 2"
+      }
+    ],
+    "relatedTermIds": [
+      "comb-filtering",
+      "sample-accurate-alignment"
+    ]
+  },
+  {
+    "id": "sample-accurate-alignment",
+    "term": "Sample-Accurate Alignment",
+    "aliases": [
+      "Sample Alignment",
+      "Time Alignment"
+    ],
+    "shortDefinition": "Nudging an earlier audio track later (or a later track earlier) by exact samples or milliseconds so initial transients peak together.",
+    "explanation": "Aligning Bass DI (0 ms) with a mic'd Bass Amp (+2 ms) removes comb filtering and restores up to +6 dB of coherent low-end weight.",
+    "lessons": [
+      {
+        "lessonId": "audio-editing:lesson-2",
+        "label": "Audio Editing · Lesson 2"
+      }
+    ],
+    "relatedTermIds": [
+      "comb-filtering",
+      "polarity-inversion"
+    ]
+  },
+  {
+    "id": "three-to-one-rule",
+    "term": "3:1 Mic Placement Rule",
+    "aliases": [
+      "3:1 Rule"
+    ],
+    "shortDefinition": "Keeping the distance between two microphones at least 3× the distance from each mic to its source to minimise phase cancellation.",
+    "explanation": "Reduces acoustic bleed between adjacent mics by ~9.5 dB or more, preventing comb filtering on multi-mic drum kits and ensembles.",
+    "lessons": [
+      {
+        "lessonId": "audio-editing:lesson-2",
+        "label": "Audio Editing · Lesson 2"
+      }
+    ],
+    "relatedTermIds": [
+      "comb-filtering",
+      "off-axis-rejection"
+    ]
+  },
+  {
+    "id": "transient-detection",
+    "term": "Transient Detection",
+    "aliases": [
+      "Flex Markers",
+      "Warp Markers"
+    ],
+    "shortDefinition": "Identifying sharp, high-amplitude onset peaks (such as drum hits) to place Flex/Warp markers for timing edits.",
+    "explanation": "Allows DAWs to quantise loose live drums to the project BPM grid accurately without losing rhythmic feel.",
+    "lessons": [
+      {
+        "lessonId": "audio-editing:lesson-3",
+        "label": "Audio Editing · Lesson 3"
+      }
+    ],
+    "relatedTermIds": [
+      "rhythmic-slicing-mode",
+      "transient-response"
+    ]
+  },
+  {
+    "id": "rhythmic-slicing-mode",
+    "term": "Rhythmic / Slicing Mode",
+    "aliases": [
+      "Slicing Mode",
+      "Flex Time Slicing"
+    ],
+    "shortDefinition": "A time-correction algorithm that slices audio at transients and shifts regions without stretching the attack.",
+    "explanation": "Best for drums and percussion because it preserves sharp stick attacks and avoids pre-echo or metallic transient smearing.",
+    "lessons": [
+      {
+        "lessonId": "audio-editing:lesson-3",
+        "label": "Audio Editing · Lesson 3"
+      }
+    ],
+    "relatedTermIds": [
+      "transient-detection",
+      "varispeed-vs-time-stretching"
+    ]
+  },
+  {
+    "id": "formant-preservation",
+    "term": "Formant Preservation",
+    "aliases": [
+      "Formant Shift",
+      "Formants"
+    ],
+    "shortDefinition": "Keeping the fixed resonant frequencies of a vocal tract or instrument body unchanged while shifting fundamental pitch.",
+    "explanation": "Prevents unnatural 'chipmunk' (shifted up) or 'monster' (shifted down) timbres during Melodyne, VariAudio, or Flex Pitch editing.",
+    "lessons": [
+      {
+        "lessonId": "audio-editing:lesson-3",
+        "label": "Audio Editing · Lesson 3"
+      }
+    ],
+    "relatedTermIds": [
+      "pitch-drift-vs-centre"
+    ]
+  },
+  {
+    "id": "pitch-drift-vs-centre",
+    "term": "Pitch Drift vs. Pitch Centre",
+    "aliases": [
+      "Pitch Centre",
+      "Pitch Drift"
+    ],
+    "shortDefinition": "Pitch Centre corrects average note tuning; Pitch Drift controls natural vibrato and expressive pitch variation.",
+    "explanation": "For transparent corrective vocal tuning, correct Pitch Centre while leaving natural Pitch Drift intact; over-flattening drift creates a robotic hard-tuned effect.",
+    "lessons": [
+      {
+        "lessonId": "audio-editing:lesson-3",
+        "label": "Audio Editing · Lesson 3"
+      }
+    ],
+    "relatedTermIds": [
+      "formant-preservation"
+    ]
+  },
+  {
+    "id": "non-destructive-editing",
+    "term": "Non-Destructive Editing",
+    "aliases": [
+      "Non-Destructive"
+    ],
+    "shortDefinition": "DAW edits (trims, fades, Flex markers) that store playback pointers without altering the original WAV/AIFF file on disk.",
+    "explanation": "Allows unlimited undo and preserves original stems; contrast with destructive analogue tape splicing or file-editor Normalise.",
+    "lessons": [
+      {
+        "lessonId": "audio-editing:lesson-1",
+        "label": "Audio Editing · Lesson 1"
+      }
+    ],
+    "relatedTermIds": [
+      "tape-splicing",
+      "comping"
+    ]
+  },
+  {
+    "id": "varispeed-vs-time-stretching",
+    "term": "Varispeed vs. Time-Stretching",
+    "aliases": [
+      "Varispeed",
+      "Time-Stretching"
+    ],
+    "shortDefinition": "Varispeed changes playback speed and pitch together; time-stretching decouples duration and pitch via FFT/granular algorithms.",
+    "explanation": "Doubling tape or Varispeed playback speed raises pitch by +1 octave (+12 semitones), whereas DAW time-stretching adjusts tempo independently of pitch.",
+    "lessons": [
+      {
+        "lessonId": "audio-editing:lesson-3",
+        "label": "Audio Editing · Lesson 3"
+      }
+    ],
+    "relatedTermIds": [
+      "rhythmic-slicing-mode",
+      "transient-detection"
+    ]
+  },
+  {
+    "id": "tape-splicing",
+    "term": "Tape Splicing",
+    "aliases": [
+      "Splicing Block",
+      "Chinagraph Pencil"
+    ],
+    "shortDefinition": "Destructive analogue editing using a chinagraph pencil, 45°/90° splicing block, razor blade, and splicing tape.",
+    "explanation": "A 45° diagonal razor cut acted as a physical crossfade across the playback head gap to prevent audible clicks at the edit point.",
+    "lessons": [
+      {
+        "lessonId": "audio-editing:lesson-1",
+        "label": "Audio Editing · Lesson 1"
+      }
+    ],
+    "relatedTermIds": [
+      "non-destructive-editing",
+      "equal-power-crossfade"
+    ]
+  },
+  {
+    "id": "dither",
+    "term": "Dither",
+    "aliases": [
+      "Dithering",
+      "Quantisation Noise"
+    ],
+    "shortDefinition": "Low-level random noise added when reducing bit depth (e.g., 24-bit down to 16-bit) to mask quantisation distortion.",
+    "explanation": "Apply dither once at the final bounce/export stage when delivering 16-bit CD-quality WAVs from a 24-bit or 32-bit float DAW session.",
+    "lessons": [
+      {
+        "lessonId": "audio-editing:lesson-3",
+        "label": "Audio Editing · Lesson 3"
+      }
+    ],
+    "relatedTermIds": [
+      "non-destructive-editing"
+    ]
+  },
+  {
     "id": "plate-reverb",
     "term": "Plate Reverb",
     "aliases": [
@@ -672,7 +994,7 @@
       },
       {
         "lessonId": "history-development-of-recording:lesson-2",
-        "label": "History of Recording · Lesson 2"
+        "label": "History & Development of Recording · Lesson 2"
       }
     ],
     "relatedTermIds": [
@@ -734,6 +1056,10 @@
       {
         "lessonId": "acoustics:lesson-1",
         "label": "Acoustics · Lesson 1"
+      },
+      {
+        "lessonId": "studio-effects:lesson-1",
+        "label": "Studio Effects · Lesson 1"
       }
     ],
     "relatedTermIds": [
@@ -754,7 +1080,7 @@
     "lessons": [
       {
         "lessonId": "history-development-of-recording:lesson-2",
-        "label": "History of Recording · Lesson 2"
+        "label": "History & Development of Recording · Lesson 2"
       }
     ],
     "relatedTermIds": [
@@ -774,7 +1100,7 @@
     "lessons": [
       {
         "lessonId": "history-development-of-recording:lesson-2",
-        "label": "History of Recording · Lesson 2"
+        "label": "History & Development of Recording · Lesson 2"
       }
     ],
     "relatedTermIds": [
@@ -794,7 +1120,7 @@
     "lessons": [
       {
         "lessonId": "history-development-of-recording:lesson-2",
-        "label": "History of Recording · Lesson 2"
+        "label": "History & Development of Recording · Lesson 2"
       }
     ],
     "relatedTermIds": [
@@ -813,7 +1139,7 @@
     "lessons": [
       {
         "lessonId": "history-development-of-recording:lesson-2",
-        "label": "History of Recording · Lesson 2"
+        "label": "History & Development of Recording · Lesson 2"
       }
     ],
     "relatedTermIds": [
@@ -833,11 +1159,15 @@
     "lessons": [
       {
         "lessonId": "history-development-of-recording:lesson-1",
-        "label": "History of Recording · Lesson 1"
+        "label": "History & Development of Recording · Lesson 1"
       },
       {
         "lessonId": "history-development-of-recording:lesson-2",
-        "label": "History of Recording · Lesson 2"
+        "label": "History & Development of Recording · Lesson 2"
+      },
+      {
+        "lessonId": "studio-effects:lesson-2",
+        "label": "Studio Effects · Lesson 2"
       }
     ],
     "relatedTermIds": [

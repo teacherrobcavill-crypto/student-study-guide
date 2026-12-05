@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reverse Engineering · Q6 Scenario D | RJC Audio Study Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/lesson-shell.css" />
+  <link rel="stylesheet" href="/assets/help-understand.css" />
+</head>
+<body
+  class="ssg-shell ssg-assessment-shell"
+  data-topic-slug="reverse-engineering"
+  data-topic-name="Reverse Engineering (Q5 &amp; Q6 Component 3)"
+  data-lesson-key="reverse-engineering:assessment-4"
+  data-lesson-title="Q6 Scenario D · Paper Archetype D — Guitar Pedalboard &amp; DI Chain"
+  data-lesson-subtitle="9MT0 Component 4 Question 6 · Graded Diagnostic Assessment"
+>
+  <section class="assessment-container" style="padding-bottom:0;" data-no-glossary="true">
+    <div class="card-2" style="margin-bottom:14px;">
+      <span class="badge">Paper Archetype D — Guitar Pedalboard &amp; DI Chain · 20 Marks Context</span>
+      <h2 style="margin-top:8px;">Electric Guitar Pedalboard &amp; Direct Injection Chain Without Speaker Filtering (Figure 1)</h2>
+      <p style="margin-top:8px; color:var(--muted); font-size:0.93rem;">Figure 1 illustrates how a guitarist recorded an indie-rock rhythm and solo guitar part directly into an audio interface at home without an amplifier. Evaluate the electrical connectivity, pedal sequence, and frequency response of this setup, and recommend studio improvements. [20 Marks]</p>
+      <div style="margin-top:14px; border-radius:10px; overflow:hidden;" data-no-glossary="true">
+        <svg viewBox="0 0 860 220" width="100%" role="img" aria-label="Figure 1 Electric Guitar Pedalboard DI Chain" style="display:block;background:#101419;border:1px solid #2c3542;font-family:'JetBrains Mono',monospace;">
+                <text x="18" y="24" fill="#e09f3e" font-size="11" font-weight="700">FIGURE 1: HOME STUDIO DIRECT ELECTRIC GUITAR SIGNAL CHAIN</text>
+                <rect x="18" y="55" width="142" height="95" fill="#171f29" stroke="#5c9ead"/>
+                <text x="89" y="85" fill="#f8fafc" font-size="9.5" text-anchor="middle">Passive Single-Coil</text>
+                <text x="89" y="102" fill="#f8fafc" font-size="9.5" text-anchor="middle">Stratocaster</text>
+                <text x="89" y="124" fill="#d95d39" font-size="8.5" text-anchor="middle">15m Unbalanced TS</text>
+                <text x="89" y="138" fill="#d95d39" font-size="8.5" text-anchor="middle">(Coiled by Mains!)</text>
+
+                <line x1="160" y1="102" x2="188" y2="102" stroke="#e09f3e" stroke-width="2"/>
+                <rect x="188" y="55" width="142" height="95" fill="#23191c" stroke="#d95d39"/>
+                <text x="259" y="85" fill="#d95d39" font-size="9.5" font-weight="700" text-anchor="middle">1. SPRING REVERB</text>
+                <text x="259" y="105" fill="#cbd5e1" font-size="8.5" text-anchor="middle">Decay: 3.5 s</text>
+                <text x="259" y="122" fill="#cbd5e1" font-size="8.5" text-anchor="middle">Wet Mix: 70%</text>
+
+                <line x1="330" y1="102" x2="358" y2="102" stroke="#e09f3e" stroke-width="2"/>
+                <rect x="358" y="55" width="142" height="95" fill="#23191c" stroke="#d95d39"/>
+                <text x="429" y="85" fill="#d95d39" font-size="9.5" font-weight="700" text-anchor="middle">2. HEAVY FUZZ</text>
+                <text x="429" y="105" fill="#cbd5e1" font-size="8.5" text-anchor="middle">Silicon Hard Clip</text>
+                <text x="429" y="122" fill="#cbd5e1" font-size="8.5" text-anchor="middle">Gain: +32 dB</text>
+
+                <line x1="500" y1="102" x2="528" y2="102" stroke="#e09f3e" stroke-width="2"/>
+                <rect x="528" y="55" width="142" height="95" fill="#171f29" stroke="#e09f3e"/>
+                <text x="599" y="85" fill="#e09f3e" font-size="9.5" font-weight="700" text-anchor="middle">3. WAH PEDAL</text>
+                <text x="599" y="105" fill="#cbd5e1" font-size="8.5" text-anchor="middle">Left Cocked @</text>
+                <text x="599" y="122" fill="#cbd5e1" font-size="8.5" text-anchor="middle">2.8 kHz Peak!</text>
+
+                <line x1="670" y1="102" x2="698" y2="102" stroke="#e09f3e" stroke-width="2"/>
+                <rect x="698" y="55" width="144" height="95" fill="#23191c" stroke="#d95d39"/>
+                <text x="770" y="82" fill="#d95d39" font-size="9.5" font-weight="700" text-anchor="middle">INTERFACE MIC IN</text>
+                <text x="770" y="102" fill="#cbd5e1" font-size="8.5" text-anchor="middle">TS→XLR Adapter (1.5kΩ)</text>
+                <text x="770" y="119" fill="#d95d39" font-size="8.5" text-anchor="middle">NO Amp / NO Cab Sim!</text>
+
+                <text x="430" y="185" fill="#94a3b8" font-size="9.5" text-anchor="middle">DAW Track: Zero Post-Processing → Panned Centre Over Lead Vocal</text>
+            </svg>
+      </div>
+    </div>
+  </section>
+
+  <main class="assessment-container" id="assessmentRoot"></main>
+
+  <script type="application/json" id="assessment-config">
+{
+  "lessonKey": "reverse-engineering:assessment-4",
+  "eyebrow": "Component 4 · Question 6 Synoptic Assessment 4 of 6",
+  "title": "Q6 Scenario D: Electric Guitar Pedalboard & Direct Injection Chain Without Speaker Filtering (Figure 1)",
+  "subtitle": "Figure 1 illustrates how a guitarist recorded an indie-rock rhythm and solo guitar part directly into an audio interface at home without an amplifier. Evaluate the electrical connectivity, pedal sequence, and frequency response of this setup, and recommend studio improvements. [20 Marks]",
+  "allowAttachment": false,
+  "passPercent": 60,
+  "sections": [
+    {
+      "key": "1",
+      "badge": "Section 1",
+      "title": "Electrical & Impedance Diagnostics",
+      "description": "AO3 & AO4 diagnostic questions for Paper Archetype D — Guitar Pedalboard & DI Chain."
+    },
+    {
+      "key": "2",
+      "badge": "Section 2",
+      "title": "Pedal Order & Cabinet Filtering",
+      "description": "AO3 & AO4 diagnostic questions for Paper Archetype D — Guitar Pedalboard & DI Chain."
+    },
+    {
+      "key": "3",
+      "badge": "Section 3",
+      "title": "Mix Masking",
+      "description": "AO3 & AO4 diagnostic questions for Paper Archetype D — Guitar Pedalboard & DI Chain."
+    }
+  ],
+  "returnLinks": [
+    {
+      "label": "← Back to Study Guide Hub",
+      "href": "/"
+    },
+    {
+      "label": "Next Scenario (Q6 E) →",
+      "href": "/topics/reverse-engineering/assessment-5.html"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q6d-1",
+      "section": "1",
+      "sectionLabel": "Section 1 · Electrical & Impedance Diagnostics",
+      "type": "multi",
+      "typeLabel": "Multi-Select",
+      "prompt": "Select BOTH electrical problems caused by the 15 m unbalanced TS cable coiled beside AC mains and the TS-to-XLR adapter into a 1.5 kΩ Mic Input.",
+      "options": [
+        "Severe 50 Hz electromagnetic mains hum and capacitive treble roll-off, amplified by +32 dB in the Fuzz pedal",
+        "Impedance mismatch between high-impedance guitar/pedals and a low-impedance (1.5 kΩ) mic preamp without a Hi-Z DI box",
+        "Balanced common-mode rejection cancels the guitar fundamental"
+      ],
+      "answer": [
+        "Severe 50 Hz electromagnetic mains hum and capacitive treble roll-off, amplified by +32 dB in the Fuzz pedal",
+        "Impedance mismatch between high-impedance guitar/pedals and a low-impedance (1.5 kΩ) mic preamp without a Hi-Z DI box"
+      ],
+      "theory": "Use a short (<3 m) screened TS lead into a 1 MΩ active Hi-Z DI box (balanced XLR out) kept well away from AC mains."
+    },
+    {
+      "id": "q6d-2",
+      "section": "2",
+      "sectionLabel": "Section 2 · Pedal Order & Cabinet Filtering",
+      "type": "mcq",
+      "typeLabel": "Multiple Choice",
+      "prompt": "Why does direct-injected Silicon Fuzz sound like harsh 'angry wasps' without a guitar speaker cabinet or IR simulator?",
+      "options": [
+        "A real 12-inch guitar speaker naturally low-pass filters harsh 6–18 kHz square-wave harmonics above ~4.5–5.5 kHz",
+        "Silicon fuzz pedals only output frequencies below 100 Hz",
+        "Guitar speakers add 3.5 seconds of spring reverb"
+      ],
+      "answer": "A real 12-inch guitar speaker naturally low-pass filters harsh 6–18 kHz square-wave harmonics above ~4.5–5.5 kHz",
+      "theory": "Adding an Amp + 2×12 Cabinet IR simulator (or steep ~5 kHz LPF) tames raw square-wave upper harmonics."
+    },
+    {
+      "id": "q6d-3",
+      "section": "2",
+      "sectionLabel": "Section 2 · Pedal Order & Cabinet Filtering",
+      "type": "order",
+      "typeLabel": "Signal Flow Order",
+      "prompt": "Put the corrected electric guitar signal chain in the optimal order from instrument to mix.",
+      "hint": "Click each stage in order from input to output.",
+      "items": [
+        "Post-Fader Reverb",
+        "2×12 Cab IR Sim",
+        "Overdrive / Fuzz",
+        "Wah Pedal",
+        "Active Hi-Z DI / Noise Gate"
+      ],
+      "answer": [
+        "Active Hi-Z DI / Noise Gate",
+        "Wah Pedal",
+        "Overdrive / Fuzz",
+        "2×12 Cab IR Sim",
+        "Post-Fader Reverb"
+      ],
+      "theory": "Placing Reverb AFTER distortion and cabinet filtering prevents metallic spring reflections from being clipped into intermodulation mud."
+    },
+    {
+      "id": "q6d-4",
+      "section": "3",
+      "sectionLabel": "Section 3 · Mix Masking",
+      "type": "tf",
+      "typeLabel": "True / False",
+      "prompt": "True or False: Leaving the Wah pedal cocked at 2.8 kHz and panning the guitar dead-centre directly masks lead vocal consonant clarity (2–4 kHz).",
+      "answer": "True",
+      "theory": "2.8 kHz sits right in the vocal presence/intelligibility band; double-tracking and panning L/R unmasks the centre vocal."
+    }
+  ]
+}
+  </script>
+
+  <script defer src="/assets/study-auth.js"></script>
+  <script defer src="/assets/help-understand.js"></script>
+  <script defer src="/assets/lesson-shell.js"></script>
+  <script defer src="/assets/assessment-engine.js"></script>
+</body>
+</html>

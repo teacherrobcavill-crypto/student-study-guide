@@ -5,8 +5,12 @@
     "description": "Starter Vital synthesizer preset used in Lesson 3 for exploring wavetables, macros, and FX.",
     "size": "461 KB",
     "category": "Synth Preset",
-    "topicSlugs": ["synthesis"],
-    "lessonKeys": ["synthesis:lesson-3"],
+    "topicSlugs": [
+      "synthesis"
+    ],
+    "lessonKeys": [
+      "synthesis:lesson-3"
+    ],
     "url": "/downloads/Robs-vital-synth-preset.vital"
   },
   {
@@ -18,8 +22,12 @@
     "provider": "youtube",
     "embedUrl": "https://www.youtube-nocookie.com/embed/M7lc1UVf-VE",
     "url": "https://www.youtube.com/watch?v=M7lc1UVf-VE",
-    "topicSlugs": ["recording-microphones"],
-    "lessonKeys": ["recording-microphones:lesson-1"]
+    "topicSlugs": [
+      "recording-microphones"
+    ],
+    "lessonKeys": [
+      "recording-microphones:lesson-1"
+    ]
   },
   {
     "id": "pack-mic-shootout-logic",
@@ -27,8 +35,12 @@
     "description": "Pre-routed Logic Pro session with phase-aligned Dynamic, Condenser & Ribbon tracks ready to A/B.",
     "size": "148 MB",
     "category": "DAW Project",
-    "topicSlugs": ["recording-microphones"],
-    "lessonKeys": ["recording-microphones:lesson-1"],
+    "topicSlugs": [
+      "recording-microphones"
+    ],
+    "lessonKeys": [
+      "recording-microphones:lesson-1"
+    ],
     "url": "https://media.rjcaudio.co.uk/recording-microphones/mic-shootout-logic.zip"
   },
   {
@@ -37,8 +49,12 @@
     "description": "Snare + hi-hat spill comparison across Omni, Cardioid, Hypercardioid, and Figure-of-8.",
     "size": "42 MB",
     "category": "Audio Stems",
-    "topicSlugs": ["recording-microphones"],
-    "lessonKeys": ["recording-microphones:lesson-1"],
+    "topicSlugs": [
+      "recording-microphones"
+    ],
+    "lessonKeys": [
+      "recording-microphones:lesson-1"
+    ],
     "url": "https://media.rjcaudio.co.uk/recording-microphones/polar-bleed-stems.zip"
   },
   {
@@ -47,8 +63,28 @@
     "description": "Printable PDF diagram and revision sheet covering transducer physics, null angles, proximity effect, and 9MT0 exam tips.",
     "size": "4 KB",
     "category": "Cheat Sheet / PDF",
-    "topicSlugs": ["recording-microphones"],
-    "lessonKeys": ["recording-microphones:lesson-1"],
+    "topicSlugs": [
+      "recording-microphones"
+    ],
+    "lessonKeys": [
+      "recording-microphones:lesson-1"
+    ],
     "url": "/downloads/recording-microphones-cheatsheet.pdf"
+  },
+  {
+    "id": "audio-editing-component4-cheatsheet",
+    "title": "Component 4 Audio Editing Cheat Sheet (.md)",
+    "description": "Practical DAW editing checklist (zero crossings, equal-power crossfades, phase alignment, Flex Time/Pitch, dither) plus AoS 1–3 theory and mark-loss pitfalls.",
+    "size": "4 KB",
+    "category": "Cheat Sheet / PDF",
+    "topicSlugs": [
+      "audio-editing"
+    ],
+    "lessonKeys": [
+      "audio-editing:lesson-1",
+      "audio-editing:lesson-2",
+      "audio-editing:lesson-3"
+    ],
+    "url": "/downloads/audio-editing-component4-cheatsheet.md"
   }
 ]

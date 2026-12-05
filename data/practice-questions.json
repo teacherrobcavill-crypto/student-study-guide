@@ -458,6 +458,147 @@
     "theory": "Stepping back reduces pressure-gradient bass boost, while an 80–100 Hz HPF rolls off sub-vocal rumble cleanly."
   },
   {
+    "id": "pq-ae-zero-crossing-1",
+    "termIds": [
+      "zero-crossing-point",
+      "top-and-tailing"
+    ],
+    "difficulty": "foundation",
+    "type": "mcq",
+    "typeLabel": "Multiple Choice",
+    "prompt": "Where should you place a region cut when top & tailing an audio clip to avoid audible clicks?",
+    "options": [
+      "At a zero-crossing point (0 V)",
+      "At the highest waveform peak",
+      "Randomly between beats without fades"
+    ],
+    "answer": "At a zero-crossing point (0 V)",
+    "theory": "Cutting at 0 V prevents an instantaneous DC voltage step, and adding 5–15 ms fades guarantees click-free transitions."
+  },
+  {
+    "id": "pq-ae-comping-crossfade-1",
+    "termIds": [
+      "equal-power-crossfade",
+      "comping",
+      "non-destructive-editing"
+    ],
+    "difficulty": "foundation",
+    "type": "fill",
+    "typeLabel": "Fill-in-the-Blank",
+    "prompt": "Complete the mark-scheme explanation of vocal comping.",
+    "parts": [
+      "When ",
+      {
+        "key": "b1",
+        "options": [
+          "comping",
+          "normalising"
+        ]
+      },
+      " uncorrelated vocal takes in a DAW, bridge each splice with an ",
+      {
+        "key": "b2",
+        "options": [
+          "equal-power crossfade",
+          "linear crossfade"
+        ]
+      },
+      " so perceived loudness does not dip mid-fade."
+    ],
+    "answer": {
+      "b1": "comping",
+      "b2": "equal-power crossfade"
+    },
+    "theory": "Non-destructive comping with equal-power (logarithmic/S-curve) crossfades preserves constant perceived level across take boundaries."
+  },
+  {
+    "id": "pq-ae-tape-splicing-1",
+    "termIds": [
+      "tape-splicing",
+      "non-destructive-editing"
+    ],
+    "difficulty": "exam",
+    "type": "tf",
+    "typeLabel": "True / False",
+    "prompt": "True or False: In destructive analogue tape splicing, a 45° diagonal razor cut acted as a physical crossfade across the playback head.",
+    "answer": "True",
+    "theory": "Unlike non-destructive DAW region pointers, magnetic tape editing was destructive; a 45° diagonal splice smoothed the transition across the head gap."
+  },
+  {
+    "id": "pq-ae-phase-match-1",
+    "termIds": [
+      "comb-filtering",
+      "polarity-inversion",
+      "sample-accurate-alignment",
+      "three-to-one-rule"
+    ],
+    "difficulty": "exam",
+    "type": "match",
+    "typeLabel": "Click-to-Match",
+    "prompt": "Match each phase/polarity concept to its studio role.",
+    "hint": "Select a concept on the left, then click its matching studio role on the right.",
+    "left": [
+      "Comb Filtering",
+      "Polarity Inversion (Ø)",
+      "Sample-Accurate Alignment",
+      "3:1 Mic Placement Rule"
+    ],
+    "right": [
+      "Flips waveform voltage 180° for opposite-facing snare top/bottom mics",
+      "Acoustic mic spacing rule minimising bleed-induced phase cancellation",
+      "Hollow spectral notches caused by summing a signal with a delayed copy",
+      "Nudging Bass DI to match Bass Amp mic arrival time (+6 dB low end)"
+    ],
+    "answer": {
+      "Comb Filtering": "Hollow spectral notches caused by summing a signal with a delayed copy",
+      "Polarity Inversion (Ø)": "Flips waveform voltage 180° for opposite-facing snare top/bottom mics",
+      "Sample-Accurate Alignment": "Nudging Bass DI to match Bass Amp mic arrival time (+6 dB low end)",
+      "3:1 Mic Placement Rule": "Acoustic mic spacing rule minimising bleed-induced phase cancellation"
+    },
+    "theory": "Sample alignment fixes time delays, polarity inversion fixes opposite-facing capsules, and the 3:1 rule prevents bleed-induced comb filtering at source."
+  },
+  {
+    "id": "pq-ae-time-pitch-1",
+    "termIds": [
+      "transient-detection",
+      "rhythmic-slicing-mode",
+      "varispeed-vs-time-stretching"
+    ],
+    "difficulty": "foundation",
+    "type": "mcq",
+    "typeLabel": "Multiple Choice",
+    "prompt": "Why is Rhythmic / Slicing Mode preferred over Varispeed when quantising live drums?",
+    "options": [
+      "It slices at detected transients and shifts regions without stretching drum attacks or changing pitch",
+      "It doubles playback speed to raise pitch by one octave",
+      "It adds dither noise to every snare hit"
+    ],
+    "answer": "It slices at detected transients and shifts regions without stretching drum attacks or changing pitch",
+    "theory": "Rhythmic/Slicing mode relies on transient detection to preserve crisp drum attacks, whereas Varispeed alters pitch and speed together."
+  },
+  {
+    "id": "pq-ae-pitch-dither-1",
+    "termIds": [
+      "formant-preservation",
+      "pitch-drift-vs-centre",
+      "dither"
+    ],
+    "difficulty": "exam",
+    "type": "multi",
+    "typeLabel": "Multi-Select",
+    "prompt": "Select BOTH accurate Component 4 pitch-correction and bounce statements.",
+    "options": [
+      "Formant Preservation keeps vocal-tract resonances fixed so pitch-shifted vocals avoid chipmunk/monster timbres",
+      "Dither adds low-level noise once at final export when reducing 24-bit mixes down to 16-bit WAV",
+      "Flattening Pitch Drift to 0% preserves natural human vocal vibrato"
+    ],
+    "answer": [
+      "Formant Preservation keeps vocal-tract resonances fixed so pitch-shifted vocals avoid chipmunk/monster timbres",
+      "Dither adds low-level noise once at final export when reducing 24-bit mixes down to 16-bit WAV"
+    ],
+    "theory": "Keep Formant Preservation ON and preserve natural Pitch Drift for transparent tuning, and apply dither once when truncating 24-bit audio to 16-bit."
+  },
+  {
     "id": "pq-se-reverb-match-1",
     "termIds": [
       "plate-reverb",

@@ -35,11 +35,11 @@ Zero-build static HTML/CSS/vanilla JS + Cloudflare Pages Functions + shared Clou
   ```
   *(Add `--overwrite-pins` to overwrite existing in-app PIN resets; omit it to preserve them.)*
 
-## Updating Content & RAG Exports
+## Updating Content & Source Packs
 
-- **Author a new Lesson or Assessment:** Copy `templates/lesson.html` or `templates/assessment.html` to `/topics/<topic-slug>/lesson-<n>.html` (or `assessment.html`) with matching `data-topic-slug` and `data-lesson-key` (`<topic-slug>:lesson-<n>` or `<topic-slug>:assessment`), and register it under `items[]` in `data/topics.json`.
+- **Export a curated Source Pack from Mac Studio RAG (`mac-studio-automarker`):** Run `node scripts/export-source-pack.mjs --ui` (or CLI mode) to browse sources (`GET /api/v1/rag/sources`), filter chunks (`POST /api/v1/rag/query`), and export a `.md` **Source Pack**. See [`docs/rag-source-pack-workflow.md`](docs/rag-source-pack-workflow.md) for the API contract and setup instructions.
+- **Author a new Lesson or Assessment from a Source Pack:** Invoke the reusable `author-lesson` repo skill ([`.agents/skills/author-lesson/SKILL.md`](.agents/skills/author-lesson/SKILL.md)), which populates `templates/lesson.html` or `templates/assessment.html` directly into `/topics/<topic-slug>/lesson-<n>.html` (or `assessment.html`), updates `data/topics.json`, deduplicates `data/glossary.json`, appends `data/practice-questions.json`, runs strict content validation, and opens a PR for Cloudflare Pages Preview review.
 - **Add downloadable files or 1-hour videos:** Place files `< 10 MiB` in `downloads/` (host `≥ 10 MiB` files in Cloudflare R2 via `media.rjcaudio.co.uk` and 1-hour videos on `youtube-nocookie.com`) and register entries in `data/resources.json`.
-- **Update glossary & practice questions from your RAG service:** Replace or append entries in `data/glossary.json` and `data/practice-questions.json`.
 - **Validate all content before committing:**
   ```bash
   node scripts/validate-content.mjs --strict
