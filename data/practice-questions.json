@@ -1,36 +1,67 @@
 [
   {
     "id": "pq-sine-1",
-    "termIds": ["sine-wave", "oscillator"],
+    "termIds": [
+      "sine-wave",
+      "oscillator"
+    ],
     "difficulty": "foundation",
     "type": "mcq",
     "typeLabel": "Multiple Choice",
     "prompt": "Which basic waveform contains ONLY the fundamental frequency with no harmonics, making it ideal for clean sub-bass?",
-    "options": ["Sine", "Sawtooth", "Square", "Triangle"],
+    "options": [
+      "Sine",
+      "Sawtooth",
+      "Square",
+      "Triangle"
+    ],
     "answer": "Sine",
     "theory": "A Sine wave is a pure fundamental frequency with zero overtones/harmonics, producing a clean, smooth sub-bass."
   },
   {
     "id": "pq-signal-flow-1",
-    "termIds": ["subtractive-synthesis", "oscillator", "low-pass-filter"],
+    "termIds": [
+      "subtractive-synthesis",
+      "oscillator",
+      "low-pass-filter"
+    ],
     "difficulty": "foundation",
     "type": "order",
     "typeLabel": "Signal Flow Order",
     "prompt": "Put the four stages of a classic Subtractive Synthesis signal flow in the correct order from start to finish.",
     "hint": "Click each stage in order. Click a placed stage to remove it.",
-    "items": ["Filter (VCF)", "Output", "Oscillator (VCO)", "Amplifier (VCA)"],
-    "answer": ["Oscillator (VCO)", "Filter (VCF)", "Amplifier (VCA)", "Output"],
+    "items": [
+      "Filter (VCF)",
+      "Output",
+      "Oscillator (VCO)",
+      "Amplifier (VCA)"
+    ],
+    "answer": [
+      "Oscillator (VCO)",
+      "Filter (VCF)",
+      "Amplifier (VCA)",
+      "Output"
+    ],
     "theory": "The Oscillator (VCO) generates a harmonically rich waveform, the Filter (VCF) removes unwanted frequencies, and the Amplifier (VCA) shapes output level before Output."
   },
   {
     "id": "pq-waveforms-match-1",
-    "termIds": ["sine-wave", "sawtooth-wave", "square-wave", "oscillator"],
+    "termIds": [
+      "sine-wave",
+      "sawtooth-wave",
+      "square-wave",
+      "oscillator"
+    ],
     "difficulty": "exam",
     "type": "match",
     "typeLabel": "Click-to-Match",
     "prompt": "Match each core waveform to its harmonic content and tone character.",
     "hint": "Click a waveform on the left, then click its matching description on the right.",
-    "left": ["Sine", "Sawtooth", "Square"],
+    "left": [
+      "Sine",
+      "Sawtooth",
+      "Square"
+    ],
     "right": [
       "All harmonics (odd + even); bright, buzzy — leads, pads & brass",
       "Pure fundamental frequency, no overtones — sub-bass",
@@ -45,7 +76,11 @@
   },
   {
     "id": "pq-lpf-tf-1",
-    "termIds": ["low-pass-filter", "cutoff-frequency", "high-pass-filter"],
+    "termIds": [
+      "low-pass-filter",
+      "cutoff-frequency",
+      "high-pass-filter"
+    ],
     "difficulty": "foundation",
     "type": "tf",
     "typeLabel": "True / False",
@@ -55,7 +90,11 @@
   },
   {
     "id": "pq-resonance-1",
-    "termIds": ["resonance", "cutoff-frequency", "low-pass-filter"],
+    "termIds": [
+      "resonance",
+      "cutoff-frequency",
+      "low-pass-filter"
+    ],
     "difficulty": "foundation",
     "type": "mcq",
     "typeLabel": "Multiple Choice",
@@ -71,56 +110,123 @@
   },
   {
     "id": "pq-filter-fill-1",
-    "termIds": ["low-pass-filter", "cutoff-frequency", "resonance", "filter-slope"],
+    "termIds": [
+      "low-pass-filter",
+      "cutoff-frequency",
+      "resonance",
+      "filter-slope"
+    ],
     "difficulty": "exam",
     "type": "fill",
     "typeLabel": "Fill-in-the-Blank",
     "prompt": "Complete the filter summary using the dropdowns.",
     "parts": [
       "A ",
-      { "key": "b1", "options": ["Low-Pass Filter", "High-Pass Filter"] },
+      {
+        "key": "b1",
+        "options": [
+          "Low-Pass Filter",
+          "High-Pass Filter"
+        ]
+      },
       " attenuates frequencies above the ",
-      { "key": "b2", "options": ["Cutoff Frequency", "Release Time"] },
+      {
+        "key": "b2",
+        "options": [
+          "Cutoff Frequency",
+          "Release Time"
+        ]
+      },
       ", while a ",
-      { "key": "b3", "options": ["24 dB/oct", "12 dB/oct"] },
+      {
+        "key": "b3",
+        "options": [
+          "24 dB/oct",
+          "12 dB/oct"
+        ]
+      },
       " slope cuts more steeply than a 12 dB/oct slope."
     ],
-    "answer": { "b1": "Low-Pass Filter", "b2": "Cutoff Frequency", "b3": "24 dB/oct" },
+    "answer": {
+      "b1": "Low-Pass Filter",
+      "b2": "Cutoff Frequency",
+      "b3": "24 dB/oct"
+    },
     "theory": "LPFs attenuate highs above the Cutoff Frequency, and 24 dB/oct (4-pole) filters roll off twice as steeply as 12 dB/oct (2-pole) filters."
   },
   {
     "id": "pq-adsr-fill-1",
-    "termIds": ["adsr-envelope"],
+    "termIds": [
+      "adsr-envelope"
+    ],
     "difficulty": "foundation",
     "type": "fill",
     "typeLabel": "Fill-in-the-Blank",
     "prompt": "Complete the statement about ADSR Envelopes using the dropdowns.",
     "parts": [
       "In an ADSR envelope, Attack, Decay, and Release are all ",
-      { "key": "b1", "options": ["times", "levels", "pitches"] },
+      {
+        "key": "b1",
+        "options": [
+          "times",
+          "levels",
+          "pitches"
+        ]
+      },
       ", whereas ",
-      { "key": "b2", "options": ["Attack", "Decay", "Sustain", "Release"] },
+      {
+        "key": "b2",
+        "options": [
+          "Attack",
+          "Decay",
+          "Sustain",
+          "Release"
+        ]
+      },
       " is the held ",
-      { "key": "b3", "options": ["level", "speed", "frequency"] },
+      {
+        "key": "b3",
+        "options": [
+          "level",
+          "speed",
+          "frequency"
+        ]
+      },
       " while a key stays pressed."
     ],
-    "answer": { "b1": "times", "b2": "Sustain", "b3": "level" },
+    "answer": {
+      "b1": "times",
+      "b2": "Sustain",
+      "b3": "level"
+    },
     "theory": "Attack, Decay, and Release measure time, while Sustain is the amplitude/modulation level held as long as the key remains down."
   },
   {
     "id": "pq-lfo-mcq-1",
-    "termIds": ["lfo", "cutoff-frequency"],
+    "termIds": [
+      "lfo",
+      "cutoff-frequency"
+    ],
     "difficulty": "foundation",
     "type": "mcq",
     "typeLabel": "Multiple Choice",
     "prompt": "Which modulation source is best suited for creating a continuous, repeating vibrato or rhythmic filter wobble?",
-    "options": ["LFO (Low-Frequency Oscillator)", "Unison Detune", "High-Pass Filter", "Legato Glide"],
+    "options": [
+      "LFO (Low-Frequency Oscillator)",
+      "Unison Detune",
+      "High-Pass Filter",
+      "Legato Glide"
+    ],
     "answer": "LFO (Low-Frequency Oscillator)",
     "theory": "An LFO cycles continuously at sub-audio rates to modulate pitch (vibrato), amplitude (tremolo), or filter cutoff (wobble)."
   },
   {
     "id": "pq-unison-multi-1",
-    "termIds": ["unison-detune", "sawtooth-wave", "filter-slope"],
+    "termIds": [
+      "unison-detune",
+      "sawtooth-wave",
+      "filter-slope"
+    ],
     "difficulty": "exam",
     "type": "multi",
     "typeLabel": "Multi-Select",
@@ -141,7 +247,10 @@
   },
   {
     "id": "pq-legato-mcq-1",
-    "termIds": ["legato-glide", "adsr-envelope"],
+    "termIds": [
+      "legato-glide",
+      "adsr-envelope"
+    ],
     "difficulty": "exam",
     "type": "mcq",
     "typeLabel": "Multiple Choice",
@@ -157,7 +266,11 @@
   },
   {
     "id": "pq-wavetable-mcq-1",
-    "termIds": ["wavetable", "macro-control", "lfo"],
+    "termIds": [
+      "wavetable",
+      "macro-control",
+      "lfo"
+    ],
     "difficulty": "foundation",
     "type": "mcq",
     "typeLabel": "Multiple Choice",
@@ -173,7 +286,10 @@
   },
   {
     "id": "pq-macro-arp-multi-1",
-    "termIds": ["macro-control", "arpeggiator"],
+    "termIds": [
+      "macro-control",
+      "arpeggiator"
+    ],
     "difficulty": "foundation",
     "type": "multi",
     "typeLabel": "Multi-Select",
@@ -194,7 +310,11 @@
   },
   {
     "id": "pq-rec-1",
-    "termIds": ["condenser-mic", "phantom-power", "transient-response"],
+    "termIds": [
+      "condenser-mic",
+      "phantom-power",
+      "transient-response"
+    ],
     "difficulty": "foundation",
     "type": "mcq",
     "typeLabel": "Multiple Choice",
@@ -210,18 +330,30 @@
   },
   {
     "id": "pq-rec-2",
-    "termIds": ["polar-pattern", "cardioid", "off-axis-rejection"],
+    "termIds": [
+      "polar-pattern",
+      "cardioid",
+      "off-axis-rejection"
+    ],
     "difficulty": "foundation",
     "type": "mcq",
     "typeLabel": "Multiple Choice",
     "prompt": "Where is the maximum null point (greatest off-axis rejection) on a Figure-of-Eight microphone?",
-    "options": ["0° (front)", "180° (rear)", "90° and 270° (sides)", "120° and 240°"],
+    "options": [
+      "0° (front)",
+      "180° (rear)",
+      "90° and 270° (sides)",
+      "120° and 240°"
+    ],
     "answer": "90° and 270° (sides)",
     "theory": "Figure-of-8 picks up equally at 0° and 180° and has deep side nulls at 90° and 270°."
   },
   {
     "id": "pq-rec-3",
-    "termIds": ["proximity-effect", "polar-pattern"],
+    "termIds": [
+      "proximity-effect",
+      "polar-pattern"
+    ],
     "difficulty": "foundation",
     "type": "tf",
     "typeLabel": "True / False",
@@ -231,7 +363,10 @@
   },
   {
     "id": "pq-rec-4",
-    "termIds": ["dynamic-mic", "phantom-power"],
+    "termIds": [
+      "dynamic-mic",
+      "phantom-power"
+    ],
     "difficulty": "foundation",
     "type": "mcq",
     "typeLabel": "Multiple Choice",
@@ -247,13 +382,22 @@
   },
   {
     "id": "pq-rec-5",
-    "termIds": ["polar-pattern", "cardioid", "off-axis-rejection"],
+    "termIds": [
+      "polar-pattern",
+      "cardioid",
+      "off-axis-rejection"
+    ],
     "difficulty": "exam",
     "type": "match",
     "typeLabel": "Click-to-Match",
     "prompt": "Match each polar pattern to its null angle(s) and spill characteristics.",
     "hint": "Click a polar pattern on the left, then click its null angle on the right.",
-    "left": ["Omnidirectional", "Cardioid", "Hypercardioid", "Figure-of-Eight"],
+    "left": [
+      "Omnidirectional",
+      "Cardioid",
+      "Hypercardioid",
+      "Figure-of-Eight"
+    ],
     "right": [
       "Nulls at 90° & 270°",
       "No null points (360° equal pickup)",
@@ -270,18 +414,40 @@
   },
   {
     "id": "pq-rec-6",
-    "termIds": ["proximity-effect", "high-pass-filter", "condenser-mic"],
+    "termIds": [
+      "proximity-effect",
+      "high-pass-filter",
+      "condenser-mic"
+    ],
     "difficulty": "exam",
     "type": "fill",
     "typeLabel": "Fill-in-the-Blank",
     "prompt": "Complete the 9MT0 exam fix for vocal proximity effect.",
     "parts": [
       "Moving within 5 cm of a ",
-      { "key": "b1", "options": ["cardioid", "omnidirectional"] },
+      {
+        "key": "b1",
+        "options": [
+          "cardioid",
+          "omnidirectional"
+        ]
+      },
       " vocal mic causes excess low-end boom due to ",
-      { "key": "b2", "options": ["proximity effect", "aliasing"] },
+      {
+        "key": "b2",
+        "options": [
+          "proximity effect",
+          "aliasing"
+        ]
+      },
       ". Fix this by backing off to 15–20 cm or engaging an 80–100 Hz ",
-      { "key": "b3", "options": ["High-Pass Filter (HPF)", "Low-Pass Filter (LPF)"] },
+      {
+        "key": "b3",
+        "options": [
+          "High-Pass Filter (HPF)",
+          "Low-Pass Filter (LPF)"
+        ]
+      },
       "."
     ],
     "answer": {
@@ -290,5 +456,146 @@
       "b3": "High-Pass Filter (HPF)"
     },
     "theory": "Stepping back reduces pressure-gradient bass boost, while an 80–100 Hz HPF rolls off sub-vocal rumble cleanly."
+  },
+  {
+    "id": "pq-ae-zero-crossing-1",
+    "termIds": [
+      "zero-crossing-point",
+      "top-and-tailing"
+    ],
+    "difficulty": "foundation",
+    "type": "mcq",
+    "typeLabel": "Multiple Choice",
+    "prompt": "Where should you place a region cut when top & tailing an audio clip to avoid audible clicks?",
+    "options": [
+      "At a zero-crossing point (0 V)",
+      "At the highest waveform peak",
+      "Randomly between beats without fades"
+    ],
+    "answer": "At a zero-crossing point (0 V)",
+    "theory": "Cutting at 0 V prevents an instantaneous DC voltage step, and adding 5–15 ms fades guarantees click-free transitions."
+  },
+  {
+    "id": "pq-ae-comping-crossfade-1",
+    "termIds": [
+      "equal-power-crossfade",
+      "comping",
+      "non-destructive-editing"
+    ],
+    "difficulty": "foundation",
+    "type": "fill",
+    "typeLabel": "Fill-in-the-Blank",
+    "prompt": "Complete the mark-scheme explanation of vocal comping.",
+    "parts": [
+      "When ",
+      {
+        "key": "b1",
+        "options": [
+          "comping",
+          "normalising"
+        ]
+      },
+      " uncorrelated vocal takes in a DAW, bridge each splice with an ",
+      {
+        "key": "b2",
+        "options": [
+          "equal-power crossfade",
+          "linear crossfade"
+        ]
+      },
+      " so perceived loudness does not dip mid-fade."
+    ],
+    "answer": {
+      "b1": "comping",
+      "b2": "equal-power crossfade"
+    },
+    "theory": "Non-destructive comping with equal-power (logarithmic/S-curve) crossfades preserves constant perceived level across take boundaries."
+  },
+  {
+    "id": "pq-ae-tape-splicing-1",
+    "termIds": [
+      "tape-splicing",
+      "non-destructive-editing"
+    ],
+    "difficulty": "exam",
+    "type": "tf",
+    "typeLabel": "True / False",
+    "prompt": "True or False: In destructive analogue tape splicing, a 45° diagonal razor cut acted as a physical crossfade across the playback head.",
+    "answer": "True",
+    "theory": "Unlike non-destructive DAW region pointers, magnetic tape editing was destructive; a 45° diagonal splice smoothed the transition across the head gap."
+  },
+  {
+    "id": "pq-ae-phase-match-1",
+    "termIds": [
+      "comb-filtering",
+      "polarity-inversion",
+      "sample-accurate-alignment",
+      "three-to-one-rule"
+    ],
+    "difficulty": "exam",
+    "type": "match",
+    "typeLabel": "Click-to-Match",
+    "prompt": "Match each phase/polarity concept to its studio role.",
+    "hint": "Select a concept on the left, then click its matching studio role on the right.",
+    "left": [
+      "Comb Filtering",
+      "Polarity Inversion (Ø)",
+      "Sample-Accurate Alignment",
+      "3:1 Mic Placement Rule"
+    ],
+    "right": [
+      "Flips waveform voltage 180° for opposite-facing snare top/bottom mics",
+      "Acoustic mic spacing rule minimising bleed-induced phase cancellation",
+      "Hollow spectral notches caused by summing a signal with a delayed copy",
+      "Nudging Bass DI to match Bass Amp mic arrival time (+6 dB low end)"
+    ],
+    "answer": {
+      "Comb Filtering": "Hollow spectral notches caused by summing a signal with a delayed copy",
+      "Polarity Inversion (Ø)": "Flips waveform voltage 180° for opposite-facing snare top/bottom mics",
+      "Sample-Accurate Alignment": "Nudging Bass DI to match Bass Amp mic arrival time (+6 dB low end)",
+      "3:1 Mic Placement Rule": "Acoustic mic spacing rule minimising bleed-induced phase cancellation"
+    },
+    "theory": "Sample alignment fixes time delays, polarity inversion fixes opposite-facing capsules, and the 3:1 rule prevents bleed-induced comb filtering at source."
+  },
+  {
+    "id": "pq-ae-time-pitch-1",
+    "termIds": [
+      "transient-detection",
+      "rhythmic-slicing-mode",
+      "varispeed-vs-time-stretching"
+    ],
+    "difficulty": "foundation",
+    "type": "mcq",
+    "typeLabel": "Multiple Choice",
+    "prompt": "Why is Rhythmic / Slicing Mode preferred over Varispeed when quantising live drums?",
+    "options": [
+      "It slices at detected transients and shifts regions without stretching drum attacks or changing pitch",
+      "It doubles playback speed to raise pitch by one octave",
+      "It adds dither noise to every snare hit"
+    ],
+    "answer": "It slices at detected transients and shifts regions without stretching drum attacks or changing pitch",
+    "theory": "Rhythmic/Slicing mode relies on transient detection to preserve crisp drum attacks, whereas Varispeed alters pitch and speed together."
+  },
+  {
+    "id": "pq-ae-pitch-dither-1",
+    "termIds": [
+      "formant-preservation",
+      "pitch-drift-vs-centre",
+      "dither"
+    ],
+    "difficulty": "exam",
+    "type": "multi",
+    "typeLabel": "Multi-Select",
+    "prompt": "Select BOTH accurate Component 4 pitch-correction and bounce statements.",
+    "options": [
+      "Formant Preservation keeps vocal-tract resonances fixed so pitch-shifted vocals avoid chipmunk/monster timbres",
+      "Dither adds low-level noise once at final export when reducing 24-bit mixes down to 16-bit WAV",
+      "Flattening Pitch Drift to 0% preserves natural human vocal vibrato"
+    ],
+    "answer": [
+      "Formant Preservation keeps vocal-tract resonances fixed so pitch-shifted vocals avoid chipmunk/monster timbres",
+      "Dither adds low-level noise once at final export when reducing 24-bit mixes down to 16-bit WAV"
+    ],
+    "theory": "Keep Formant Preservation ON and preserve natural Pitch Drift for transparent tuning, and apply dither once when truncating 24-bit audio to 16-bit."
   }
 ]

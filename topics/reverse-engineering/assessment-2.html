@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reverse Engineering · Q6 Scenario B | RJC Audio Study Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/lesson-shell.css" />
+  <link rel="stylesheet" href="/assets/help-understand.css" />
+</head>
+<body
+  class="ssg-shell ssg-assessment-shell"
+  data-topic-slug="reverse-engineering"
+  data-topic-name="Reverse Engineering (Q5 &amp; Q6 Component 3)"
+  data-lesson-key="reverse-engineering:assessment-2"
+  data-lesson-title="Q6 Scenario B · Paper Archetype B — DAW Mixer &amp; Signal-Flow Sabotage"
+  data-lesson-subtitle="9MT0 Component 4 Question 6 · Graded Diagnostic Assessment"
+>
+  <section class="assessment-container" style="padding-bottom:0;" data-no-glossary="true">
+    <div class="card-2" style="margin-bottom:14px;">
+      <span class="badge">Paper Archetype B — DAW Mixer &amp; Signal-Flow Sabotage · 20 Marks Context</span>
+      <h2 style="margin-top:8px;">Lead Vocal &amp; Acoustic Guitar DAW Session with Deliberate Insert &amp; Aux Errors (Figure 1)</h2>
+      <p style="margin-top:8px; color:var(--muted); font-size:0.93rem;">Figure 1 shows the DAW mixer and channel insert settings used by a student producing an intimate Folk Vocal and Fingerpicked Acoustic Guitar duet. Critically evaluate the microphone choices, channel insert processing, and auxiliary routing shown, explaining the audible problems and how to correct them. [20 Marks]</p>
+      <div style="margin-top:14px; border-radius:10px; overflow:hidden;" data-no-glossary="true">
+        <svg viewBox="0 0 860 295" width="100%" role="img" aria-label="Figure 1 Folk Vocal and Acoustic Guitar DAW Mixer Diagram" style="display:block;background:#101419;border:1px solid #2c3542;font-family:'JetBrains Mono',monospace;">
+                <text x="18" y="24" fill="#e09f3e" font-size="11" font-weight="700">FIGURE 1: DAW MIXER &amp; SIGNAL ROUTING — FOLK VOCAL &amp; FINGERPICKED ACOUSTIC GUITAR</text>
+
+                <!-- Ch 1: Vocal -->
+                <rect x="20" y="38" width="255" height="240" fill="#161d26" stroke="#475569"/>
+                <text x="32" y="58" fill="#3da598" font-size="10.5" font-weight="700">CH 1: LEAD VOCAL (Pan: R45)</text>
+                <text x="32" y="76" fill="#cbd5e1" font-size="9">Mic: LDC Condenser (+48V ON, 3cm no pop)</text>
+                <rect x="32" y="88" width="230" height="28" fill="#23191c" stroke="#d95d39"/>
+                <text x="40" y="106" fill="#f8fafc" font-size="9">Ins 1: EQ +10dB Shelf &lt;100Hz (No HPF)</text>
+                <rect x="32" y="122" width="230" height="28" fill="#1d2633" stroke="#5c9ead"/>
+                <text x="40" y="140" fill="#f8fafc" font-size="9">Ins 2: Comp (Thr -36dB, 20:1, Atk 0.1ms)</text>
+                <rect x="32" y="156" width="230" height="28" fill="#23191c" stroke="#d95d39"/>
+                <text x="40" y="174" fill="#f8fafc" font-size="9">Ins 3: Noise Gate (Thr -15dB, Rel 8ms)</text>
+                <text x="32" y="206" fill="#e09f3e" font-size="9">Aux 1 Send → Hall Reverb (PRE-FADER, 0dB)</text>
+                <text x="32" y="226" fill="#94a3b8" font-size="9">Headphones: Open-Back @ High Click Vol</text>
+                <text x="32" y="256" fill="#d95d39" font-size="9.5" font-weight="700">Channel Peak Meter: +4.2 dBFS (CLIP)</text>
+
+                <!-- Ch 2: Acoustic Guitar -->
+                <rect x="295" y="38" width="265" height="240" fill="#161d26" stroke="#475569"/>
+                <text x="307" y="58" fill="#5c9ead" font-size="10.5" font-weight="700">CH 2: FINGERPICKED GTR (Pan: C)</text>
+                <text x="307" y="76" fill="#cbd5e1" font-size="9">Mic: Moving-Coil Dynamic @ 1.2m Soundhole</text>
+                <rect x="307" y="88" width="240" height="28" fill="#23191c" stroke="#d95d39"/>
+                <text x="315" y="106" fill="#f8fafc" font-size="9">Ins 1: Preamp Gain +60dB (Heavy Hiss)</text>
+                <rect x="307" y="122" width="240" height="28" fill="#23191c" stroke="#d95d39"/>
+                <text x="315" y="140" fill="#f8fafc" font-size="9">Ins 2: LPF @ 1.8 kHz (24 dB/oct)</text>
+                <rect x="307" y="156" width="240" height="28" fill="#1d2633" stroke="#5c9ead"/>
+                <text x="315" y="174" fill="#f8fafc" font-size="9">Ins 3: Haas Delay Widener (L=0, R=2ms)</text>
+                <text x="307" y="206" fill="#e09f3e" font-size="9">Aux 1 Send → Hall Reverb (PRE-FADER)</text>
+                <text x="307" y="236" fill="#cbd5e1" font-size="9">Fader Level: -1.0 dB</text>
+
+                <!-- Aux 1 Return & Master -->
+                <rect x="580" y="38" width="260" height="240" fill="#161d26" stroke="#e09f3e"/>
+                <text x="592" y="58" fill="#e09f3e" font-size="10.5" font-weight="700">AUX 1: CATHEDRAL REVERB BUS</text>
+                <text x="592" y="84" fill="#d95d39" font-size="9.5">Decay Time: 5.8 s | Pre-Delay: 0 ms</text>
+                <text x="592" y="106" fill="#d95d39" font-size="9.5">Mix Blend Knob: 40% WET / 60% DRY!</text>
+                <line x1="592" y1="126" x2="825" y2="126" stroke="#334155"/>
+                <text x="592" y="150" fill="#3da598" font-size="10.5" font-weight="700">STEREO OUT (MASTER BUS)</text>
+                <text x="592" y="174" fill="#d95d39" font-size="9.5">Insert: Brickwall Limiter (+12dB Boost)</text>
+                <text x="592" y="198" fill="#cbd5e1" font-size="9">Export Format: 128 kbps Mono MP3</text>
+                <text x="592" y="224" fill="#94a3b8" font-size="8.5">Target Style: Intimate Natural Folk Duet</text>
+            </svg>
+      </div>
+    </div>
+  </section>
+
+  <main class="assessment-container" id="assessmentRoot"></main>
+
+  <script type="application/json" id="assessment-config">
+{
+  "lessonKey": "reverse-engineering:assessment-2",
+  "eyebrow": "Component 4 · Question 6 Synoptic Assessment 2 of 6",
+  "title": "Q6 Scenario B: Lead Vocal & Acoustic Guitar DAW Session with Deliberate Insert & Aux Errors (Figure 1)",
+  "subtitle": "Figure 1 shows the DAW mixer and channel insert settings used by a student producing an intimate Folk Vocal and Fingerpicked Acoustic Guitar duet. Critically evaluate the microphone choices, channel insert processing, and auxiliary routing shown, explaining the audible problems and how to correct them. [20 Marks]",
+  "allowAttachment": false,
+  "passPercent": 60,
+  "sections": [
+    {
+      "key": "1",
+      "badge": "Section 1",
+      "title": "Vocal Chain Sabotage",
+      "description": "AO3 & AO4 diagnostic questions for Paper Archetype B — DAW Mixer & Signal-Flow Sabotage."
+    },
+    {
+      "key": "2",
+      "badge": "Section 2",
+      "title": "Guitar & Spatial Errors",
+      "description": "AO3 & AO4 diagnostic questions for Paper Archetype B — DAW Mixer & Signal-Flow Sabotage."
+    },
+    {
+      "key": "3",
+      "badge": "Section 3",
+      "title": "Aux Bus Routing",
+      "description": "AO3 & AO4 diagnostic questions for Paper Archetype B — DAW Mixer & Signal-Flow Sabotage."
+    }
+  ],
+  "returnLinks": [
+    {
+      "label": "← Back to Study Guide Hub",
+      "href": "/"
+    },
+    {
+      "label": "Next Scenario (Q6 C) →",
+      "href": "/topics/reverse-engineering/assessment-3.html"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q6b-1",
+      "section": "1",
+      "sectionLabel": "Section 1 · Vocal Chain Sabotage",
+      "type": "multi",
+      "typeLabel": "Multi-Select",
+      "prompt": "Select BOTH reasons Channel 1 (Lead Vocal) clips at +4.2 dBFS and pumps violently.",
+      "options": [
+        "Singing 3 cm from an unshielded LDC creates extreme proximity-effect bass build-up and plosive blasts",
+        "Ins 1 adds a +10 dB low shelf below 100 Hz with no HPF, driving the 20:1 limiter into heavy gain reduction",
+        "Closed-back headphones prevented the singer from hearing the click"
+      ],
+      "answer": [
+        "Singing 3 cm from an unshielded LDC creates extreme proximity-effect bass build-up and plosive blasts",
+        "Ins 1 adds a +10 dB low shelf below 100 Hz with no HPF, driving the 20:1 limiter into heavy gain reduction"
+      ],
+      "theory": "3 cm cardioid proximity + unshielded plosives + +10 dB <100 Hz boost overload the channel and force the 20:1 compressor to pump, also dragging up open-back headphone click spill."
+    },
+    {
+      "id": "q6b-2",
+      "section": "2",
+      "sectionLabel": "Section 2 · Guitar & Spatial Errors",
+      "type": "mcq",
+      "typeLabel": "Multiple Choice",
+      "prompt": "Why does Channel 2 (Fingerpicked Acoustic Guitar) sound dull and hissy?",
+      "options": [
+        "An insensitive dynamic mic 1.2 m away requires +60 dB noisy preamp gain, and the 1.8 kHz LPF strips string/nail sparkle",
+        "Phantom power (+48V) overloaded the moving-coil capsule",
+        "The fader is set to -1.0 dB instead of +12 dB"
+      ],
+      "answer": "An insensitive dynamic mic 1.2 m away requires +60 dB noisy preamp gain, and the 1.8 kHz LPF strips string/nail sparkle",
+      "theory": "Replace with an SDC at 20–30 cm aimed at the 12th fret and remove the 1.8 kHz LPF to preserve 3–12 kHz fingerpicked harmonics with low preamp noise."
+    },
+    {
+      "id": "q6b-3",
+      "section": "2",
+      "sectionLabel": "Section 2 · Guitar & Spatial Errors",
+      "type": "mcq",
+      "typeLabel": "Multiple Choice",
+      "prompt": "What happens when Channel 2's 2 ms Haas delay widener is exported to a 128 kbps Mono MP3?",
+      "options": [
+        "Summing L (0 ms) and R (2 ms) to mono causes severe comb-filtering notches starting at 250 Hz",
+        "The stereo width doubles automatically in mono",
+        "It eliminates the 5.8 s Cathedral reverb tail"
+      ],
+      "answer": "Summing L (0 ms) and R (2 ms) to mono causes severe comb-filtering notches starting at 250 Hz",
+      "theory": "First cancellation notch f = 1 / (2 × 0.002 s) = 250 Hz (then 750 Hz, 1250 Hz), hollowing out the acoustic guitar in mono."
+    },
+    {
+      "id": "q6b-4",
+      "section": "3",
+      "sectionLabel": "Section 3 · Aux Bus Routing",
+      "type": "tf",
+      "typeLabel": "True / False",
+      "prompt": "True or False: An Aux Reverb return bus should normally be set to 100% Wet (with Post-Fader sends) rather than 40% Wet / 60% Dry.",
+      "answer": "True",
+      "theory": "Leaving 60% dry signal on an Aux return duplicates the dry track (boosting level and risking phase issues), and Pre-Fader sends keep reverb audible even when channel faders are pulled down."
+    }
+  ]
+}
+  </script>
+
+  <script defer src="/assets/study-auth.js"></script>
+  <script defer src="/assets/help-understand.js"></script>
+  <script defer src="/assets/lesson-shell.js"></script>
+  <script defer src="/assets/assessment-engine.js"></script>
+</body>
+</html>

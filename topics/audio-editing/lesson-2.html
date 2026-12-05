@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Audio Editing · Lesson 2: Multi-Mic Phase &amp; Polarity Alignment | RJC Audio Study Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/lesson-shell.css" />
+  <link rel="stylesheet" href="/assets/help-understand.css" />
+</head>
+<body
+  class="ssg-shell ssg-lesson-shell"
+  data-topic-slug="audio-editing"
+  data-topic-name="Audio Editing"
+  data-lesson-key="audio-editing:lesson-2"
+  data-lesson-title="Audio Editing · Lesson 2"
+  data-lesson-subtitle="Comb Filtering, Polarity Inversion (Ø), Sample-Accurate Alignment &amp; 3:1 Rule"
+>
+  <main class="lesson-stage">
+    <!-- SLIDE 1 -->
+    <section class="slide" data-slide="1" data-outline="Lesson Content" data-badge="9MT0 Audio Editing · L2">
+      <div>
+        <div class="eyebrow">Component 4 &amp; Component 3 · Multi-Mic Phase Coherence</div>
+        <h1>Fixing Comb Filtering with Sample-Accurate Alignment &amp; Polarity Inversion</h1>
+        <p class="subtitle" style="margin-top:8px;">
+          When multiple microphones or a DI + mic'd amplifier capture the same source, arrival-time differences create Comb Filtering
+          (hollow notches in the spectrum). Learn when to use Sample-Accurate Alignment versus Polarity Inversion (Ø / 180°).
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Technique</th>
+              <th>What It Changes</th>
+              <th>Classic 9MT0 Scenario</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Sample-Accurate Alignment</strong></td>
+              <td>Shifts an earlier track later (or later track earlier) in samples/ms so initial transients peak together.</td>
+              <td>Bass DI (0 ms) vs. Bass Amp Mic (+2 ms) — restores up to +6 dB low-end weight.</td>
+            </tr>
+            <tr>
+              <td><strong>Polarity Inversion (Ø / 180°)</strong></td>
+              <td>Flips positive and negative voltage values across all frequencies without shifting time.</td>
+              <td>Opposite-facing capsules such as Snare Top vs. Snare Bottom.</td>
+            </tr>
+            <tr>
+              <td><strong>3:1 Mic Placement Rule</strong></td>
+              <td>Acoustic prevention: keep distance between two mics at least 3× the mic-to-source distance.</td>
+              <td>Reduces bleed-induced comb filtering across multi-mic drum kits and acoustic ensembles.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <details class="exam-tip">
+        <summary>9MT0 Mark-Scheme Tip: Phase vs. Polarity (Click to expand)</summary>
+        <p>
+          <strong>Polarity inversion (Ø)</strong> flips voltage instantaneously across all frequencies (180°). <strong>Phase shift</strong> is frequency-dependent and caused by a time delay (Δt). Always check sample alignment and polarity before reaching for corrective EQ!
+        </p>
+      </details>
+    </section>
+
+    <!-- SLIDE 2: Multi-Mic Drum Kit Phase Alignment Lab -->
+    <section class="slide" data-slide="2" data-outline="Drum Phase Lab" data-badge="Interactive Lab 3">
+      <div>
+        <h2>Interactive Lab: Multi-Mic Drum Kit Phase Alignment</h2>
+        <p class="subtitle" style="margin-top:6px;">
+          Align Snare Top, Snare Bottom (Ø polarity invert), Kick, and Overheads to restore punch and eliminate hollow comb-filtered snare body.
+        </p>
+      </div>
+
+      <div class="lab-embed">
+        <div class="lab-header">
+          <div>
+            <span class="badge emerald">Embedded Lab · Multi-Mic Drums</span>
+            <span style="font-size:0.82rem; color:var(--muted); margin-left:8px;">Lazy-loaded when slide is shown</span>
+          </div>
+          <button type="button" class="btn" data-lab-fullscreen aria-pressed="false">⛶ Fullscreen Lab</button>
+        </div>
+        <iframe
+          class="lab-frame"
+          data-src="/labs/audio-editing-drum-phase/index.html"
+          loading="lazy"
+          title="Multi-Mic Drum Kit Phase Alignment Lab"
+        ></iframe>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: Bass Guitar DI + Amp Phase Alignment Lab -->
+    <section class="slide" data-slide="3" data-outline="Bass DI + Amp Lab" data-badge="Interactive Lab 4">
+      <div>
+        <h2>Interactive Lab: Bass Guitar DI + Amp Sample Alignment</h2>
+        <p class="subtitle" style="margin-top:6px;">
+          Zoom to sample level, nudge the Bass DI track to match the delayed Bass Amp microphone, and hear low-frequency phase reinforcement return.
+        </p>
+      </div>
+
+      <div class="lab-embed">
+        <div class="lab-header">
+          <div>
+            <span class="badge emerald">Embedded Lab · Bass DI + Amp</span>
+            <span style="font-size:0.82rem; color:var(--muted); margin-left:8px;">Lazy-loaded when slide is shown</span>
+          </div>
+          <button type="button" class="btn" data-lab-fullscreen aria-pressed="false">⛶ Fullscreen Lab</button>
+        </div>
+        <iframe
+          class="lab-frame"
+          data-src="/labs/audio-editing-bass-phase/index.html"
+          loading="lazy"
+          title="Bass Guitar DI and Amp Phase Alignment Lab"
+        ></iframe>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: End-of-Lesson Check -->
+    <section class="slide" data-slide="4" data-outline="End-of-Lesson Check" data-badge="Graded Check">
+      <div>
+        <h2>End-of-Lesson Check</h2>
+        <p class="subtitle" style="margin-top:6px;">
+          Auto-marked check recording your <strong>Quiz Response</strong> to the Teacher Dashboard under <code>audio-editing:lesson-2</code>.
+        </p>
+      </div>
+      <div data-lesson-check></div>
+    </section>
+
+    <!-- SLIDE 5: Resources -->
+    <section class="slide" data-slide="5" data-outline="Cheat Sheet &amp; Resources" data-badge="Resources">
+      <div>
+        <h2>Linked Cheat Sheet &amp; Resources</h2>
+        <p class="subtitle" style="margin-top:6px;">
+          Download the Component 4 Audio Editing Cheat Sheet and explore linked topic files from <strong>Global Resources</strong>.
+        </p>
+      </div>
+      <div data-lesson-resources></div>
+    </section>
+  </main>
+
+  <script type="application/json" id="lesson-check-config">
+    {
+      "lessonKey": "audio-editing:lesson-2",
+      "questions": [
+        {
+          "id": "ae2-q1",
+          "type": "mcq",
+          "typeLabel": "Multiple Choice",
+          "prompt": "A Bass DI track arrives at 0 ms while the mic'd Bass Amp arrives at +2 ms, making the combined low end sound thin and hollow. What is the best fix?",
+          "options": [
+            "Sample-accurately nudge/delay the Bass DI track so its initial transient aligns with the Amp mic",
+            "Boost 80 Hz by +12 dB with a shelving EQ",
+            "Apply a high-pass filter at 200 Hz to both tracks"
+          ],
+          "answer": "Sample-accurately nudge/delay the Bass DI track so its initial transient aligns with the Amp mic",
+          "theory": "Aligning the arrival times removes time-delay comb filtering and restores coherent low-frequency summation (+6 dB)."
+        },
+        {
+          "id": "ae2-q2",
+          "type": "mcq",
+          "typeLabel": "Multiple Choice",
+          "prompt": "Why does an under-snare microphone usually require Polarity Inversion (Ø) when summed with a top snare microphone?",
+          "options": [
+            "The two capsules face opposite sides of the drum, so the skins move toward one mic while moving away from the other",
+            "The bottom microphone is always recorded at a lower sample rate",
+            "Polarity inversion removes cymbal spill from the snare wires"
+          ],
+          "answer": "The two capsules face opposite sides of the drum, so the skins move toward one mic while moving away from the other",
+          "theory": "Opposite-facing capsules produce waveforms 180° opposite in polarity; engaging Ø restores snare body and punch."
+        },
+        {
+          "id": "ae2-q3",
+          "type": "tf",
+          "typeLabel": "True / False",
+          "prompt": "True or False: The 3:1 Mic Placement Rule states that two microphones should be separated by at least 3× the distance from each mic to its sound source.",
+          "answer": "True",
+          "theory": "Keeping adjacent mics at least 3× further apart than their source distance keeps bleed at least ~9.5 dB down, minimising comb filtering."
+        }
+      ]
+    }
+  </script>
+
+  <script defer src="/assets/study-auth.js"></script>
+  <script defer src="/assets/help-understand.js"></script>
+  <script defer src="/assets/lesson-shell.js"></script>
+  <script defer src="/assets/assessment-engine.js"></script>
+</body>
+</html>
