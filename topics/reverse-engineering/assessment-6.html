@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Q6 Case Study 6 · Bedroom Producer Control/Tracking Room Geometry &amp; Monitoring Critique (Figure 1) | RJC Audio Study Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/lesson-shell.css" />
+  <link rel="stylesheet" href="/assets/help-understand.css" />
+</head>
+<body
+  class="ssg-shell ssg-assessment-shell"
+  data-topic-slug="reverse-engineering"
+  data-topic-name="Reverse Engineering (Q5 &amp; Q6 Component 3)"
+  data-lesson-key="reverse-engineering:assessment-6"
+  data-lesson-title="Q6 Case Study 6 · Bedroom Producer Control/Tracking Room Geometry &amp; Monitoring Critique (Figure 1)"
+  data-lesson-subtitle="9MT0 Component 4 · Section B Question 6 (20-Mark Figure Diagnostic)"
+>
+  <main class="assessment-container">
+    <section class="card-2" style="margin-bottom:20px; display:grid; gap:14px;">
+      <div>
+        <span class="badge amber">Paper Archetype F — Studio Acoustics &amp; Monitoring · 20 Marks</span>
+        <h1 style="margin-top:8px; font-size:1.35rem;">Bedroom Producer Control/Tracking Room Geometry &amp; Monitoring Critique (Figure 1)</h1>
+        <p style="margin-top:8px; color:var(--muted); font-size:0.95rem;">Figure 1 shows the floorplan and equipment layout of an independent producer's home studio used to record vocals and mix electronic dance music (EDM) with deep sub-bass. Evaluate the acoustic and monitoring problems in Figure 1 and propose cost-effective acoustic and placement remedies. [20 Marks]</p>
+      </div>
+
+      <div style="border-radius:10px; overflow:hidden;" data-no-glossary="true">
+        <svg viewBox="0 0 860 265" width="100%" role="img" aria-label="Figure 1 Bedroom Studio Floorplan" style="display:block;background:#101419;border:1px solid #2c3542;font-family:'JetBrains Mono',monospace;">
+                <text x="18" y="24" fill="#e09f3e" font-size="11" font-weight="700">FIGURE 1: ARCHITECTURAL PLAN VIEW — HOME STUDIO (DIMENSIONS: 3.43m × 3.43m × 2.40m)</text>
+                <rect x="230" y="38" width="380" height="212" fill="#151c24" stroke="#cbd5e1" stroke-width="2.5"/>
+
+                <!-- Bare Window & Parallel Plaster -->
+                <line x1="230" y1="85" x2="230" y2="195" stroke="#5c9ead" stroke-width="5"/>
+                <text x="125" y="142" fill="#5c9ead" font-size="9" text-anchor="middle">Uncurtained Glass</text>
+                <text x="125" y="156" fill="#5c9ead" font-size="9" text-anchor="middle">Double Window</text>
+
+                <!-- Thin Foam on 1 wall only -->
+                <line x1="610" y1="80" x2="610" y2="200" stroke="#d95d39" stroke-width="5" stroke-dasharray="8,4"/>
+                <text x="730" y="138" fill="#d95d39" font-size="9" text-anchor="middle">Thin 15mm Egg-Crate</text>
+                <text x="730" y="152" fill="#d95d39" font-size="9" text-anchor="middle">Foam Tiles (Right Wall)</text>
+
+                <!-- Monitors jammed in Asymmetric Corners! -->
+                <rect x="238" y="45" width="36" height="28" fill="#d95d39"/>
+                <text x="295" y="58" fill="#f8fafc" font-size="8.5">8" Ported Mon L (Flush in Corner!)</text>
+                <rect x="490" y="45" width="36" height="28" fill="#d95d39"/>
+                <text x="532" y="72" fill="#f8fafc" font-size="8.5">8" Mon R (Desk off-centre, Tweeters @ Knee Height)</text>
+
+                <!-- Engineer Chair -->
+                <circle cx="380" cy="115" r="13" fill="rgba(224,159,62,0.3)" stroke="#e09f3e"/>
+                <text x="380" y="118" fill="#f8fafc" font-size="8" text-anchor="middle">MIX</text>
+
+                <!-- Vocal Mic in Exact Room Centre -->
+                <circle cx="420" cy="144" r="10" fill="rgba(61,165,152,0.35)" stroke="#3da598" stroke-width="2"/>
+                <text x="420" y="172" fill="#3da598" font-size="9" text-anchor="middle">Omni Vocal Mic @ Exact Room Centre (1.715m, 1.715m)</text>
+                <text x="420" y="238" fill="#94a3b8" font-size="9" text-anchor="middle">Width = 3.43 m  |  Length = 3.43 m  (No Bass Traps)</text>
+            </svg>
+      </div>
+
+      <details class="exam-tip">
+        <summary>Examiner AO3 / AO4 Mark-Scheme Checklist &amp; Level 4 Exemplar (Reveal after attempting)</summary>
+        <div style="display:grid; gap:10px; margin-top:8px;">
+          <div>
+            <strong>AO3 Technical Identification (5 Marks):</strong>
+            <ul style="margin:4px 0 0; padding-left:18px;"><li>Exact square horizontal dimensions (3.43 m × 3.43 m); zero corner bass traps; bare glass window on left wall vs 15 mm thin egg-crate foam on right wall.</li><li>Large 8&quot; ported monitors asymmetrically placed (Monitor L flush inside front-left tri-corner, desk off-centre, tweeters angled at knee height rather than ear height).</li><li>Omnidirectional vocal mic placed at exact geometric centre of the square room.</li></ul>
+          </div>
+          <div>
+            <strong>AO4 Analysis &amp; Evaluation (15 Marks):</strong>
+            <ul style="margin:4px 0 0; padding-left:18px;"><li>Modal Stacking &amp; EDM Sub Disaster: At L = W = 3.43 m, fundamental axial modes along both length and width coincide at exactly f = 343 / (2 × 3.43) = 50 Hz (plus 100 Hz, 150 Hz)—right in the core EDM sub-bass fundamental! Combined with Monitor L's quarter/eighth-space corner loading (+12 dB LF boost), 50 Hz booms uncontrollably in the room, tricking the producer into mixing EDM sub-bass far too quiet.</li><li>Asymmetric Stereo Skew &amp; Dull HF: Left Monitor reflects off hard glass while Right Monitor hits 15 mm foam (which absorbs &gt;2 kHz only), skewing phantom-centre stereo imaging toward the brighter left side; knee-height tweeters beam directional highs under the engineer's ears, causing overly bright/harsh EQ boosts.</li><li>Vocal Centre Null/Antinode: Placing an Omni capsule at exact room centre sits directly at the pressure node of odd-order modes and antinode of even modes while capturing 360° glass slapback.</li><li>Remedies: Centre desk symmetrically along one wall, pull monitors 0.5–0.8 m out from corners onto decoupled ear-height stands in a 60° equilateral triangle (engage rear -4 dB boundary shelf + check sub on reference headphones); install deep 200 mm mineral-wool superchunk bass traps across all 4 corners + symmetric broadband first-reflection absorbers (heavy acoustic curtain over window matching right wall); switch vocal mic to Cardioid moved off-centre with thick absorber behind singer.</li></ul>
+          </div>
+          <div>
+            <strong>Level 4 Model Response:</strong>
+            <p style="margin-top:4px; white-space:pre-line;">Dimensionally, a square 3.43 m × 3.43 m room [AO3] represents a worst-case modal geometry for EDM production: both length and width generate identical fundamental axial standing waves at exactly f₁ = 343 / 6.86 = 50 Hz (and harmonics at 100 Hz, 150 Hz) [AO4], creating massive resonant sub-bass peaks and deep cancellation nulls across the listening area. Worse still, jamming the left 8-inch ported monitor into the front-left tri-corner [AO3] induces +12 to +18 dB quarter/eighth-space boundary bass loading on the left channel alone, while positioning tweeters at knee height [AO3] aims directional high frequencies (&gt;3 kHz) below the engineer's ears—causing the producer to under-mix sub-bass and over-boost harsh treble [AO4].
+
+Laterally, pairing bare reflective glass on the left wall with 15 mm foam on the right [AO3] creates severe spectral early-reflection asymmetry: thin foam absorbs only &gt;2 kHz while leaving low-mids untouched, pulling the stereo phantom image toward the brighter glass reflection [AO4]. Meanwhile, placing an omnidirectional vocal mic at exact room centre (1.715 m) [AO3] exposes 360° pickup to glass flutter echo and modal symmetry [AO4]. Symmetrically centre the desk away from corners in a 60° ear-height equilateral triangle (engaging rear monitor LF boundary roll-off switches), fit deep mineral-wool corner bass traps in all four corners, treat both left/right mirror points symmetrically (heavy acoustic drape over glass + 100 mm broadband panels), and track vocals off-centre on a cardioid capsule with broadband absorption behind the singer [AO4].</p>
+          </div>
+          <p style="font-size:0.88rem; color:var(--muted);"><strong>Principal Examiner Note:</strong> Notice how Pearson deliberately picks room dimensions like 3.43 m (or 6.86 m) in acoustics questions so alert Year 2 students spot 343 / (2 × 3.43) = 50 Hz instantly!</p>
+        </div>
+      </details>
+    </section>
+
+    <div id="assessmentRoot"></div>
+  </main>
+
+  <script type="application/json" id="assessment-config">
+{
+  "lessonKey": "reverse-engineering:assessment-6",
+  "eyebrow": "Component 4 Section B · Paper Archetype F — Studio Acoustics & Monitoring",
+  "title": "Q6 Case Study 6: Bedroom Producer Control/Tracking Room Geometry & Monitoring Critique (Figure 1)",
+  "subtitle": "Inspect the Figure diagram above, then complete the auto-marked AO3/AO4 diagnostic questions below to record your Quiz Response.",
+  "allowAttachment": false,
+  "passPercent": 60,
+  "sections": [
+    {
+      "key": "1",
+      "badge": "Section 1 · AO3",
+      "title": "Technical Identification",
+      "description": "Spot exact equipment, settings, and planted routing traps in the Figure."
+    },
+    {
+      "key": "2",
+      "badge": "Section 2 · AO4",
+      "title": "Evaluation & Re-Engineering",
+      "description": "Connect settings to audible outcomes and specify studio fixes."
+    }
+  ],
+  "returnLinks": [
+    {
+      "label": "← Back to Study Guide Hub",
+      "href": "/"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q6f-1",
+      "section": "1",
+      "sectionLabel": "Section 1 · AO3 Acoustic Numeracy",
+      "type": "mcq",
+      "typeLabel": "Multiple Choice",
+      "prompt": "Using f₁ = 343 / (2L), what fundamental axial standing wave coincides along BOTH length and width of the square 3.43 m × 3.43 m room?",
+      "options": [
+        "50 Hz (with harmonics at 100 Hz and 150 Hz)",
+        "100 Hz only",
+        "250 Hz"
+      ],
+      "answer": "50 Hz (with harmonics at 100 Hz and 150 Hz)",
+      "theory": "f₁ = 343 / (2 × 3.43) = 343 / 6.86 = 50 Hz. Because L = W, both axes stack directly on top of the core EDM sub-bass fundamental!"
+    },
+    {
+      "id": "q6f-2",
+      "section": "1",
+      "sectionLabel": "Section 1 · AO3 Acoustic Numeracy",
+      "type": "mcq",
+      "typeLabel": "Multiple Choice",
+      "prompt": "How will jamming Monitor L into the corner and positioning tweeters at knee height skew the producer's EDM mix decisions?",
+      "options": [
+        "Corner bass loading (+12 dB) causes under-mixed sub-bass, while off-axis knee-height tweeters cause over-boosted, harsh treble",
+        "The producer will mix sub-bass too loud and treble too dark",
+        "Stereo imaging will be perfectly symmetrical"
+      ],
+      "answer": "Corner bass loading (+12 dB) causes under-mixed sub-bass, while off-axis knee-height tweeters cause over-boosted, harsh treble",
+      "theory": "Engineers mix opposite to room errors: booming room bass makes them turn bass down; missing ear-height highs make them boost treble excessively."
+    },
+    {
+      "id": "q6f-3",
+      "section": "2",
+      "sectionLabel": "Section 2 · AO4 Remedies & Placement",
+      "type": "multi",
+      "typeLabel": "Multi-Select",
+      "prompt": "Select BOTH cost-effective acoustic remedies that directly fix Figure 1's room and monitoring flaws.",
+      "options": [
+        "Centre the desk symmetrically with monitors on ear-height stands in a 60° equilateral triangle away from corners",
+        "Install deep mineral-wool corner bass traps, symmetric first-reflection broadband absorbers, and switch to an off-centre cardioid vocal mic",
+        "Cover all four walls in 15 mm egg-crate foam and keep the omni mic at exact room centre"
+      ],
+      "answer": [
+        "Centre the desk symmetrically with monitors on ear-height stands in a 60° equilateral triangle away from corners",
+        "Install deep mineral-wool corner bass traps, symmetric first-reflection broadband absorbers, and switch to an off-centre cardioid vocal mic"
+      ],
+      "theory": "Symmetry, ear-height equilateral monitoring, deep porous corner bass traps, and off-centre cardioid miking resolve modal, tonal, and stereo skew."
+    },
+    {
+      "id": "q6f-4",
+      "section": "2",
+      "sectionLabel": "Section 2 · AO4 Remedies & Placement",
+      "type": "tf",
+      "typeLabel": "True / False",
+      "prompt": "True or False: Having bare glass on the left wall and 15 mm foam on the right wall pulls the stereo phantom image asymmetrically toward the brighter glass reflection.",
+      "answer": "True",
+      "theory": "Thin foam absorbs HF (>2 kHz) on the right while bare glass reflects full-bandwidth energy on the left, skewing stereo localisation."
+    }
+  ]
+}
+  </script>
+
+  <script defer src="/assets/study-auth.js"></script>
+  <script defer src="/assets/help-understand.js"></script>
+  <script defer src="/assets/lesson-shell.js"></script>
+  <script defer src="/assets/assessment-engine.js"></script>
+</body>
+</html>

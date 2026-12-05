@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Q6 Case Study 5 · 1970s Analogue Valve/Tape Vocal Chain (Figure 1) vs Modern All-Digital Linear-Phase Chain (Figure 2) | RJC Audio Study Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/lesson-shell.css" />
+  <link rel="stylesheet" href="/assets/help-understand.css" />
+</head>
+<body
+  class="ssg-shell ssg-assessment-shell"
+  data-topic-slug="reverse-engineering"
+  data-topic-name="Reverse Engineering (Q5 &amp; Q6 Component 3)"
+  data-lesson-key="reverse-engineering:assessment-5"
+  data-lesson-title="Q6 Case Study 5 · 1970s Analogue Valve/Tape Vocal Chain (Figure 1) vs Modern All-Digital Linear-Phase Chain (Figure 2)"
+  data-lesson-subtitle="9MT0 Component 4 · Section B Question 6 (20-Mark Figure Diagnostic)"
+>
+  <main class="assessment-container">
+    <section class="card-2" style="margin-bottom:20px; display:grid; gap:14px;">
+      <div>
+        <span class="badge amber">Paper Archetype E — Analogue Outboard vs Digital DAW Chain · 20 Marks</span>
+        <h1 style="margin-top:8px; font-size:1.35rem;">1970s Analogue Valve/Tape Vocal Chain (Figure 1) vs Modern All-Digital Linear-Phase Chain (Figure 2)</h1>
+        <p style="margin-top:8px; color:var(--muted); font-size:0.95rem;">Figure 1 shows an analogue soul vocal recording chain from 1973. Figure 2 shows a modern pop vocal chain recorded entirely inside a DAW. Evaluate how each signal path shapes vocal timbre, dynamic control, noise performance, and editing workflow. [20 Marks]</p>
+      </div>
+
+      <div style="border-radius:10px; overflow:hidden;" data-no-glossary="true">
+        <svg viewBox="0 0 860 235" width="100%" role="img" aria-label="Figure 1 and Figure 2 Analogue vs Digital Vocal Chains" style="display:block;background:#101419;border:1px solid #2c3542;font-family:'JetBrains Mono',monospace;">
+                <text x="18" y="24" fill="#e09f3e" font-size="11" font-weight="700">FIGURE 1 (1973 ANALOGUE SOUL CHAIN)  vs  FIGURE 2 (MODERN 24-BIT POP DAW CHAIN)</text>
+
+                <!-- Fig 1 -->
+                <rect x="18" y="40" width="824" height="82" fill="#1a1816" stroke="#e09f3e"/>
+                <text x="30" y="60" fill="#e09f3e" font-size="9.5" font-weight="700">FIG 1 (1973):</text>
+                <text x="128" y="60" fill="#f8fafc" font-size="9">Valve U47 LDC → Class-A Neve Preamp → LA-2A Opto Leveler → EMT 140 Steel Plate → 2" 16-Track Tape (15 ips)</text>
+                <text x="128" y="84" fill="#cbd5e1" font-size="8.5">• Fixed 2-knob Opto (Program-dependent ~10ms Atk, dual-stage Release) • Printed to tape during tracking • Manual fader rides</text>
+                <text x="128" y="104" fill="#94a3b8" font-size="8.5">• Dynamic Range ~66 dB (Tape Hiss) • Destructive punch-ins • No pitch-correction software</text>
+
+                <!-- Fig 2 -->
+                <rect x="18" y="136" width="824" height="82" fill="#141c24" stroke="#3da598"/>
+                <text x="30" y="156" fill="#3da598" font-size="9.5" font-weight="700">FIG 2 (2020s):</text>
+                <text x="128" y="156" fill="#f8fafc" font-size="9">Transformerless FET LDC → Clean 24-bit/96kHz ADC → Auto-Tune (0ms Retune!) → Linear-Phase Surgical EQ → Serial FET+Opto Plugins</text>
+                <text x="128" y="180" fill="#cbd5e1" font-size="8.5">• 144 dB Dynamic Range • Non-destructive comping from 15 takes • Clip-gain sibilance automation + De-esser + Convolution Plate</text>
+                <text x="128" y="200" fill="#d95d39" font-size="8.5">• Note: Retune Speed = 0 ms &amp; Linear-Phase +9dB Low Cut @ 110Hz engaged on lead vocal!</text>
+            </svg>
+      </div>
+
+      <details class="exam-tip">
+        <summary>Examiner AO3 / AO4 Mark-Scheme Checklist &amp; Level 4 Exemplar (Reveal after attempting)</summary>
+        <div style="display:grid; gap:10px; margin-top:8px;">
+          <div>
+            <strong>AO3 Technical Identification (5 Marks):</strong>
+            <ul style="margin:4px 0 0; padding-left:18px;"><li>Fig 1: Valve U47 LDC → Neve transformer preamp → LA-2A electro-optical compressor → physical EMT 140 plate reverb → 2&quot; 16-track 15 ips tape (~66 dB SNR, destructive punch-in, printed compression).</li><li>Fig 2: Transformerless FET LDC → 24-bit/96 kHz ADC (144 dB dynamic range) → 0 ms Auto-Tune → Linear-Phase EQ (110 Hz steep cut) → serial FET+Opto plugins + non-destructive comping.</li></ul>
+          </div>
+          <div>
+            <strong>AO4 Analysis &amp; Evaluation (15 Marks):</strong>
+            <ul style="margin:4px 0 0; padding-left:18px;"><li>Timbre &amp; Harmonics: Fig 1's valve triode + Neve iron transformers + 15 ips tape add lush even-order 2nd-harmonic warmth and smooth HF sibilance rounding; Fig 2's transformerless FET + 96 kHz capture is ultra-transparent and hiss-free for whispered modern pop intimacy.</li><li>Dynamics &amp; Workflow: LA-2A opto cell gives effortless musical vocal levelling, though printing compression to tape is irreversible if over-cooked; Fig 2's non-destructive comping + clip gain + serial FET (catching peaks) → Opto (levelling) gives surgical mix recall.</li><li>Fig 2 Traps: Setting Auto-Tune Retune Speed to 0 ms strips natural human vibrato into hard-stepped robotic Cher/T-Pain artefacts (unless stylistically intended for hyperpop/trap!), while a steep Linear-Phase cut at 110 Hz introduces time-domain pre-ringing smears ahead of plosive consonants (minimum-phase HPF at 80 Hz is cleaner).</li></ul>
+          </div>
+          <div>
+            <strong>Level 4 Model Response:</strong>
+            <p style="margin-top:4px; white-space:pre-line;">Timbrally, Figure 1 layers cumulative euphonic nonlinearities across every stage [AO3]: the valve U47 capsule and Class-A Neve coupling transformers introduce subtle asymmetric even-order (2nd) harmonics, while driving 2-inch 15 ips tape gently saturates harsh 6–10 kHz sibilance and adds warm low-mid body [AO4]. Dynamically, the LA-2A's electroluminescent T4B optical cell [AO3] responds with smooth, program-dependent release that levels soulful phrasing organically without aggressive pumping, complemented by the dense, dispersion-rich decay of a real EMT 140 steel plate [AO4]. However, ~66 dB tape SNR introduces audible hiss during quiet intros, punch-ins are destructive, and printing heavy tracking compression onto tape cannot be undone in mixing [AO4].
+
+Conversely, Figure 2's transformerless FET capsule and 24-bit/96 kHz conversion (144 dB dynamic range) [AO3] capture whisper-quiet breath detail completely free of noise, enabling non-destructive syllable comping across 15 takes, pre-compressor clip-gain rides, and classic serial FET-into-Opto vocal pinning essential for loud modern pop [AO4]. Nevertheless, two plugin choices require caution: a 0 ms Pitch Retune Speed [AO3] flattens natural microtonal scoop and vibrato into stepped robotic quantisation artefacts (appropriate only as a deliberate hyperpop/trap effect, otherwise relax to 20–40 ms with humanise) [AO4], while a steep Linear-Phase 110 Hz cut [AO3] risks audible pre-ringing time-smear before plosives and thins chest fundamentals—making a gentle minimum-phase 80 Hz HPF preferable [AO4].</p>
+          </div>
+          <p style="font-size:0.88rem; color:var(--muted);"><strong>Principal Examiner Note:</strong> Evaluating BOTH why 0 ms retune speed might be an error (natural pop) OR deliberate creative production (trap/hyperpop), AND catching Linear-Phase pre-ringing at 110 Hz, guarantees top-of-band Level 4.</p>
+        </div>
+      </details>
+    </section>
+
+    <div id="assessmentRoot"></div>
+  </main>
+
+  <script type="application/json" id="assessment-config">
+{
+  "lessonKey": "reverse-engineering:assessment-5",
+  "eyebrow": "Component 4 Section B · Paper Archetype E — Analogue Outboard vs Digital DAW Chain",
+  "title": "Q6 Case Study 5: 1970s Analogue Valve/Tape Vocal Chain (Figure 1) vs Modern All-Digital Linear-Phase Chain (Figure 2)",
+  "subtitle": "Inspect the Figure diagram above, then complete the auto-marked AO3/AO4 diagnostic questions below to record your Quiz Response.",
+  "allowAttachment": false,
+  "passPercent": 60,
+  "sections": [
+    {
+      "key": "1",
+      "badge": "Section 1 · AO3",
+      "title": "Technical Identification",
+      "description": "Spot exact equipment, settings, and planted routing traps in the Figure."
+    },
+    {
+      "key": "2",
+      "badge": "Section 2 · AO4",
+      "title": "Evaluation & Re-Engineering",
+      "description": "Connect settings to audible outcomes and specify studio fixes."
+    }
+  ],
+  "returnLinks": [
+    {
+      "label": "← Back to Study Guide Hub",
+      "href": "/"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q6e-1",
+      "section": "1",
+      "sectionLabel": "Section 1 · AO3 Era Comparison",
+      "type": "match",
+      "typeLabel": "Click-to-Match",
+      "prompt": "Match each 1973 vs. 2020s vocal chain stage to its sonic or technical characteristic.",
+      "hint": "Select a stage on the left, then click its matching characteristic on the right.",
+      "left": [
+        "Valve U47 + Neve + 15 ips Tape",
+        "LA-2A Optical Leveler",
+        "24-bit / 96 kHz DAW Capture"
+      ],
+      "right": [
+        "~144 dB dynamic range enabling hiss-free whispered detail and non-destructive comping",
+        "Even-order 2nd-harmonic warmth, subtle HF sibilance rounding, and ~66 dB tape SNR",
+        "Smooth program-dependent T4B optical release that levels vocals organically"
+      ],
+      "answer": {
+        "Valve U47 + Neve + 15 ips Tape": "Even-order 2nd-harmonic warmth, subtle HF sibilance rounding, and ~66 dB tape SNR",
+        "LA-2A Optical Leveler": "Smooth program-dependent T4B optical release that levels vocals organically",
+        "24-bit / 96 kHz DAW Capture": "~144 dB dynamic range enabling hiss-free whispered detail and non-destructive comping"
+      },
+      "theory": "Contrasting analogue harmonic coloration/66 dB SNR against 24-bit 144 dB digital transparency is core AO3/AO4 comparison."
+    },
+    {
+      "id": "q6e-2",
+      "section": "2",
+      "sectionLabel": "Section 2 · AO4 Hidden Digital Traps",
+      "type": "mcq",
+      "typeLabel": "Multiple Choice",
+      "prompt": "What artefact does Figure 2's Auto-Tune setting (Retune Speed = 0 ms) introduce on a vocal?",
+      "options": [
+        "Hard-stepped robotic pitch quantisation that flattens natural human vibrato (only suited as a deliberate pop/trap effect)",
+        "Warm 2nd-harmonic valve saturation",
+        "15 ips tape head-bump bass lift"
+      ],
+      "answer": "Hard-stepped robotic pitch quantisation that flattens natural human vibrato (only suited as a deliberate pop/trap effect)",
+      "theory": "0 ms retune snaps pitch instantaneously; natural corrective tuning uses ~20–40 ms retune speed with humanise/vibrato preserved."
+    },
+    {
+      "id": "q6e-3",
+      "section": "2",
+      "sectionLabel": "Section 2 · AO4 Hidden Digital Traps",
+      "type": "mcq",
+      "typeLabel": "Multiple Choice",
+      "prompt": "Why is a steep Linear-Phase low cut at 110 Hz risky on a lead vocal compared to a gentle minimum-phase 80 Hz HPF?",
+      "options": [
+        "Steep linear-phase LF filters introduce time-domain pre-ringing ahead of plosives and thin vocal chest fundamentals",
+        "Linear-phase filters add +6 dB of analogue tape hiss",
+        "Minimum-phase filters cannot operate below 500 Hz"
+      ],
+      "answer": "Steep linear-phase LF filters introduce time-domain pre-ringing ahead of plosives and thin vocal chest fundamentals",
+      "theory": "Symmetric linear-phase FIR kernels smear energy before sharp transients (pre-ringing), especially with steep low-frequency cuts."
+    },
+    {
+      "id": "q6e-4",
+      "section": "2",
+      "sectionLabel": "Section 2 · AO4 Hidden Digital Traps",
+      "type": "tf",
+      "typeLabel": "True / False",
+      "prompt": "True or False: Printing heavy LA-2A compression directly to 16-track tape during tracking in 1973 could be undone non-destructively during mixdown.",
+      "answer": "False",
+      "theory": "Hardware processing printed to tape during tracking is permanent (destructive) and cannot be bypassed later."
+    }
+  ]
+}
+  </script>
+
+  <script defer src="/assets/study-auth.js"></script>
+  <script defer src="/assets/help-understand.js"></script>
+  <script defer src="/assets/lesson-shell.js"></script>
+  <script defer src="/assets/assessment-engine.js"></script>
+</body>
+</html>

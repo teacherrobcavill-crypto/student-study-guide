@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studio Effects · Lesson 1: Plate, Digital Reverb, Tape Echo &amp; Flanging | RJC Audio Study Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/lesson-shell.css" />
+  <link rel="stylesheet" href="/assets/help-understand.css" />
+</head>
+<body
+  class="ssg-shell ssg-lesson-shell"
+  data-topic-slug="studio-effects"
+  data-topic-name="Studio Effects"
+  data-lesson-key="studio-effects:lesson-1"
+  data-lesson-title="Studio Effects · Lesson 1: Plate, Digital Reverb, Tape Echo &amp; Flanging"
+  data-lesson-subtitle="9MT0 AoS 1–3 · Electromechanical, Tape &amp; Algorithmic Spatial Processors"
+>
+  <main class="lesson-stage">
+    <!-- SLIDE 1 -->
+    <section class="slide" data-slide="1" data-outline="Lesson Content" data-badge="9MT0 Studio Effects · L1">
+      <div>
+        <div class="eyebrow">Area of Study 1 &amp; 3 · Time-Based &amp; Modulation Effects</div>
+        <h1>Plate &amp; Digital Reverb, Tape Echo &amp; Through-Zero Flanging</h1>
+        <p class="subtitle" style="margin-top:8px;">
+          Explore how mechanical Plate Reverb, early algorithmic reverbs like the Lexicon 224, multi-head Tape Echo,
+          and dual-machine Tape Flanging create dense spatial depth and sweeping comb-filter modulation.
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Effect Processor</th>
+              <th>Core Mechanism</th>
+              <th>9MT0 Sonic Signature &amp; Era Context</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>EMT 140 Plate &amp; Spring Reverb</strong></td>
+              <td>Electromechanical steel plate or coiled springs + mechanical damping pad</td>
+              <td>Instant dense diffusion (zero early-reflection slap) on vocals/snare; metallic twang on springs.</td>
+            </tr>
+            <tr>
+              <td><strong>Lexicon 224 Digital Reverb</strong></td>
+              <td>1978 algorithmic DSP with 12-bit converters &amp; split bass/mid decay</td>
+              <td>Lush, modulated halls and plates defining late-1970s &amp; 1980s pop/ambient mixes.</td>
+            </tr>
+            <tr>
+              <td><strong>Tape Echo (Space Echo / Echoplex)</strong></td>
+              <td>Record head → moving magnetic tape loop → multi-tap playback heads + feedback</td>
+              <td>Warm HF roll-off, wow/flutter pitch drift, and self-oscillating tape saturation on repeats.</td>
+            </tr>
+            <tr>
+              <td><strong>Tape Flanging (Studer J37)</strong></td>
+              <td>Two synchronised tape machines with thumb pressure on the flange (0–10 ms sweep)</td>
+              <td>Sweeping harmonic comb-filter notches and dramatic through-zero cancellation jet-plane swooshes.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <details class="exam-tip">
+        <summary>9MT0 Send vs. Insert Rule (Click to expand)</summary>
+        <p>
+          Route spatial reverbs and delays on <strong>post-fader Auxiliary Sends</strong> set to <strong>100% Wet</strong>
+          so multiple instruments share a cohesive acoustic space while keeping the dry signal clean and level-linked.
+        </p>
+      </details>
+    </section>
+
+    <!-- SLIDE 2: EMT 140 Plate Simulator -->
+    <section class="slide" data-slide="2" data-outline="EMT 140 Plate Lab" data-badge="Simulator 1">
+      <div>
+        <h2>EMT 140 Steel Plate Reverb Simulator</h2>
+        <p class="subtitle" style="margin-top:6px;">
+          Adjust the mechanical damping pad distance and audition how dispersive bending waves create classic vocal and snare sheen.
+        </p>
+      </div>
+      <div class="lab-embed">
+        <div class="lab-header">
+          <div>
+            <span class="badge amber">Embedded Simulator</span>
+            <span style="font-size:0.82rem; color:var(--muted); margin-left:8px;">EMT 140 Plate Reverb</span>
+          </div>
+          <button type="button" class="btn" data-lab-fullscreen aria-pressed="false">⛶ Fullscreen Lab</button>
+        </div>
+        <iframe class="lab-frame" data-src="/labs/emt140-plate/index.html" loading="lazy" title="EMT 140 Plate Reverb Simulator"></iframe>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: Plate & Spring Visualizer -->
+    <section class="slide" data-slide="3" data-outline="Plate &amp; Spring Lab" data-badge="Simulator 2">
+      <div>
+        <h2>Plate vs. Spring Electromechanical Reverb Lab</h2>
+        <p class="subtitle" style="margin-top:6px;">
+          Compare steel plate dispersion against spring tank drip and resonant flutter on percussive and guitar stems.
+        </p>
+      </div>
+      <div class="lab-embed">
+        <div class="lab-header">
+          <div>
+            <span class="badge amber">Embedded Simulator</span>
+            <span style="font-size:0.82rem; color:var(--muted); margin-left:8px;">Plate &amp; Spring Reverb</span>
+          </div>
+          <button type="button" class="btn" data-lab-fullscreen aria-pressed="false">⛶ Fullscreen Lab</button>
+        </div>
+        <iframe class="lab-frame" data-src="/labs/plate-reverb/index.html" loading="lazy" title="Plate and Spring Reverb Simulator"></iframe>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: Lexicon 224 -->
+    <section class="slide" data-slide="4" data-outline="Lexicon 224 Lab" data-badge="Simulator 3">
+      <div>
+        <h2>Lexicon 224 Algorithmic Digital Reverb (1978)</h2>
+        <p class="subtitle" style="margin-top:6px;">
+          Shape Bass/Mid decay multipliers, Crossover frequency, Pre-Delay, and Depth on the classic LARC remote.
+        </p>
+      </div>
+      <div class="lab-embed">
+        <div class="lab-header">
+          <div>
+            <span class="badge amber">Embedded Simulator</span>
+            <span style="font-size:0.82rem; color:var(--muted); margin-left:8px;">Lexicon 224 Digital Reverb</span>
+          </div>
+          <button type="button" class="btn" data-lab-fullscreen aria-pressed="false">⛶ Fullscreen Lab</button>
+        </div>
+        <iframe class="lab-frame" data-src="/labs/lexicon-224/index.html" loading="lazy" title="Lexicon 224 Digital Reverb Simulator"></iframe>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: Tape Echoes -->
+    <section class="slide" data-slide="5" data-outline="Tape Echo Lab" data-badge="Simulator 4">
+      <div>
+        <h2>Multi-Head Tape Echo Simulator</h2>
+        <p class="subtitle" style="margin-top:6px;">
+          Control tape motor speed, multi-head playback taps, feedback intensity, and wow/flutter modulation.
+        </p>
+      </div>
+      <div class="lab-embed">
+        <div class="lab-header">
+          <div>
+            <span class="badge amber">Embedded Simulator</span>
+            <span style="font-size:0.82rem; color:var(--muted); margin-left:8px;">Multi-Head Tape Echoes</span>
+          </div>
+          <button type="button" class="btn" data-lab-fullscreen aria-pressed="false">⛶ Fullscreen Lab</button>
+        </div>
+        <iframe class="lab-frame" data-src="/labs/tape-echoes/index.html" loading="lazy" title="Tape Echoes Simulator"></iframe>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: Tape Flanging -->
+    <section class="slide" data-slide="6" data-outline="Tape Flanging Lab" data-badge="Simulator 5">
+      <div>
+        <h2>Through-Zero Tape Flanging (Dual Studer J37)</h2>
+        <p class="subtitle" style="margin-top:6px;">
+          Apply virtual thumb drag to a tape reel flange and observe real-time comb-filter notches passing through 0 ms.
+        </p>
+      </div>
+      <div class="lab-embed">
+        <div class="lab-header">
+          <div>
+            <span class="badge amber">Embedded Simulator</span>
+            <span style="font-size:0.82rem; color:var(--muted); margin-left:8px;">Through-Zero Tape Flanging</span>
+          </div>
+          <button type="button" class="btn" data-lab-fullscreen aria-pressed="false">⛶ Fullscreen Lab</button>
+        </div>
+        <iframe class="lab-frame" data-src="/labs/tape-flanging/index.html" loading="lazy" title="Tape Flanging Simulator"></iframe>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: End-of-Lesson Check -->
+    <section class="slide" data-slide="7" data-outline="End-of-Lesson Check" data-badge="Graded Check">
+      <div>
+        <h2>End-of-Lesson Check</h2>
+        <p class="subtitle" style="margin-top:6px;">
+          Test your understanding of electromechanical, tape, and digital spatial processors.
+        </p>
+      </div>
+      <div data-lesson-check></div>
+    </section>
+
+    <!-- SLIDE 8: Resources -->
+    <section class="slide" data-slide="8" data-outline="Video &amp; Downloads" data-badge="Resources">
+      <div>
+        <h2>Linked Resources &amp; Downloads</h2>
+        <p class="subtitle" style="margin-top:6px;">
+          Supporting files and videos linked to Studio Effects appear here automatically.
+        </p>
+      </div>
+      <div data-lesson-resources></div>
+    </section>
+  </main>
+
+  <script type="application/json" id="lesson-check-config">
+    {
+      "lessonKey": "studio-effects:lesson-1",
+      "questions": [
+        {
+          "id": "se1-q1",
+          "type": "mcq",
+          "typeLabel": "Multiple Choice",
+          "prompt": "How is reverb decay time adjusted on a physical EMT 140 Plate Reverb?",
+          "options": [
+            "By moving a porous damping pad closer to or further from the vibrating steel sheet",
+            "By changing the digital sample rate from 44.1 kHz to 96 kHz",
+            "By reversing the polarity of the auxiliary return"
+          ],
+          "answer": "By moving a porous damping pad closer to or further from the vibrating steel sheet",
+          "theory": "Moving the felt/porous damping pad closer to the tensioned steel plate damps its vibrations faster, shortening RT60 decay."
+        },
+        {
+          "id": "se1-q2",
+          "type": "mcq",
+          "typeLabel": "Multiple Choice",
+          "prompt": "What physical acoustic phenomenon creates the sweeping jet-plane sound of Tape Flanging?",
+          "options": [
+            "Sweeping comb-filter notches caused by summing two tape decks separated by a changing 0–10 ms delay",
+            "Brickwall dynamic limiting at a 20:1 ratio",
+            "Bit-depth truncation from 24-bit to 8-bit"
+          ],
+          "answer": "Sweeping comb-filter notches caused by summing two tape decks separated by a changing 0–10 ms delay",
+          "theory": "Slowing one reel flange sweeps the time offset across 0 ms, sliding harmonically spaced comb-filter notches up and down the spectrum."
+        },
+        {
+          "id": "se1-q3",
+          "type": "tf",
+          "typeLabel": "True / False",
+          "prompt": "True or False: In a Tape Echo unit, each successive feedback repeat naturally loses high frequencies and gains subtle tape saturation and wow/flutter.",
+          "answer": "True",
+          "theory": "Passing audio repeatedly through the record/playback heads and magnetic tape progressively rolls off highs and adds analogue warmth."
+        }
+      ]
+    }
+  </script>
+
+  <script defer src="/assets/study-auth.js"></script>
+  <script defer src="/assets/help-understand.js"></script>
+  <script defer src="/assets/lesson-shell.js"></script>
+  <script defer src="/assets/assessment-engine.js"></script>
+</body>
+</html>

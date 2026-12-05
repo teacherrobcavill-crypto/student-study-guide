@@ -2,7 +2,10 @@
   {
     "id": "subtractive-synthesis",
     "term": "Subtractive Synthesis",
-    "aliases": ["subtractive", "signal flow"],
+    "aliases": [
+      "subtractive",
+      "signal flow"
+    ],
     "shortDefinition": "Sculpting a harmonically rich oscillator waveform by filtering away unwanted frequencies.",
     "explanation": "Subtractive synthesis starts with a bright raw waveform from an oscillator (such as a sawtooth or square wave), removes frequencies with a filter (VCF), and shapes the volume over time with an amplifier (VCA) and envelope.",
     "vitalMapping": {
@@ -10,15 +13,29 @@
       "tip": "Start from the Init preset: OSC 1 produces a bright sawtooth, then switch on Filter 1 to carve away high frequencies."
     },
     "lessons": [
-      { "lessonId": "synthesis:lesson-1", "label": "Synthesis · Lesson 1" },
-      { "lessonId": "synthesis:assessment", "label": "Year 1 Synthesis Assessment" }
+      {
+        "lessonId": "synthesis:lesson-1",
+        "label": "Synthesis · Lesson 1"
+      },
+      {
+        "lessonId": "synthesis:assessment",
+        "label": "Year 1 Synthesis Assessment"
+      }
     ],
-    "relatedTermIds": ["oscillator", "low-pass-filter", "adsr-envelope"]
+    "relatedTermIds": [
+      "oscillator",
+      "low-pass-filter",
+      "adsr-envelope"
+    ]
   },
   {
     "id": "oscillator",
     "term": "Oscillator",
-    "aliases": ["Oscillator (VCO)", "VCO", "oscillators"],
+    "aliases": [
+      "Oscillator (VCO)",
+      "VCO",
+      "oscillators"
+    ],
     "shortDefinition": "Generates the raw repeating waveform and fundamental pitch at the start of a synth patch.",
     "explanation": "Think of the oscillator as the string or vocal cord of a synthesizer. It creates a continuous pitched tone with a specific harmonic fingerprint (Sine, Triangle, Sawtooth, Square, or Wavetable) before filtering.",
     "vitalMapping": {
@@ -26,14 +43,24 @@
       "tip": "Cycle through Basic Shapes in OSC 1 to hear how each waveform's harmonic content changes."
     },
     "lessons": [
-      { "lessonId": "synthesis:lesson-1", "label": "Synthesis · Lesson 1" }
+      {
+        "lessonId": "synthesis:lesson-1",
+        "label": "Synthesis · Lesson 1"
+      }
     ],
-    "relatedTermIds": ["sawtooth-wave", "sine-wave", "square-wave", "wavetable"]
+    "relatedTermIds": [
+      "sawtooth-wave",
+      "sine-wave",
+      "square-wave",
+      "wavetable"
+    ]
   },
   {
     "id": "sine-wave",
     "term": "Sine Wave",
-    "aliases": ["Sine"],
+    "aliases": [
+      "Sine"
+    ],
     "shortDefinition": "A pure fundamental frequency with zero overtones or harmonics, ideal for sub-bass.",
     "explanation": "A sine wave has no harmonics above its fundamental pitch, producing a smooth, clean, round sound. Because there are no upper harmonics, filtering a sine wave only changes its overall volume rather than its timbre.",
     "vitalMapping": {
@@ -41,14 +68,24 @@
       "tip": "Drop the pitch by -12 or -24 semitones to layer a clean sub-bass underneath a brighter lead or bass."
     },
     "lessons": [
-      { "lessonId": "synthesis:lesson-1", "label": "Synthesis · Lesson 1" }
+      {
+        "lessonId": "synthesis:lesson-1",
+        "label": "Synthesis · Lesson 1"
+      }
     ],
-    "relatedTermIds": ["oscillator", "sawtooth-wave", "square-wave"]
+    "relatedTermIds": [
+      "oscillator",
+      "sawtooth-wave",
+      "square-wave"
+    ]
   },
   {
     "id": "sawtooth-wave",
     "term": "Sawtooth Wave",
-    "aliases": ["Sawtooth", "saw wave"],
+    "aliases": [
+      "Sawtooth",
+      "saw wave"
+    ],
     "shortDefinition": "A bright, buzzy waveform containing all harmonics (both odd and even).",
     "explanation": "A sawtooth wave ramps steadily up and drops sharply down, packing both odd and even harmonics into the spectrum. That harmonic richness makes it the classic starting point for warm pads, brass, strings, and bold synth basses.",
     "vitalMapping": {
@@ -56,14 +93,24 @@
       "tip": "Play a low chord on the Init sawtooth and slowly lower Filter 1 Cutoff to hear classic subtractive warmth."
     },
     "lessons": [
-      { "lessonId": "synthesis:lesson-1", "label": "Synthesis · Lesson 1" }
+      {
+        "lessonId": "synthesis:lesson-1",
+        "label": "Synthesis · Lesson 1"
+      }
     ],
-    "relatedTermIds": ["oscillator", "low-pass-filter", "unison-detune"]
+    "relatedTermIds": [
+      "oscillator",
+      "low-pass-filter",
+      "unison-detune"
+    ]
   },
   {
     "id": "square-wave",
     "term": "Square Wave",
-    "aliases": ["Square", "pulse wave"],
+    "aliases": [
+      "Square",
+      "pulse wave"
+    ],
     "shortDefinition": "A hollow, woody waveform containing only odd harmonics.",
     "explanation": "A square wave flips symmetrically between high and low states, generating only odd-numbered harmonics (1st, 3rd, 5th, etc.). This gives it a distinctive retro video-game, clarinet-like, or punchy hollow bass timbre.",
     "vitalMapping": {
@@ -71,14 +118,25 @@
       "tip": "Try adjusting the Pulse Width frame to thin out the tone for classic synth-pop leads."
     },
     "lessons": [
-      { "lessonId": "synthesis:lesson-1", "label": "Synthesis · Lesson 1" }
+      {
+        "lessonId": "synthesis:lesson-1",
+        "label": "Synthesis · Lesson 1"
+      }
     ],
-    "relatedTermIds": ["oscillator", "sawtooth-wave", "sine-wave"]
+    "relatedTermIds": [
+      "oscillator",
+      "sawtooth-wave",
+      "sine-wave"
+    ]
   },
   {
     "id": "low-pass-filter",
     "term": "Low-Pass Filter (LPF)",
-    "aliases": ["Low-Pass Filter", "LPF", "low pass filter"],
+    "aliases": [
+      "Low-Pass Filter",
+      "LPF",
+      "low pass filter"
+    ],
     "shortDefinition": "Allows frequencies below the cutoff to pass while attenuating higher frequencies.",
     "explanation": "A low-pass filter keeps warm bass and mid frequencies while rolling off bright, fizzy high frequencies. Sweeping the cutoff frequency down darkens the tone; opening it back up restores brightness.",
     "vitalMapping": {
@@ -86,15 +144,30 @@
       "tip": "Turn Filter 1 on and sweep Cutoff from 20 kHz down to 300 Hz while holding a sawtooth chord."
     },
     "lessons": [
-      { "lessonId": "synthesis:lesson-1", "label": "Synthesis · Lesson 1" },
-      { "lessonId": "synthesis:lesson-2", "label": "Synthesis · Lesson 2" }
+      {
+        "lessonId": "synthesis:lesson-1",
+        "label": "Synthesis · Lesson 1"
+      },
+      {
+        "lessonId": "synthesis:lesson-2",
+        "label": "Synthesis · Lesson 2"
+      }
     ],
-    "relatedTermIds": ["cutoff-frequency", "resonance", "filter-slope", "high-pass-filter"]
+    "relatedTermIds": [
+      "cutoff-frequency",
+      "resonance",
+      "filter-slope",
+      "high-pass-filter"
+    ]
   },
   {
     "id": "high-pass-filter",
     "term": "High-Pass Filter (HPF)",
-    "aliases": ["High-Pass Filter", "HPF", "high pass filter"],
+    "aliases": [
+      "High-Pass Filter",
+      "HPF",
+      "high pass filter"
+    ],
     "shortDefinition": "Attenuates frequencies below the cutoff while allowing higher frequencies to pass.",
     "explanation": "A high-pass filter removes low-end rumble and bass weight, letting treble and upper-mid frequencies through. It is commonly used to clean up pads, hi-hats, and vocals affected by proximity effect.",
     "vitalMapping": {
@@ -102,15 +175,28 @@
       "tip": "Slide the Filter Blend control right to morph from Low-Pass through Band-Pass into High-Pass."
     },
     "lessons": [
-      { "lessonId": "synthesis:lesson-1", "label": "Synthesis · Lesson 1" },
-      { "lessonId": "recording-microphones:lesson-1", "label": "Recording & Microphones · Lesson 1" }
+      {
+        "lessonId": "synthesis:lesson-1",
+        "label": "Synthesis · Lesson 1"
+      },
+      {
+        "lessonId": "recording-microphones:lesson-1",
+        "label": "Recording & Microphones · Lesson 1"
+      }
     ],
-    "relatedTermIds": ["low-pass-filter", "cutoff-frequency", "proximity-effect"]
+    "relatedTermIds": [
+      "low-pass-filter",
+      "cutoff-frequency",
+      "proximity-effect"
+    ]
   },
   {
     "id": "cutoff-frequency",
     "term": "Cutoff Frequency",
-    "aliases": ["Cutoff", "cutoff point"],
+    "aliases": [
+      "Cutoff",
+      "cutoff point"
+    ],
     "shortDefinition": "The threshold frequency where a filter begins attenuating the audio signal.",
     "explanation": "Cutoff frequency marks the dividing point of a filter. On a Low-Pass Filter, frequencies above the cutoff are progressively reduced; on a High-Pass Filter, frequencies below the cutoff are reduced.",
     "vitalMapping": {
@@ -118,15 +204,28 @@
       "tip": "Drag ENV 2 onto the Cutoff slider to make each note start bright and decay into warmth."
     },
     "lessons": [
-      { "lessonId": "synthesis:lesson-1", "label": "Synthesis · Lesson 1" },
-      { "lessonId": "synthesis:lesson-2", "label": "Synthesis · Lesson 2" }
+      {
+        "lessonId": "synthesis:lesson-1",
+        "label": "Synthesis · Lesson 1"
+      },
+      {
+        "lessonId": "synthesis:lesson-2",
+        "label": "Synthesis · Lesson 2"
+      }
     ],
-    "relatedTermIds": ["low-pass-filter", "resonance", "filter-slope"]
+    "relatedTermIds": [
+      "low-pass-filter",
+      "resonance",
+      "filter-slope"
+    ]
   },
   {
     "id": "resonance",
     "term": "Resonance (Q)",
-    "aliases": ["Resonance", "Filter Resonance"],
+    "aliases": [
+      "Resonance",
+      "Filter Resonance"
+    ],
     "shortDefinition": "Boosts a narrow band of frequencies right at the filter's cutoff point.",
     "explanation": "Turning up Resonance (Q) emphasises frequencies right around the cutoff threshold. Moderate resonance adds bite and character to synth sweeps; extreme resonance creates a sharp whistling or acid-style peak.",
     "vitalMapping": {
@@ -134,15 +233,30 @@
       "tip": "Raise Resonance to ~50% and sweep Cutoff slowly to hear the focused peak move through the harmonics."
     },
     "lessons": [
-      { "lessonId": "synthesis:lesson-1", "label": "Synthesis · Lesson 1" },
-      { "lessonId": "synthesis:lesson-2", "label": "Synthesis · Lesson 2" }
+      {
+        "lessonId": "synthesis:lesson-1",
+        "label": "Synthesis · Lesson 1"
+      },
+      {
+        "lessonId": "synthesis:lesson-2",
+        "label": "Synthesis · Lesson 2"
+      }
     ],
-    "relatedTermIds": ["cutoff-frequency", "low-pass-filter"]
+    "relatedTermIds": [
+      "cutoff-frequency",
+      "low-pass-filter"
+    ]
   },
   {
     "id": "filter-slope",
     "term": "Filter Slope",
-    "aliases": ["12dB", "24dB", "12 dB/oct", "24 dB/oct", "filter slopes"],
+    "aliases": [
+      "12dB",
+      "24dB",
+      "12 dB/oct",
+      "24 dB/oct",
+      "filter slopes"
+    ],
     "shortDefinition": "How steeply a filter reduces frequencies beyond the cutoff, measured in dB per octave.",
     "explanation": "A 12 dB/octave (2-pole) filter rolls off gently and sounds smooth and airy. A 24 dB/octave (4-pole) filter cuts twice as steeply, creating a tighter, punchier, more dramatic classic synth sweep.",
     "vitalMapping": {
@@ -150,14 +264,24 @@
       "tip": "Compare Analog 12dB and 24dB at the same cutoff frequency to hear how much more top-end 24dB removes."
     },
     "lessons": [
-      { "lessonId": "synthesis:lesson-2", "label": "Synthesis · Lesson 2" }
+      {
+        "lessonId": "synthesis:lesson-2",
+        "label": "Synthesis · Lesson 2"
+      }
     ],
-    "relatedTermIds": ["low-pass-filter", "cutoff-frequency"]
+    "relatedTermIds": [
+      "low-pass-filter",
+      "cutoff-frequency"
+    ]
   },
   {
     "id": "adsr-envelope",
     "term": "ADSR Envelope",
-    "aliases": ["ADSR", "Envelope", "Envelopes"],
+    "aliases": [
+      "ADSR",
+      "Envelope",
+      "Envelopes"
+    ],
     "shortDefinition": "Shapes how a parameter (usually volume or filter cutoff) evolves over Attack, Decay, Sustain, and Release.",
     "explanation": "Attack, Decay, and Release are times: how fast the sound rises, falls to the held level, and fades after you let go of the key. Sustain is the held level while the key stays pressed. Pads use slow Attack and long Release; plucks use instant Attack and 0% Sustain.",
     "vitalMapping": {
@@ -165,14 +289,23 @@
       "tip": "Set ENV 1 Attack to 0 ms, Sustain to 0%, and Decay to 250 ms to turn a sustained sawtooth into a snappy pluck."
     },
     "lessons": [
-      { "lessonId": "synthesis:lesson-1", "label": "Synthesis · Lesson 1" }
+      {
+        "lessonId": "synthesis:lesson-1",
+        "label": "Synthesis · Lesson 1"
+      }
     ],
-    "relatedTermIds": ["lfo", "subtractive-synthesis"]
+    "relatedTermIds": [
+      "lfo",
+      "subtractive-synthesis"
+    ]
   },
   {
     "id": "lfo",
     "term": "LFO",
-    "aliases": ["Low-Frequency Oscillator", "LFOs"],
+    "aliases": [
+      "Low-Frequency Oscillator",
+      "LFOs"
+    ],
     "shortDefinition": "A slow, repeating modulation wave used to add movement like vibrato, tremolo, or wobble.",
     "explanation": "An LFO (Low-Frequency Oscillator) oscillates too slowly to be heard as a musical pitch on its own (typically 0.1–20 Hz). Instead, routing it to pitch creates vibrato, to volume creates tremolo, and to filter cutoff creates rhythmic synth wobbles.",
     "vitalMapping": {
@@ -180,15 +313,27 @@
       "tip": "Sync LFO 1 to Tempo (1/4 or 1/8) and drag it onto Filter 1 Cutoff for a rhythmic bass movement."
     },
     "lessons": [
-      { "lessonId": "synthesis:lesson-1", "label": "Synthesis · Lesson 1" },
-      { "lessonId": "synthesis:lesson-3", "label": "Synthesis · Lesson 3" }
+      {
+        "lessonId": "synthesis:lesson-1",
+        "label": "Synthesis · Lesson 1"
+      },
+      {
+        "lessonId": "synthesis:lesson-3",
+        "label": "Synthesis · Lesson 3"
+      }
     ],
-    "relatedTermIds": ["adsr-envelope", "cutoff-frequency"]
+    "relatedTermIds": [
+      "adsr-envelope",
+      "cutoff-frequency"
+    ]
   },
   {
     "id": "unison-detune",
     "term": "Unison Detune",
-    "aliases": ["Unison", "Detune"],
+    "aliases": [
+      "Unison",
+      "Detune"
+    ],
     "shortDefinition": "Stacks multiple slightly detuned copies of an oscillator and spreads them across the stereo field.",
     "explanation": "Increasing Unison voices duplicates the oscillator, and Detune shifts each voice slightly sharp or flat. The small pitch differences create thick, wide, shimmering supersaw leads and lush pads.",
     "vitalMapping": {
@@ -196,14 +341,24 @@
       "tip": "Set OSC 1 to 7 voices and 15–20% Detune on a sawtooth wave for an instant wide supersaw."
     },
     "lessons": [
-      { "lessonId": "synthesis:lesson-2", "label": "Synthesis · Lesson 2" }
+      {
+        "lessonId": "synthesis:lesson-2",
+        "label": "Synthesis · Lesson 2"
+      }
     ],
-    "relatedTermIds": ["sawtooth-wave", "oscillator"]
+    "relatedTermIds": [
+      "sawtooth-wave",
+      "oscillator"
+    ]
   },
   {
     "id": "legato-glide",
     "term": "Legato / Glide",
-    "aliases": ["Legato", "Glide", "Portamento"],
+    "aliases": [
+      "Legato",
+      "Glide",
+      "Portamento"
+    ],
     "shortDefinition": "Smoothly slides pitch between overlapping notes without retriggering the envelope.",
     "explanation": "Glide (portamento) sets the time it takes for pitch to slide from one note to the next. When Legato is enabled in monophonic mode, playing overlapping notes glides seamlessly without restarting the attack transient.",
     "vitalMapping": {
@@ -211,14 +366,22 @@
       "tip": "Set Voices to 1, enable Legato, and turn Glide to 0.08s for expressive lead bends."
     },
     "lessons": [
-      { "lessonId": "synthesis:lesson-2", "label": "Synthesis · Lesson 2" }
+      {
+        "lessonId": "synthesis:lesson-2",
+        "label": "Synthesis · Lesson 2"
+      }
     ],
-    "relatedTermIds": ["adsr-envelope"]
+    "relatedTermIds": [
+      "adsr-envelope"
+    ]
   },
   {
     "id": "wavetable",
     "term": "Wavetable",
-    "aliases": ["Wavetables", "Wavetable Synthesis"],
+    "aliases": [
+      "Wavetables",
+      "Wavetable Synthesis"
+    ],
     "shortDefinition": "A collection of single-cycle waveform frames that an oscillator can smoothly scan through.",
     "explanation": "Instead of staying locked to one static shape like a sawtooth, a wavetable oscillator stores dozens of waveform frames in a 3D table. Modulating the frame position with an LFO or envelope creates evolving, modern timbres.",
     "vitalMapping": {
@@ -226,14 +389,24 @@
       "tip": "Drag LFO 1 onto the vertical Wavetable Frame slider to hear the timbre morph continuously."
     },
     "lessons": [
-      { "lessonId": "synthesis:lesson-3", "label": "Synthesis · Lesson 3" }
+      {
+        "lessonId": "synthesis:lesson-3",
+        "label": "Synthesis · Lesson 3"
+      }
     ],
-    "relatedTermIds": ["oscillator", "macro-control", "lfo"]
+    "relatedTermIds": [
+      "oscillator",
+      "macro-control",
+      "lfo"
+    ]
   },
   {
     "id": "macro-control",
     "term": "Macro Control",
-    "aliases": ["Macro", "Macros"],
+    "aliases": [
+      "Macro",
+      "Macros"
+    ],
     "shortDefinition": "A single performance knob mapped to adjust multiple synth parameters simultaneously.",
     "explanation": "Macros let a producer or performer control complex timbral changes—such as opening filter cutoff, increasing wavetable position, and adding reverb wet mix—with a single automatable knob.",
     "vitalMapping": {
@@ -241,14 +414,22 @@
       "tip": "Drag Macro 1 onto both Filter Cutoff and Chorus Mix to build a one-knob 'Energy' control."
     },
     "lessons": [
-      { "lessonId": "synthesis:lesson-3", "label": "Synthesis · Lesson 3" }
+      {
+        "lessonId": "synthesis:lesson-3",
+        "label": "Synthesis · Lesson 3"
+      }
     ],
-    "relatedTermIds": ["wavetable", "cutoff-frequency"]
+    "relatedTermIds": [
+      "wavetable",
+      "cutoff-frequency"
+    ]
   },
   {
     "id": "arpeggiator",
     "term": "Arpeggiator",
-    "aliases": ["Arp"],
+    "aliases": [
+      "Arp"
+    ],
     "shortDefinition": "A MIDI effect that automatically splits held chords into rhythmic, repeating note patterns.",
     "explanation": "Instead of playing all notes of a chord at once, an arpeggiator steps through the held notes in a chosen order (Up, Down, Up/Down, Random) synced to the DAW's tempo grid.",
     "vitalMapping": {
@@ -256,81 +437,145 @@
       "tip": "Place Logic's Arpeggiator in the MIDI FX slot above Vital and hold a triad to generate 1/16th synth patterns."
     },
     "lessons": [
-      { "lessonId": "synthesis:lesson-3", "label": "Synthesis · Lesson 3" }
+      {
+        "lessonId": "synthesis:lesson-3",
+        "label": "Synthesis · Lesson 3"
+      }
     ],
-    "relatedTermIds": ["adsr-envelope", "lfo"]
+    "relatedTermIds": [
+      "adsr-envelope",
+      "lfo"
+    ]
   },
   {
     "id": "dynamic-mic",
     "term": "Dynamic Microphone",
-    "aliases": ["Dynamic mic", "Dynamic mics", "Moving-Coil Dynamic"],
+    "aliases": [
+      "Dynamic mic",
+      "Dynamic mics",
+      "Moving-Coil Dynamic"
+    ],
     "shortDefinition": "Uses a diaphragm attached to a moving coil inside a magnetic field; rugged and handles high SPL.",
     "explanation": "Sound waves vibrate a lightweight diaphragm attached to a copper coil suspended around a permanent magnet (electromagnetic induction). Needs no phantom power, tolerates very loud sources (snare, kick, guitar cab), and has a slightly slower transient response than a condenser.",
     "examTip": "In 9MT0 C3/C4, pair Dynamic mics with high-SPL close-miking (e.g., SM57 on snare/guitar cab, AKG D112/Beta 52 on kick).",
     "lessons": [
-      { "lessonId": "recording-microphones:lesson-1", "label": "Recording & Microphones · Lesson 1" }
+      {
+        "lessonId": "recording-microphones:lesson-1",
+        "label": "Recording & Microphones · Lesson 1"
+      }
     ],
-    "relatedTermIds": ["condenser-mic", "transient-response", "cardioid"]
+    "relatedTermIds": [
+      "condenser-mic",
+      "transient-response",
+      "cardioid"
+    ]
   },
   {
     "id": "condenser-mic",
     "term": "Condenser Microphone",
-    "aliases": ["Condenser", "Condenser mic", "Condenser mics"],
+    "aliases": [
+      "Condenser",
+      "Condenser mic",
+      "Condenser mics"
+    ],
     "shortDefinition": "Uses a charged capacitor (diaphragm + backplate) requiring +48V phantom power; fast transient response.",
     "explanation": "A very thin conductive diaphragm sits close to a fixed metal backplate forming a capacitor. Sound pressure changes the capacitance, creating an electrical signal boosted by an internal preamp powered by +48V phantom power. Captures crisp high frequencies and fine detail.",
     "examTip": "Great for drum overheads, acoustic guitar, hi-hat, and studio vocals where high-frequency detail and fast transients matter.",
     "lessons": [
-      { "lessonId": "recording-microphones:lesson-1", "label": "Recording & Microphones · Lesson 1" }
+      {
+        "lessonId": "recording-microphones:lesson-1",
+        "label": "Recording & Microphones · Lesson 1"
+      }
     ],
-    "relatedTermIds": ["dynamic-mic", "phantom-power", "transient-response"]
+    "relatedTermIds": [
+      "dynamic-mic",
+      "phantom-power",
+      "transient-response"
+    ]
   },
   {
     "id": "phantom-power",
     "term": "Phantom Power",
-    "aliases": ["48V Phantom Power", "Phantom Power (+48V)"],
+    "aliases": [
+      "48V Phantom Power",
+      "Phantom Power (+48V)"
+    ],
     "shortDefinition": "DC voltage (+48V) supplied down a balanced XLR cable from a preamp/interface to power condenser electronics.",
     "explanation": "Supplied equally on pins 2 and 3 relative to pin 1 of an XLR cable. Required by active condenser microphones and active DI boxes; safely ignored by modern moving-coil dynamic mics.",
     "examTip": "Never hot-plug vintage ribbon mics with +48V enabled unless you are certain they are phantom-safe.",
     "lessons": [
-      { "lessonId": "recording-microphones:lesson-1", "label": "Recording & Microphones · Lesson 1" }
+      {
+        "lessonId": "recording-microphones:lesson-1",
+        "label": "Recording & Microphones · Lesson 1"
+      }
     ],
-    "relatedTermIds": ["condenser-mic", "dynamic-mic"]
+    "relatedTermIds": [
+      "condenser-mic",
+      "dynamic-mic"
+    ]
   },
   {
     "id": "polar-pattern",
     "term": "Polar Pattern",
-    "aliases": ["Polar Patterns"],
+    "aliases": [
+      "Polar Patterns"
+    ],
     "shortDefinition": "A 360° map showing how sensitive a microphone is to sound arriving from different angles.",
     "explanation": "Plotted in decibels around the capsule (0° = on-axis, 180° = rear). Choosing the right polar pattern controls bleed/spill from nearby instruments and room ambience.",
     "examTip": "Always state the null point angle in exam answers (e.g., Cardioid = 180°, Figure-of-8 = 90° & 270°).",
     "lessons": [
-      { "lessonId": "recording-microphones:lesson-1", "label": "Recording & Microphones · Lesson 1" }
+      {
+        "lessonId": "recording-microphones:lesson-1",
+        "label": "Recording & Microphones · Lesson 1"
+      }
     ],
-    "relatedTermIds": ["cardioid", "off-axis-rejection", "proximity-effect"]
+    "relatedTermIds": [
+      "cardioid",
+      "off-axis-rejection",
+      "proximity-effect"
+    ]
   },
   {
     "id": "cardioid",
     "term": "Cardioid",
-    "aliases": ["Cardioid pattern"],
+    "aliases": [
+      "Cardioid pattern"
+    ],
     "shortDefinition": "Heart-shaped directional pattern: most sensitive at 0° (front) with maximum rejection at 180° (rear).",
     "explanation": "The studio workhorse pattern. Rejects sound arriving from directly behind the capsule (180° null), making it ideal for isolating instruments in live rooms or rejecting stage monitors.",
     "examTip": "Point the 180° null of a snare mic toward the hi-hat to minimise hi-hat spill.",
     "lessons": [
-      { "lessonId": "recording-microphones:lesson-1", "label": "Recording & Microphones · Lesson 1" }
+      {
+        "lessonId": "recording-microphones:lesson-1",
+        "label": "Recording & Microphones · Lesson 1"
+      }
     ],
-    "relatedTermIds": ["polar-pattern", "off-axis-rejection", "proximity-effect"]
+    "relatedTermIds": [
+      "polar-pattern",
+      "off-axis-rejection",
+      "proximity-effect"
+    ]
   },
   {
     "id": "off-axis-rejection",
     "term": "Off-Axis Rejection",
-    "aliases": ["Off-axis", "Spill rejection"],
+    "aliases": [
+      "Off-axis",
+      "Spill rejection"
+    ],
     "shortDefinition": "Attenuation of unwanted sound arriving from the sides or rear of a directional microphone.",
     "explanation": "Using a mic's null points to reject spill from adjacent instruments is cleaner than trying to fix bleed with EQ or gating during the mix.",
     "examTip": "Name the specific angle of the null point for full AoS1 marks.",
     "lessons": [
-      { "lessonId": "recording-microphones:lesson-1", "label": "Recording & Microphones · Lesson 1" }
+      {
+        "lessonId": "recording-microphones:lesson-1",
+        "label": "Recording & Microphones · Lesson 1"
+      }
     ],
-    "relatedTermIds": ["polar-pattern", "cardioid"]
+    "relatedTermIds": [
+      "polar-pattern",
+      "cardioid"
+    ]
   },
   {
     "id": "proximity-effect",
@@ -340,20 +585,390 @@
     "explanation": "Occurs in pressure-gradient (directional) microphones such as cardioid and figure-of-8 — NOT in true omnidirectional pressure mics. Useful for adding warmth to vocals, or controlled with a High-Pass Filter (HPF) or backing off the mic.",
     "examTip": "Classic 9MT0 exam favourite: \"Why did the vocal become boomy when the singer moved closer, and how can you fix it?\"",
     "lessons": [
-      { "lessonId": "recording-microphones:lesson-1", "label": "Recording & Microphones · Lesson 1" }
+      {
+        "lessonId": "recording-microphones:lesson-1",
+        "label": "Recording & Microphones · Lesson 1"
+      }
     ],
-    "relatedTermIds": ["polar-pattern", "cardioid", "high-pass-filter"]
+    "relatedTermIds": [
+      "polar-pattern",
+      "cardioid",
+      "high-pass-filter"
+    ]
   },
   {
     "id": "transient-response",
     "term": "Transient Response",
-    "aliases": ["Transients"],
+    "aliases": [
+      "Transients"
+    ],
     "shortDefinition": "How quickly and accurately a microphone diaphragm reacts to sudden, sharp bursts of sound energy.",
     "explanation": "Because a condenser's diaphragm has very low mass (no heavy voice coil attached), it reacts much faster to sharp attacks like acoustic guitar picks, hi-hats, and drum stick hits.",
     "examTip": "Link low diaphragm mass → fast transient response → clearer high-frequency detail.",
     "lessons": [
-      { "lessonId": "recording-microphones:lesson-1", "label": "Recording & Microphones · Lesson 1" }
+      {
+        "lessonId": "recording-microphones:lesson-1",
+        "label": "Recording & Microphones · Lesson 1"
+      }
     ],
-    "relatedTermIds": ["condenser-mic", "dynamic-mic"]
+    "relatedTermIds": [
+      "condenser-mic",
+      "dynamic-mic"
+    ]
+  },
+  {
+    "id": "zero-crossing-point",
+    "term": "Zero-Crossing Point",
+    "aliases": [
+      "Zero Crossing",
+      "Zero-Crossing Points"
+    ],
+    "shortDefinition": "The exact point where an audio waveform's amplitude passes through 0 V.",
+    "explanation": "Cutting audio regions at zero-crossing points prevents DC step discontinuities and audible clicks at edit boundaries.",
+    "relatedTermIds": [
+      "equal-power-crossfade",
+      "top-and-tailing"
+    ]
+  },
+  {
+    "id": "equal-power-crossfade",
+    "term": "Equal-Power Crossfade",
+    "aliases": [
+      "Equal-Power Crossfades",
+      "Equal Power Crossfade"
+    ],
+    "shortDefinition": "A curved (logarithmic/S-curve) fade-out and fade-in that maintains constant perceived loudness across an edit boundary.",
+    "explanation": "Essential when comping uncorrelated vocal takes to avoid the ~3 dB mid-fade volume dip caused by linear crossfades.",
+    "relatedTermIds": [
+      "zero-crossing-point",
+      "comping"
+    ]
+  },
+  {
+    "id": "comping",
+    "term": "Comping",
+    "aliases": [
+      "Composite Editing",
+      "Quick Swipe Comping"
+    ],
+    "shortDefinition": "Selecting and assembling the best phrases from multiple recorded takes into one seamless master performance.",
+    "explanation": "Place splice boundaries in natural pauses or breaths, level-match with clip gain, and bridge every edit with an equal-power crossfade.",
+    "relatedTermIds": [
+      "equal-power-crossfade",
+      "non-destructive-editing"
+    ]
+  },
+  {
+    "id": "top-and-tailing",
+    "term": "Top & Tailing",
+    "aliases": [
+      "Top and Tailing",
+      "Top & Tail"
+    ],
+    "shortDefinition": "Trimming unwanted silence, count-ins, breath noise, or spill from the start and end of an audio region.",
+    "explanation": "Always follow top & tailing with short 5–15 ms fade-ins and fade-outs at zero crossings to keep edits click-free.",
+    "relatedTermIds": [
+      "zero-crossing-point",
+      "non-destructive-editing"
+    ]
+  },
+  {
+    "id": "comb-filtering",
+    "term": "Comb Filtering",
+    "aliases": [
+      "Comb Filter"
+    ],
+    "shortDefinition": "Regular notches and peaks in the frequency spectrum caused by summing a signal with a slightly delayed copy of itself.",
+    "explanation": "Causes thin, hollow bass or metallic timbre when DI and mic'd amp tracks or multi-mic drums are not time-aligned.",
+    "relatedTermIds": [
+      "polarity-inversion",
+      "sample-accurate-alignment",
+      "three-to-one-rule"
+    ]
+  },
+  {
+    "id": "polarity-inversion",
+    "term": "Polarity Inversion",
+    "aliases": [
+      "Polarity Inversion (Ø / 180°)",
+      "Phase Flip",
+      "180° Polarity"
+    ],
+    "shortDefinition": "Flipping a waveform's positive and negative voltage values across all frequencies without shifting it in time.",
+    "explanation": "Fixes opposite-facing microphones such as Snare Top vs. Snare Bottom where acoustic pressure moves one diaphragm inward and the other outward.",
+    "relatedTermIds": [
+      "comb-filtering",
+      "sample-accurate-alignment"
+    ]
+  },
+  {
+    "id": "sample-accurate-alignment",
+    "term": "Sample-Accurate Alignment",
+    "aliases": [
+      "Sample Alignment",
+      "Time Alignment"
+    ],
+    "shortDefinition": "Nudging an earlier audio track later (or a later track earlier) by exact samples/milliseconds so initial transients peak together.",
+    "explanation": "Aligning Bass DI (0 ms) with a Bass Amp Mic (+2 ms) eliminates comb filtering and restores up to +6 dB of low-end weight.",
+    "relatedTermIds": [
+      "comb-filtering",
+      "polarity-inversion"
+    ]
+  },
+  {
+    "id": "three-to-one-rule",
+    "term": "3:1 Mic Placement Rule",
+    "aliases": [
+      "3:1 Rule"
+    ],
+    "shortDefinition": "To minimise phase cancellation, the distance between two mics should be at least 3× the distance from each mic to its source.",
+    "explanation": "Reduces bleed-induced comb filtering on multi-mic drum kits and ensemble recordings.",
+    "relatedTermIds": [
+      "comb-filtering",
+      "off-axis-rejection"
+    ]
+  },
+  {
+    "id": "transient-detection",
+    "term": "Transient Detection",
+    "aliases": [
+      "Transient Markers"
+    ],
+    "shortDefinition": "Identifying sharp, high-amplitude onset peaks (such as drum hits) to place Flex/Warp markers for timing edits.",
+    "explanation": "Used in DAWs to quantise loose live drums to the project BPM grid accurately without losing groove.",
+    "relatedTermIds": [
+      "rhythmic-slicing-mode",
+      "transient-response"
+    ]
+  },
+  {
+    "id": "rhythmic-slicing-mode",
+    "term": "Rhythmic / Slicing Mode",
+    "aliases": [
+      "Slicing Mode",
+      "Rhythmic Mode"
+    ],
+    "shortDefinition": "A time-correction algorithm that slices audio at transients and shifts regions without stretching the attack.",
+    "explanation": "Best for drums and percussion because it avoids the pre-echo and transient smearing caused by spectral time-stretching.",
+    "relatedTermIds": [
+      "transient-detection",
+      "varispeed-vs-time-stretching"
+    ]
+  },
+  {
+    "id": "formant-preservation",
+    "term": "Formant Preservation",
+    "aliases": [
+      "Formant Shift",
+      "Formants"
+    ],
+    "shortDefinition": "Keeping the fixed resonant frequencies of a vocal tract or instrument body unchanged while shifting fundamental pitch.",
+    "explanation": "Prevents unnatural chipmunk or monster vocal timbre during Melodyne, Flex Pitch, or VariAudio pitch correction.",
+    "relatedTermIds": [
+      "pitch-drift-vs-pitch-centre"
+    ]
+  },
+  {
+    "id": "pitch-drift-vs-pitch-centre",
+    "term": "Pitch Drift vs. Pitch Centre",
+    "aliases": [
+      "Pitch Centre",
+      "Pitch Drift"
+    ],
+    "shortDefinition": "Pitch Centre corrects average note tuning; Pitch Drift controls natural vibrato and expressive pitch variation.",
+    "explanation": "Over-flattening pitch drift creates an artificial, robotic hard-tuned pop vocal effect rather than transparent correction.",
+    "relatedTermIds": [
+      "formant-preservation"
+    ]
+  },
+  {
+    "id": "non-destructive-editing",
+    "term": "Non-Destructive Editing",
+    "aliases": [
+      "Non-Destructive"
+    ],
+    "shortDefinition": "DAW edits (trims, fades, Flex markers) that store playback pointers without altering the original WAV/AIFF file on disk.",
+    "explanation": "Allows unlimited undo and safe experimentation; contrast with destructive analogue tape splicing or file-editor Normalise.",
+    "relatedTermIds": [
+      "tape-splicing",
+      "comping"
+    ]
+  },
+  {
+    "id": "varispeed-vs-time-stretching",
+    "term": "Varispeed vs. Time-Stretching",
+    "aliases": [
+      "Varispeed",
+      "Time-Stretching"
+    ],
+    "shortDefinition": "Varispeed changes playback speed and pitch together; time-stretching decouples duration and pitch via FFT/granular algorithms.",
+    "explanation": "Doubling tape speed via varispeed raises pitch by +1 octave (+12 semitones), whereas time-stretching preserves original pitch.",
+    "relatedTermIds": [
+      "rhythmic-slicing-mode"
+    ]
+  },
+  {
+    "id": "tape-splicing",
+    "term": "Tape Splicing",
+    "aliases": [
+      "Tape Splicing (AoS 3)",
+      "Analogue Tape Editing"
+    ],
+    "shortDefinition": "Destructive analogue editing using a chinagraph pencil, 45°/90° splicing block, razor blade, and splicing tape.",
+    "explanation": "A 45° diagonal razor cut acted as a physical crossfade across the playback head gap to prevent audible clicks.",
+    "relatedTermIds": [
+      "non-destructive-editing",
+      "equal-power-crossfade"
+    ]
+  },
+  {
+    "id": "dither",
+    "term": "Dither",
+    "aliases": [
+      "Dithering"
+    ],
+    "shortDefinition": "Low-level random noise added when reducing bit depth (e.g., 24-bit down to 16-bit) to mask quantisation distortion.",
+    "explanation": "Apply dither once at the final bounce/export stage when delivering 16-bit CD-quality WAV files from a 24-bit session.",
+    "relatedTermIds": [
+      "non-destructive-editing"
+    ]
+  },
+  {
+    "id": "plate-reverb",
+    "term": "Plate Reverb",
+    "aliases": [
+      "EMT 140",
+      "Steel Plate Reverb"
+    ],
+    "shortDefinition": "Electromechanical reverb using a suspended tensioned steel sheet driven by a transducer with a movable damping pad.",
+    "explanation": "Produces instant, dense, bright diffusion without early-reflection room slap—classic on 1960s–1980s vocals and snare drums.",
+    "relatedTermIds": [
+      "gated-reverb",
+      "rt60-reverberation-time"
+    ]
+  },
+  {
+    "id": "tape-flanging",
+    "term": "Tape Flanging",
+    "aliases": [
+      "Through-Zero Flanging",
+      "Flanging"
+    ],
+    "shortDefinition": "Sweeping comb-filter modulation created by summing two synchronised tape decks while slowing one reel flange by 0–10 ms.",
+    "explanation": "As the delayed copy passes through 0 ms (through-zero), harmonically spaced comb notches sweep dramatically across the spectrum.",
+    "relatedTermIds": [
+      "comb-filtering",
+      "tape-echo"
+    ]
+  },
+  {
+    "id": "tape-echo",
+    "term": "Tape Echo",
+    "aliases": [
+      "Tape Delay",
+      "Space Echo"
+    ],
+    "shortDefinition": "Analogue delay using a moving magnetic tape loop passing across a record head and one or more playback heads with feedback.",
+    "explanation": "Varying tape motor speed changes delay time and pitch; repeated passes add warm HF roll-off, wow/flutter, and tape saturation.",
+    "relatedTermIds": [
+      "tape-saturation",
+      "tape-flanging"
+    ]
+  },
+  {
+    "id": "rt60-reverberation-time",
+    "term": "RT60 Reverberation Time",
+    "aliases": [
+      "RT60",
+      "Reverberation Time"
+    ],
+    "shortDefinition": "The time in seconds required for reverberant sound pressure level in a room to decay by 60 dB after the sound source stops.",
+    "explanation": "Large live rooms have longer RT60 (~0.8–1.5 s) for natural bloom, whereas damped control/vocal booths target shorter RT60 (~0.2–0.3 s).",
+    "relatedTermIds": [
+      "standing-waves",
+      "plate-reverb"
+    ]
+  },
+  {
+    "id": "standing-waves",
+    "term": "Standing Waves",
+    "aliases": [
+      "Room Modes",
+      "Axial Modes"
+    ],
+    "shortDefinition": "Stationary low-frequency resonance peaks and cancellation nulls formed when sound reflects repeatedly between parallel room boundaries.",
+    "explanation": "Fundamental axial mode frequency is f₁ = 343 / (2L). Square rooms stack identical length/width modes, causing severe bass booms.",
+    "relatedTermIds": [
+      "rt60-reverberation-time"
+    ]
+  },
+  {
+    "id": "dolby-noise-reduction",
+    "term": "Dolby Noise Reduction",
+    "aliases": [
+      "Dolby A",
+      "Dolby SR",
+      "Companding"
+    ],
+    "shortDefinition": "Analogue companding encode/decode system that boosts quiet high frequencies onto tape and attenuates them on playback to mask tape hiss.",
+    "explanation": "Introduced with Dolby A and refined in Dolby SR (1986), dramatically extending usable dynamic range on 24-track analogue tape.",
+    "relatedTermIds": [
+      "smpte-timecode",
+      "tape-saturation"
+    ]
+  },
+  {
+    "id": "smpte-timecode",
+    "term": "SMPTE Timecode",
+    "aliases": [
+      "SMPTE",
+      "Timecode"
+    ],
+    "shortDefinition": "An audible sync signal striped onto one track of multitrack tape to lock multiple tape decks, drum machines, and MIDI sequencers.",
+    "explanation": "Allowed two 24-track analogue tape machines to run in sample-tight synchronisation (46 usable tracks) throughout the 1980s.",
+    "relatedTermIds": [
+      "dolby-noise-reduction",
+      "ssl-total-recall"
+    ]
+  },
+  {
+    "id": "ssl-total-recall",
+    "term": "SSL Total Recall",
+    "aliases": [
+      "Total Recall",
+      "VCA Automation"
+    ],
+    "shortDefinition": "Computerised SSL 4000 console memory system that saved every knob position and recorded VCA fader movements across mix sessions.",
+    "explanation": "Transformed large-format pop mixing from live multi-engineer fader rides into repeatable, multi-day mix refinement.",
+    "relatedTermIds": [
+      "gated-reverb",
+      "smpte-timecode"
+    ]
+  },
+  {
+    "id": "gated-reverb",
+    "term": "Gated Reverb",
+    "aliases": [
+      "1980s Gated Snare"
+    ],
+    "shortDefinition": "A dense reverb tail abruptly cut off by a noise gate triggered from the dry drum hit, creating an explosive 1980s snare sound.",
+    "explanation": "Popularised via SSL talkback/channel dynamics and digital reverbs like the AMS RMX16 and Lexicon 224.",
+    "relatedTermIds": [
+      "plate-reverb",
+      "ssl-total-recall"
+    ]
+  },
+  {
+    "id": "tape-saturation",
+    "term": "Tape Saturation",
+    "aliases": [
+      "Analogue Tape Saturation"
+    ],
+    "shortDefinition": "Soft harmonic distortion and gentle transient compression produced when pushing signal levels hot onto magnetic tape.",
+    "explanation": "Modern hybrid studios still track drums and bass to 24-track tape before dumping into a DAW to capture warm tape saturation.",
+    "relatedTermIds": [
+      "dolby-noise-reduction",
+      "tape-echo"
+    ]
   }
 ]

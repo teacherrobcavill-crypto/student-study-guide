@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mac Studio RAG · Source Pack Exporter</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --border: #263248;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #34d399;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; display: grid; gap: 18px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      display: grid;
+      gap: 12px;
+    }
+    h1, h2 { margin: 0; }
+    .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+    label { display: grid; gap: 4px; font-size: 0.85rem; color: var(--muted); }
+    input, select, textarea {
+      background: #0f172a;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font: inherit;
+    }
+    textarea { min-height: 180px; font-family: ui-monospace, SFMono-Regular, monospace; font-size: 0.85rem; }
+    button {
+      background: var(--accent);
+      color: #082f49;
+      border: 0;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button.secondary { background: #1e293b; color: var(--text); border: 1px solid var(--border); }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .sources-list {
+      display: grid;
+      gap: 6px;
+      max-height: 180px;
+      overflow-y: auto;
+      padding: 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #0f172a;
+    }
+    .source-item { display: flex; gap: 8px; align-items: center; font-size: 0.88rem; color: var(--text); }
+    .status { font-size: 0.85rem; color: var(--ok); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>Mac Studio RAG · Source Pack Exporter</h1>
+      <p style="margin:0;color:var(--muted);">
+        Connects to <code>mac-studio-automarker</code> (<code>GET /api/v1/rag/sources</code> and <code>POST /api/v1/rag/query</code>) to download a curated Markdown <strong>Source Pack</strong> for the <code>author-lesson</code> skill.
+      </p>
+      <div class="row">
+        <label style="flex:1;min-width:260px;">
+          Mac Studio RAG Base URL
+          <input id="ragUrl" value="http://127.0.0.1:8000" />
+        </label>
+        <button id="loadSourcesBtn" type="button" style="margin-top:18px;">Load Sources</button>
+      </div>
+      <div id="sourcesWrap" class="sources-list">
+        <span style="color:var(--muted);font-size:0.85rem;">Click "Load Sources" to fetch indexed documents (or leave empty to query all).</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Target Lesson / Assessment Metadata</h2>
+      <div class="grid">
+        <label>
+          Topic Slug
+          <select id="topicSlug">
+            <option value="recording-microphones">recording-microphones</option>
+            <option value="sequencing-daws">sequencing-daws</option>
+            <option value="synthesis">synthesis</option>
+            <option value="sampling">sampling</option>
+            <option value="frequency-control">frequency-control</option>
+            <option value="dynamic-control">dynamic-control</option>
+            <option value="audio-editing">audio-editing</option>
+            <option value="studio-effects">studio-effects</option>
+            <option value="acoustics">acoustics</option>
+            <option value="leads-signals">leads-signals</option>
+            <option value="monitoring">monitoring</option>
+            <option value="digital-audio">digital-audio</option>
+            <option value="numeracy">numeracy</option>
+            <option value="mastering-formats">mastering-formats</option>
+            <option value="history-development-of-recording">history-development-of-recording</option>
+            <option value="reverse-engineering">reverse-engineering</option>
+            <option value="instrument-technology">instrument-technology</option>
+            <option value="musical-styles">musical-styles</option>
+          </select>
+        </label>
+        <label>
+          Type
+          <select id="itemType">
+            <option value="lesson">lesson</option>
+            <option value="assessment">assessment</option>
+          </select>
+        </label>
+        <label>
+          Lesson Key
+          <input id="lessonKey" value="dynamic-control:lesson-1" />
+        </label>
+        <label>
+          Year
+          <select id="year">
+            <option value="Year 1">Year 1</option>
+            <option value="Year 2">Year 2</option>
+            <option value="Both">Both</option>
+          </select>
+        </label>
+        <label>
+          Title
+          <input id="title" value="Lesson 1 · Compression Threshold, Ratio &amp; Ballistics" />
+        </label>
+        <label>
+          Components (comma-separated)
+          <input id="components" value="C1, C3, C4" />
+        </label>
+        <label>
+          AoS (comma-separated)
+          <input id="aos" value="AoS1" />
+        </label>
+        <label>
+          Top-K Chunks
+          <input id="topK" type="number" min="1" max="40" value="12" />
+        </label>
+      </div>
+      <label>
+        RAG Query
+        <input id="query" placeholder="e.g. compressor threshold ratio attack release knee makeup gain 9MT0" />
+      </label>
+      <div class="row">
+        <button id="queryBtn" type="button">Query RAG &amp; Build Source Pack</button>
+        <button id="downloadBtn" type="button" class="secondary">Download .md</button>
+        <span id="status" class="status"></span>
+      </div>
+      <textarea id="output" placeholder="Generated Source Pack (.md) will appear here..."></textarea>
+    </div>
+  </div>
+
+  <script>
+    const ragUrlEl = document.getElementById('ragUrl');
+    const sourcesWrap = document.getElementById('sourcesWrap');
+    const statusEl = document.getElementById('status');
+    const outputEl = document.getElementById('output');
+
+    function selectedSources() {
+      return [...sourcesWrap.querySelectorAll('input[type="checkbox"]:checked')].map((el) => el.value);
+    }
+
+    document.getElementById('loadSourcesBtn').addEventListener('click', async () => {
+      const base = ragUrlEl.value.replace(/\/+$/, '');
+      statusEl.textContent = 'Fetching sources...';
+      try {
+        const res = await fetch(`${base}/api/v1/rag/sources`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const sources = Array.isArray(data.sources) ? data.sources : [];
+        sourcesWrap.innerHTML = sources.length
+          ? sources.map((s) => `
+              <label class="source-item">
+                <input type="checkbox" value="${String(s.id || s.filename).replace(/"/g, '&quot;')}" />
+                <span><strong>${s.title || s.filename}</strong> <code>${s.id || s.filename}</code> (${s.chunkCount ?? '?'} chunks)</span>
+              </label>
+            `).join('')
+          : '<span style="color:var(--muted);">No sources found.</span>';
+        statusEl.textContent = `Loaded ${sources.length} source(s).`;
+      } catch (err) {
+        statusEl.textContent = `Failed to load sources: ${err.message}`;
+      }
+    });
+
+    document.getElementById('queryBtn').addEventListener('click', async () => {
+      const base = ragUrlEl.value.replace(/\/+$/, '');
+      const topicSlug = document.getElementById('topicSlug').value;
+      const type = document.getElementById('itemType').value;
+      const lessonKey = document.getElementById('lessonKey').value.trim();
+      const title = document.getElementById('title').value.trim();
+      const year = document.getElementById('year').value;
+      const components = document.getElementById('components').value.split(',').map((s) => s.trim()).filter(Boolean);
+      const aos = document.getElementById('aos').value.split(',').map((s) => s.trim()).filter(Boolean);
+      const query = document.getElementById('query').value.trim();
+      const topK = Number(document.getElementById('topK').value) || 12;
+      const sources = selectedSources();
+
+      if (!query) {
+        statusEl.textContent = 'Enter a RAG query first.';
+        return;
+      }
+
+      statusEl.textContent = 'Querying RAG...';
+      try {
+        const payload = { query, topK };
+        if (sources.length) payload.sources = sources;
+        const res = await fetch(`${base}/api/v1/rag/query`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const chunks = Array.isArray(data.chunks) ? data.chunks : [];
+
+        const lines = [
+          '---',
+          `topicSlug: ${topicSlug}`,
+          `lessonKey: ${lessonKey}`,
+          `type: ${type}`,
+          `title: ${JSON.stringify(title)}`,
+          `year: ${JSON.stringify(year)}`,
+          `components: [${components.join(', ')}]`,
+          `aos: [${aos.join(', ')}]`,
+          `exportedAt: ${JSON.stringify(new Date().toISOString())}`,
+          `query: ${JSON.stringify(query)}`,
+          `sources: [${sources.map((s) => JSON.stringify(s)).join(', ')}]`,
+          '---',
+          '',
+          `# Source Pack: ${title}`,
+          '',
+          '## Cited Source Chunks',
+          ''
+        ];
+        chunks.forEach((c, idx) => {
+          const parts = [c.sourceTitle || c.sourceId || 'Unknown Source', c.page ? `p. ${c.page}` : '', c.section || ''].filter(Boolean);
+          lines.push(`### Chunk ${idx + 1} · ${parts.join(' · ')}`);
+          lines.push(`> Citation: \`${c.sourceId || 'unknown'}\`${c.id ? ` (\`${c.id}\`)` : ''}${c.page ? `, p. ${c.page}` : ''}`);
+          lines.push('', (c.text || '').trim(), '');
+        });
+
+        outputEl.value = lines.join('\n');
+        statusEl.textContent = `Built Source Pack with ${chunks.length} chunk(s).`;
+      } catch (err) {
+        statusEl.textContent = `Query failed: ${err.message}`;
+      }
+    });
+
+    document.getElementById('downloadBtn').addEventListener('click', () => {
+      if (!outputEl.value.trim()) return;
+      const slug = document.getElementById('lessonKey').value.trim().replace(/[^a-z0-9-]+/gi, '-') || 'source-pack';
+      const blob = new Blob([outputEl.value], { type: 'text/markdown;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${slug}.md`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+  </script>
+</body>
+</html>

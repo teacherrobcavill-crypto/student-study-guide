@@ -1,36 +1,67 @@
 [
   {
     "id": "pq-sine-1",
-    "termIds": ["sine-wave", "oscillator"],
+    "termIds": [
+      "sine-wave",
+      "oscillator"
+    ],
     "difficulty": "foundation",
     "type": "mcq",
     "typeLabel": "Multiple Choice",
     "prompt": "Which basic waveform contains ONLY the fundamental frequency with no harmonics, making it ideal for clean sub-bass?",
-    "options": ["Sine", "Sawtooth", "Square", "Triangle"],
+    "options": [
+      "Sine",
+      "Sawtooth",
+      "Square",
+      "Triangle"
+    ],
     "answer": "Sine",
     "theory": "A Sine wave is a pure fundamental frequency with zero overtones/harmonics, producing a clean, smooth sub-bass."
   },
   {
     "id": "pq-signal-flow-1",
-    "termIds": ["subtractive-synthesis", "oscillator", "low-pass-filter"],
+    "termIds": [
+      "subtractive-synthesis",
+      "oscillator",
+      "low-pass-filter"
+    ],
     "difficulty": "foundation",
     "type": "order",
     "typeLabel": "Signal Flow Order",
     "prompt": "Put the four stages of a classic Subtractive Synthesis signal flow in the correct order from start to finish.",
     "hint": "Click each stage in order. Click a placed stage to remove it.",
-    "items": ["Filter (VCF)", "Output", "Oscillator (VCO)", "Amplifier (VCA)"],
-    "answer": ["Oscillator (VCO)", "Filter (VCF)", "Amplifier (VCA)", "Output"],
+    "items": [
+      "Filter (VCF)",
+      "Output",
+      "Oscillator (VCO)",
+      "Amplifier (VCA)"
+    ],
+    "answer": [
+      "Oscillator (VCO)",
+      "Filter (VCF)",
+      "Amplifier (VCA)",
+      "Output"
+    ],
     "theory": "The Oscillator (VCO) generates a harmonically rich waveform, the Filter (VCF) removes unwanted frequencies, and the Amplifier (VCA) shapes output level before Output."
   },
   {
     "id": "pq-waveforms-match-1",
-    "termIds": ["sine-wave", "sawtooth-wave", "square-wave", "oscillator"],
+    "termIds": [
+      "sine-wave",
+      "sawtooth-wave",
+      "square-wave",
+      "oscillator"
+    ],
     "difficulty": "exam",
     "type": "match",
     "typeLabel": "Click-to-Match",
     "prompt": "Match each core waveform to its harmonic content and tone character.",
     "hint": "Click a waveform on the left, then click its matching description on the right.",
-    "left": ["Sine", "Sawtooth", "Square"],
+    "left": [
+      "Sine",
+      "Sawtooth",
+      "Square"
+    ],
     "right": [
       "All harmonics (odd + even); bright, buzzy — leads, pads & brass",
       "Pure fundamental frequency, no overtones — sub-bass",
@@ -45,7 +76,11 @@
   },
   {
     "id": "pq-lpf-tf-1",
-    "termIds": ["low-pass-filter", "cutoff-frequency", "high-pass-filter"],
+    "termIds": [
+      "low-pass-filter",
+      "cutoff-frequency",
+      "high-pass-filter"
+    ],
     "difficulty": "foundation",
     "type": "tf",
     "typeLabel": "True / False",
@@ -55,7 +90,11 @@
   },
   {
     "id": "pq-resonance-1",
-    "termIds": ["resonance", "cutoff-frequency", "low-pass-filter"],
+    "termIds": [
+      "resonance",
+      "cutoff-frequency",
+      "low-pass-filter"
+    ],
     "difficulty": "foundation",
     "type": "mcq",
     "typeLabel": "Multiple Choice",
@@ -71,56 +110,123 @@
   },
   {
     "id": "pq-filter-fill-1",
-    "termIds": ["low-pass-filter", "cutoff-frequency", "resonance", "filter-slope"],
+    "termIds": [
+      "low-pass-filter",
+      "cutoff-frequency",
+      "resonance",
+      "filter-slope"
+    ],
     "difficulty": "exam",
     "type": "fill",
     "typeLabel": "Fill-in-the-Blank",
     "prompt": "Complete the filter summary using the dropdowns.",
     "parts": [
       "A ",
-      { "key": "b1", "options": ["Low-Pass Filter", "High-Pass Filter"] },
+      {
+        "key": "b1",
+        "options": [
+          "Low-Pass Filter",
+          "High-Pass Filter"
+        ]
+      },
       " attenuates frequencies above the ",
-      { "key": "b2", "options": ["Cutoff Frequency", "Release Time"] },
+      {
+        "key": "b2",
+        "options": [
+          "Cutoff Frequency",
+          "Release Time"
+        ]
+      },
       ", while a ",
-      { "key": "b3", "options": ["24 dB/oct", "12 dB/oct"] },
+      {
+        "key": "b3",
+        "options": [
+          "24 dB/oct",
+          "12 dB/oct"
+        ]
+      },
       " slope cuts more steeply than a 12 dB/oct slope."
     ],
-    "answer": { "b1": "Low-Pass Filter", "b2": "Cutoff Frequency", "b3": "24 dB/oct" },
+    "answer": {
+      "b1": "Low-Pass Filter",
+      "b2": "Cutoff Frequency",
+      "b3": "24 dB/oct"
+    },
     "theory": "LPFs attenuate highs above the Cutoff Frequency, and 24 dB/oct (4-pole) filters roll off twice as steeply as 12 dB/oct (2-pole) filters."
   },
   {
     "id": "pq-adsr-fill-1",
-    "termIds": ["adsr-envelope"],
+    "termIds": [
+      "adsr-envelope"
+    ],
     "difficulty": "foundation",
     "type": "fill",
     "typeLabel": "Fill-in-the-Blank",
     "prompt": "Complete the statement about ADSR Envelopes using the dropdowns.",
     "parts": [
       "In an ADSR envelope, Attack, Decay, and Release are all ",
-      { "key": "b1", "options": ["times", "levels", "pitches"] },
+      {
+        "key": "b1",
+        "options": [
+          "times",
+          "levels",
+          "pitches"
+        ]
+      },
       ", whereas ",
-      { "key": "b2", "options": ["Attack", "Decay", "Sustain", "Release"] },
+      {
+        "key": "b2",
+        "options": [
+          "Attack",
+          "Decay",
+          "Sustain",
+          "Release"
+        ]
+      },
       " is the held ",
-      { "key": "b3", "options": ["level", "speed", "frequency"] },
+      {
+        "key": "b3",
+        "options": [
+          "level",
+          "speed",
+          "frequency"
+        ]
+      },
       " while a key stays pressed."
     ],
-    "answer": { "b1": "times", "b2": "Sustain", "b3": "level" },
+    "answer": {
+      "b1": "times",
+      "b2": "Sustain",
+      "b3": "level"
+    },
     "theory": "Attack, Decay, and Release measure time, while Sustain is the amplitude/modulation level held as long as the key remains down."
   },
   {
     "id": "pq-lfo-mcq-1",
-    "termIds": ["lfo", "cutoff-frequency"],
+    "termIds": [
+      "lfo",
+      "cutoff-frequency"
+    ],
     "difficulty": "foundation",
     "type": "mcq",
     "typeLabel": "Multiple Choice",
     "prompt": "Which modulation source is best suited for creating a continuous, repeating vibrato or rhythmic filter wobble?",
-    "options": ["LFO (Low-Frequency Oscillator)", "Unison Detune", "High-Pass Filter", "Legato Glide"],
+    "options": [
+      "LFO (Low-Frequency Oscillator)",
+      "Unison Detune",
+      "High-Pass Filter",
+      "Legato Glide"
+    ],
     "answer": "LFO (Low-Frequency Oscillator)",
     "theory": "An LFO cycles continuously at sub-audio rates to modulate pitch (vibrato), amplitude (tremolo), or filter cutoff (wobble)."
   },
   {
     "id": "pq-unison-multi-1",
-    "termIds": ["unison-detune", "sawtooth-wave", "filter-slope"],
+    "termIds": [
+      "unison-detune",
+      "sawtooth-wave",
+      "filter-slope"
+    ],
     "difficulty": "exam",
     "type": "multi",
     "typeLabel": "Multi-Select",
@@ -141,7 +247,10 @@
   },
   {
     "id": "pq-legato-mcq-1",
-    "termIds": ["legato-glide", "adsr-envelope"],
+    "termIds": [
+      "legato-glide",
+      "adsr-envelope"
+    ],
     "difficulty": "exam",
     "type": "mcq",
     "typeLabel": "Multiple Choice",
@@ -157,7 +266,11 @@
   },
   {
     "id": "pq-wavetable-mcq-1",
-    "termIds": ["wavetable", "macro-control", "lfo"],
+    "termIds": [
+      "wavetable",
+      "macro-control",
+      "lfo"
+    ],
     "difficulty": "foundation",
     "type": "mcq",
     "typeLabel": "Multiple Choice",
@@ -173,7 +286,10 @@
   },
   {
     "id": "pq-macro-arp-multi-1",
-    "termIds": ["macro-control", "arpeggiator"],
+    "termIds": [
+      "macro-control",
+      "arpeggiator"
+    ],
     "difficulty": "foundation",
     "type": "multi",
     "typeLabel": "Multi-Select",
@@ -194,7 +310,11 @@
   },
   {
     "id": "pq-rec-1",
-    "termIds": ["condenser-mic", "phantom-power", "transient-response"],
+    "termIds": [
+      "condenser-mic",
+      "phantom-power",
+      "transient-response"
+    ],
     "difficulty": "foundation",
     "type": "mcq",
     "typeLabel": "Multiple Choice",
@@ -210,18 +330,30 @@
   },
   {
     "id": "pq-rec-2",
-    "termIds": ["polar-pattern", "cardioid", "off-axis-rejection"],
+    "termIds": [
+      "polar-pattern",
+      "cardioid",
+      "off-axis-rejection"
+    ],
     "difficulty": "foundation",
     "type": "mcq",
     "typeLabel": "Multiple Choice",
     "prompt": "Where is the maximum null point (greatest off-axis rejection) on a Figure-of-Eight microphone?",
-    "options": ["0° (front)", "180° (rear)", "90° and 270° (sides)", "120° and 240°"],
+    "options": [
+      "0° (front)",
+      "180° (rear)",
+      "90° and 270° (sides)",
+      "120° and 240°"
+    ],
     "answer": "90° and 270° (sides)",
     "theory": "Figure-of-8 picks up equally at 0° and 180° and has deep side nulls at 90° and 270°."
   },
   {
     "id": "pq-rec-3",
-    "termIds": ["proximity-effect", "polar-pattern"],
+    "termIds": [
+      "proximity-effect",
+      "polar-pattern"
+    ],
     "difficulty": "foundation",
     "type": "tf",
     "typeLabel": "True / False",
@@ -231,7 +363,10 @@
   },
   {
     "id": "pq-rec-4",
-    "termIds": ["dynamic-mic", "phantom-power"],
+    "termIds": [
+      "dynamic-mic",
+      "phantom-power"
+    ],
     "difficulty": "foundation",
     "type": "mcq",
     "typeLabel": "Multiple Choice",
@@ -247,13 +382,22 @@
   },
   {
     "id": "pq-rec-5",
-    "termIds": ["polar-pattern", "cardioid", "off-axis-rejection"],
+    "termIds": [
+      "polar-pattern",
+      "cardioid",
+      "off-axis-rejection"
+    ],
     "difficulty": "exam",
     "type": "match",
     "typeLabel": "Click-to-Match",
     "prompt": "Match each polar pattern to its null angle(s) and spill characteristics.",
     "hint": "Click a polar pattern on the left, then click its null angle on the right.",
-    "left": ["Omnidirectional", "Cardioid", "Hypercardioid", "Figure-of-Eight"],
+    "left": [
+      "Omnidirectional",
+      "Cardioid",
+      "Hypercardioid",
+      "Figure-of-Eight"
+    ],
     "right": [
       "Nulls at 90° & 270°",
       "No null points (360° equal pickup)",
@@ -270,18 +414,40 @@
   },
   {
     "id": "pq-rec-6",
-    "termIds": ["proximity-effect", "high-pass-filter", "condenser-mic"],
+    "termIds": [
+      "proximity-effect",
+      "high-pass-filter",
+      "condenser-mic"
+    ],
     "difficulty": "exam",
     "type": "fill",
     "typeLabel": "Fill-in-the-Blank",
     "prompt": "Complete the 9MT0 exam fix for vocal proximity effect.",
     "parts": [
       "Moving within 5 cm of a ",
-      { "key": "b1", "options": ["cardioid", "omnidirectional"] },
+      {
+        "key": "b1",
+        "options": [
+          "cardioid",
+          "omnidirectional"
+        ]
+      },
       " vocal mic causes excess low-end boom due to ",
-      { "key": "b2", "options": ["proximity effect", "aliasing"] },
+      {
+        "key": "b2",
+        "options": [
+          "proximity effect",
+          "aliasing"
+        ]
+      },
       ". Fix this by backing off to 15–20 cm or engaging an 80–100 Hz ",
-      { "key": "b3", "options": ["High-Pass Filter (HPF)", "Low-Pass Filter (LPF)"] },
+      {
+        "key": "b3",
+        "options": [
+          "High-Pass Filter (HPF)",
+          "Low-Pass Filter (LPF)"
+        ]
+      },
       "."
     ],
     "answer": {
@@ -290,5 +456,421 @@
       "b3": "High-Pass Filter (HPF)"
     },
     "theory": "Stepping back reduces pressure-gradient bass boost, while an 80–100 Hz HPF rolls off sub-vocal rumble cleanly."
+  },
+  {
+    "id": "pq-ae-1",
+    "termIds": [
+      "zero-crossing-point"
+    ],
+    "type": "mcq",
+    "typeLabel": "Multiple Choice",
+    "prompt": "Which definition accurately describes Zero-Crossing Point?",
+    "options": [
+      "The exact point where an audio waveform's amplitude passes through 0 V.",
+      "Regular notches and peaks in the frequency spectrum caused by summing a signal with a slightly delayed copy of itself.",
+      "A time-correction algorithm that slices audio at transients and shifts regions without stretching the attack."
+    ],
+    "answer": "The exact point where an audio waveform's amplitude passes through 0 V.",
+    "theory": "Cutting audio regions at zero-crossing points prevents DC step discontinuities and audible clicks at edit boundaries."
+  },
+  {
+    "id": "pq-ae-2",
+    "termIds": [
+      "equal-power-crossfade"
+    ],
+    "type": "mcq",
+    "typeLabel": "Multiple Choice",
+    "prompt": "Which definition accurately describes Equal-Power Crossfade?",
+    "options": [
+      "A curved (logarithmic/S-curve) fade-out and fade-in that maintains constant perceived loudness across an edit boundary.",
+      "Flipping a waveform's positive and negative voltage values across all frequencies without shifting it in time.",
+      "Keeping the fixed resonant frequencies of a vocal tract or instrument body unchanged while shifting fundamental pitch."
+    ],
+    "answer": "A curved (logarithmic/S-curve) fade-out and fade-in that maintains constant perceived loudness across an edit boundary.",
+    "theory": "Essential when comping uncorrelated vocal takes to avoid the ~3 dB mid-fade volume dip caused by linear crossfades."
+  },
+  {
+    "id": "pq-ae-3",
+    "termIds": [
+      "comping"
+    ],
+    "type": "mcq",
+    "typeLabel": "Multiple Choice",
+    "prompt": "Which definition accurately describes Comping?",
+    "options": [
+      "Selecting and assembling the best phrases from multiple recorded takes into one seamless master performance.",
+      "Nudging an earlier audio track later (or a later track earlier) by exact samples/milliseconds so initial transients peak together.",
+      "Pitch Centre corrects average note tuning; Pitch Drift controls natural vibrato and expressive pitch variation."
+    ],
+    "answer": "Selecting and assembling the best phrases from multiple recorded takes into one seamless master performance.",
+    "theory": "Place splice boundaries in natural pauses or breaths, level-match with clip gain, and bridge every edit with an equal-power crossfade."
+  },
+  {
+    "id": "pq-ae-4",
+    "termIds": [
+      "top-and-tailing"
+    ],
+    "type": "mcq",
+    "typeLabel": "Multiple Choice",
+    "prompt": "Which definition accurately describes Top & Tailing?",
+    "options": [
+      "Trimming unwanted silence, count-ins, breath noise, or spill from the start and end of an audio region.",
+      "To minimise phase cancellation, the distance between two mics should be at least 3× the distance from each mic to its source.",
+      "DAW edits (trims, fades, Flex markers) that store playback pointers without altering the original WAV/AIFF file on disk."
+    ],
+    "answer": "Trimming unwanted silence, count-ins, breath noise, or spill from the start and end of an audio region.",
+    "theory": "Always follow top & tailing with short 5–15 ms fade-ins and fade-outs at zero crossings to keep edits click-free."
+  },
+  {
+    "id": "pq-ae-5",
+    "termIds": [
+      "comb-filtering"
+    ],
+    "type": "mcq",
+    "typeLabel": "Multiple Choice",
+    "prompt": "Which definition accurately describes Comb Filtering?",
+    "options": [
+      "Regular notches and peaks in the frequency spectrum caused by summing a signal with a slightly delayed copy of itself.",
+      "Identifying sharp, high-amplitude onset peaks (such as drum hits) to place Flex/Warp markers for timing edits.",
+      "Varispeed changes playback speed and pitch together; time-stretching decouples duration and pitch via FFT/granular algorithms."
+    ],
+    "answer": "Regular notches and peaks in the frequency spectrum caused by summing a signal with a slightly delayed copy of itself.",
+    "theory": "Causes thin, hollow bass or metallic timbre when DI and mic'd amp tracks or multi-mic drums are not time-aligned."
+  },
+  {
+    "id": "pq-ae-6",
+    "termIds": [
+      "polarity-inversion"
+    ],
+    "type": "mcq",
+    "typeLabel": "Multiple Choice",
+    "prompt": "Which definition accurately describes Polarity Inversion?",
+    "options": [
+      "Flipping a waveform's positive and negative voltage values across all frequencies without shifting it in time.",
+      "A time-correction algorithm that slices audio at transients and shifts regions without stretching the attack.",
+      "Destructive analogue editing using a chinagraph pencil, 45°/90° splicing block, razor blade, and splicing tape."
+    ],
+    "answer": "Flipping a waveform's positive and negative voltage values across all frequencies without shifting it in time.",
+    "theory": "Fixes opposite-facing microphones such as Snare Top vs. Snare Bottom where acoustic pressure moves one diaphragm inward and the other outward."
+  },
+  {
+    "id": "pq-ae-7",
+    "termIds": [
+      "sample-accurate-alignment"
+    ],
+    "type": "mcq",
+    "typeLabel": "Multiple Choice",
+    "prompt": "Which definition accurately describes Sample-Accurate Alignment?",
+    "options": [
+      "Nudging an earlier audio track later (or a later track earlier) by exact samples/milliseconds so initial transients peak together.",
+      "Keeping the fixed resonant frequencies of a vocal tract or instrument body unchanged while shifting fundamental pitch.",
+      "Low-level random noise added when reducing bit depth (e.g., 24-bit down to 16-bit) to mask quantisation distortion."
+    ],
+    "answer": "Nudging an earlier audio track later (or a later track earlier) by exact samples/milliseconds so initial transients peak together.",
+    "theory": "Aligning Bass DI (0 ms) with a Bass Amp Mic (+2 ms) eliminates comb filtering and restores up to +6 dB of low-end weight."
+  },
+  {
+    "id": "pq-ae-8",
+    "termIds": [
+      "three-to-one-rule"
+    ],
+    "type": "mcq",
+    "typeLabel": "Multiple Choice",
+    "prompt": "Which definition accurately describes 3:1 Mic Placement Rule?",
+    "options": [
+      "To minimise phase cancellation, the distance between two mics should be at least 3× the distance from each mic to its source.",
+      "Pitch Centre corrects average note tuning; Pitch Drift controls natural vibrato and expressive pitch variation.",
+      "The exact point where an audio waveform's amplitude passes through 0 V."
+    ],
+    "answer": "To minimise phase cancellation, the distance between two mics should be at least 3× the distance from each mic to its source.",
+    "theory": "Reduces bleed-induced comb filtering on multi-mic drum kits and ensemble recordings."
+  },
+  {
+    "id": "pq-ae-9",
+    "termIds": [
+      "transient-detection"
+    ],
+    "type": "mcq",
+    "typeLabel": "Multiple Choice",
+    "prompt": "Which definition accurately describes Transient Detection?",
+    "options": [
+      "Identifying sharp, high-amplitude onset peaks (such as drum hits) to place Flex/Warp markers for timing edits.",
+      "DAW edits (trims, fades, Flex markers) that store playback pointers without altering the original WAV/AIFF file on disk.",
+      "A curved (logarithmic/S-curve) fade-out and fade-in that maintains constant perceived loudness across an edit boundary."
+    ],
+    "answer": "Identifying sharp, high-amplitude onset peaks (such as drum hits) to place Flex/Warp markers for timing edits.",
+    "theory": "Used in DAWs to quantise loose live drums to the project BPM grid accurately without losing groove."
+  },
+  {
+    "id": "pq-ae-10",
+    "termIds": [
+      "rhythmic-slicing-mode"
+    ],
+    "type": "mcq",
+    "typeLabel": "Multiple Choice",
+    "prompt": "Which definition accurately describes Rhythmic / Slicing Mode?",
+    "options": [
+      "A time-correction algorithm that slices audio at transients and shifts regions without stretching the attack.",
+      "Varispeed changes playback speed and pitch together; time-stretching decouples duration and pitch via FFT/granular algorithms.",
+      "Selecting and assembling the best phrases from multiple recorded takes into one seamless master performance."
+    ],
+    "answer": "A time-correction algorithm that slices audio at transients and shifts regions without stretching the attack.",
+    "theory": "Best for drums and percussion because it avoids the pre-echo and transient smearing caused by spectral time-stretching."
+  },
+  {
+    "id": "pq-ae-11",
+    "termIds": [
+      "formant-preservation"
+    ],
+    "type": "mcq",
+    "typeLabel": "Multiple Choice",
+    "prompt": "Which definition accurately describes Formant Preservation?",
+    "options": [
+      "Keeping the fixed resonant frequencies of a vocal tract or instrument body unchanged while shifting fundamental pitch.",
+      "Destructive analogue editing using a chinagraph pencil, 45°/90° splicing block, razor blade, and splicing tape.",
+      "Trimming unwanted silence, count-ins, breath noise, or spill from the start and end of an audio region."
+    ],
+    "answer": "Keeping the fixed resonant frequencies of a vocal tract or instrument body unchanged while shifting fundamental pitch.",
+    "theory": "Prevents unnatural chipmunk or monster vocal timbre during Melodyne, Flex Pitch, or VariAudio pitch correction."
+  },
+  {
+    "id": "pq-ae-12",
+    "termIds": [
+      "pitch-drift-vs-pitch-centre"
+    ],
+    "type": "mcq",
+    "typeLabel": "Multiple Choice",
+    "prompt": "Which definition accurately describes Pitch Drift vs. Pitch Centre?",
+    "options": [
+      "Pitch Centre corrects average note tuning; Pitch Drift controls natural vibrato and expressive pitch variation.",
+      "Low-level random noise added when reducing bit depth (e.g., 24-bit down to 16-bit) to mask quantisation distortion.",
+      "Regular notches and peaks in the frequency spectrum caused by summing a signal with a slightly delayed copy of itself."
+    ],
+    "answer": "Pitch Centre corrects average note tuning; Pitch Drift controls natural vibrato and expressive pitch variation.",
+    "theory": "Over-flattening pitch drift creates an artificial, robotic hard-tuned pop vocal effect rather than transparent correction."
+  },
+  {
+    "id": "pq-ae-13",
+    "termIds": [
+      "non-destructive-editing"
+    ],
+    "type": "mcq",
+    "typeLabel": "Multiple Choice",
+    "prompt": "Which definition accurately describes Non-Destructive Editing?",
+    "options": [
+      "DAW edits (trims, fades, Flex markers) that store playback pointers without altering the original WAV/AIFF file on disk.",
+      "The exact point where an audio waveform's amplitude passes through 0 V.",
+      "Flipping a waveform's positive and negative voltage values across all frequencies without shifting it in time."
+    ],
+    "answer": "DAW edits (trims, fades, Flex markers) that store playback pointers without altering the original WAV/AIFF file on disk.",
+    "theory": "Allows unlimited undo and safe experimentation; contrast with destructive analogue tape splicing or file-editor Normalise."
+  },
+  {
+    "id": "pq-ae-14",
+    "termIds": [
+      "varispeed-vs-time-stretching"
+    ],
+    "type": "mcq",
+    "typeLabel": "Multiple Choice",
+    "prompt": "Which definition accurately describes Varispeed vs. Time-Stretching?",
+    "options": [
+      "Varispeed changes playback speed and pitch together; time-stretching decouples duration and pitch via FFT/granular algorithms.",
+      "A curved (logarithmic/S-curve) fade-out and fade-in that maintains constant perceived loudness across an edit boundary.",
+      "Nudging an earlier audio track later (or a later track earlier) by exact samples/milliseconds so initial transients peak together."
+    ],
+    "answer": "Varispeed changes playback speed and pitch together; time-stretching decouples duration and pitch via FFT/granular algorithms.",
+    "theory": "Doubling tape speed via varispeed raises pitch by +1 octave (+12 semitones), whereas time-stretching preserves original pitch."
+  },
+  {
+    "id": "pq-ae-15",
+    "termIds": [
+      "tape-splicing"
+    ],
+    "type": "mcq",
+    "typeLabel": "Multiple Choice",
+    "prompt": "Which definition accurately describes Tape Splicing?",
+    "options": [
+      "Destructive analogue editing using a chinagraph pencil, 45°/90° splicing block, razor blade, and splicing tape.",
+      "Selecting and assembling the best phrases from multiple recorded takes into one seamless master performance.",
+      "To minimise phase cancellation, the distance between two mics should be at least 3× the distance from each mic to its source."
+    ],
+    "answer": "Destructive analogue editing using a chinagraph pencil, 45°/90° splicing block, razor blade, and splicing tape.",
+    "theory": "A 45° diagonal razor cut acted as a physical crossfade across the playback head gap to prevent audible clicks."
+  },
+  {
+    "id": "pq-ae-16",
+    "termIds": [
+      "dither"
+    ],
+    "type": "mcq",
+    "typeLabel": "Multiple Choice",
+    "prompt": "Which definition accurately describes Dither?",
+    "options": [
+      "Low-level random noise added when reducing bit depth (e.g., 24-bit down to 16-bit) to mask quantisation distortion.",
+      "Trimming unwanted silence, count-ins, breath noise, or spill from the start and end of an audio region.",
+      "Identifying sharp, high-amplitude onset peaks (such as drum hits) to place Flex/Warp markers for timing edits."
+    ],
+    "answer": "Low-level random noise added when reducing bit depth (e.g., 24-bit down to 16-bit) to mask quantisation distortion.",
+    "theory": "Apply dither once at the final bounce/export stage when delivering 16-bit CD-quality WAV files from a 24-bit session."
+  },
+  {
+    "id": "pq-fx-era2-1",
+    "termIds": [
+      "plate-reverb"
+    ],
+    "type": "mcq",
+    "typeLabel": "Multiple Choice",
+    "prompt": "Which statement accurately defines Plate Reverb?",
+    "options": [
+      "Electromechanical reverb using a suspended tensioned steel sheet driven by a transducer with a movable damping pad.",
+      "The time in seconds required for reverberant sound pressure level in a room to decay by 60 dB after the sound source stops.",
+      "An audible sync signal striped onto one track of multitrack tape to lock multiple tape decks, drum machines, and MIDI sequencers."
+    ],
+    "answer": "Electromechanical reverb using a suspended tensioned steel sheet driven by a transducer with a movable damping pad.",
+    "theory": "Produces instant, dense, bright diffusion without early-reflection room slap—classic on 1960s–1980s vocals and snare drums."
+  },
+  {
+    "id": "pq-fx-era2-2",
+    "termIds": [
+      "tape-flanging"
+    ],
+    "type": "mcq",
+    "typeLabel": "Multiple Choice",
+    "prompt": "Which statement accurately defines Tape Flanging?",
+    "options": [
+      "Sweeping comb-filter modulation created by summing two synchronised tape decks while slowing one reel flange by 0–10 ms.",
+      "Stationary low-frequency resonance peaks and cancellation nulls formed when sound reflects repeatedly between parallel room boundaries.",
+      "Computerised SSL 4000 console memory system that saved every knob position and recorded VCA fader movements across mix sessions."
+    ],
+    "answer": "Sweeping comb-filter modulation created by summing two synchronised tape decks while slowing one reel flange by 0–10 ms.",
+    "theory": "As the delayed copy passes through 0 ms (through-zero), harmonically spaced comb notches sweep dramatically across the spectrum."
+  },
+  {
+    "id": "pq-fx-era2-3",
+    "termIds": [
+      "tape-echo"
+    ],
+    "type": "mcq",
+    "typeLabel": "Multiple Choice",
+    "prompt": "Which statement accurately defines Tape Echo?",
+    "options": [
+      "Analogue delay using a moving magnetic tape loop passing across a record head and one or more playback heads with feedback.",
+      "Analogue companding encode/decode system that boosts quiet high frequencies onto tape and attenuates them on playback to mask tape hiss.",
+      "A dense reverb tail abruptly cut off by a noise gate triggered from the dry drum hit, creating an explosive 1980s snare sound."
+    ],
+    "answer": "Analogue delay using a moving magnetic tape loop passing across a record head and one or more playback heads with feedback.",
+    "theory": "Varying tape motor speed changes delay time and pitch; repeated passes add warm HF roll-off, wow/flutter, and tape saturation."
+  },
+  {
+    "id": "pq-fx-era2-4",
+    "termIds": [
+      "rt60-reverberation-time"
+    ],
+    "type": "mcq",
+    "typeLabel": "Multiple Choice",
+    "prompt": "Which statement accurately defines RT60 Reverberation Time?",
+    "options": [
+      "The time in seconds required for reverberant sound pressure level in a room to decay by 60 dB after the sound source stops.",
+      "An audible sync signal striped onto one track of multitrack tape to lock multiple tape decks, drum machines, and MIDI sequencers.",
+      "Soft harmonic distortion and gentle transient compression produced when pushing signal levels hot onto magnetic tape."
+    ],
+    "answer": "The time in seconds required for reverberant sound pressure level in a room to decay by 60 dB after the sound source stops.",
+    "theory": "Large live rooms have longer RT60 (~0.8–1.5 s) for natural bloom, whereas damped control/vocal booths target shorter RT60 (~0.2–0.3 s)."
+  },
+  {
+    "id": "pq-fx-era2-5",
+    "termIds": [
+      "standing-waves"
+    ],
+    "type": "mcq",
+    "typeLabel": "Multiple Choice",
+    "prompt": "Which statement accurately defines Standing Waves?",
+    "options": [
+      "Stationary low-frequency resonance peaks and cancellation nulls formed when sound reflects repeatedly between parallel room boundaries.",
+      "Computerised SSL 4000 console memory system that saved every knob position and recorded VCA fader movements across mix sessions.",
+      "Electromechanical reverb using a suspended tensioned steel sheet driven by a transducer with a movable damping pad."
+    ],
+    "answer": "Stationary low-frequency resonance peaks and cancellation nulls formed when sound reflects repeatedly between parallel room boundaries.",
+    "theory": "Fundamental axial mode frequency is f₁ = 343 / (2L). Square rooms stack identical length/width modes, causing severe bass booms."
+  },
+  {
+    "id": "pq-fx-era2-6",
+    "termIds": [
+      "dolby-noise-reduction"
+    ],
+    "type": "mcq",
+    "typeLabel": "Multiple Choice",
+    "prompt": "Which statement accurately defines Dolby Noise Reduction?",
+    "options": [
+      "Analogue companding encode/decode system that boosts quiet high frequencies onto tape and attenuates them on playback to mask tape hiss.",
+      "A dense reverb tail abruptly cut off by a noise gate triggered from the dry drum hit, creating an explosive 1980s snare sound.",
+      "Sweeping comb-filter modulation created by summing two synchronised tape decks while slowing one reel flange by 0–10 ms."
+    ],
+    "answer": "Analogue companding encode/decode system that boosts quiet high frequencies onto tape and attenuates them on playback to mask tape hiss.",
+    "theory": "Introduced with Dolby A and refined in Dolby SR (1986), dramatically extending usable dynamic range on 24-track analogue tape."
+  },
+  {
+    "id": "pq-fx-era2-7",
+    "termIds": [
+      "smpte-timecode"
+    ],
+    "type": "mcq",
+    "typeLabel": "Multiple Choice",
+    "prompt": "Which statement accurately defines SMPTE Timecode?",
+    "options": [
+      "An audible sync signal striped onto one track of multitrack tape to lock multiple tape decks, drum machines, and MIDI sequencers.",
+      "Soft harmonic distortion and gentle transient compression produced when pushing signal levels hot onto magnetic tape.",
+      "Analogue delay using a moving magnetic tape loop passing across a record head and one or more playback heads with feedback."
+    ],
+    "answer": "An audible sync signal striped onto one track of multitrack tape to lock multiple tape decks, drum machines, and MIDI sequencers.",
+    "theory": "Allowed two 24-track analogue tape machines to run in sample-tight synchronisation (46 usable tracks) throughout the 1980s."
+  },
+  {
+    "id": "pq-fx-era2-8",
+    "termIds": [
+      "ssl-total-recall"
+    ],
+    "type": "mcq",
+    "typeLabel": "Multiple Choice",
+    "prompt": "Which statement accurately defines SSL Total Recall?",
+    "options": [
+      "Computerised SSL 4000 console memory system that saved every knob position and recorded VCA fader movements across mix sessions.",
+      "Electromechanical reverb using a suspended tensioned steel sheet driven by a transducer with a movable damping pad.",
+      "The time in seconds required for reverberant sound pressure level in a room to decay by 60 dB after the sound source stops."
+    ],
+    "answer": "Computerised SSL 4000 console memory system that saved every knob position and recorded VCA fader movements across mix sessions.",
+    "theory": "Transformed large-format pop mixing from live multi-engineer fader rides into repeatable, multi-day mix refinement."
+  },
+  {
+    "id": "pq-fx-era2-9",
+    "termIds": [
+      "gated-reverb"
+    ],
+    "type": "mcq",
+    "typeLabel": "Multiple Choice",
+    "prompt": "Which statement accurately defines Gated Reverb?",
+    "options": [
+      "A dense reverb tail abruptly cut off by a noise gate triggered from the dry drum hit, creating an explosive 1980s snare sound.",
+      "Sweeping comb-filter modulation created by summing two synchronised tape decks while slowing one reel flange by 0–10 ms.",
+      "Stationary low-frequency resonance peaks and cancellation nulls formed when sound reflects repeatedly between parallel room boundaries."
+    ],
+    "answer": "A dense reverb tail abruptly cut off by a noise gate triggered from the dry drum hit, creating an explosive 1980s snare sound.",
+    "theory": "Popularised via SSL talkback/channel dynamics and digital reverbs like the AMS RMX16 and Lexicon 224."
+  },
+  {
+    "id": "pq-fx-era2-10",
+    "termIds": [
+      "tape-saturation"
+    ],
+    "type": "mcq",
+    "typeLabel": "Multiple Choice",
+    "prompt": "Which statement accurately defines Tape Saturation?",
+    "options": [
+      "Soft harmonic distortion and gentle transient compression produced when pushing signal levels hot onto magnetic tape.",
+      "Analogue delay using a moving magnetic tape loop passing across a record head and one or more playback heads with feedback.",
+      "Analogue companding encode/decode system that boosts quiet high frequencies onto tape and attenuates them on playback to mask tape hiss."
+    ],
+    "answer": "Soft harmonic distortion and gentle transient compression produced when pushing signal levels hot onto magnetic tape.",
+    "theory": "Modern hybrid studios still track drums and bass to 24-track tape before dumping into a DAW to capture warm tape saturation."
   }
 ]

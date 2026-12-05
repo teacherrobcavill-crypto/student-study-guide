@@ -9,6 +9,11 @@ Zero-build static HTML/CSS/vanilla JS + Cloudflare Pages Functions + shared Clou
 - **Live Curriculum Pages (`/topics/` & `/labs/`):**
   - **Recording & Microphones** (`recording-microphones:lesson-1` + standalone interactive `/labs/polar-pattern-lab/index.html`)
   - **Synthesis** (`synthesis:lesson-1`..`lesson-3` and `synthesis:assessment` on `/topics/synthesis/...`, with Cloudflare Pages `_redirects` from legacy `/slides*` routes and `migrations/0002_remap_synthesis_keys.sql` remapping historical D1 `slides_quiz_responses.lesson` keys)
+  - **Audio Editing** (`audio-editing:lesson-1`..`lesson-2` embedding all 7 migrated `/labs/audio-editing-*/` labs + cheatsheet download)
+  - **Studio Effects & Acoustics** (`studio-effects:lesson-1` and `acoustics:lesson-1` embedding zero-build `studio_effects` simulators + `/labs/c4-engines/` ESM engines)
+  - **History & Development of Recording** (`history-development-of-recording:lesson-1` absorbing Era 2 1970–1995 prose + Vintage Suite, Lexicon 224, and 1950s Studio simulators)
+  - **Reverse Engineering (Q5 & Q6)** (`reverse-engineering:assessment-1`..`assessment-6` converting all 6 Component 4 Q6 Figure scenarios into graded D1 Assessments)
+- **Mac Studio RAG Source Pack Workflow (`docs/rag-source-pack-workflow.md`, `scripts/export-source-pack.mjs`, `tools/source-pack-exporter.html`, `.agents/skills/author-lesson/SKILL.md`):** Export curated `.md` **Source Packs** from `mac-studio-automarker` and turn them directly into validated Lesson/Assessment PRs.
 - **"Help me understand" (`/assets/help-understand.js` + `/assets/help-understand.css`):** Client-side longest-match-first glossary scanner + non-blocking drawer + single-term and multi-term auto-marked **Practice Quiz** driven by static RAG-exported JSON (`data/glossary.json` and `data/practice-questions.json`).
 - **Teacher Dashboard (`/teacher.html`):** Protected by `TEACHER_PASSCODE` (`HttpOnly` cookie) with three tabs: **Responses & Scores** (Student/Lesson/Score filters + expandable breakdowns + filtered CSV export), **Roster & PINs** (CSV upload + one-time PIN reset), and **Unmatched Names** (`student_aliases` linker).
 

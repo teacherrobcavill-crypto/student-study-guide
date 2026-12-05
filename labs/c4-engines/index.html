@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Component 4 Interactive Engines · 3D / 2D Graph / Web Audio Lab</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --border: #263248;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 14px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .shell { display: grid; gap: 12px; max-width: 1100px; margin: 0 auto; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .toolbar-group { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    select, button {
+      background: #0f172a;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font: inherit;
+      font-size: 0.85rem;
+    }
+    button.primary {
+      background: var(--accent);
+      color: #082f49;
+      border-color: transparent;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button.playing {
+      background: var(--amber);
+      color: #1c1917;
+    }
+    .stage {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: grid;
+      gap: 12px;
+    }
+    canvas {
+      width: 100%;
+      height: 360px;
+      display: block;
+      background: #0a0f1a;
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+    }
+    .controls {
+      display: grid;
+      gap: 10px;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+    .ctrl {
+      display: grid;
+      gap: 4px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .ctrl-head { display: flex; justify-content: space-between; color: var(--text); }
+    .readout-grid {
+      display: grid;
+      gap: 8px;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    }
+    .readout-box {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+    .readout-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .readout-val { font-size: 0.95rem; font-weight: 700; color: var(--accent); margin-top: 2px; }
+    .hint { font-size: 0.82rem; color: var(--muted); margin: 0; }
+  </style>
+</head>
+<body data-no-glossary="true">
+  <div class="shell">
+    <div class="toolbar">
+      <div class="toolbar-group">
+        <strong id="engineTitle">Component 4 Engine</strong>
+        <select id="modeSelect" aria-label="Engine mode">
+          <option value="3d">3D Viewport</option>
+          <option value="graph">2D Exam Graph</option>
+        </select>
+        <select id="keySelect" aria-label="Module key"></select>
+      </div>
+      <div class="toolbar-group">
+        <button id="audioBtn" type="button" class="primary">▶ Audition Web Audio Demo</button>
+      </div>
+    </div>
+
+    <div class="stage">
+      <canvas id="engineCanvas" width="900" height="360"></canvas>
+      <div id="controlsWrap" class="controls"></div>
+      <div id="readoutWrap" class="readout-grid" data-no-glossary="true"></div>
+      <p id="hintText" class="hint"></p>
+    </div>
+  </div>
+
+  <script type="module">
+    import { Viewport3D, SCENES_3D } from './engine3d.js';
+    import { GraphPlotter2D, GRAPHS_2D } from './graphs.js';
+    import { playLessonAudioDemo, stopAudioDemo } from './audio-lab.js';
+
+    const AUDIO_SUPPORTED = new Set(['L01', 'L02', 'L03', 'L04', 'L06', 'L07', 'L08', 'L09', 'L11']);
+    const params = new URLSearchParams(window.location.search);
+
+    const modeSelect = document.getElementById('modeSelect');
+    const keySelect = document.getElementById('keySelect');
+    const audioBtn = document.getElementById('audioBtn');
+    const canvas = document.getElementById('engineCanvas');
+    const controlsWrap = document.getElementById('controlsWrap');
+    const readoutWrap = document.getElementById('readoutWrap');
+    const engineTitle = document.getElementById('engineTitle');
+    const hintText = document.getElementById('hintText');
+
+    let currentMode = params.get('mode') === 'graph' ? 'graph' : '3d';
+    let currentKey = params.get('scene') || params.get('graph') || params.get('id') || 'L01';
+    let activeInstance = null;
+    let isPlaying = false;
+
+    const allKeys = Object.keys(SCENES_3D);
+    if (!allKeys.includes(currentKey)) currentKey = 'L01';
+
+    modeSelect.value = currentMode;
+    keySelect.innerHTML = allKeys
+      .map((k) => `<option value="${k}">${k} · ${(SCENES_3D[k]?.title || GRAPHS_2D[k]?.title || k)}</option>`)
+      .join('');
+    keySelect.value = currentKey;
+
+    function renderReadouts(readouts) {
+      if (!Array.isArray(readouts) || readouts.length === 0) {
+        readoutWrap.innerHTML = '';
+        return;
+      }
+      readoutWrap.innerHTML = readouts
+        .map((r) => `
+          <div class="readout-box">
+            <div class="readout-label">${r.label || ''}</div>
+            <div class="readout-val">${r.value ?? ''}</div>
+          </div>
+        `)
+        .join('');
+    }
+
+    function stopAudio() {
+      stopAudioDemo();
+      isPlaying = false;
+      audioBtn.classList.remove('playing');
+      audioBtn.textContent = '▶ Audition Web Audio Demo';
+    }
+
+    function mountEngine() {
+      stopAudio();
+      if (activeInstance && typeof activeInstance.destroy === 'function') {
+        activeInstance.destroy();
+      }
+      activeInstance = null;
+      controlsWrap.innerHTML = '';
+
+      const spec = currentMode === '3d' ? SCENES_3D[currentKey] : GRAPHS_2D[currentKey];
+      engineTitle.textContent = spec?.title || `${currentKey} (${currentMode.toUpperCase()})`;
+      hintText.textContent =
+        currentMode === '3d'
+          ? 'Drag on the canvas to orbit the 3D model; adjust sliders below to inspect acoustic/DSP parameters.'
+          : 'Adjust sliders below to inspect exact 9MT0 technical curves and transfer readouts.';
+
+      if (currentMode === '3d') {
+        activeInstance = new Viewport3D(canvas, currentKey, renderReadouts);
+      } else {
+        activeInstance = new GraphPlotter2D(canvas, currentKey, renderReadouts);
+      }
+
+      if (spec?.getReadouts && activeInstance?.params) {
+        renderReadouts(spec.getReadouts(activeInstance.params));
+      }
+
+      const controls = Array.isArray(spec?.controls) ? spec.controls : [];
+      controls.forEach((ctrl) => {
+        const val = activeInstance?.params?.[ctrl.id] ?? ctrl.default ?? ctrl.min ?? 0;
+        const wrap = document.createElement('label');
+        wrap.className = 'ctrl';
+        wrap.innerHTML = `
+          <div class="ctrl-head">
+            <span>${ctrl.label || ctrl.id}</span>
+            <strong data-val="${ctrl.id}">${val}${ctrl.unit || ''}</strong>
+          </div>
+          <input type="range" min="${ctrl.min}" max="${ctrl.max}" step="${ctrl.step ?? 1}" value="${val}" />
+        `;
+        const input = wrap.querySelector('input');
+        const valEl = wrap.querySelector(`[data-val="${ctrl.id}"]`);
+        input.addEventListener('input', () => {
+          const num = Number(input.value);
+          valEl.textContent = `${num}${ctrl.unit || ''}`;
+          if (typeof activeInstance.setParam === 'function') {
+            activeInstance.setParam(ctrl.id, num);
+          } else if (activeInstance?.params) {
+            activeInstance.params[ctrl.id] = num;
+            if (typeof activeInstance.draw === 'function') activeInstance.draw();
+          }
+          if (spec?.getReadouts && activeInstance?.params) {
+            renderReadouts(spec.getReadouts(activeInstance.params));
+          }
+        });
+        controlsWrap.appendChild(wrap);
+      });
+
+      const hasAudio = AUDIO_SUPPORTED.has(currentKey);
+      audioBtn.style.display = hasAudio ? 'inline-block' : 'none';
+    }
+
+    modeSelect.addEventListener('change', () => {
+      currentMode = modeSelect.value;
+      mountEngine();
+    });
+
+    keySelect.addEventListener('change', () => {
+      currentKey = keySelect.value;
+      mountEngine();
+    });
+
+    audioBtn.addEventListener('click', () => {
+      if (isPlaying) {
+        stopAudio();
+        return;
+      }
+      isPlaying = true;
+      audioBtn.classList.add('playing');
+      audioBtn.textContent = '■ Stop Audio Demo';
+      playLessonAudioDemo(currentKey, activeInstance?.params || {}, () => {
+        stopAudio();
+      });
+    });
+
+    mountEngine();
+  </script>
+</body>
+</html>

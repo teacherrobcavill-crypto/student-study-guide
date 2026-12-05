@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Q6 Case Study 4 · Electric Guitar Pedalboard &amp; Direct Injection Chain Without Speaker Filtering (Figure 1) | RJC Audio Study Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/lesson-shell.css" />
+  <link rel="stylesheet" href="/assets/help-understand.css" />
+</head>
+<body
+  class="ssg-shell ssg-assessment-shell"
+  data-topic-slug="reverse-engineering"
+  data-topic-name="Reverse Engineering (Q5 &amp; Q6 Component 3)"
+  data-lesson-key="reverse-engineering:assessment-4"
+  data-lesson-title="Q6 Case Study 4 · Electric Guitar Pedalboard &amp; Direct Injection Chain Without Speaker Filtering (Figure 1)"
+  data-lesson-subtitle="9MT0 Component 4 · Section B Question 6 (20-Mark Figure Diagnostic)"
+>
+  <main class="assessment-container">
+    <section class="card-2" style="margin-bottom:20px; display:grid; gap:14px;">
+      <div>
+        <span class="badge amber">Paper Archetype D — Guitar Pedalboard &amp; DI Chain · 20 Marks</span>
+        <h1 style="margin-top:8px; font-size:1.35rem;">Electric Guitar Pedalboard &amp; Direct Injection Chain Without Speaker Filtering (Figure 1)</h1>
+        <p style="margin-top:8px; color:var(--muted); font-size:0.95rem;">Figure 1 illustrates how a guitarist recorded an indie-rock rhythm and solo guitar part directly into an audio interface at home without an amplifier. Evaluate the electrical connectivity, pedal sequence, and frequency response of this setup, and recommend studio improvements. [20 Marks]</p>
+      </div>
+
+      <div style="border-radius:10px; overflow:hidden;" data-no-glossary="true">
+        <svg viewBox="0 0 860 220" width="100%" role="img" aria-label="Figure 1 Electric Guitar Pedalboard DI Chain" style="display:block;background:#101419;border:1px solid #2c3542;font-family:'JetBrains Mono',monospace;">
+                <text x="18" y="24" fill="#e09f3e" font-size="11" font-weight="700">FIGURE 1: HOME STUDIO DIRECT ELECTRIC GUITAR SIGNAL CHAIN</text>
+                <rect x="18" y="55" width="142" height="95" fill="#171f29" stroke="#5c9ead"/>
+                <text x="89" y="85" fill="#f8fafc" font-size="9.5" text-anchor="middle">Passive Single-Coil</text>
+                <text x="89" y="102" fill="#f8fafc" font-size="9.5" text-anchor="middle">Stratocaster</text>
+                <text x="89" y="124" fill="#d95d39" font-size="8.5" text-anchor="middle">15m Unbalanced TS</text>
+                <text x="89" y="138" fill="#d95d39" font-size="8.5" text-anchor="middle">(Coiled by Mains!)</text>
+
+                <line x1="160" y1="102" x2="188" y2="102" stroke="#e09f3e" stroke-width="2"/>
+                <rect x="188" y="55" width="142" height="95" fill="#23191c" stroke="#d95d39"/>
+                <text x="259" y="85" fill="#d95d39" font-size="9.5" font-weight="700" text-anchor="middle">1. SPRING REVERB</text>
+                <text x="259" y="105" fill="#cbd5e1" font-size="8.5" text-anchor="middle">Decay: 3.5 s</text>
+                <text x="259" y="122" fill="#cbd5e1" font-size="8.5" text-anchor="middle">Wet Mix: 70%</text>
+
+                <line x1="330" y1="102" x2="358" y2="102" stroke="#e09f3e" stroke-width="2"/>
+                <rect x="358" y="55" width="142" height="95" fill="#23191c" stroke="#d95d39"/>
+                <text x="429" y="85" fill="#d95d39" font-size="9.5" font-weight="700" text-anchor="middle">2. HEAVY FUZZ</text>
+                <text x="429" y="105" fill="#cbd5e1" font-size="8.5" text-anchor="middle">Silicon Hard Clip</text>
+                <text x="429" y="122" fill="#cbd5e1" font-size="8.5" text-anchor="middle">Gain: +32 dB</text>
+
+                <line x1="500" y1="102" x2="528" y2="102" stroke="#e09f3e" stroke-width="2"/>
+                <rect x="528" y="55" width="142" height="95" fill="#171f29" stroke="#e09f3e"/>
+                <text x="599" y="85" fill="#e09f3e" font-size="9.5" font-weight="700" text-anchor="middle">3. WAH PEDAL</text>
+                <text x="599" y="105" fill="#cbd5e1" font-size="8.5" text-anchor="middle">Left Cocked @</text>
+                <text x="599" y="122" fill="#cbd5e1" font-size="8.5" text-anchor="middle">2.8 kHz Peak!</text>
+
+                <line x1="670" y1="102" x2="698" y2="102" stroke="#e09f3e" stroke-width="2"/>
+                <rect x="698" y="55" width="144" height="95" fill="#23191c" stroke="#d95d39"/>
+                <text x="770" y="82" fill="#d95d39" font-size="9.5" font-weight="700" text-anchor="middle">INTERFACE MIC IN</text>
+                <text x="770" y="102" fill="#cbd5e1" font-size="8.5" text-anchor="middle">TS→XLR Adapter (1.5kΩ)</text>
+                <text x="770" y="119" fill="#d95d39" font-size="8.5" text-anchor="middle">NO Amp / NO Cab Sim!</text>
+
+                <text x="430" y="185" fill="#94a3b8" font-size="9.5" text-anchor="middle">DAW Track: Zero Post-Processing → Panned Centre Over Lead Vocal</text>
+            </svg>
+      </div>
+
+      <details class="exam-tip">
+        <summary>Examiner AO3 / AO4 Mark-Scheme Checklist &amp; Level 4 Exemplar (Reveal after attempting)</summary>
+        <div style="display:grid; gap:10px; margin-top:8px;">
+          <div>
+            <strong>AO3 Technical Identification (5 Marks):</strong>
+            <ul style="margin:4px 0 0; padding-left:18px;"><li>Single-coil pickup + 15 m unbalanced TS jack coiled beside AC mains; Spring Reverb (3.5 s, 70% Wet) placed BEFORE +32 dB Silicon Fuzz; stationary Wah cocked at 2.8 kHz; TS-to-XLR adapter into low-impedance (1.5 kΩ) Mic Input with no Amp/Cab simulation; panned dead centre.</li></ul>
+          </div>
+          <div>
+            <strong>AO4 Analysis &amp; Evaluation (15 Marks):</strong>
+            <ul style="margin:4px 0 0; padding-left:18px;"><li>EM Hum + Capacitive HF Loss: Single-coil pickup + 15 m unbalanced cable acts as an aerial for 50 Hz mains hum and capacitive treble roll-off, which +32 dB Fuzz amplifies by &gt;30 dB between notes!</li><li>Pedal Order &amp; Nasal Masking: Spring Reverb into Silicon Fuzz clips splashy reverb springs into chaotic metallic mush; stationary Wah resonant BPF at 2.8 kHz + centre panning collides head-on with lead vocal intelligibility (2–4 kHz); missing Cab IR leaves harsh &gt;5 kHz square-wave buzz.</li><li>Fixes: Short (&lt;3 m) screened jack into active Hi-Z DI box (1 MΩ) + balanced XLR; reorder Wah (pre-fuzz for vocal sweep) → Noise Gate → Amp/Fuzz → 2×12 Cab IR → Post-Fader Reverb; double-track and pan L/R to unmask centre vocal.</li></ul>
+          </div>
+          <div>
+            <strong>Level 4 Model Response:</strong>
+            <p style="margin-top:4px; white-space:pre-line;">Electrically, running high-impedance passive single-coil Stratocaster pickups down a 15 m unbalanced TS lead coiled beside AC mains [AO3] incurs both parasitic cable capacitance (rolling off crisp guitar pick transients) and severe 50 Hz electromagnetic hum—which lacks common-mode rejection and is subsequently amplified by +32 dB inside the Silicon Fuzz stage into roaring background buzz [AO4]. At the end of the chain, patching via a passive TS-to-XLR adapter into a 1.5 kΩ Microphone Input without a DI box [AO3] mismatches impedance and risks preamp overload.
+
+In the effects path, placing a 70% Wet, 3.5 s Spring Reverb ahead of hard-clipping Silicon Fuzz [AO3] distorts metallic spring reflections alongside newly struck chords into an unintelligible wall of intermodulation noise [AO4]. Leaving the Wah pedal stationary at 2.8 kHz [AO3] creates a piercing nasal band-pass spike right across the ear's most sensitive Fletcher-Munson vocal-presence zone, which—combined with centre panning and the complete absence of a guitar cabinet impulse response (~4.5 kHz roll-off) [AO3]—masks lead vocal diction under harsh 6–15 kHz square-wave fizz [AO4]. Use a short (&lt;3 m) jack into a 1 MΩ active DI box, reorder to Guitar → Noise Gate → Wah → Overdrive/Amp Model → 2×12 Cab IR → Post-Fader Reverb, and double-track panned hard L/R [AO4].</p>
+          </div>
+          <p style="font-size:0.88rem; color:var(--muted);"><strong>Principal Examiner Note:</strong> Spotting how the cocked 2.8 kHz Wah peak + centre panning directly masks lead vocal consonant clarity (2–4 kHz) demonstrates genuine mix-wide synoptic thinking.</p>
+        </div>
+      </details>
+    </section>
+
+    <div id="assessmentRoot"></div>
+  </main>
+
+  <script type="application/json" id="assessment-config">
+{
+  "lessonKey": "reverse-engineering:assessment-4",
+  "eyebrow": "Component 4 Section B · Paper Archetype D — Guitar Pedalboard & DI Chain",
+  "title": "Q6 Case Study 4: Electric Guitar Pedalboard & Direct Injection Chain Without Speaker Filtering (Figure 1)",
+  "subtitle": "Inspect the Figure diagram above, then complete the auto-marked AO3/AO4 diagnostic questions below to record your Quiz Response.",
+  "allowAttachment": false,
+  "passPercent": 60,
+  "sections": [
+    {
+      "key": "1",
+      "badge": "Section 1 · AO3",
+      "title": "Technical Identification",
+      "description": "Spot exact equipment, settings, and planted routing traps in the Figure."
+    },
+    {
+      "key": "2",
+      "badge": "Section 2 · AO4",
+      "title": "Evaluation & Re-Engineering",
+      "description": "Connect settings to audible outcomes and specify studio fixes."
+    }
+  ],
+  "returnLinks": [
+    {
+      "label": "← Back to Study Guide Hub",
+      "href": "/"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q6d-1",
+      "section": "1",
+      "sectionLabel": "Section 1 · AO3 Electrical & Impedance Faults",
+      "type": "mcq",
+      "typeLabel": "Multiple Choice",
+      "prompt": "What happens when a passive single-coil guitar runs through a 15 m unbalanced TS cable coiled beside AC mains into +32 dB Silicon Fuzz?",
+      "options": [
+        "Capacitive HF roll-off and severe 50 Hz mains hum are amplified by +32 dB into loud background buzz",
+        "Common-mode rejection cancels the 50 Hz hum completely",
+        "The impedance automatically matches the 1.5 kΩ mic input"
+      ],
+      "answer": "Capacitive HF roll-off and severe 50 Hz mains hum are amplified by +32 dB into loud background buzz",
+      "theory": "Unbalanced TS leads have no CMRR; long runs near mains pick up 50 Hz hum and lose treble, which high-gain fuzz magnifies dramatically."
+    },
+    {
+      "id": "q6d-2",
+      "section": "1",
+      "sectionLabel": "Section 1 · AO3 Electrical & Impedance Faults",
+      "type": "mcq",
+      "typeLabel": "Multiple Choice",
+      "prompt": "Why does the recorded fuzz guitar sound unnaturally fizzy and harsh (>5 kHz) and clash with the lead vocal?",
+      "options": [
+        "No guitar cabinet IR/speaker roll-off (~4.5 kHz), plus a stationary 2.8 kHz Wah peak panned dead centre over the vocal",
+        "Spring reverb is placed after the cabinet simulator",
+        "The guitar was recorded through a 1 MΩ active DI box"
+      ],
+      "answer": "No guitar cabinet IR/speaker roll-off (~4.5 kHz), plus a stationary 2.8 kHz Wah peak panned dead centre over the vocal",
+      "theory": "Real guitar speakers naturally roll off harsh >5 kHz fuzz harmonics; a stationary 2.8 kHz Wah panned centre directly masks vocal presence."
+    },
+    {
+      "id": "q6d-3",
+      "section": "2",
+      "sectionLabel": "Section 2 · AO4 Re-Engineering Signal Order",
+      "type": "order",
+      "typeLabel": "Signal Flow Order",
+      "prompt": "Put the corrected indie-rock direct guitar signal chain in optimal studio order.",
+      "hint": "Click each stage from guitar to final spatial effect.",
+      "items": [
+        "Post-Fader Reverb",
+        "Active Hi-Z DI (1 MΩ)",
+        "Amp / Overdrive + 2×12 Cab IR",
+        "Noise Gate → Wah"
+      ],
+      "answer": [
+        "Active Hi-Z DI (1 MΩ)",
+        "Noise Gate → Wah",
+        "Amp / Overdrive + 2×12 Cab IR",
+        "Post-Fader Reverb"
+      ],
+      "theory": "Match impedance first, gate noise and shape Wah pre-distortion, apply amp + cab IR filtering, and add reverb last so tails stay clean."
+    },
+    {
+      "id": "q6d-4",
+      "section": "2",
+      "sectionLabel": "Section 2 · AO4 Re-Engineering Signal Order",
+      "type": "tf",
+      "typeLabel": "True / False",
+      "prompt": "True or False: Placing 70% Wet 3.5 s Spring Reverb before +32 dB hard-clipping Silicon Fuzz distorts the reverb tails into chaotic intermodulation mud.",
+      "answer": "True",
+      "theory": "Distorting dense reverb reflections generates massive intermodulation products; reverb normally follows distortion unless aiming for shoegaze wash."
+    }
+  ]
+}
+  </script>
+
+  <script defer src="/assets/study-auth.js"></script>
+  <script defer src="/assets/help-understand.js"></script>
+  <script defer src="/assets/lesson-shell.js"></script>
+  <script defer src="/assets/assessment-engine.js"></script>
+</body>
+</html>
