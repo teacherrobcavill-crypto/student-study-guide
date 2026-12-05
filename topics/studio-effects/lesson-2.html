@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studio Effects · Lesson 2: Tape Echoes, ADT &amp; Tape Flanging | RJC Audio Study Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/lesson-shell.css" />
+  <link rel="stylesheet" href="/assets/help-understand.css" />
+</head>
+<body
+  class="ssg-shell ssg-lesson-shell"
+  data-topic-slug="studio-effects"
+  data-topic-name="Studio Effects"
+  data-lesson-key="studio-effects:lesson-2"
+  data-lesson-title="Studio Effects · Lesson 2"
+  data-lesson-subtitle="Roland RE-201 Space Echo, Watkins Copicat, ADT &amp; Through-the-Zero Tape Flanging"
+>
+  <main class="lesson-stage">
+    <section class="slide" data-slide="1" data-outline="Lesson Content" data-badge="9MT0 Studio Effects · L2">
+      <div>
+        <div class="eyebrow">Component 3 &amp; Component 4 · Time-Based &amp; Modulation FX</div>
+        <h1>Analogue Tape Echoes, ADT &amp; Through-the-Zero Tape Flanging</h1>
+        <p class="subtitle" style="margin-top:8px;">
+          Delay time (ms) and feedback govern the entire modulation continuum: short 1–10 ms sweeping delays create Tape Flanging
+          (deep comb-filter jet sweeps), 15–40 ms creates Automatic Double Tracking (ADT) thickening, and 80–600 ms with multi-head
+          feedback creates rhythmic Tape Echo.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card-2">
+          <span class="badge">Tape Echo Physics</span>
+          <h3 style="margin-top:8px;">Watkins Copicat &amp; Roland RE-201</h3>
+          <p style="margin-top:8px; color:var(--muted); font-size:0.92rem;">
+            A continuous magnetic tape loop passes a record head and multiple spaced playback heads. Each feedback repeat loses high
+            frequencies, accumulates gentle tape saturation, and exhibits subtle capstan wow &amp; flutter—sitting naturally behind dry vocals or dub guitars.
+          </p>
+        </div>
+        <div class="card-2">
+          <span class="badge violet">1960s Abbey Road Modulation</span>
+          <h3 style="margin-top:8px;">Through-the-Zero Flanging &amp; ADT</h3>
+          <p style="margin-top:8px; color:var(--muted); font-size:0.92rem;">
+            By feeding the same mix to two synchronised Studer J37 tape machines and applying thumb pressure to one reel flange,
+            the delayed tape crosses directly through zero delay (Δt = 0 ms), producing total phase cancellation and the unmistakable
+            "jet plane" sweeping comb filter.
+          </p>
+        </div>
+      </div>
+
+      <details class="exam-tip">
+        <summary>9MT0 Mark-Scheme Tip: Delay Continuum &amp; Numeracy (Click to expand)</summary>
+        <p>
+          Calculate tempo-synced quarter-note delay in milliseconds using <strong>60,000 ÷ BPM</strong> (e.g., 120 BPM → 500 ms quarter note; 375 ms dotted eighth). Contrast <strong>Flanger</strong> (1–10 ms modulated delay + feedback → harmonic comb notches) with <strong>Chorus</strong> (15–35 ms → pitch/time thickening).
+        </p>
+      </details>
+    </section>
+
+    <section class="slide" data-slide="2" data-outline="Tape Echoes Lab" data-badge="Interactive Lab 1">
+      <div>
+        <h2>Interactive Simulator: Roland RE-201 Space Echo &amp; Watkins Copicat</h2>
+        <p class="subtitle" style="margin-top:6px;">
+          Select multi-head playback combinations, push feedback into self-oscillation, and audition tape wear, wow/flutter, and spring reverb blends.
+        </p>
+      </div>
+      <div class="lab-embed">
+        <div class="lab-header">
+          <div>
+            <span class="badge emerald">Embedded Simulator · RE-201 &amp; Copicat</span>
+            <span style="font-size:0.82rem; color:var(--muted); margin-left:8px;">Zero-build Web AudioWorklet</span>
+          </div>
+          <button type="button" class="btn" data-lab-fullscreen aria-pressed="false">⛶ Fullscreen Lab</button>
+        </div>
+        <iframe
+          class="lab-frame"
+          data-src="/labs/tape-echoes/index.html"
+          loading="lazy"
+          title="Roland RE-201 Space Echo and Watkins Copicat Simulator"
+        ></iframe>
+      </div>
+    </section>
+
+    <section class="slide" data-slide="3" data-outline="Tape Flanging Lab" data-badge="Interactive Lab 2">
+      <div>
+        <h2>Interactive Simulator: 1960s Studer J37 Tape Flanging &amp; Abbey Road ADT</h2>
+        <p class="subtitle" style="margin-top:6px;">
+          Apply virtual thumb drag to Tape Machine B, sweep right through zero delay (Δt = 0 ms), and watch the oscilloscope comb-filter notches invert.
+        </p>
+      </div>
+      <div class="lab-embed">
+        <div class="lab-header">
+          <div>
+            <span class="badge emerald">Embedded Simulator · Studer J37 Flanging &amp; ADT</span>
+            <span style="font-size:0.82rem; color:var(--muted); margin-left:8px;">Lazy-loaded when slide is shown</span>
+          </div>
+          <button type="button" class="btn" data-lab-fullscreen aria-pressed="false">⛶ Fullscreen Lab</button>
+        </div>
+        <iframe
+          class="lab-frame"
+          data-src="/labs/tape-flanging/index.html"
+          loading="lazy"
+          title="1960s Studer J37 Tape Flanging and Abbey Road ADT Simulator"
+        ></iframe>
+      </div>
+    </section>
+
+    <section class="slide" data-slide="4" data-outline="End-of-Lesson Check" data-badge="Graded Check">
+      <div>
+        <h2>End-of-Lesson Check</h2>
+        <p class="subtitle" style="margin-top:6px;">
+          Auto-marked check recording your <strong>Quiz Response</strong> to the Teacher Dashboard under <code>studio-effects:lesson-2</code>.
+        </p>
+      </div>
+      <div data-lesson-check></div>
+    </section>
+  </main>
+
+  <script type="application/json" id="lesson-check-config">
+    {
+      "lessonKey": "studio-effects:lesson-2",
+      "questions": [
+        {
+          "id": "se2-q1",
+          "type": "mcq",
+          "typeLabel": "Multiple Choice",
+          "prompt": "Why do successive repeats on a Roland RE-201 Space Echo sound progressively darker and warmer than a clean digital delay?",
+          "options": [
+            "Each pass across the magnetic tape loop rolls off high frequencies and adds subtle tape saturation and wow/flutter",
+            "The RE-201 raises the sample rate on every repeat",
+            "Tape echo removes all frequencies below 4 kHz"
+          ],
+          "answer": "Each pass across the magnetic tape loop rolls off high frequencies and adds subtle tape saturation and wow/flutter",
+          "theory": "Cumulative magnetic tape head-gap HF loss and gentle saturation make tape echo repeats sit organically behind dry instruments."
+        },
+        {
+          "id": "se2-q2",
+          "type": "mcq",
+          "typeLabel": "Multiple Choice",
+          "prompt": "What physical studio technique originally produced 'Through-the-Zero' Tape Flanging in the 1960s?",
+          "options": [
+            "Running the same audio on two synchronised tape machines and slowing one reel flange by hand so delay crosses 0 ms",
+            "Placing a dynamic microphone inside a steel plate tank",
+            "Applying a 24 dB/oct high-pass filter at 200 Hz"
+          ],
+          "answer": "Running the same audio on two synchronised tape machines and slowing one reel flange by hand so delay crosses 0 ms",
+          "theory": "Crossing through Δt = 0 ms with inverted or summed signals sweeps harmonic comb-filter notches across the entire spectrum."
+        },
+        {
+          "id": "se2-q3",
+          "type": "tf",
+          "typeLabel": "True / False",
+          "prompt": "True or False: Automatic Double Tracking (ADT) typically uses a modulated short delay around 15–40 ms to thicken a single vocal take.",
+          "answer": "True",
+          "theory": "Ken Townsend's Abbey Road ADT technique used a varispeed tape delay (~15–40 ms) to simulate a second vocal take without re-singing."
+        }
+      ]
+    }
+  </script>
+
+  <script defer src="/assets/study-auth.js"></script>
+  <script defer src="/assets/help-understand.js"></script>
+  <script defer src="/assets/lesson-shell.js"></script>
+  <script defer src="/assets/assessment-engine.js"></script>
+</body>
+</html>

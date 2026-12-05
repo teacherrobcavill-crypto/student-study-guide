@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>History &amp; Development of Recording · Lesson 1: 1950s Studio Signal Chain | RJC Audio Study Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/lesson-shell.css" />
+  <link rel="stylesheet" href="/assets/help-understand.css" />
+</head>
+<body
+  class="ssg-shell ssg-lesson-shell"
+  data-topic-slug="history-development-of-recording"
+  data-topic-name="History &amp; Development of Recording"
+  data-lesson-key="history-development-of-recording:lesson-1"
+  data-lesson-title="History &amp; Development of Recording · Lesson 1"
+  data-lesson-subtitle="1950s Recording Studio Signal Chain: Live Room, Tube Outboard, Tape &amp; Vinyl Lathe"
+>
+  <main class="lesson-stage">
+    <section class="slide" data-slide="1" data-outline="Lesson Content" data-badge="9MT0 AoS3 · Era 1">
+      <div>
+        <div class="eyebrow">Component 3 · Area of Study 3 (Recording Technology History)</div>
+        <h1>1950s Studio Signal Chain: Live Room, Valve Outboard, Mono Tape &amp; Vinyl Lathe</h1>
+        <p class="subtitle" style="margin-top:8px;">
+          In the 1950s, ensembles performed live together in one acoustic room with balance controlled by physical musician placement
+          around a handful of ribbon and valve condenser microphones—passing through rotary-pot consoles, Vari-Mu tube limiters,
+          passive Pultec EQs, 15 ips magnetic tape, and a mechanical vinyl cutting lathe.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card-2">
+          <span class="badge">Capture &amp; Balance</span>
+          <h3 style="margin-top:8px;">Acoustic Mixing &amp; Valve Colour</h3>
+          <ul style="margin-top:8px; padding-left:18px; color:var(--muted); font-size:0.92rem; display:grid; gap:6px;">
+            <li><strong>Minimal Microphones:</strong> Live ensemble balance was achieved by moving louder instruments (brass, drums) further from the microphone rather than relying on post-production faders.</li>
+            <li><strong>Valve &amp; Transformer Saturation:</strong> Tube preamps, Vari-Mu compressors, and passive Pultec EQs imparted smooth even-order harmonics and warm mid-range glue.</li>
+          </ul>
+        </div>
+        <div class="card-2">
+          <span class="badge violet">Storage &amp; Delivery</span>
+          <h3 style="margin-top:8px;">15 ips Tape &amp; Vinyl Cutting Lathe</h3>
+          <ul style="margin-top:8px; padding-left:18px; color:var(--muted); font-size:0.92rem; display:grid; gap:6px;">
+            <li><strong>Mono / Early 2-Track Tape:</strong> Replaced direct-to-disc wax/acetate cutting, enabling slapback tape echo and destructive razor-blade splicing.</li>
+            <li><strong>Vinyl Lathe &amp; RIAA Curve:</strong> Excessive low-end or out-of-phase bass risked making the cutting stylus skip grooves, requiring tight low-end control.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-slide="2" data-outline="1950s Studio Simulator" data-badge="Interactive Lab">
+      <div>
+        <h2>Interactive Simulator: 1950s Recording Studio (Live Room → Valve → Tape → Lathe)</h2>
+        <p class="subtitle" style="margin-top:6px;">
+          Audition every stage of a 1950s studio chain—from ribbon/condenser mic placement and Vari-Mu compression to Pultec EQ, magnetic tape saturation, and vinyl lathe playback—powered by 5 zero-build Web AudioWorklets.
+        </p>
+      </div>
+      <div class="lab-embed">
+        <div class="lab-header">
+          <div>
+            <span class="badge emerald">Embedded Simulator · 1950s Studio DSP</span>
+            <span style="font-size:0.82rem; color:var(--muted); margin-left:8px;">Click Fullscreen for Smartboard projection</span>
+          </div>
+          <button type="button" class="btn" data-lab-fullscreen aria-pressed="false">⛶ Fullscreen Lab</button>
+        </div>
+        <iframe
+          class="lab-frame"
+          data-src="/labs/1950s-studio/index.html"
+          loading="lazy"
+          title="1950s Recording Studio Signal Chain Simulator"
+        ></iframe>
+      </div>
+    </section>
+
+    <section class="slide" data-slide="3" data-outline="End-of-Lesson Check" data-badge="Graded Check">
+      <div>
+        <h2>End-of-Lesson Check</h2>
+        <p class="subtitle" style="margin-top:6px;">
+          Auto-marked check recording your <strong>Quiz Response</strong> to the Teacher Dashboard under <code>history-development-of-recording:lesson-1</code>.
+        </p>
+      </div>
+      <div data-lesson-check></div>
+    </section>
+  </main>
+
+  <script type="application/json" id="lesson-check-config">
+    {
+      "lessonKey": "history-development-of-recording:lesson-1",
+      "questions": [
+        {
+          "id": "hdr1-q1",
+          "type": "mcq",
+          "typeLabel": "Multiple Choice",
+          "prompt": "In a 1950s live mono studio session using only a few microphones, how did engineers primarily balance loud instruments against quieter vocals?",
+          "options": [
+            "By physically adjusting the distance and angle of musicians relative to the microphones in the live room",
+            "By automating 48 individual DAW faders after the session",
+            "By applying digital pitch correction to each track"
+          ],
+          "answer": "By physically adjusting the distance and angle of musicians relative to the microphones in the live room",
+          "theory": "Acoustic placement in the live room determined both direct-to-reverberant ratio and relative mix balance before multitrack mixing existed."
+        },
+        {
+          "id": "hdr1-q2",
+          "type": "tf",
+          "typeLabel": "True / False",
+          "prompt": "True or False: Excessive low-frequency energy or out-of-phase stereo bass can cause physical groove-tracking issues on a vinyl cutting lathe.",
+          "answer": "True",
+          "theory": "Vinyl mastering applies the RIAA curve and mono bass summing below ~150 Hz to prevent wide groove excursions from making the stylus skip."
+        }
+      ]
+    }
+  </script>
+
+  <script defer src="/assets/study-auth.js"></script>
+  <script defer src="/assets/help-understand.js"></script>
+  <script defer src="/assets/lesson-shell.js"></script>
+  <script defer src="/assets/assessment-engine.js"></script>
+</body>
+</html>
