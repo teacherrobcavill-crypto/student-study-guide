@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Audio Editing · Lesson 1: Comping, Crossfades &amp; Phase Alignment | RJC Audio Study Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/lesson-shell.css" />
+  <link rel="stylesheet" href="/assets/help-understand.css" />
+</head>
+<body
+  class="ssg-shell ssg-lesson-shell"
+  data-topic-slug="audio-editing"
+  data-topic-name="Audio Editing"
+  data-lesson-key="audio-editing:lesson-1"
+  data-lesson-title="Audio Editing · Lesson 1: Comping, Crossfades &amp; Phase Alignment"
+  data-lesson-subtitle="9MT0 Component 4 · Non-Destructive Editing, Comping &amp; Multi-Mic Phase"
+>
+  <main class="lesson-stage">
+    <!-- SLIDE 1 -->
+    <section class="slide" data-slide="1" data-outline="Lesson Content" data-badge="9MT0 Audio Editing · L1">
+      <div>
+        <div class="eyebrow">Component 4 · Producing and Analysing</div>
+        <h1>Comping, Crossfades &amp; Multi-Mic Phase Alignment</h1>
+        <p class="subtitle" style="margin-top:8px;">
+          Master Non-Destructive Editing, Top &amp; Tailing at Zero-Crossing Points, Equal-Power Crossfades, and
+          Sample-Accurate Alignment to eliminate Comb Filtering in Bass DI/Amp and multi-mic drum recordings.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card-2">
+          <span class="badge emerald">Section A Practical Checklist</span>
+          <h3 style="margin-top:8px;">Click-Free Region Edits</h3>
+          <ul style="margin-top:8px; padding-left:18px; color:var(--muted); font-size:0.92rem; display:grid; gap:6px;">
+            <li>Always cut at a <strong>Zero-Crossing Point</strong> (0 V) to avoid DC step discontinuities and clicks.</li>
+            <li>Use <strong>Top &amp; Tailing</strong> with 5–15 ms fade-ins/fade-outs to remove count-ins and breath spill.</li>
+            <li>Bridge every <strong>Comping</strong> boundary with an <strong>Equal-Power Crossfade</strong> so loudness never dips.</li>
+          </ul>
+        </div>
+        <div class="card-2">
+          <span class="badge violet">Phase &amp; Polarity Rules</span>
+          <h3 style="margin-top:8px;">Fixing Hollow Multi-Mic Sound</h3>
+          <ul style="margin-top:8px; padding-left:18px; color:var(--muted); font-size:0.92rem; display:grid; gap:6px;">
+            <li><strong>Sample-Accurate Alignment:</strong> Nudge the earlier track (e.g. Bass DI) to align initial positive peaks with the mic'd amp.</li>
+            <li><strong>Polarity Inversion (Ø / 180°):</strong> Flip opposite-facing mics (Snare Top vs. Snare Bottom) without shifting time.</li>
+            <li><strong>3:1 Mic Placement Rule:</strong> Keep mic spacing ≥ 3× source-to-mic distance to minimise bleed-induced Comb Filtering.</li>
+          </ul>
+        </div>
+      </div>
+
+      <details class="exam-tip">
+        <summary>9MT0 Component 4 Mark-Scheme Tip (Click to expand)</summary>
+        <p>
+          Never write vague phrases like <em>"smooth out the join"</em>. Earn full marks by writing:
+          <strong>"cut at a zero-crossing point, level-match with clip gain, and apply an equal-power crossfade"</strong>.
+        </p>
+      </details>
+    </section>
+
+    <!-- SLIDE 2: Audio Editing Hub Overview Lab -->
+    <section class="slide" data-slide="2" data-outline="Editing Hub Lab" data-badge="Interactive Lab 1">
+      <div>
+        <h2>Component 4 Audio Editing Interactive Hub</h2>
+        <p class="subtitle" style="margin-top:6px;">
+          Explore the full Section A practical workflow, AoS 1–3 theory reference, and Web Audio demonstrations.
+        </p>
+      </div>
+      <div class="lab-embed">
+        <div class="lab-header">
+          <div>
+            <span class="badge emerald">Embedded Lab</span>
+            <span style="font-size:0.82rem; color:var(--muted); margin-left:8px;">Audio Editing Hub &amp; Workflow</span>
+          </div>
+          <button type="button" class="btn" data-lab-fullscreen aria-pressed="false">⛶ Fullscreen Lab</button>
+        </div>
+        <iframe
+          class="lab-frame"
+          data-src="/labs/audio-editing-hub/index.html"
+          loading="lazy"
+          title="Component 4 Audio Editing Interactive Hub"
+        ></iframe>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: Vocal Comping & Crossfades Lab -->
+    <section class="slide" data-slide="3" data-outline="Vocal Comping Lab" data-badge="Interactive Lab 2">
+      <div>
+        <h2>Quick Swipe Comping &amp; Equal-Power Crossfades</h2>
+        <p class="subtitle" style="margin-top:6px;">
+          Audition four takes against a click, select the strongest phrases, and compare hard cuts vs. equal-power crossfades.
+        </p>
+      </div>
+      <div class="lab-embed">
+        <div class="lab-header">
+          <div>
+            <span class="badge emerald">Embedded Lab</span>
+            <span style="font-size:0.82rem; color:var(--muted); margin-left:8px;">Vocal Comping &amp; Crossfades</span>
+          </div>
+          <button type="button" class="btn" data-lab-fullscreen aria-pressed="false">⛶ Fullscreen Lab</button>
+        </div>
+        <iframe
+          class="lab-frame"
+          data-src="/labs/audio-editing-vocal-comping/index.html"
+          loading="lazy"
+          title="Vocal Comping and Crossfades Lab"
+        ></iframe>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: Bass DI + Amp Phase Alignment Lab -->
+    <section class="slide" data-slide="4" data-outline="Bass Phase Lab" data-badge="Interactive Lab 3">
+      <div>
+        <h2>Bass DI + Mic'd Amp Sample-Accurate Alignment</h2>
+        <p class="subtitle" style="margin-top:6px;">
+          Inspect sample-level waveforms and comb-filtering frequency notches, then align the DI and Amp signals for +6 dB low-end weight.
+        </p>
+      </div>
+      <div class="lab-embed">
+        <div class="lab-header">
+          <div>
+            <span class="badge emerald">Embedded Lab</span>
+            <span style="font-size:0.82rem; color:var(--muted); margin-left:8px;">Bass DI &amp; Amp Phase Alignment</span>
+          </div>
+          <button type="button" class="btn" data-lab-fullscreen aria-pressed="false">⛶ Fullscreen Lab</button>
+        </div>
+        <iframe
+          class="lab-frame"
+          data-src="/labs/audio-editing-bass-phase/index.html"
+          loading="lazy"
+          title="Bass DI and Amp Phase Alignment Lab"
+        ></iframe>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: Drum Kit Phase Alignment Lab -->
+    <section class="slide" data-slide="5" data-outline="Drum Phase Lab" data-badge="Interactive Lab 4">
+      <div>
+        <h2>Drum Kit Polarity Inversion (Ø) &amp; Overhead Delay</h2>
+        <p class="subtitle" style="margin-top:6px;">
+          Toggle 180° polarity inversion on Snare Bottom and adjust overhead distance delay to hear comb filtering disappear.
+        </p>
+      </div>
+      <div class="lab-embed">
+        <div class="lab-header">
+          <div>
+            <span class="badge emerald">Embedded Lab</span>
+            <span style="font-size:0.82rem; color:var(--muted); margin-left:8px;">Drum Kit Phase Alignment</span>
+          </div>
+          <button type="button" class="btn" data-lab-fullscreen aria-pressed="false">⛶ Fullscreen Lab</button>
+        </div>
+        <iframe
+          class="lab-frame"
+          data-src="/labs/audio-editing-drum-phase/index.html"
+          loading="lazy"
+          title="Drum Kit Phase Alignment Lab"
+        ></iframe>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: Graded End-of-Lesson Check -->
+    <section class="slide" data-slide="6" data-outline="End-of-Lesson Check" data-badge="Graded Check">
+      <div>
+        <h2>End-of-Lesson Check</h2>
+        <p class="subtitle" style="margin-top:6px;">
+          Verify your Component 4 editing and phase-alignment accuracy. Scores submit to your Teacher Dashboard.
+        </p>
+      </div>
+      <div data-lesson-check></div>
+    </section>
+
+    <!-- SLIDE 7: Resources -->
+    <section class="slide" data-slide="7" data-outline="Video &amp; Downloads" data-badge="Resources">
+      <div>
+        <h2>Linked Revision Sheets &amp; Downloads</h2>
+        <p class="subtitle" style="margin-top:6px;">
+          Download the Component 4 Audio Editing Cheatsheet for Section A exam preparation.
+        </p>
+      </div>
+      <div data-lesson-resources></div>
+    </section>
+  </main>
+
+  <script type="application/json" id="lesson-check-config">
+    {
+      "lessonKey": "audio-editing:lesson-1",
+      "questions": [
+        {
+          "id": "ae1-q1",
+          "type": "mcq",
+          "typeLabel": "Multiple Choice",
+          "prompt": "Why should region cuts be placed at a zero-crossing point?",
+          "options": [
+            "To prevent DC step discontinuities and audible clicks at the edit boundary",
+            "To double the sample rate of the audio region",
+            "To add +6 dB of harmonic saturation to the transient"
+          ],
+          "answer": "To prevent DC step discontinuities and audible clicks at the edit boundary",
+          "theory": "Cutting where waveform amplitude passes through 0 V avoids an instantaneous voltage jump that speakers reproduce as a click."
+        },
+        {
+          "id": "ae1-q2",
+          "type": "mcq",
+          "typeLabel": "Multiple Choice",
+          "prompt": "Which crossfade curve maintains constant perceived loudness when comping two uncorrelated vocal takes?",
+          "options": [
+            "Equal-power crossfade",
+            "Linear crossfade",
+            "Hard butt-splice with no fade"
+          ],
+          "answer": "Equal-power crossfade",
+          "theory": "Linear fades dip by ~3 dB at the midpoint on uncorrelated signals; equal-power curves boost the midpoint to maintain constant loudness."
+        },
+        {
+          "id": "ae1-q3",
+          "type": "tf",
+          "typeLabel": "True / False",
+          "prompt": "True or False: Polarity inversion (Ø / 180°) shifts an audio track forward in time by 2 milliseconds.",
+          "answer": "False",
+          "theory": "Polarity inversion flips positive and negative voltages across all frequencies instantaneously without changing timing."
+        },
+        {
+          "id": "ae1-q4",
+          "type": "fill",
+          "typeLabel": "Fill-in-the-Blank",
+          "prompt": "Complete the multi-mic phase rules.",
+          "parts": [
+            "When summing Bass DI with a mic'd amp, ",
+            { "key": "b1", "options": ["sample-accurate alignment", "normalising"] },
+            " removes ",
+            { "key": "b2", "options": ["comb filtering", "aliasing"] },
+            " and restores low-end weight."
+          ],
+          "answer": {
+            "b1": "sample-accurate alignment",
+            "b2": "comb filtering"
+          },
+          "theory": "Nudging the earlier DI signal so its initial transient aligns with the acoustic amp mic eliminates time-delay comb notches."
+        }
+      ]
+    }
+  </script>
+
+  <script defer src="/assets/study-auth.js"></script>
+  <script defer src="/assets/help-understand.js"></script>
+  <script defer src="/assets/lesson-shell.js"></script>
+  <script defer src="/assets/assessment-engine.js"></script>
+</body>
+</html>

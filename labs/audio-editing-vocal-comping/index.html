@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Component 4 Lab: Quick Swipe Comping (4 Takes + Click)</title>
+<style>
+  :root {
+    --bg: #f8fafc; --surface: #ffffff; --surface-alt: #f1f5f9;
+    --ink: #0f172a; --muted: #475569; --border: #e2e8f0;
+    --t1: #2563eb; --t2: #0d9488; --t3: #7c3aed; --t4: #d97706;
+    --good: #16a34a; --bad: #dc2626;
+    --radius: 12px;
+    --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 4px 14px rgba(15, 23, 42, 0.04);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.55; user-select: none; }
+  .container { max-width: 1120px; margin: 0 auto; padding: 24px 20px 64px; }
+  header.hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #0d9488 100%);
+    color: #fff; border-radius: 16px; padding: 28px 32px; margin-bottom: 24px; box-shadow: var(--shadow);
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px;
+  }
+  .hero-badge { display: inline-flex; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; text-transform: uppercase; margin-bottom: 10px; }
+  header.hero h1 { margin: 0 0 8px; font-size: 28px; line-height: 1.2; }
+  header.hero p { margin: 0; color: #cbd5e1; max-width: 720px; font-size: 15px; }
+  .btn { border: 1px solid var(--border); background: var(--surface); color: var(--ink); padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-block; }
+  .btn:hover { background: var(--surface-alt); }
+  .btn-primary { background: #0d9488; border-color: #0d9488; color: #fff; }
+  .btn-success { background: #16a34a; border-color: #16a34a; color: #fff; }
+  .btn-ghost { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.28); color: #fff; }
+  .btn.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+  section.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 26px; margin-bottom: 24px; box-shadow: var(--shadow); }
+  section.card h2 { margin: 0 0 6px; font-size: 20px; display: flex; align-items: center; gap: 10px; }
+  .section-num { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 8px; background: #0f172a; color: #fff; font-size: 13px; font-weight: 700; }
+  p.lead { margin: 0 0 18px; color: var(--muted); font-size: 14.5px; }
+
+  .transport { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 16px; padding: 12px 14px; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; }
+
+  /* DAW Take Folder */
+  .daw-wrap { position: relative; background: #0f172a; border-radius: 12px; padding: 14px; color: #e2e8f0; overflow-x: auto; }
+  .daw-grid { min-width: 720px; position: relative; }
+  .lane-row { display: grid; grid-template-columns: 150px repeat(4, 1fr); gap: 6px; margin-bottom: 8px; align-items: stretch; }
+  .lane-row.header { margin-bottom: 10px; font-size: 12px; font-weight: 700; color: #94a3b8; text-align: center; }
+  .lane-label {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    background: #1e293b; border-radius: 8px; padding: 8px 10px; font-size: 12.5px; font-weight: 700;
+  }
+  .master-cell {
+    height: 46px; border-radius: 8px; display: flex; align-items: center; justify-content: center;
+    font-size: 12.5px; font-weight: 800; color: #fff; border: 2px solid rgba(255,255,255,0.2);
+    transition: background 0.15s ease;
+  }
+  .take-cell {
+    position: relative; height: 54px; background: #1e293b; border: 2px solid #334155;
+    border-radius: 8px; cursor: pointer; overflow: hidden; transition: all 0.12s ease;
+  }
+  .take-cell:hover { border-color: #94a3b8; }
+  .take-cell.selected { border-color: #38bdf8; box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.35); }
+  .take-cell canvas { width: 100%; height: 100%; display: block; pointer-events: none; }
+
+  .playhead {
+    position: absolute; top: 24px; bottom: 8px; width: 2px; background: #f43f5e;
+    pointer-events: none; display: none; z-index: 10;
+  }
+  .mini-solo { padding: 3px 8px; font-size: 11px; border-radius: 5px; border: 1px solid #475569; background: #334155; color: #fff; cursor: pointer; }
+  .mini-solo.active { background: #f59e0b; color: #0f172a; border-color: #f59e0b; }
+
+  .callout { padding: 12px 14px; border-radius: 8px; border-left: 4px solid #16a34a; background: #f0fdf4; font-size: 13.5px; margin-top: 14px; }
+  .callout.warn { border-left-color: #d97706; background: #fffbeb; }
+  .callout.bad { border-left-color: #dc2626; background: #fef2f2; }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  code { background: #e2e8f0; padding: 1px 5px; border-radius: 4px; font-size: 0.9em; }
+</style>
+</head>
+<body data-no-glossary="true">
+<div class="container">
+  <header class="hero">
+    <div>
+      <div class="hero-badge">Component 4 Scenario 3 &bull; Logic Pro Quick Swipe Comping</div>
+      <h1>Quick Swipe Comping: 4 Synth Takes + Click</h1>
+      <p>Audition 4 takes of a synth bassline/arp recorded against a metronome click. Click or swipe across the tightest bar from each take to assemble a locked-in Master Comp.</p>
+    </div>
+    <div>
+      <a class="btn btn-ghost" href="/">&larr; Main Audio Editing Hub</a>
+    </div>
+  </header>
+
+  <section class="card">
+    <h2><span class="section-num">1</span> Take Folder &amp; Quick Swipe Comp</h2>
+    <p class="lead"><strong>How to play:</strong> Turn on the <strong>Click</strong>, hit <strong>Play</strong> (<code>Space</code> or <code>P</code>), and click or drag across the 4 takes to swipe-select the best timing for Bars 1&ndash;4.</p>
+
+    <div class="transport">
+      <button class="btn btn-primary" onclick="playCompAudio()">Play Master Comp [Space / P]</button>
+      <button class="btn" id="btnLoop" onclick="toggleLoop()">Loop: OFF [L]</button>
+      <button class="btn active" id="btnClick" onclick="toggleClick()">Click: ON [C]</button>
+      <button class="btn" onclick="resetComp()">Reset Comp</button>
+      <span id="audioStatus" style="margin-left:auto; font-size:12px; font-weight:700; color:var(--muted);">Audio: idle</span>
+    </div>
+
+    <div class="daw-wrap">
+      <div class="daw-grid" id="dawGrid">
+        <div class="playhead" id="playhead"></div>
+
+        <div class="lane-row header">
+          <div>Track / Take</div>
+          <div>Bar 1</div>
+          <div>Bar 2</div>
+          <div>Bar 3</div>
+          <div>Bar 4</div>
+        </div>
+
+        <!-- Master Comp Lane -->
+        <div class="lane-row">
+          <div class="lane-label" style="background:#0284c7; color:#fff;">
+            <span>Master Comp</span>
+            <span style="font-size:11px;">OUT</span>
+          </div>
+          <div class="master-cell" id="mc0">Take 1</div>
+          <div class="master-cell" id="mc1">Take 1</div>
+          <div class="master-cell" id="mc2">Take 1</div>
+          <div class="master-cell" id="mc3">Take 1</div>
+        </div>
+
+        <!-- Take 1..4 Lanes -->
+        <div id="takeLanes"></div>
+      </div>
+    </div>
+
+    <div class="pill-row">
+      <button class="btn btn-success" onclick="checkSwipeComp()">Check My Comp</button>
+      <button class="btn" onclick="solveSwipeComp()">Reveal Best Comp</button>
+    </div>
+
+    <div id="compFeedback" class="callout warn">
+      <strong>Tip:</strong> Listen against the metronome click (<code>120 BPM</code>) and watch the dashed beat grid inside each take cell. Pick the take whose notes land right on the grid for each bar!
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="section-num">2</span> Why Comping Matters in Component 4</h2>
+    <p class="lead" style="margin-bottom:0;">In Logic Pro's <strong>Quick Swipe Comping</strong> (and Pro Tools Playlists), selecting regions across multiple takes automatically inserts short <strong>equal-power crossfades</strong> at every edit boundary so transitions are click-free and seamless—preserving natural phrasing without destructive edits.</p>
+  </section>
+</div>
+
+<script>
+// 4 takes x 4 bars. Each bar has 4 quarter-note synth hits.
+// Timing offsets in ms per take per bar (0 = locked to click, negative = rushing, positive = dragging)
+const OFFSETS_MS = [
+  // Bar 1: Take 2 is best (0 ms)
+  // Bar 2: Take 1 is best (0 ms)
+  // Bar 3: Take 4 is best (0 ms)
+  // Bar 4: Take 3 is best (0 ms)
+  [[-55, -45, -60, -40], [0, 0, 0, 0], [55, 65, 50, 60], [80, -30, 75, 65]], // Bar 1
+  [[0, 0, 0, 0], [55, 50, 60, 45], [-50, -55, -45, -60], [35, 45, 30, 40]], // Bar 2
+  [[60, 50, 55, 65], [-45, -50, -40, -55], [70, 80, 65, 75], [0, 0, 0, 0]], // Bar 3
+  [[-50, -45, -55, -40], [55, 65, 50, 60], [0, 0, 0, 0], [-35, -40, -30, -45]]  // Bar 4
+];
+const BEST_TAKES = [1, 0, 3, 2]; // 0-indexed: Bar1=Take2, Bar2=Take1, Bar3=Take4, Bar4=Take3
+const TAKE_COLORS = ['#2563eb', '#0d9488', '#7c3aed', '#d97706'];
+const BAR_NOTES = [
+  [130.81, 155.56, 196.00, 155.56], // Cm
+  [116.54, 146.83, 174.61, 146.83], // Bb
+  [103.83, 130.81, 155.56, 130.81], // Ab
+  [98.00,  123.47, 146.83, 196.00]  // G
+];
+
+let comp = [0, 0, 0, 0]; // selected take (0..3) per bar
+let soloTake = null;     // null or 0..3
+let clickOn = true;
+let isLooping = false;
+let loopTimer = null;
+let animFrame = null;
+let isSwiping = false;
+let audioCtx = null;
+
+function updateAudioStatus() {
+  const el = document.getElementById('audioStatus');
+  if (!el || !audioCtx) return;
+  el.textContent = `Audio: ${audioCtx.state} (${audioCtx.currentTime.toFixed(1)}s)`;
+  el.style.color = audioCtx.state === 'running' ? '#16a34a' : '#dc2626';
+}
+
+function ensureAudio() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    audioCtx.onstatechange = updateAudioStatus;
+  }
+  if (audioCtx.state !== 'running') {
+    audioCtx.resume().then(updateAudioStatus).catch(() => {});
+  }
+  // Unlock WebKit/Safari audio synchronously inside user gesture
+  const b = audioCtx.createBuffer(1, 1, 22050);
+  const s = audioCtx.createBufferSource();
+  s.buffer = b;
+  s.connect(audioCtx.destination);
+  s.start(0);
+  updateAudioStatus();
+}
+document.addEventListener('pointerdown', () => { if (!audioCtx || audioCtx.state !== 'running') ensureAudio(); }, { once: false });
+
+function buildLanes() {
+  const container = document.getElementById('takeLanes');
+  container.innerHTML = '';
+  for (let t = 0; t < 4; t++) {
+    const row = document.createElement('div');
+    row.className = 'lane-row';
+    const lbl = document.createElement('div');
+    lbl.className = 'lane-label';
+    lbl.innerHTML = `<span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${TAKE_COLORS[t]};margin-right:6px;"></span>Take ${t + 1}</span>
+      <button class="mini-solo" id="solo${t}" onclick="toggleSolo(${t})">Solo</button>`;
+    row.appendChild(lbl);
+
+    for (let b = 0; b < 4; b++) {
+      const cell = document.createElement('div');
+      cell.className = 'take-cell';
+      cell.id = `cell_${t}_${b}`;
+      cell.addEventListener('mousedown', () => { isSwiping = true; selectCell(b, t); });
+      cell.addEventListener('mouseenter', () => { if (isSwiping) selectCell(b, t); });
+      const cvs = document.createElement('canvas');
+      cvs.width = 180; cvs.height = 54;
+      cell.appendChild(cvs);
+      row.appendChild(cell);
+    }
+    container.appendChild(row);
+  }
+  document.addEventListener('mouseup', () => { isSwiping = false; });
+  renderAllCells();
+}
+
+function selectCell(bar, take) {
+  comp[bar] = take;
+  soloTake = null;
+  updateSoloBtns();
+  renderAllCells();
+}
+
+function toggleSolo(t) {
+  soloTake = (soloTake === t) ? null : t;
+  updateSoloBtns();
+}
+
+function updateSoloBtns() {
+  for (let t = 0; t < 4; t++) {
+    document.getElementById('solo' + t).classList.toggle('active', soloTake === t);
+  }
+}
+
+function renderAllCells() {
+  for (let b = 0; b < 4; b++) {
+    const chosen = comp[b];
+    const mc = document.getElementById('mc' + b);
+    mc.textContent = `Take ${chosen + 1}`;
+    mc.style.background = TAKE_COLORS[chosen];
+
+    for (let t = 0; t < 4; t++) {
+      const cell = document.getElementById(`cell_${t}_${b}`);
+      cell.classList.toggle('selected', chosen === t);
+      const cvs = cell.querySelector('canvas');
+      const ctx = cvs.getContext('2d');
+      const w = cvs.width, h = cvs.height, mid = h / 2;
+      ctx.clearRect(0, 0, w, h);
+
+      // Subtle centre zero-line
+      ctx.strokeStyle = 'rgba(148,163,184,0.22)';
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(0, mid); ctx.lineTo(w, mid); ctx.stroke();
+
+      // Draw 4 beat grid lines + realistic mirrored DAW waveforms
+      const waveColor = chosen === t ? TAKE_COLORS[t] : 'rgba(148,163,184,0.6)';
+      for (let beat = 0; beat < 4; beat++) {
+        const gx = (beat / 4) * w + 14;
+        ctx.strokeStyle = 'rgba(148,163,184,0.35)';
+        ctx.setLineDash([3,3]);
+        ctx.beginPath(); ctx.moveTo(gx, 3); ctx.lineTo(gx, h - 3); ctx.stroke();
+        ctx.setLineDash([]);
+
+        const offMs = OFFSETS_MS[b][t][beat];
+        const nx = gx + (offMs / 500) * (w / 4);
+        const waveLen = Math.floor(w / 4) - 6;
+
+        // Draw mirrored audio waveform with sharp transient onset & exponential decay
+        ctx.strokeStyle = waveColor;
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        for (let px = 0; px < waveLen; px++) {
+          const x = nx + px;
+          if (x < 0 || x > w) continue;
+          const norm = px / waveLen;
+          const env = (px < 2 ? (px + 1) / 2 : Math.exp(-norm * 3.8));
+          const cycles = 0.65 + (BAR_NOTES[b][beat] / 140) * 0.45;
+          const osc = 0.62 + 0.38 * Math.abs(Math.sin(px * cycles + b + beat));
+          const amp = env * osc * (h * 0.41);
+          ctx.moveTo(x, mid - amp);
+          ctx.lineTo(x, mid + amp);
+        }
+        ctx.stroke();
+
+        // Crisp transient onset tick
+        ctx.strokeStyle = chosen === t ? '#f8fafc' : 'rgba(226,232,240,0.45)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(nx, mid - h * 0.38);
+        ctx.lineTo(nx, mid + h * 0.38);
+        ctx.stroke();
+      }
+    }
+  }
+}
+
+function toggleClick() {
+  clickOn = !clickOn;
+  const b = document.getElementById('btnClick');
+  b.textContent = `Click: ${clickOn ? 'ON' : 'OFF'} [C]`;
+  b.classList.toggle('active', clickOn);
+}
+
+function toggleLoop() {
+  isLooping = !isLooping;
+  const b = document.getElementById('btnLoop');
+  b.textContent = `Loop: ${isLooping ? 'ON' : 'OFF'} [L]`;
+  b.classList.toggle('active', isLooping);
+  if (isLooping) scheduleLoop();
+  else if (loopTimer) { clearTimeout(loopTimer); loopTimer = null; }
+}
+
+function scheduleLoop() {
+  if (loopTimer) clearTimeout(loopTimer);
+  if (!isLooping) return;
+  playCompAudio();
+  loopTimer = setTimeout(scheduleLoop, 4000); // 4 bars at 120 BPM? Wait: 4 beats/bar * 0.25s = 1s/bar -> 4s total!
+}
+
+function playCompAudio() {
+  ensureAudio();
+  // 120 BPM eighth-note feel: 1 beat = 0.25s -> 1 bar = 1.0s, 4 bars = 4.0s
+  const beatDur = 0.25;
+  const now = audioCtx.currentTime + 0.05;
+
+  for (let b = 0; b < 4; b++) {
+    const activeTake = (soloTake !== null) ? soloTake : comp[b];
+    for (let beat = 0; beat < 4; beat++) {
+      const gridTime = now + (b * 4 + beat) * beatDur;
+
+      // Metronome Click
+      if (clickOn) {
+        const co = audioCtx.createOscillator(), cg = audioCtx.createGain();
+        co.type = 'sine';
+        co.frequency.setValueAtTime(beat === 0 ? 1300 : 880, gridTime);
+        cg.gain.setValueAtTime(0.0001, gridTime);
+        cg.gain.linearRampToValueAtTime(0.16, gridTime + 0.003);
+        cg.gain.exponentialRampToValueAtTime(0.0001, gridTime + 0.035);
+        co.connect(cg); cg.connect(audioCtx.destination);
+        co.start(gridTime); co.stop(gridTime + 0.04);
+      }
+
+      // Synth patch note with take timing offset
+      const offSec = OFFSETS_MS[b][activeTake][beat] / 1000;
+      const noteTime = Math.max(now, gridTime + offSec);
+      const o = audioCtx.createOscillator();
+      const f = audioCtx.createBiquadFilter();
+      const g = audioCtx.createGain();
+      o.type = 'sawtooth';
+      o.frequency.setValueAtTime(BAR_NOTES[b][beat], noteTime);
+      f.type = 'lowpass';
+      f.frequency.setValueAtTime(1800, noteTime);
+      f.frequency.exponentialRampToValueAtTime(320, noteTime + 0.19);
+      g.gain.setValueAtTime(0.0001, noteTime);
+      g.gain.linearRampToValueAtTime(0.28, noteTime + 0.008);
+      g.gain.exponentialRampToValueAtTime(0.0001, noteTime + 0.22);
+      o.connect(f); f.connect(g); g.connect(audioCtx.destination);
+      o.start(noteTime); o.stop(noteTime + 0.23);
+    }
+  }
+
+  // Animate playhead across the 4 bars (left: 156px to end)
+  const ph = document.getElementById('playhead');
+  const grid = document.getElementById('dawGrid');
+  ph.style.display = 'block';
+  const startMs = performance.now();
+  const totalMs = 4000;
+  if (animFrame) cancelAnimationFrame(animFrame);
+  function step(ts) {
+    const p = (ts - startMs) / totalMs;
+    if (p >= 1) { ph.style.display = 'none'; return; }
+    const startX = 156;
+    const endX = grid.clientWidth - 4;
+    ph.style.left = (startX + p * (endX - startX)) + 'px';
+    animFrame = requestAnimationFrame(step);
+  }
+  animFrame = requestAnimationFrame(step);
+}
+
+function checkSwipeComp() {
+  const box = document.getElementById('compFeedback');
+  const wrongBars = [];
+  for (let b = 0; b < 4; b++) {
+    if (comp[b] !== BEST_TAKES[b]) wrongBars.push(`Bar ${b + 1}`);
+  }
+  if (wrongBars.length === 0) {
+    box.className = 'callout';
+    box.innerHTML = '<strong>Master Comp Locked!</strong> You swiped the tightest take for all 4 bars (<code>Take 2 &rarr; Take 1 &rarr; Take 4 &rarr; Take 3</code>), locking the synth groove to the click.';
+  } else {
+    box.className = 'callout bad';
+    box.innerHTML = `<strong>Check timing on ${wrongBars.join(', ')}:</strong> Solo the takes with the click ON and look for the take whose note blocks sit right on the dashed beat grid.`;
+  }
+}
+
+function solveSwipeComp() {
+  comp = [...BEST_TAKES];
+  soloTake = null;
+  updateSoloBtns();
+  renderAllCells();
+  checkSwipeComp();
+}
+
+function resetComp() {
+  comp = [0, 0, 0, 0];
+  soloTake = null;
+  updateSoloBtns();
+  renderAllCells();
+}
+
+document.addEventListener('keydown', (e) => {
+  const tag = (e.target && e.target.tagName) || '';
+  if (tag === 'INPUT') return;
+  if (e.code === 'Space' || e.key === 'p' || e.key === 'P') { e.preventDefault(); playCompAudio(); }
+  else if (e.key === 'l' || e.key === 'L') { e.preventDefault(); toggleLoop(); }
+  else if (e.key === 'c' || e.key === 'C') { e.preventDefault(); toggleClick(); }
+});
+
+buildLanes();
+</script>
+</body>
+</html>

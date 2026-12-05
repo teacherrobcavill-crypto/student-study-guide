@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Q6 Case Study 2 · Lead Vocal &amp; Acoustic Guitar DAW Session with Deliberate Insert &amp; Aux Errors (Figure 1) | RJC Audio Study Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/lesson-shell.css" />
+  <link rel="stylesheet" href="/assets/help-understand.css" />
+</head>
+<body
+  class="ssg-shell ssg-assessment-shell"
+  data-topic-slug="reverse-engineering"
+  data-topic-name="Reverse Engineering (Q5 &amp; Q6 Component 3)"
+  data-lesson-key="reverse-engineering:assessment-2"
+  data-lesson-title="Q6 Case Study 2 · Lead Vocal &amp; Acoustic Guitar DAW Session with Deliberate Insert &amp; Aux Errors (Figure 1)"
+  data-lesson-subtitle="9MT0 Component 4 · Section B Question 6 (20-Mark Figure Diagnostic)"
+>
+  <main class="assessment-container">
+    <section class="card-2" style="margin-bottom:20px; display:grid; gap:14px;">
+      <div>
+        <span class="badge amber">Paper Archetype B — DAW Mixer &amp; Signal-Flow Sabotage · 20 Marks</span>
+        <h1 style="margin-top:8px; font-size:1.35rem;">Lead Vocal &amp; Acoustic Guitar DAW Session with Deliberate Insert &amp; Aux Errors (Figure 1)</h1>
+        <p style="margin-top:8px; color:var(--muted); font-size:0.95rem;">Figure 1 shows the DAW mixer and channel insert settings used by a student producing an intimate Folk Vocal and Fingerpicked Acoustic Guitar duet. Critically evaluate the microphone choices, channel insert processing, and auxiliary routing shown, explaining the audible problems and how to correct them. [20 Marks]</p>
+      </div>
+
+      <div style="border-radius:10px; overflow:hidden;" data-no-glossary="true">
+        <svg viewBox="0 0 860 295" width="100%" role="img" aria-label="Figure 1 Folk Vocal and Acoustic Guitar DAW Mixer Diagram" style="display:block;background:#101419;border:1px solid #2c3542;font-family:'JetBrains Mono',monospace;">
+                <text x="18" y="24" fill="#e09f3e" font-size="11" font-weight="700">FIGURE 1: DAW MIXER &amp; SIGNAL ROUTING — FOLK VOCAL &amp; FINGERPICKED ACOUSTIC GUITAR</text>
+
+                <!-- Ch 1: Vocal -->
+                <rect x="20" y="38" width="255" height="240" fill="#161d26" stroke="#475569"/>
+                <text x="32" y="58" fill="#3da598" font-size="10.5" font-weight="700">CH 1: LEAD VOCAL (Pan: R45)</text>
+                <text x="32" y="76" fill="#cbd5e1" font-size="9">Mic: LDC Condenser (+48V ON, 3cm no pop)</text>
+                <rect x="32" y="88" width="230" height="28" fill="#23191c" stroke="#d95d39"/>
+                <text x="40" y="106" fill="#f8fafc" font-size="9">Ins 1: EQ +10dB Shelf &lt;100Hz (No HPF)</text>
+                <rect x="32" y="122" width="230" height="28" fill="#1d2633" stroke="#5c9ead"/>
+                <text x="40" y="140" fill="#f8fafc" font-size="9">Ins 2: Comp (Thr -36dB, 20:1, Atk 0.1ms)</text>
+                <rect x="32" y="156" width="230" height="28" fill="#23191c" stroke="#d95d39"/>
+                <text x="40" y="174" fill="#f8fafc" font-size="9">Ins 3: Noise Gate (Thr -15dB, Rel 8ms)</text>
+                <text x="32" y="206" fill="#e09f3e" font-size="9">Aux 1 Send → Hall Reverb (PRE-FADER, 0dB)</text>
+                <text x="32" y="226" fill="#94a3b8" font-size="9">Headphones: Open-Back @ High Click Vol</text>
+                <text x="32" y="256" fill="#d95d39" font-size="9.5" font-weight="700">Channel Peak Meter: +4.2 dBFS (CLIP)</text>
+
+                <!-- Ch 2: Acoustic Guitar -->
+                <rect x="295" y="38" width="265" height="240" fill="#161d26" stroke="#475569"/>
+                <text x="307" y="58" fill="#5c9ead" font-size="10.5" font-weight="700">CH 2: FINGERPICKED GTR (Pan: C)</text>
+                <text x="307" y="76" fill="#cbd5e1" font-size="9">Mic: Moving-Coil Dynamic @ 1.2m Soundhole</text>
+                <rect x="307" y="88" width="240" height="28" fill="#23191c" stroke="#d95d39"/>
+                <text x="315" y="106" fill="#f8fafc" font-size="9">Ins 1: Preamp Gain +60dB (Heavy Hiss)</text>
+                <rect x="307" y="122" width="240" height="28" fill="#23191c" stroke="#d95d39"/>
+                <text x="315" y="140" fill="#f8fafc" font-size="9">Ins 2: LPF @ 1.8 kHz (24 dB/oct)</text>
+                <rect x="307" y="156" width="240" height="28" fill="#1d2633" stroke="#5c9ead"/>
+                <text x="315" y="174" fill="#f8fafc" font-size="9">Ins 3: Haas Delay Widener (L=0, R=2ms)</text>
+                <text x="307" y="206" fill="#e09f3e" font-size="9">Aux 1 Send → Hall Reverb (PRE-FADER)</text>
+                <text x="307" y="236" fill="#cbd5e1" font-size="9">Fader Level: -1.0 dB</text>
+
+                <!-- Aux 1 Return & Master -->
+                <rect x="580" y="38" width="260" height="240" fill="#161d26" stroke="#e09f3e"/>
+                <text x="592" y="58" fill="#e09f3e" font-size="10.5" font-weight="700">AUX 1: CATHEDRAL REVERB BUS</text>
+                <text x="592" y="84" fill="#d95d39" font-size="9.5">Decay Time: 5.8 s | Pre-Delay: 0 ms</text>
+                <text x="592" y="106" fill="#d95d39" font-size="9.5">Mix Blend Knob: 40% WET / 60% DRY!</text>
+                <line x1="592" y1="126" x2="825" y2="126" stroke="#334155"/>
+                <text x="592" y="150" fill="#3da598" font-size="10.5" font-weight="700">STEREO OUT (MASTER BUS)</text>
+                <text x="592" y="174" fill="#d95d39" font-size="9.5">Insert: Brickwall Limiter (+12dB Boost)</text>
+                <text x="592" y="198" fill="#cbd5e1" font-size="9">Export Format: 128 kbps Mono MP3</text>
+                <text x="592" y="224" fill="#94a3b8" font-size="8.5">Target Style: Intimate Natural Folk Duet</text>
+            </svg>
+      </div>
+
+      <details class="exam-tip">
+        <summary>Examiner AO3 / AO4 Mark-Scheme Checklist &amp; Level 4 Exemplar (Reveal after attempting)</summary>
+        <div style="display:grid; gap:10px; margin-top:8px;">
+          <div>
+            <strong>AO3 Technical Identification (5 Marks):</strong>
+            <ul style="margin:4px 0 0; padding-left:18px;"><li>Ch 1 Vocal: LDC at 3 cm with no pop shield, panned R45; +10 dB low shelf &lt;100 Hz; extreme limiting (20:1, -36 dB, 0.1 ms attack); high-threshold gate (-15 dB, 8 ms release); open-back headphone bleed; +4.2 dBFS channel clipping.</li><li>Ch 2 Guitar: Insensitive moving-coil dynamic placed 1.2 m away facing soundhole (+60 dB preamp hiss); 1.8 kHz 24 dB/oct LPF; 2 ms comb-zone delay.</li><li>Aux &amp; Master: 5.8 s Cathedral reverb with 0 ms pre-delay, Pre-Fader sends, 40% Wet blend; Master +12 dB limiter exported to 128 kbps Mono MP3 (causing 2 ms Haas comb cancellation!).</li></ul>
+          </div>
+          <div>
+            <strong>AO4 Analysis &amp; Evaluation (15 Marks):</strong>
+            <ul style="margin:4px 0 0; padding-left:18px;"><li>Plosive &amp; Proximity Overload: Singing 3 cm from an unshielded LDC triggers extreme proximity boom and breath plosives, massively compounded by the +10 dB &lt;100 Hz shelf—driving +4.2 dBFS clipping and forcing the 20:1 compressor to pump violently while raising open-back click spill.</li><li>Dull, Hissy Fingerpicking: Dynamic coil inertia + 1.2 m distance forces +60 dB noisy preamp gain, while the 1.8 kHz LPF strips all acoustic string/nail pluck detail (2–10 kHz).</li><li>Spatial &amp; Mono Collapse: Panning lead vocal R45 unbalances an intimate duet; 5.8 s 0 ms pre-delay reverb swamps diction; 40% Wet duplicates dry vocals; and collapsing the 2 ms guitar delay to a 128 kbps Mono MP3 introduces a severe 250 Hz/750 Hz comb-filtered notch plus lossy MP3 swirling.</li></ul>
+          </div>
+          <div>
+            <strong>Level 4 Model Response:</strong>
+            <p style="margin-top:4px; white-space:pre-line;">Almost every stage of Figure 1 contradicts the natural intimacy required for an acoustic folk duet. On Channel 1, placing a cardioid LDC 3 cm from the singer without a pop filter [AO3] causes severe proximity-effect bass build-up and turbulent plosive blasts, which the +10 dB &lt;100 Hz low-shelf boost amplifies into +4.2 dBFS digital clipping [AO4]. Feeding this sub-heavy signal into a brickwall 20:1 limiter (-36 dB threshold, 0.1 ms attack) [AO3] crushes vocal micro-dynamics and consonants while bringing open-back headphone click spill dramatically forward between phrases—only for the end-of-chain -15 dB / 8 ms gate to chatter across quiet folk syllables [AO4]. Instead, position the LDC at 15–20 cm behind a dual-layer pop shield with closed-back headphones, apply an 80 Hz HPF, use gentle 2.5:1 opto compression (15–25 ms attack, 3–4 dB GR), and pan the lead vocal dead-centre [AO4].
+
+On Channel 2, using a high-mass moving-coil dynamic at 1.2 m [AO3] yields feeble output that demands +60 dB of noisy preamp gain, while the steep 1.8 kHz 24 dB/oct LPF [AO3] obliterates fingerpicked harmonic sparkle (3–12 kHz) [AO4]; replace with an SDC (or X/Y stereo pair) aimed at the 12th-fret neck joint at 20–30 cm. Finally, routing via Pre-Fader sends into a 5.8 s / 0 ms pre-delay Cathedral reverb set to 40% Wet [AO3] duplicates dry signal while drowning lyric intelligibility, and collapsing the guitar's 2 ms delay widener into a 128 kbps Mono MP3 [AO3] causes destructive 250 Hz comb-filtering notches plus lossy pre-echo artefacts [AO4]. Use a subtle post-fader 1.2 s Room/Plate (100% Wet, 25 ms pre-delay) and export an uncompressed 16-bit/44.1 kHz stereo WAV without master limiting [AO4].</p>
+          </div>
+          <p style="font-size:0.88rem; color:var(--muted);"><strong>Principal Examiner Note:</strong> Every paragraph links at least two interacting parameters together (e.g., 2 ms stereo delay + Mono MP3 export = 250 Hz comb notch; 3 cm LDC + +10 dB low shelf + 20:1 limiter = plosive-triggered pumping).</p>
+        </div>
+      </details>
+    </section>
+
+    <div id="assessmentRoot"></div>
+  </main>
+
+  <script type="application/json" id="assessment-config">
+{
+  "lessonKey": "reverse-engineering:assessment-2",
+  "eyebrow": "Component 4 Section B · Paper Archetype B — DAW Mixer & Signal-Flow Sabotage",
+  "title": "Q6 Case Study 2: Lead Vocal & Acoustic Guitar DAW Session with Deliberate Insert & Aux Errors (Figure 1)",
+  "subtitle": "Inspect the Figure diagram above, then complete the auto-marked AO3/AO4 diagnostic questions below to record your Quiz Response.",
+  "allowAttachment": false,
+  "passPercent": 60,
+  "sections": [
+    {
+      "key": "1",
+      "badge": "Section 1 · AO3",
+      "title": "Technical Identification",
+      "description": "Spot exact equipment, settings, and planted routing traps in the Figure."
+    },
+    {
+      "key": "2",
+      "badge": "Section 2 · AO4",
+      "title": "Evaluation & Re-Engineering",
+      "description": "Connect settings to audible outcomes and specify studio fixes."
+    }
+  ],
+  "returnLinks": [
+    {
+      "label": "← Back to Study Guide Hub",
+      "href": "/"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q6b-1",
+      "section": "1",
+      "sectionLabel": "Section 1 · AO3 Capture & Insert Faults",
+      "type": "mcq",
+      "typeLabel": "Multiple Choice",
+      "prompt": "On Channel 1 (Lead Vocal), why does the channel meter clip at +4.2 dBFS with severe pumping?",
+      "options": [
+        "3 cm LDC distance with no pop shield triggers proximity boom & plosives, amplified by the +10 dB <100 Hz shelf into a 20:1 limiter",
+        "The vocalist is too far away from the microphone at 1.2 m",
+        "The 80 Hz high-pass filter is set too steep"
+      ],
+      "answer": "3 cm LDC distance with no pop shield triggers proximity boom & plosives, amplified by the +10 dB <100 Hz shelf into a 20:1 limiter",
+      "theory": "Proximity bass + plosives + +10 dB low shelf overload the channel and force the extreme 20:1 (-36 dB) compressor to pump violently."
+    },
+    {
+      "id": "q6b-2",
+      "section": "1",
+      "sectionLabel": "Section 1 · AO3 Capture & Insert Faults",
+      "type": "mcq",
+      "typeLabel": "Multiple Choice",
+      "prompt": "What is the audible result of Channel 2's moving-coil dynamic mic at 1.2 m with +60 dB preamp gain and a 1.8 kHz 24 dB/oct LPF?",
+      "options": [
+        "Heavy preamp hiss combined with dull, muffled guitar stripped of fingerpicked string sparkle (3–12 kHz)",
+        "Crisp, intimate fingerpicking with ultra-low noise floor",
+        "Excessive high-frequency sibilance above 8 kHz"
+      ],
+      "answer": "Heavy preamp hiss combined with dull, muffled guitar stripped of fingerpicked string sparkle (3–12 kHz)",
+      "theory": "An insensitive dynamic mic at 1.2 m requires noisy +60 dB gain, and a steep 1.8 kHz LPF removes all acoustic pluck detail."
+    },
+    {
+      "id": "q6b-3",
+      "section": "2",
+      "sectionLabel": "Section 2 · AO4 Routing & Export Evaluation",
+      "type": "fill",
+      "typeLabel": "Fill-in-the-Blank",
+      "prompt": "Diagnose the Auxiliary Reverb and Export errors in Figure 1.",
+      "parts": [
+        "An Aux Reverb return must be set to ",
+        {
+          "key": "b1",
+          "options": [
+            "100% Wet",
+            "40% Wet"
+          ]
+        },
+        " fed by Post-Fader sends, and collapsing a 2 ms Haas delay into a Mono MP3 causes ",
+        {
+          "key": "b2",
+          "options": [
+            "destructive comb filtering",
+            "phantom power loss"
+          ]
+        },
+        "."
+      ],
+      "answer": {
+        "b1": "100% Wet",
+        "b2": "destructive comb filtering"
+      },
+      "theory": "40% Wet on an aux return duplicates dry signal, and summing a 2 ms delayed channel to mono creates a deep 250 Hz comb notch."
+    },
+    {
+      "id": "q6b-4",
+      "section": "2",
+      "sectionLabel": "Section 2 · AO4 Routing & Export Evaluation",
+      "type": "tf",
+      "typeLabel": "True / False",
+      "prompt": "True or False: Using open-back headphones at high click volume during LDC vocal tracking introduces audible metronome spill that heavy compression amplifies.",
+      "answer": "True",
+      "theory": "Closed-back headphones should always be used when tracking with a sensitive condenser mic to prevent headphone click bleed."
+    }
+  ]
+}
+  </script>
+
+  <script defer src="/assets/study-auth.js"></script>
+  <script defer src="/assets/help-understand.js"></script>
+  <script defer src="/assets/lesson-shell.js"></script>
+  <script defer src="/assets/assessment-engine.js"></script>
+</body>
+</html>
