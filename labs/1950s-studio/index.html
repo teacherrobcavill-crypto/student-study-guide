@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1950s Recording Studio Simulator — Acoustic, Tube, Magnetic Tape &amp; Lathe DSP</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='30' fill='%23181a1b' stroke='%23ffb84d' stroke-width='4'/><line x1='32' y1='32' x2='46' y2='14' stroke='%23ef4444' stroke-width='4' stroke-linecap='round'/><circle cx='32' cy='32' r='5' fill='%23ffb84d'/></svg>" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Vintage Monospace Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/labs/studio-effects-shared/css/styles.css" />
+</head>
+<body class="min-h-screen flex flex-col" data-no-glossary="true">
+
+  <!-- =========================================================================
+       TOP MASTER TRANSPORT, PRESETS, A/B CROSSFADER & STEREO VU METER BRIDGE
+       ========================================================================= -->
+  <header class="rack-unit px-3 py-1.5 border-b-2 border-stone-800 sticky top-0 z-30">
+    <div class="max-w-[1680px] mx-auto flex items-center justify-between gap-2 overflow-x-auto">
+
+      <!-- Left: Brand, Pilot Lamp & Transport Controls -->
+      <div class="flex items-center gap-2.5 flex-wrap xl:flex-nowrap min-w-0">
+        <!-- Brand & Pilot Lamp -->
+        <div class="flex items-center gap-2 shrink-0">
+          <span class="rack-screw"></span>
+          <div id="power-lamp" class="jewel-lamp active-amber" title="Tube Heater 6.3V Filament Status"></div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="nameplate">MODEL 1956-A</span>
+              <span id="audio-status-badge" class="text-[10px] px-1.5 py-0.5 rounded bg-stone-900 text-amber-400 border border-amber-500/40 font-bold whitespace-nowrap">
+                STANDBY
+              </span>
+            </div>
+            <p id="telemetry-summary" class="text-[10px] text-stone-400 mt-0.5 whitespace-nowrap">
+              RT60: 0.54s | Slap: 135ms | Lathe: 20.3 ips | HF: 15.5 kHz
+            </p>
+          </div>
+        </div>
+
+        <!-- Master Play / Stop -->
+        <button id="btn-master-play" class="vintage-btn px-3 py-1.5 text-[11px] flex items-center gap-1.5 border-amber-500/70 shrink-0">
+          <span id="play-icon">▶</span>
+          <span id="play-label">START STUDIO SESSION</span>
+        </button>
+
+        <!-- Session Preset Selector -->
+        <div class="flex items-center gap-1.5 bg-stone-950/80 px-2 py-1 rounded border border-stone-800 shrink-0">
+          <label for="preset-select" class="text-[10px] text-stone-400 font-bold uppercase">Preset:</label>
+          <select id="preset-select" class="vintage-select text-[11px] py-0.5 px-1.5">
+            <option value="sun1954">Sun Studio Memphis (1954)</option>
+            <option value="columbia1959">Columbia 30th St. NYC (1959)</option>
+            <option value="chess1955">Chess Records Chicago (1955)</option>
+            <option value="amRadio1956">1956 Dashboard AM Radio</option>
+          </select>
+        </div>
+
+        <!-- Equal-Power A/B Dry vs. 1950s Analog Master Crossfader -->
+        <div class="flex items-center gap-1.5 bg-stone-950/80 px-2.5 py-1 rounded border border-stone-800 shrink-0">
+          <span class="text-[10px] font-bold text-sky-400 uppercase">A: Dry</span>
+          <input id="ab-crossfader" type="range" min="0" max="1" step="0.01" value="1" class="vintage-fader w-20" />
+          <span class="text-[10px] font-bold text-amber-400 uppercase">B: 1950s</span>
+          <span id="ab-readout" class="text-[10px] text-amber-300 font-bold min-w-[42px] text-right">100% B</span>
+        </div>
+
+        <!-- Master Output Trim Knob -->
+        <div class="knob-wrapper flex-row gap-1.5 bg-stone-950/70 px-2 py-1 rounded border border-stone-800 shrink-0">
+          <div class="bakelite-knob knob-sm" data-id="master-vol" data-min="-18" data-max="6" data-step="0.5" data-value="0" data-unit="dB">
+            <div class="knob-indicator"></div>
+          </div>
+          <div class="flex flex-col">
+            <span class="knob-label text-left">MON GAIN</span>
+            <span class="knob-readout">0.0 dB</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Dual Illuminated Master Stereo VU Meters + Vari-Mu GR Meter pinned to top-right -->
+      <div class="flex items-center gap-1.5 ml-auto shrink-0">
+        <div class="vu-bezel">
+          <canvas id="vu-left" width="136" height="68"></canvas>
+        </div>
+        <div class="vu-bezel">
+          <canvas id="vu-right" width="136" height="68"></canvas>
+        </div>
+        <div class="vu-bezel">
+          <canvas id="vu-gr" width="136" height="68"></canvas>
+        </div>
+        <span class="rack-screw ml-0.5"></span>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       MAIN STUDIO WORKSPACE GRID (3 COLUMNS ON DESKTOP)
+       ========================================================================= -->
+  <main class="max-w-[1680px] w-full mx-auto p-2.5 grid grid-cols-1 lg:grid-cols-12 gap-2.5 flex-1">
+
+    <!-- =======================================================================
+         LEFT COLUMN (4 COLS): STAGE 1 — 2D LIVE ROOM ACOUSTICS & 4 STEM LOADERS
+         ======================================================================= -->
+    <div class="lg:col-span-4 flex flex-col gap-2.5">
+
+      <!-- STAGE 1: 35' x 25' x 14' LIVE ROOM ACOUSTIC PLACEMENT -->
+      <div class="rack-unit p-2.5 flex flex-col gap-1.5 flex-1">
+        <div class="flex items-center justify-between border-b border-stone-700/70 pb-1">
+          <div class="flex items-center gap-2">
+            <span class="rack-screw"></span>
+            <span class="nameplate">STAGE 1 // 35'×25'×14' LIVE ROOM ACOUSTICS</span>
+            <button type="button" class="edu-tip-badge edu-amber" data-edu-title="1950s Single-Room Acoustic Bleed & Gobos" data-edu-tip="In 1950s studios (Sun, Chess, RCA Studio B), all musicians played together in one room. Every microphone picks up its primary instrument PLUS delayed, off-axis bleed from the other 3 instruments (inverse-square law 1/d + propagation delay τ = d / 1125 ft/s). Placing wooden/fiberglass Gobos between instruments blocks direct high-frequency bleed!" data-edu-try="Drag Sources (S1–S4), Mics (M1–M4), or Gobo Baffles on the floorplan, and use the mouse wheel to rotate any hovered Mic or Gobo.">?</button>
+          </div>
+          <button id="btn-bleed-toggle" class="vintage-btn active text-[10px]">
+            4×4 MIC BLEED: ON
+          </button>
+        </div>
+
+        <details class="edu-foldable">
+          <summary>
+            <span class="edu-foldable-title">
+              <span class="edu-foldable-tag">Floorplan Controls</span>
+              <span>How to Drag Sources, Aim Microphones &amp; Position Gobos</span>
+            </span>
+            <span class="edu-foldable-chevron">▼</span>
+          </summary>
+          <div class="edu-foldable-body">
+            Drag <strong class="text-amber-300">Sources (S1–S4)</strong>, <strong class="text-amber-300">Mics (M1–M4)</strong>, yellow aim handles, or <strong class="text-amber-300">Acoustic Gobos</strong>. Scroll the mouse wheel over any Mic or Gobo to rotate its polar axis or baffle angle. Moving a mic closer to its source increases <strong>Proximity Effect bass boost</strong>!
+          </div>
+        </details>
+
+        <!-- Interactive 2D Top-Down Room Canvas -->
+        <div class="relative rounded overflow-hidden border-2 border-stone-800 shadow-inner bg-stone-950 flex-1 flex items-center justify-center min-h-[300px]">
+          <canvas id="room-canvas" width="560" height="400" class="w-full h-full block"></canvas>
+        </div>
+
+        <!-- Room Wall Absorption & Sabine Chamber Mix Knobs -->
+        <div class="grid grid-cols-2 gap-2 py-1.5 px-2 bg-stone-950/60 rounded border border-stone-800">
+          <div class="knob-wrapper flex-row justify-center gap-2.5">
+            <div class="bakelite-knob knob-sm" data-id="room-damping" data-min="0.12" data-max="0.80" data-step="0.02" data-value="0.32" data-unit="%">
+              <div class="knob-indicator"></div>
+            </div>
+            <div>
+              <div class="knob-label text-left">WALL DRAPES (α)</div>
+              <div class="knob-readout">32%</div>
+            </div>
+          </div>
+
+          <div class="knob-wrapper flex-row justify-center gap-2.5">
+            <div class="bakelite-knob knob-sm" data-id="room-reverb" data-min="0.0" data-max="1.0" data-step="0.02" data-value="0.28" data-unit="%">
+              <div class="knob-indicator"></div>
+            </div>
+            <div>
+              <div class="knob-label text-left">CHAMBER AMBIENCE</div>
+              <div class="knob-readout">28%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MULTI-STEM SYNTHETIC GENERATOR & CUSTOM AUDIO FILE LOADER -->
+      <div class="rack-unit p-2.5 flex flex-col gap-1.5">
+        <div class="flex items-center justify-between border-b border-stone-700/70 pb-1">
+          <div class="flex items-center gap-2">
+            <span class="rack-screw"></span>
+            <span class="nameplate">STAGE 0 // 4-TRACK STEM GENERATOR &amp; TAPE LOADER</span>
+            <button type="button" class="edu-tip-badge edu-amber" data-edu-title="Procedural 4-Track Stems & Custom WAV Loader" data-edu-tip="Synthesizes 4 isolated 124 BPM rockabilly/jump-blues instruments in real time (Slap Upright Bass, ES-295 Archtop Guitar, Calfskin Drum Kit, and Formant Lead Vocal) or lets you load your own custom audio files into any of the 4 studio positions." data-edu-try="Click SOLO on S1 (Bass) or S4 (Vocal) to hear how its microphone and room bleed behave in isolation.">?</button>
+          </div>
+          <span class="text-[10px] text-stone-400">124 BPM ROCKABILLY / BLUES</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+          <!-- Stem 0: Upright Bass -->
+          <div class="bg-stone-950/80 p-1.5 rounded border border-stone-800 flex flex-col justify-between gap-1">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-amber-400">S1: UPRIGHT BASS</span>
+              <div class="flex gap-1">
+                <button class="vintage-btn px-2 py-0.5 text-[10px]" data-stem-solo="0">SOLO</button>
+                <button class="vintage-btn danger px-2 py-0.5 text-[10px]" data-stem-mute="0">MUTE</button>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-1 text-[10px] text-stone-400">
+              <span id="stem-label-0" class="truncate">Synth: Slap Gut Bass</span>
+              <label class="vintage-btn px-1.5 py-0.5 text-[9px] cursor-pointer shrink-0">
+                LOAD WAV
+                <input type="file" accept="audio/*" class="hidden" data-stem-file="0" />
+              </label>
+            </div>
+          </div>
+
+          <!-- Stem 1: Archtop Guitar -->
+          <div class="bg-stone-950/80 p-1.5 rounded border border-stone-800 flex flex-col justify-between gap-1">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-sky-400">S2: ARCHTOP GTR</span>
+              <div class="flex gap-1">
+                <button class="vintage-btn px-2 py-0.5 text-[10px]" data-stem-solo="1">SOLO</button>
+                <button class="vintage-btn danger px-2 py-0.5 text-[10px]" data-stem-mute="1">MUTE</button>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-1 text-[10px] text-stone-400">
+              <span id="stem-label-1" class="truncate">Synth: ES-295 Hollowbody</span>
+              <label class="vintage-btn px-1.5 py-0.5 text-[9px] cursor-pointer shrink-0">
+                LOAD WAV
+                <input type="file" accept="audio/*" class="hidden" data-stem-file="1" />
+              </label>
+            </div>
+          </div>
+
+          <!-- Stem 2: Calfskin Drums -->
+          <div class="bg-stone-950/80 p-1.5 rounded border border-stone-800 flex flex-col justify-between gap-1">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-emerald-400">S3: CALFSKIN KIT</span>
+              <div class="flex gap-1">
+                <button class="vintage-btn px-2 py-0.5 text-[10px]" data-stem-solo="2">SOLO</button>
+                <button class="vintage-btn danger px-2 py-0.5 text-[10px]" data-stem-mute="2">MUTE</button>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-1 text-[10px] text-stone-400">
+              <span id="stem-label-2" class="truncate">Synth: Gretsch Kit Swing</span>
+              <label class="vintage-btn px-1.5 py-0.5 text-[9px] cursor-pointer shrink-0">
+                LOAD WAV
+                <input type="file" accept="audio/*" class="hidden" data-stem-file="2" />
+              </label>
+            </div>
+          </div>
+
+          <!-- Stem 3: Lead Vocal -->
+          <div class="bg-stone-950/80 p-1.5 rounded border border-stone-800 flex flex-col justify-between gap-1">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-rose-400">S4: LEAD VOCAL</span>
+              <div class="flex gap-1">
+                <button class="vintage-btn px-2 py-0.5 text-[10px]" data-stem-solo="3">SOLO</button>
+                <button class="vintage-btn danger px-2 py-0.5 text-[10px]" data-stem-mute="3">MUTE</button>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-1 text-[10px] text-stone-400">
+              <span id="stem-label-3" class="truncate">Synth: Formant Crooner</span>
+              <label class="vintage-btn px-1.5 py-0.5 text-[9px] cursor-pointer shrink-0">
+                LOAD WAV
+                <input type="file" accept="audio/*" class="hidden" data-stem-file="3" />
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- =======================================================================
+         CENTER COLUMN (4 COLS): STAGE 2 — 4-CHANNEL ROTARY TUBE CONSOLE & PULTEC EQP-1A3
+         ======================================================================= -->
+    <div class="lg:col-span-4 flex flex-col gap-2.5">
+
+      <!-- STAGE 2A: RCA 76-D / UA 610 4-CHANNEL ROTARY MIXING CONSOLE -->
+      <div class="rack-unit p-2.5 flex flex-col gap-2 flex-1 justify-between">
+        <div class="flex items-center justify-between border-b border-stone-700/70 pb-1">
+          <div class="flex items-center gap-2">
+            <span class="rack-screw"></span>
+            <span class="nameplate">STAGE 2 // RCA 76-D 4-CHANNEL ROTARY CONSOLE</span>
+            <button type="button" class="edu-tip-badge edu-amber" data-edu-title="1950s Mic Transducers & Tube Preamp Saturation" data-edu-tip="Each channel models 3 classic microphones: Neumann U47 (VF14M tube condenser with +2.8dB 4.8kHz presence), RCA 44-BX (velocity ribbon with warm 11.2kHz roll-off & strong bass proximity), and Shure 55SH (cardioid dynamic with +4.6dB 3.1kHz bite). Driving PRE DRIVE saturates the input transformer core and single-ended triode stage." data-edu-try="Switch CH 4 (Vocal) between U47, RCA 44-BX, and Shure 55SH while turning up PRE DRIVE and ECHO SEND!">?</button>
+          </div>
+          <span class="text-[10px] text-stone-400">VF14M / 6SJ7 TUBE PREAMPS</span>
+        </div>
+
+        <!-- 4 Channel Strips Grid -->
+        <div class="grid grid-cols-4 gap-1.5 flex-1">
+
+          <!-- CHANNEL 1: UPRIGHT BASS -->
+          <div class="bg-stone-950/75 p-1.5 rounded border border-stone-800 flex flex-col items-center justify-between gap-1.5">
+            <div class="text-[11px] font-bold text-amber-400 border-b border-stone-800 w-full text-center pb-0.5">
+              CH 1: BASS
+            </div>
+
+            <!-- Mic Selector -->
+            <select class="vintage-select w-full text-[10px]" data-ch-mic="0">
+              <option value="0">U47 Cond.</option>
+              <option value="1" selected>RCA 44-BX</option>
+              <option value="2">Shure 55SH</option>
+            </select>
+
+            <!-- Pad, Phase & Solo Switches -->
+            <div class="flex gap-1 w-full">
+              <button class="vintage-btn flex-1 py-0.5 text-[9px]" data-ch-pad="0">-20dB</button>
+              <button class="vintage-btn flex-1 py-0.5 text-[9px]" data-ch-phase="0">Ø 180°</button>
+            </div>
+            <button class="vintage-btn w-full py-0.5 text-[9px]" data-stem-solo="0">SOLO MIC 1</button>
+
+            <!-- Preamp Drive Knob -->
+            <div class="knob-wrapper">
+              <div class="bakelite-knob knob-sm" data-id="ch-drive-0" data-min="-12" data-max="30" data-step="1" data-value="3" data-unit="dB">
+                <div class="knob-indicator"></div>
+              </div>
+              <span class="knob-label">PRE DRIVE</span>
+              <span class="knob-readout">+3 dB</span>
+            </div>
+
+            <!-- Slapback Echo Aux Send -->
+            <div class="knob-wrapper">
+              <div class="bakelite-knob knob-sm" data-id="ch-aux-0" data-min="0" data-max="1" data-step="0.02" data-value="0.08" data-unit="%">
+                <div class="knob-indicator"></div>
+              </div>
+              <span class="knob-label">ECHO SEND</span>
+              <span class="knob-readout">8%</span>
+            </div>
+
+            <!-- LCR Pan Knob -->
+            <div class="knob-wrapper">
+              <div class="bakelite-knob knob-sm" data-id="ch-pan-0" data-min="-1" data-max="1" data-step="0.05" data-value="0" data-unit="pan">
+                <div class="knob-indicator"></div>
+              </div>
+              <span class="knob-label">LCR PAN</span>
+              <span class="knob-readout">CENTER</span>
+            </div>
+
+            <!-- Daven Rotary Fader -->
+            <div class="knob-wrapper pt-1 border-t border-stone-800 w-full">
+              <div class="bakelite-knob" data-id="ch-fader-0" data-min="-36" data-max="6" data-step="0.5" data-value="0" data-unit="dB">
+                <div class="knob-skirt"></div>
+                <div class="knob-indicator"></div>
+              </div>
+              <span class="knob-label text-amber-300">CH 1 FADER</span>
+              <span class="knob-readout">0.0 dB</span>
+            </div>
+          </div>
+
+          <!-- CHANNEL 2: ARCHTOP GUITAR -->
+          <div class="bg-stone-950/75 p-1.5 rounded border border-stone-800 flex flex-col items-center justify-between gap-1.5">
+            <div class="text-[11px] font-bold text-sky-400 border-b border-stone-800 w-full text-center pb-0.5">
+              CH 2: GUITAR
+            </div>
+
+            <select class="vintage-select w-full text-[10px]" data-ch-mic="1">
+              <option value="0">U47 Cond.</option>
+              <option value="1">RCA 44-BX</option>
+              <option value="2" selected>Shure 55SH</option>
+            </select>
+
+            <div class="flex gap-1 w-full">
+              <button class="vintage-btn flex-1 py-0.5 text-[9px]" data-ch-pad="1">-20dB</button>
+              <button class="vintage-btn flex-1 py-0.5 text-[9px]" data-ch-phase="1">Ø 180°</button>
+            </div>
+            <button class="vintage-btn w-full py-0.5 text-[9px]" data-stem-solo="1">SOLO MIC 2</button>
+
+            <div class="knob-wrapper">
+              <div class="bakelite-knob knob-sm" data-id="ch-drive-1" data-min="-12" data-max="30" data-step="1" data-value="4" data-unit="dB">
+                <div class="knob-indicator"></div>
+              </div>
+              <span class="knob-label">PRE DRIVE</span>
+              <span class="knob-readout">+4 dB</span>
+            </div>
+
+            <div class="knob-wrapper">
+              <div class="bakelite-knob knob-sm" data-id="ch-aux-1" data-min="0" data-max="1" data-step="0.02" data-value="0.28" data-unit="%">
+                <div class="knob-indicator"></div>
+              </div>
+              <span class="knob-label">ECHO SEND</span>
+              <span class="knob-readout">28%</span>
+            </div>
+
+            <div class="knob-wrapper">
+              <div class="bakelite-knob knob-sm" data-id="ch-pan-1" data-min="-1" data-max="1" data-step="0.05" data-value="-0.55" data-unit="pan">
+                <div class="knob-indicator"></div>
+              </div>
+              <span class="knob-label">LCR PAN</span>
+              <span class="knob-readout">L 55%</span>
+            </div>
+
+            <div class="knob-wrapper pt-1 border-t border-stone-800 w-full">
+              <div class="bakelite-knob" data-id="ch-fader-1" data-min="-36" data-max="6" data-step="0.5" data-value="-1.5" data-unit="dB">
+                <div class="knob-skirt"></div>
+                <div class="knob-indicator"></div>
+              </div>
+              <span class="knob-label text-amber-300">CH 2 FADER</span>
+              <span class="knob-readout">-1.5 dB</span>
+            </div>
+          </div>
+
+          <!-- CHANNEL 3: CALFSKIN DRUMS -->
+          <div class="bg-stone-950/75 p-1.5 rounded border border-stone-800 flex flex-col items-center justify-between gap-1.5">
+            <div class="text-[11px] font-bold text-emerald-400 border-b border-stone-800 w-full text-center pb-0.5">
+              CH 3: DRUMS
+            </div>
+
+            <select class="vintage-select w-full text-[10px]" data-ch-mic="2">
+              <option value="0" selected>U47 Cond.</option>
+              <option value="1">RCA 44-BX</option>
+              <option value="2">Shure 55SH</option>
+            </select>
+
+            <div class="flex gap-1 w-full">
+              <button class="vintage-btn flex-1 py-0.5 text-[9px]" data-ch-pad="2">-20dB</button>
+              <button class="vintage-btn flex-1 py-0.5 text-[9px]" data-ch-phase="2">Ø 180°</button>
+            </div>
+            <button class="vintage-btn w-full py-0.5 text-[9px]" data-stem-solo="2">SOLO MIC 3</button>
+
+            <div class="knob-wrapper">
+              <div class="bakelite-knob knob-sm" data-id="ch-drive-2" data-min="-12" data-max="30" data-step="1" data-value="2" data-unit="dB">
+                <div class="knob-indicator"></div>
+              </div>
+              <span class="knob-label">PRE DRIVE</span>
+              <span class="knob-readout">+2 dB</span>
+            </div>
+
+            <div class="knob-wrapper">
+              <div class="bakelite-knob knob-sm" data-id="ch-aux-2" data-min="0" data-max="1" data-step="0.02" data-value="0.12" data-unit="%">
+                <div class="knob-indicator"></div>
+              </div>
+              <span class="knob-label">ECHO SEND</span>
+              <span class="knob-readout">12%</span>
+            </div>
+
+            <div class="knob-wrapper">
+              <div class="bakelite-knob knob-sm" data-id="ch-pan-2" data-min="-1" data-max="1" data-step="0.05" data-value="0.55" data-unit="pan">
+                <div class="knob-indicator"></div>
+              </div>
+              <span class="knob-label">LCR PAN</span>
+              <span class="knob-readout">R 55%</span>
+            </div>
+
+            <div class="knob-wrapper pt-1 border-t border-stone-800 w-full">
+              <div class="bakelite-knob" data-id="ch-fader-2" data-min="-36" data-max="6" data-step="0.5" data-value="-1.0" data-unit="dB">
+                <div class="knob-skirt"></div>
+                <div class="knob-indicator"></div>
+              </div>
+              <span class="knob-label text-amber-300">CH 3 FADER</span>
+              <span class="knob-readout">-1.0 dB</span>
+            </div>
+          </div>
+
+          <!-- CHANNEL 4: LEAD VOCAL -->
+          <div class="bg-stone-950/75 p-1.5 rounded border border-stone-800 flex flex-col items-center justify-between gap-1.5">
+            <div class="text-[11px] font-bold text-rose-400 border-b border-stone-800 w-full text-center pb-0.5">
+              CH 4: VOCAL
+            </div>
+
+            <select class="vintage-select w-full text-[10px]" data-ch-mic="3">
+              <option value="0" selected>U47 Cond.</option>
+              <option value="1">RCA 44-BX</option>
+              <option value="2">Shure 55SH</option>
+            </select>
+
+            <div class="flex gap-1 w-full">
+              <button class="vintage-btn flex-1 py-0.5 text-[9px]" data-ch-pad="3">-20dB</button>
+              <button class="vintage-btn flex-1 py-0.5 text-[9px]" data-ch-phase="3">Ø 180°</button>
+            </div>
+            <button class="vintage-btn w-full py-0.5 text-[9px]" data-stem-solo="3">SOLO MIC 4</button>
+
+            <div class="knob-wrapper">
+              <div class="bakelite-knob knob-sm" data-id="ch-drive-3" data-min="-12" data-max="30" data-step="1" data-value="4" data-unit="dB">
+                <div class="knob-indicator"></div>
+              </div>
+              <span class="knob-label">PRE DRIVE</span>
+              <span class="knob-readout">+4 dB</span>
+            </div>
+
+            <div class="knob-wrapper">
+              <div class="bakelite-knob knob-sm" data-id="ch-aux-3" data-min="0" data-max="1" data-step="0.02" data-value="0.52" data-unit="%">
+                <div class="knob-indicator"></div>
+              </div>
+              <span class="knob-label">ECHO SEND</span>
+              <span class="knob-readout">52%</span>
+            </div>
+
+            <div class="knob-wrapper">
+              <div class="bakelite-knob knob-sm" data-id="ch-pan-3" data-min="-1" data-max="1" data-step="0.05" data-value="0" data-unit="pan">
+                <div class="knob-indicator"></div>
+              </div>
+              <span class="knob-label">LCR PAN</span>
+              <span class="knob-readout">CENTER</span>
+            </div>
+
+            <div class="knob-wrapper pt-1 border-t border-stone-800 w-full">
+              <div class="bakelite-knob" data-id="ch-fader-3" data-min="-36" data-max="6" data-step="0.5" data-value="1.5" data-unit="dB">
+                <div class="knob-skirt"></div>
+                <div class="knob-indicator"></div>
+              </div>
+              <span class="knob-label text-amber-300">CH 4 FADER</span>
+              <span class="knob-readout">+1.5 dB</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- STAGE 2B: PULTEC EQP-1A3 PASSIVE PROGRAM EQUALIZER -->
+      <div class="rack-unit rack-unit-sage p-2.5 flex flex-col gap-2">
+        <div class="flex items-center justify-between border-b border-stone-600/60 pb-1">
+          <div class="flex items-center gap-2">
+            <span class="rack-screw"></span>
+            <span class="nameplate">PULSE TECHNIQUES INC. // EQP-1A3 PROGRAM EQ</span>
+            <button type="button" class="edu-tip-badge edu-amber" data-edu-title="Pultec EQP-1A3 & The 'Low-End Trick'" data-edu-tip="A passive LC/RC equalizer followed by a push-pull 12AX7/12AU7 tube makeup amplifier to restore 16 dB of passive insertion loss. Because LF BOOST and LF ATTEN tap slightly offset corner frequencies, turning BOTH up at 60 Hz boosts sub-bass weight while carving a clean notch just above 100 Hz!" data-edu-try="Set LOW CPS to 60 Hz, crank LF BOOST to 7 and LF ATTEN to 5, then toggle 'EQ IN' to hear the punchy Pultec low-end curve.">?</button>
+          </div>
+          <button id="btn-pultec-bypass" class="vintage-btn active text-[10px]">EQ IN</button>
+        </div>
+
+        <div class="grid grid-cols-4 gap-2 bg-stone-950/55 p-2 rounded border border-stone-700/60">
+          <!-- LF CPS Selector (20, 30, 60, 100 Hz) -->
+          <div class="knob-wrapper">
+            <div class="bakelite-knob knob-sm knob-brass" data-id="pultec-lowFreq" data-steps="20,30,60,100" data-value="60" data-unit="Hz">
+              <div class="knob-indicator"></div>
+            </div>
+            <span class="knob-label">LOW CPS</span>
+            <span class="knob-readout">60 Hz</span>
+          </div>
+
+          <!-- LF Boost (0 to 10) -->
+          <div class="knob-wrapper">
+            <div class="bakelite-knob knob-sm" data-id="pultec-lowBoost" data-min="0" data-max="10" data-step="0.2" data-value="3.5" data-unit="">
+              <div class="knob-indicator"></div>
+            </div>
+            <span class="knob-label">LF BOOST</span>
+            <span class="knob-readout">3.5</span>
+          </div>
+
+          <!-- LF Atten (0 to 10) — Simultaneous Boost + Atten = Pultec Low-End Trick! -->
+          <div class="knob-wrapper">
+            <div class="bakelite-knob knob-sm" data-id="pultec-lowAtten" data-min="0" data-max="10" data-step="0.2" data-value="2.5" data-unit="">
+              <div class="knob-indicator"></div>
+            </div>
+            <span class="knob-label">LF ATTEN</span>
+            <span class="knob-readout">2.5</span>
+          </div>
+
+          <!-- HF Bandwidth Q (0=Sharp, 10=Broad) -->
+          <div class="knob-wrapper">
+            <div class="bakelite-knob knob-sm" data-id="pultec-bandwidth" data-min="0" data-max="10" data-step="0.2" data-value="5.0" data-unit="">
+              <div class="knob-indicator"></div>
+            </div>
+            <span class="knob-label">BANDWIDTH</span>
+            <span class="knob-readout">5.0</span>
+          </div>
+
+          <!-- HF KCS Selector (3, 4, 5, 8, 10, 12, 16 kHz) -->
+          <div class="knob-wrapper">
+            <div class="bakelite-knob knob-sm knob-brass" data-id="pultec-highFreq" data-steps="3000,4000,5000,8000,10000,12000,16000" data-value="8000" data-unit="Hz">
+              <div class="knob-indicator"></div>
+            </div>
+            <span class="knob-label">HIGH KCS</span>
+            <span class="knob-readout">8 kHz</span>
+          </div>
+
+          <!-- HF Boost (0 to 10) -->
+          <div class="knob-wrapper">
+            <div class="bakelite-knob knob-sm" data-id="pultec-highBoost" data-min="0" data-max="10" data-step="0.2" data-value="4.0" data-unit="">
+              <div class="knob-indicator"></div>
+            </div>
+            <span class="knob-label">HF BOOST</span>
+            <span class="knob-readout">4.0</span>
+          </div>
+
+          <!-- HF Atten Selector (5, 10, 20 kHz) -->
+          <div class="knob-wrapper">
+            <div class="bakelite-knob knob-sm knob-brass" data-id="pultec-attenFreq" data-steps="5000,10000,20000" data-value="10000" data-unit="Hz">
+              <div class="knob-indicator"></div>
+            </div>
+            <span class="knob-label">ATTEN KCS</span>
+            <span class="knob-readout">10 kHz</span>
+          </div>
+
+          <!-- HF Atten (0 to 10) -->
+          <div class="knob-wrapper">
+            <div class="bakelite-knob knob-sm" data-id="pultec-highAtten" data-min="0" data-max="10" data-step="0.2" data-value="1.5" data-unit="">
+              <div class="knob-indicator"></div>
+            </div>
+            <span class="knob-label">HF ATTEN</span>
+            <span class="knob-readout">1.5</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- =======================================================================
+         RIGHT COLUMN (4 COLS): FAIRCHILD 660 VARI-MU, AMPEX 300/350 TAPE & SCULLY LATHE
+         ======================================================================= -->
+    <div class="lg:col-span-4 flex flex-col gap-2.5 justify-between">
+
+      <!-- STAGE 2C: FAIRCHILD 660 / GATES STA-LEVEL VARIABLE-MU COMPRESSOR -->
+      <div class="rack-unit p-2.5 flex flex-col gap-2">
+        <div class="flex items-center justify-between border-b border-stone-700/70 pb-1">
+          <div class="flex items-center gap-2">
+            <span class="rack-screw"></span>
+            <span class="nameplate">FAIRCHILD MODEL 660 // VARIABLE-MU LIMITER</span>
+            <button type="button" class="edu-tip-badge edu-amber" data-edu-title="Fairchild 660 Variable-Mu Tube Compression" data-edu-tip="'Variable-Mu' means the compression ratio is not fixed—rectified feedback control voltage directly re-biases remote-cutoff 6386 triode grids, smoothly transitioning from gentle 2:1 compression on small peaks to 20:1 brickwall limiting on loud transients. Time Constants 5 & 6 use dual RC networks that recover quickly from brief snares but hold steady on sustained program density." data-edu-try="Push IN GAIN and AC THRESH up while watching the 660 VARI-MU meter in the top bridge.">?</button>
+          </div>
+          <button id="btn-varimu-bypass" class="vintage-btn active text-[10px]">LIMITER IN</button>
+        </div>
+
+        <div class="grid grid-cols-5 gap-1.5 bg-stone-950/60 p-2 rounded border border-stone-800">
+          <div class="knob-wrapper">
+            <div class="bakelite-knob knob-sm" data-id="varimu-inputGainDb" data-min="-12" data-max="24" data-step="0.5" data-value="4.0" data-unit="dB">
+              <div class="knob-indicator"></div>
+            </div>
+            <span class="knob-label">IN GAIN</span>
+            <span class="knob-readout">+4.0 dB</span>
+          </div>
+
+          <div class="knob-wrapper">
+            <div class="bakelite-knob knob-sm" data-id="varimu-threshold" data-min="0.0" data-max="1.0" data-step="0.02" data-value="0.45" data-unit="%">
+              <div class="knob-indicator"></div>
+            </div>
+            <span class="knob-label">AC THRESH</span>
+            <span class="knob-readout">45%</span>
+          </div>
+
+          <div class="knob-wrapper">
+            <div class="bakelite-knob knob-sm knob-brass" data-id="varimu-timeConstant" data-steps="1,2,3,4,5,6" data-value="3" data-unit="">
+              <div class="knob-indicator"></div>
+            </div>
+            <span class="knob-label">TIME CONST</span>
+            <span class="knob-readout">3</span>
+          </div>
+
+          <div class="knob-wrapper">
+            <div class="bakelite-knob knob-sm" data-id="varimu-dcBias" data-min="0.0" data-max="1.0" data-step="0.05" data-value="0.35" data-unit="%">
+              <div class="knob-indicator"></div>
+            </div>
+            <span class="knob-label">DC KNEE</span>
+            <span class="knob-readout">35%</span>
+          </div>
+
+          <div class="knob-wrapper">
+            <div class="bakelite-knob knob-sm" data-id="varimu-outputGainDb" data-min="-12" data-max="18" data-step="0.5" data-value="3.0" data-unit="dB">
+              <div class="knob-indicator"></div>
+            </div>
+            <span class="knob-label">MAKEUP</span>
+            <span class="knob-readout">+3.0 dB</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 3: AMPEX 300 MASTER 1/4" TAPE & SUN STUDIO AMPEX 350 SLAPBACK ECHO -->
+      <div class="rack-unit p-2.5 flex flex-col gap-2 flex-1 justify-between">
+        <div class="flex items-center justify-between border-b border-stone-700/70 pb-1">
+          <div class="flex items-center gap-2">
+            <span class="rack-screw"></span>
+            <span class="nameplate">STAGE 3 // AMPEX 300 MASTER &amp; 350 SLAPBACK TAPE</span>
+            <button type="button" class="edu-tip-badge edu-amber" data-edu-title="Ampex 300/350 Magnetic Tape & Sun Studio Slapback" data-edu-tip="Models Jiles-Atherton ferromagnetic domain hysteresis on Scotch 111 ferric oxide tape, playback head contour bump (62 Hz at 15 IPS; 36 Hz at 7.5 IPS), capstan wow/flutter, and Sam Phillips' legendary Ampex 350 Slapback Echo (created by the 2.025-inch physical gap between Record and Reproduce heads: 135 ms at 15 IPS or 270 ms at 7.5 IPS)." data-edu-try="Toggle 'SLAP DECK: 15 IPS (135ms)' vs '7.5 IPS (270ms)' and adjust SLAP MIX and REC DRIVE!">?</button>
+          </div>
+          <div class="flex gap-1">
+            <button id="btn-tape-speed" class="vintage-btn active text-[10px]">MASTER: 15 IPS</button>
+            <button id="btn-tape-bypass" class="vintage-btn active text-[10px]">TAPE IN</button>
+          </div>
+        </div>
+
+        <!-- Animated Dual 10.5" Aluminum NAB Tape Reels -->
+        <div class="flex items-center justify-around bg-stone-950/80 py-1.5 px-3 rounded border border-stone-800">
+          <div id="reel-supply" class="w-12 h-12 rounded-full border-2 border-stone-400 bg-stone-900 flex items-center justify-center relative shadow-md">
+            <div class="w-3 h-3 rounded-full bg-stone-300"></div>
+            <div class="absolute w-full h-0.5 bg-stone-500/70"></div>
+            <div class="absolute w-full h-0.5 bg-stone-500/70 rotate-60"></div>
+            <div class="absolute w-full h-0.5 bg-stone-500/70 -rotate-60"></div>
+          </div>
+
+          <div class="flex flex-col items-center text-center">
+            <span class="text-[10px] font-bold text-amber-400 tracking-widest">SCOTCH 111 OXIDE</span>
+            <span id="slapback-status" class="text-[10px] text-sky-400">2.025" HEAD GAP: 135 ms</span>
+            <button id="btn-slap-speed" class="vintage-btn mt-1 text-[9px] py-0.5 px-2">
+              SLAP DECK: 15 IPS (135ms)
+            </button>
+          </div>
+
+          <div id="reel-takeup" class="w-12 h-12 rounded-full border-2 border-stone-400 bg-stone-900 flex items-center justify-center relative shadow-md">
+            <div class="w-3 h-3 rounded-full bg-stone-300"></div>
+            <div class="absolute w-full h-0.5 bg-stone-500/70"></div>
+            <div class="absolute w-full h-0.5 bg-stone-500/70 rotate-60"></div>
+            <div class="absolute w-full h-0.5 bg-stone-500/70 -rotate-60"></div>
+          </div>
+        </div>
+
+        <!-- Master Tape Hysteresis + Slapback Knobs -->
+        <div class="grid grid-cols-3 sm:grid-cols-6 gap-1.5 bg-stone-950/60 p-2 rounded border border-stone-800">
+          <div class="knob-wrapper">
+            <div class="bakelite-knob knob-sm" data-id="tape-recordDriveDb" data-min="-12" data-max="18" data-step="0.5" data-value="3.0" data-unit="dB">
+              <div class="knob-indicator"></div>
+            </div>
+            <span class="knob-label">REC DRIVE</span>
+            <span class="knob-readout">+3.0 dB</span>
+          </div>
+
+          <div class="knob-wrapper">
+            <div class="bakelite-knob knob-sm" data-id="tape-biasTrim" data-min="-1.0" data-max="1.0" data-step="0.05" data-value="0.15" data-unit="">
+              <div class="knob-indicator"></div>
+            </div>
+            <span class="knob-label">AC BIAS</span>
+            <span class="knob-readout">0.15</span>
+          </div>
+
+          <div class="knob-wrapper">
+            <div class="bakelite-knob knob-sm" data-id="tape-wowFlutter" data-min="0.0" data-max="1.0" data-step="0.02" data-value="0.28" data-unit="%">
+              <div class="knob-indicator"></div>
+            </div>
+            <span class="knob-label">WOW/FLUT</span>
+            <span class="knob-readout">28%</span>
+          </div>
+
+          <div class="knob-wrapper">
+            <div class="bakelite-knob knob-sm" data-id="tape-hissLevel" data-min="0.0" data-max="1.0" data-step="0.02" data-value="0.18" data-unit="%">
+              <div class="knob-indicator"></div>
+            </div>
+            <span class="knob-label">OXIDE HISS</span>
+            <span class="knob-readout">18%</span>
+          </div>
+
+          <div class="knob-wrapper">
+            <div class="bakelite-knob knob-sm" data-id="tape-slapReturn" data-min="0.0" data-max="1.0" data-step="0.02" data-value="0.48" data-unit="%">
+              <div class="knob-indicator"></div>
+            </div>
+            <span class="knob-label">SLAP MIX</span>
+            <span class="knob-readout">48%</span>
+          </div>
+
+          <div class="knob-wrapper">
+            <div class="bakelite-knob knob-sm" data-id="tape-slapFeedback" data-min="0.0" data-max="0.85" data-step="0.02" data-value="0.18" data-unit="%">
+              <div class="knob-indicator"></div>
+            </div>
+            <span class="knob-label">SLAP REGEN</span>
+            <span class="knob-readout">18%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 4: SCULLY 601 MASTER DISC CUTTING LATHE & ALTEC 604B MONITOR -->
+      <div class="rack-unit rack-unit-oxblood p-2.5 flex flex-col gap-2">
+        <div class="flex items-center justify-between border-b border-stone-600/60 pb-1">
+          <div class="flex items-center gap-2">
+            <span class="rack-screw"></span>
+            <span class="nameplate">STAGE 4 // SCULLY 601 DISC LATHE &amp; ALTEC 604B</span>
+            <button type="button" class="edu-tip-badge edu-amber" data-edu-title="Scully 601 Master Disc Lathe & Inner-Groove Loss" data-edu-tip="Cuts the master lacquer using RIAA Pre-Emphasis (+20 dB HF / -20 dB LF) and an elliptical <150 Hz mono bass filter so vertical excursions don't throw the needle out of the groove. As the stylus moves from the outer rim (r = 5.75&quot;) toward the inner label (r = 2.15&quot;), tangential groove velocity v = ω·r drops by over 60%, causing progressive high-frequency scanning loss and pinch distortion!" data-edu-try="Turn GROOVE RAD toward 100% (Inner Label) on 33⅓ LP or switch PLATTER to 78 SHELLAC and MONITOR to 1954 AM RADIO.">?</button>
+          </div>
+          <div class="flex gap-1">
+            <button id="btn-lathe-mono" class="vintage-btn active text-[10px]">LATERAL MONO</button>
+            <button id="btn-lathe-bypass" class="vintage-btn active text-[10px]">LATHE IN</button>
+          </div>
+        </div>
+
+        <!-- Platter RPM Speed & Control Room Monitor Speaker Selector -->
+        <div class="flex flex-wrap items-center justify-between gap-1.5 bg-stone-950/65 p-1.5 rounded border border-stone-800">
+          <div class="flex items-center gap-1">
+            <span class="text-[10px] font-bold text-stone-400 mr-1">PLATTER:</span>
+            <button class="vintage-btn text-[10px] py-0.5 px-2" data-lathe-rpm="33.3">33⅓ LP</button>
+            <button class="vintage-btn active text-[10px] py-0.5 px-2" data-lathe-rpm="45">45 SINGLE</button>
+            <button class="vintage-btn text-[10px] py-0.5 px-2" data-lathe-rpm="78">78 SHELLAC</button>
+          </div>
+
+          <div class="flex items-center gap-1">
+            <span class="text-[10px] font-bold text-stone-400 mr-1">MONITOR:</span>
+            <button class="vintage-btn active text-[10px] py-0.5 px-2" data-monitor-mode="altec604">ALTEC 604B</button>
+            <button class="vintage-btn text-[10px] py-0.5 px-2" data-monitor-mode="amRadio">1954 AM RADIO</button>
+            <button class="vintage-btn text-[10px] py-0.5 px-2" data-monitor-mode="flat">FLAT</button>
+          </div>
+        </div>
+
+        <!-- Lathe Cutterhead Drive, Groove Radius, Stylus Accel Limiter & Surface Crackle Knobs -->
+        <div class="grid grid-cols-4 gap-2 bg-stone-950/60 p-2 rounded border border-stone-800">
+          <div class="knob-wrapper">
+            <div class="bakelite-knob knob-sm" data-id="lathe-cutterDriveDb" data-min="-12" data-max="15" data-step="0.5" data-value="2.0" data-unit="dB">
+              <div class="knob-indicator"></div>
+            </div>
+            <span class="knob-label">HOT CUT</span>
+            <span class="knob-readout">+2.0 dB</span>
+          </div>
+
+          <div class="knob-wrapper">
+            <div class="bakelite-knob knob-sm" data-id="lathe-groovePosition" data-min="0.0" data-max="1.0" data-step="0.02" data-value="0.25" data-unit="%">
+              <div class="knob-indicator"></div>
+            </div>
+            <span class="knob-label">GROOVE RAD</span>
+            <span class="knob-readout">25%</span>
+          </div>
+
+          <div class="knob-wrapper">
+            <div class="bakelite-knob knob-sm" data-id="lathe-accelLimit" data-min="0.1" data-max="1.0" data-step="0.02" data-value="0.55" data-unit="%">
+              <div class="knob-indicator"></div>
+            </div>
+            <span class="knob-label">HF ACCEL LIM</span>
+            <span class="knob-readout">55%</span>
+          </div>
+
+          <div class="knob-wrapper">
+            <div class="bakelite-knob knob-sm" data-id="lathe-surfaceWear" data-min="0.0" data-max="1.0" data-step="0.02" data-value="0.25" data-unit="%">
+              <div class="knob-indicator"></div>
+            </div>
+            <span class="knob-label">DUST/WEAR</span>
+            <span class="knob-readout">25%</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Main ES6 Application Bootstrap -->
+  <script type="module" src="/labs/studio-effects-shared/src/main-1950s-studio.js"></script>
+</body>
+</html>

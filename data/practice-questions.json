@@ -712,5 +712,165 @@
     ],
     "answer": "Low-level random noise added when reducing bit depth (e.g., 24-bit down to 16-bit) to mask quantisation distortion.",
     "theory": "Apply dither once at the final bounce/export stage when delivering 16-bit CD-quality WAV files from a 24-bit session."
+  },
+  {
+    "id": "pq-fx-era2-1",
+    "termIds": [
+      "plate-reverb"
+    ],
+    "type": "mcq",
+    "typeLabel": "Multiple Choice",
+    "prompt": "Which statement accurately defines Plate Reverb?",
+    "options": [
+      "Electromechanical reverb using a suspended tensioned steel sheet driven by a transducer with a movable damping pad.",
+      "The time in seconds required for reverberant sound pressure level in a room to decay by 60 dB after the sound source stops.",
+      "An audible sync signal striped onto one track of multitrack tape to lock multiple tape decks, drum machines, and MIDI sequencers."
+    ],
+    "answer": "Electromechanical reverb using a suspended tensioned steel sheet driven by a transducer with a movable damping pad.",
+    "theory": "Produces instant, dense, bright diffusion without early-reflection room slap—classic on 1960s–1980s vocals and snare drums."
+  },
+  {
+    "id": "pq-fx-era2-2",
+    "termIds": [
+      "tape-flanging"
+    ],
+    "type": "mcq",
+    "typeLabel": "Multiple Choice",
+    "prompt": "Which statement accurately defines Tape Flanging?",
+    "options": [
+      "Sweeping comb-filter modulation created by summing two synchronised tape decks while slowing one reel flange by 0–10 ms.",
+      "Stationary low-frequency resonance peaks and cancellation nulls formed when sound reflects repeatedly between parallel room boundaries.",
+      "Computerised SSL 4000 console memory system that saved every knob position and recorded VCA fader movements across mix sessions."
+    ],
+    "answer": "Sweeping comb-filter modulation created by summing two synchronised tape decks while slowing one reel flange by 0–10 ms.",
+    "theory": "As the delayed copy passes through 0 ms (through-zero), harmonically spaced comb notches sweep dramatically across the spectrum."
+  },
+  {
+    "id": "pq-fx-era2-3",
+    "termIds": [
+      "tape-echo"
+    ],
+    "type": "mcq",
+    "typeLabel": "Multiple Choice",
+    "prompt": "Which statement accurately defines Tape Echo?",
+    "options": [
+      "Analogue delay using a moving magnetic tape loop passing across a record head and one or more playback heads with feedback.",
+      "Analogue companding encode/decode system that boosts quiet high frequencies onto tape and attenuates them on playback to mask tape hiss.",
+      "A dense reverb tail abruptly cut off by a noise gate triggered from the dry drum hit, creating an explosive 1980s snare sound."
+    ],
+    "answer": "Analogue delay using a moving magnetic tape loop passing across a record head and one or more playback heads with feedback.",
+    "theory": "Varying tape motor speed changes delay time and pitch; repeated passes add warm HF roll-off, wow/flutter, and tape saturation."
+  },
+  {
+    "id": "pq-fx-era2-4",
+    "termIds": [
+      "rt60-reverberation-time"
+    ],
+    "type": "mcq",
+    "typeLabel": "Multiple Choice",
+    "prompt": "Which statement accurately defines RT60 Reverberation Time?",
+    "options": [
+      "The time in seconds required for reverberant sound pressure level in a room to decay by 60 dB after the sound source stops.",
+      "An audible sync signal striped onto one track of multitrack tape to lock multiple tape decks, drum machines, and MIDI sequencers.",
+      "Soft harmonic distortion and gentle transient compression produced when pushing signal levels hot onto magnetic tape."
+    ],
+    "answer": "The time in seconds required for reverberant sound pressure level in a room to decay by 60 dB after the sound source stops.",
+    "theory": "Large live rooms have longer RT60 (~0.8–1.5 s) for natural bloom, whereas damped control/vocal booths target shorter RT60 (~0.2–0.3 s)."
+  },
+  {
+    "id": "pq-fx-era2-5",
+    "termIds": [
+      "standing-waves"
+    ],
+    "type": "mcq",
+    "typeLabel": "Multiple Choice",
+    "prompt": "Which statement accurately defines Standing Waves?",
+    "options": [
+      "Stationary low-frequency resonance peaks and cancellation nulls formed when sound reflects repeatedly between parallel room boundaries.",
+      "Computerised SSL 4000 console memory system that saved every knob position and recorded VCA fader movements across mix sessions.",
+      "Electromechanical reverb using a suspended tensioned steel sheet driven by a transducer with a movable damping pad."
+    ],
+    "answer": "Stationary low-frequency resonance peaks and cancellation nulls formed when sound reflects repeatedly between parallel room boundaries.",
+    "theory": "Fundamental axial mode frequency is f₁ = 343 / (2L). Square rooms stack identical length/width modes, causing severe bass booms."
+  },
+  {
+    "id": "pq-fx-era2-6",
+    "termIds": [
+      "dolby-noise-reduction"
+    ],
+    "type": "mcq",
+    "typeLabel": "Multiple Choice",
+    "prompt": "Which statement accurately defines Dolby Noise Reduction?",
+    "options": [
+      "Analogue companding encode/decode system that boosts quiet high frequencies onto tape and attenuates them on playback to mask tape hiss.",
+      "A dense reverb tail abruptly cut off by a noise gate triggered from the dry drum hit, creating an explosive 1980s snare sound.",
+      "Sweeping comb-filter modulation created by summing two synchronised tape decks while slowing one reel flange by 0–10 ms."
+    ],
+    "answer": "Analogue companding encode/decode system that boosts quiet high frequencies onto tape and attenuates them on playback to mask tape hiss.",
+    "theory": "Introduced with Dolby A and refined in Dolby SR (1986), dramatically extending usable dynamic range on 24-track analogue tape."
+  },
+  {
+    "id": "pq-fx-era2-7",
+    "termIds": [
+      "smpte-timecode"
+    ],
+    "type": "mcq",
+    "typeLabel": "Multiple Choice",
+    "prompt": "Which statement accurately defines SMPTE Timecode?",
+    "options": [
+      "An audible sync signal striped onto one track of multitrack tape to lock multiple tape decks, drum machines, and MIDI sequencers.",
+      "Soft harmonic distortion and gentle transient compression produced when pushing signal levels hot onto magnetic tape.",
+      "Analogue delay using a moving magnetic tape loop passing across a record head and one or more playback heads with feedback."
+    ],
+    "answer": "An audible sync signal striped onto one track of multitrack tape to lock multiple tape decks, drum machines, and MIDI sequencers.",
+    "theory": "Allowed two 24-track analogue tape machines to run in sample-tight synchronisation (46 usable tracks) throughout the 1980s."
+  },
+  {
+    "id": "pq-fx-era2-8",
+    "termIds": [
+      "ssl-total-recall"
+    ],
+    "type": "mcq",
+    "typeLabel": "Multiple Choice",
+    "prompt": "Which statement accurately defines SSL Total Recall?",
+    "options": [
+      "Computerised SSL 4000 console memory system that saved every knob position and recorded VCA fader movements across mix sessions.",
+      "Electromechanical reverb using a suspended tensioned steel sheet driven by a transducer with a movable damping pad.",
+      "The time in seconds required for reverberant sound pressure level in a room to decay by 60 dB after the sound source stops."
+    ],
+    "answer": "Computerised SSL 4000 console memory system that saved every knob position and recorded VCA fader movements across mix sessions.",
+    "theory": "Transformed large-format pop mixing from live multi-engineer fader rides into repeatable, multi-day mix refinement."
+  },
+  {
+    "id": "pq-fx-era2-9",
+    "termIds": [
+      "gated-reverb"
+    ],
+    "type": "mcq",
+    "typeLabel": "Multiple Choice",
+    "prompt": "Which statement accurately defines Gated Reverb?",
+    "options": [
+      "A dense reverb tail abruptly cut off by a noise gate triggered from the dry drum hit, creating an explosive 1980s snare sound.",
+      "Sweeping comb-filter modulation created by summing two synchronised tape decks while slowing one reel flange by 0–10 ms.",
+      "Stationary low-frequency resonance peaks and cancellation nulls formed when sound reflects repeatedly between parallel room boundaries."
+    ],
+    "answer": "A dense reverb tail abruptly cut off by a noise gate triggered from the dry drum hit, creating an explosive 1980s snare sound.",
+    "theory": "Popularised via SSL talkback/channel dynamics and digital reverbs like the AMS RMX16 and Lexicon 224."
+  },
+  {
+    "id": "pq-fx-era2-10",
+    "termIds": [
+      "tape-saturation"
+    ],
+    "type": "mcq",
+    "typeLabel": "Multiple Choice",
+    "prompt": "Which statement accurately defines Tape Saturation?",
+    "options": [
+      "Soft harmonic distortion and gentle transient compression produced when pushing signal levels hot onto magnetic tape.",
+      "Analogue delay using a moving magnetic tape loop passing across a record head and one or more playback heads with feedback.",
+      "Analogue companding encode/decode system that boosts quiet high frequencies onto tape and attenuates them on playback to mask tape hiss."
+    ],
+    "answer": "Soft harmonic distortion and gentle transient compression produced when pushing signal levels hot onto magnetic tape.",
+    "theory": "Modern hybrid studios still track drums and bass to 24-track tape before dumping into a DAW to capture warm tape saturation."
   }
 ]

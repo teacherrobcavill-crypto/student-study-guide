@@ -597,6 +597,115 @@
       "status": "live",
       "accent": "amber",
       "artType": "check"
+    },
+    {
+      "id": "studio-effects:lesson-1",
+      "lessonKey": "studio-effects:lesson-1",
+      "topicSlug": "studio-effects",
+      "type": "lesson",
+      "order": 1,
+      "title": "Lesson 1 · Plate, Digital Reverb, Tape Echo & Flanging",
+      "url": "/topics/studio-effects/lesson-1.html",
+      "summary": "Interactive zero-build simulators for EMT 140 Plate, Plate/Spring Reverb, Lexicon 224 Digital Reverb, Multi-Head Tape Echo, and Through-Zero Tape Flanging.",
+      "tags": [
+        "Plate Reverb",
+        "Lexicon 224",
+        "Tape Echo",
+        "Tape Flanging",
+        "Aux Sends"
+      ],
+      "keyTermIds": [
+        "plate-reverb",
+        "tape-flanging",
+        "tape-echo",
+        "comb-filtering",
+        "tape-saturation"
+      ],
+      "year": "Both",
+      "components": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "aos": [
+        "AoS1",
+        "AoS3"
+      ],
+      "status": "live",
+      "accent": "amber",
+      "artType": "wave"
+    },
+    {
+      "id": "acoustics:lesson-1",
+      "lessonKey": "acoustics:lesson-1",
+      "topicSlug": "acoustics",
+      "type": "lesson",
+      "order": 1,
+      "title": "Lesson 1 · 3D Room Acoustics, RT60 & Standing Waves",
+      "url": "/topics/acoustics/lesson-1.html",
+      "summary": "Explore acoustic reflections, wall absorption/diffusion, RT60, corner bass loading, and axial standing waves with the 3D Acoustic Ray-Tracer and C4 3D Room Mode engine.",
+      "tags": [
+        "RT60",
+        "Standing Waves",
+        "Absorption",
+        "Diffusion",
+        "3D Acoustics"
+      ],
+      "keyTermIds": [
+        "rt60-reverberation-time",
+        "standing-waves",
+        "comb-filtering"
+      ],
+      "year": "Year 2",
+      "components": [
+        "C1",
+        "C3",
+        "C4"
+      ],
+      "aos": [
+        "AoS2"
+      ],
+      "status": "live",
+      "accent": "cyan",
+      "artType": "polar"
+    },
+    {
+      "id": "history-development-of-recording:lesson-1",
+      "lessonKey": "history-development-of-recording:lesson-1",
+      "topicSlug": "history-development-of-recording",
+      "type": "lesson",
+      "order": 1,
+      "title": "Lesson 1 · 1950s Studio & Era 2 (1970–1995) Production",
+      "url": "/topics/history-development-of-recording/lesson-1.html",
+      "summary": "Full Era 2 (1970–1995) study guide covering Dolby A/SR, SMPTE, SSL 4000 Total Recall, TR-808/909/LinnDrum, Fairlight CMI, Sony PCM-3348, and hybrid tape paired with Vintage Suite, Lexicon 224, and 1950s Studio simulators.",
+      "tags": [
+        "Era 2 (1970–1995)",
+        "Dolby NR",
+        "SMPTE",
+        "SSL 4000",
+        "Gated Reverb",
+        "1950s Studio"
+      ],
+      "keyTermIds": [
+        "dolby-noise-reduction",
+        "smpte-timecode",
+        "ssl-total-recall",
+        "gated-reverb",
+        "tape-saturation",
+        "plate-reverb"
+      ],
+      "year": "Both",
+      "components": [
+        "C3",
+        "C4"
+      ],
+      "aos": [
+        "AoS3"
+      ],
+      "status": "live",
+      "accent": "emerald",
+      "artType": "saw"
     }
   ]
 }
