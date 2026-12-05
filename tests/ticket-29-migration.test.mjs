@@ -39,11 +39,31 @@ test('Ticket #29: all 8 studio_effects simulators exist zero-build under /labs/ 
       `/labs/${slug}/index.html must not contain iframe-leaking back-to-hub links`
     );
 
+    const scriptSrcRe = /<script\b[^>]*type=["']module["'][^>]*src=["']([^"']+)["']/gi;
+    let sm;
+    while ((sm = scriptSrcRe.exec(html)) !== null) {
+      const src = sm[1];
+      if (!src.startsWith('http://') && !src.startsWith('https://')) {
+        const target = path.resolve(labDir, src);
+        assert.equal(fs.existsSync(target), true, `/labs/${slug}/index.html references missing module script "${src}"`);
+      }
+    }
+
     for (const file of walkFiles(labDir)) {
       if (!file.endsWith('.js')) continue;
       const code = fs.readFileSync(file, 'utf8');
       assert.doesNotMatch(code, /\?raw['"]/, `${path.relative(ROOT, file)} must not contain Vite ?raw imports`);
       assert.doesNotMatch(code, /import\s+['"][^'"]+\.css['"]/, `${path.relative(ROOT, file)} must not import CSS via JS`);
+      const importRe = /(?:from\s+|import\s+)['"](\.[^'"]+)['"]/g;
+      let im;
+      while ((im = importRe.exec(code)) !== null) {
+        const resolved = path.resolve(path.dirname(file), im[1]);
+        assert.equal(
+          fs.existsSync(resolved),
+          true,
+          `${path.relative(ROOT, file)} imports missing relative module "${im[1]}"`
+        );
+      }
     }
   }
 });
