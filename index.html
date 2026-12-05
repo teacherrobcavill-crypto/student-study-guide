@@ -369,6 +369,8 @@
       color: var(--violet);
     }
     .video-facade {
+      position: relative;
+      width: 100%;
       aspect-ratio: 16 / 9;
       border-radius: 10px;
       background: linear-gradient(135deg, #0f172a, #1e1b4b);
@@ -381,25 +383,56 @@
       padding: 12px;
       text-align: center;
       color: #f8fafc;
+      font-family: inherit;
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .video-facade-thumb {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+    .video-facade:hover .video-facade-thumb {
+      transform: scale(1.03);
+    }
+    .video-facade-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(11, 15, 23, 0.54), rgba(11, 15, 23, 0.78));
+    }
+    .video-facade-content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
     }
     .video-facade .res-type {
-      background: rgba(167, 139, 250, 0.24);
+      background: rgba(15, 23, 42, 0.82);
       color: #e9d5ff;
-      border: 1px solid rgba(196, 181, 253, 0.45);
+      border: 1px solid rgba(196, 181, 253, 0.55);
     }
     .video-play-btn {
-      width: 54px;
-      height: 54px;
-      border-radius: 50%;
-      border: none;
-      background: #38bdf8;
-      color: #07101d;
-      font-size: 1.25rem;
-      font-weight: 900;
-      cursor: pointer;
+      width: 64px;
+      height: 44px;
+      border-radius: 12px;
+      border: 2px solid #38bdf8;
+      background: rgba(15, 23, 42, 0.9);
+      color: #ffffff;
       display: grid;
       place-items: center;
-      box-shadow: 0 6px 18px rgba(56, 189, 248, 0.35);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+    .video-facade:hover .video-play-btn {
+      background: #0369a1;
+      transform: scale(1.06);
     }
     .video-player-wrap {
       aspect-ratio: 16 / 9;
@@ -957,30 +990,76 @@
       }).join('');
     }
 
+    function extractYouTubeId(embedUrl) {
+      const m = String(embedUrl || '').match(/youtube(?:-nocookie)?\.com\/embed\/([A-Za-z0-9_-]{6,})/);
+      return m ? m[1] : null;
+    }
+
+    function buildClickedEmbedUrl(video) {
+      const base = String(video?.embedUrl || '');
+      if (video?.provider !== 'youtube') return base;
+      try {
+        const u = new URL(base);
+        u.searchParams.set('autoplay', '1');
+        u.searchParams.set('rel', '0');
+        u.searchParams.set('iv_load_policy', '3');
+        return u.toString();
+      } catch {
+        return base;
+      }
+    }
+
+    function attachVideoThumbFallbacks(root) {
+      if (!root) return;
+      root.querySelectorAll('img[data-yt-fallback]').forEach((img) => {
+        const fallback = img.dataset.ytFallback;
+        if (!fallback) return;
+        const swap = () => {
+          if (img.dataset.ytFallbackApplied === 'true') return;
+          img.dataset.ytFallbackApplied = 'true';
+          img.src = fallback;
+        };
+        img.addEventListener('error', swap, { once: true });
+        img.addEventListener('load', () => {
+          if (img.naturalWidth <= 120) swap();
+        }, { once: true });
+        if (img.complete && img.naturalWidth <= 120) swap();
+      });
+    }
+
     function renderVideoPlayer(r) {
       if (!state.loadedVideoIds.has(r.id)) {
+        const ytId = r.provider === 'youtube' ? extractYouTubeId(r.embedUrl) : null;
+        const thumbUrl = r.poster || (ytId ? `https://i.ytimg.com/vi/${encodeURIComponent(ytId)}/maxresdefault.jpg` : '');
+        const fallbackUrl = !r.poster && ytId ? `https://i.ytimg.com/vi/${encodeURIComponent(ytId)}/hqdefault.jpg` : '';
         return `
-          <div class="video-facade">
-            <span class="res-type">${escHtml(r.provider === 'youtube' ? 'YouTube (No-Cookie)' : r.provider === 'r2' ? 'R2 Video' : 'Cloudflare Stream')}${r.duration ? ` · ${escHtml(r.duration)}` : ''}</span>
-            <button type="button" class="video-play-btn" data-play-video="${escHtml(r.id)}" aria-label="Load video: ${escHtml(r.title)}">▶</button>
-            <div style="font-size:0.76rem; color:#cbd5e1;">Click to load video (no autoplay)</div>
-          </div>
+          <button type="button" class="video-facade" data-play-video="${escHtml(r.id)}" aria-label="Play video: ${escHtml(r.title)}">
+            ${thumbUrl ? `<img class="video-facade-thumb" src="${escHtml(thumbUrl)}" alt="" loading="lazy" decoding="async" ${fallbackUrl ? `data-yt-fallback="${escHtml(fallbackUrl)}"` : ''} />` : ''}
+            <span class="video-facade-scrim" aria-hidden="true"></span>
+            <span class="video-facade-content">
+              <span class="res-type">${escHtml(r.provider === 'youtube' ? 'YouTube (No-Cookie)' : r.provider === 'r2' ? 'R2 Video' : 'Cloudflare Stream')}${r.duration ? ` · ${escHtml(r.duration)}` : ''}</span>
+              <span class="video-play-btn" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              </span>
+              <span style="font-size:0.76rem; color:#e2e8f0;">Click to play (no preload or autoplay)</span>
+            </span>
+          </button>
         `;
       }
       if (r.provider === 'r2') {
         return `
           <div class="video-player-wrap">
-            <video controls preload="metadata" playsinline src="${escHtml(r.embedUrl)}"></video>
+            <video controls autoplay preload="metadata" playsinline src="${escHtml(r.embedUrl)}"></video>
           </div>
         `;
       }
       return `
         <div class="video-player-wrap">
           <iframe
-            src="${escHtml(r.embedUrl)}"
+            src="${escHtml(buildClickedEmbedUrl(r))}"
             title="${escHtml(r.title)}"
             referrerpolicy="strict-origin-when-cross-origin"
-            allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
             allowfullscreen
           ></iframe>
         </div>
@@ -1029,6 +1108,7 @@
           </div>
         `;
       }).join('');
+      attachVideoThumbFallbacks(grid);
     }
 
     function openAnswersModal(lessonKey) {

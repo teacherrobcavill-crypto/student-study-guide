@@ -523,6 +523,43 @@
     syncLessonLayout();
   }
 
+  function extractYouTubeId(embedUrl) {
+    const m = String(embedUrl || '').match(/youtube(?:-nocookie)?\.com\/embed\/([A-Za-z0-9_-]{6,})/);
+    return m ? m[1] : null;
+  }
+
+  function buildClickedEmbedUrl(video) {
+    const base = String(video?.embedUrl || '');
+    if (video?.provider !== 'youtube') return base;
+    try {
+      const u = new URL(base);
+      u.searchParams.set('autoplay', '1');
+      u.searchParams.set('rel', '0');
+      u.searchParams.set('iv_load_policy', '3');
+      return u.toString();
+    } catch {
+      return base;
+    }
+  }
+
+  function attachVideoThumbFallbacks(root) {
+    if (!root) return;
+    root.querySelectorAll('img[data-yt-fallback]').forEach((img) => {
+      const fallback = img.dataset.ytFallback;
+      if (!fallback) return;
+      const swap = () => {
+        if (img.dataset.ytFallbackApplied === 'true') return;
+        img.dataset.ytFallbackApplied = 'true';
+        img.src = fallback;
+      };
+      img.addEventListener('error', swap, { once: true });
+      img.addEventListener('load', () => {
+        if (img.naturalWidth <= 120) swap();
+      }, { once: true });
+      if (img.complete && img.naturalWidth <= 120) swap();
+    });
+  }
+
   function renderResourceHtml(resources, compact = false) {
     if (!resources || resources.length === 0) {
       return `<div class="card-2" style="color:var(--muted); font-size:0.88rem;">No linked videos or downloads registered for this page yet.</div>`;
@@ -535,31 +572,46 @@
       const providerBadge = v.provider === 'youtube'
         ? 'YouTube (No-Cookie)'
         : (v.provider === 'r2' ? 'Cloudflare R2 Video' : 'Cloudflare Stream');
+      const ytId = v.provider === 'youtube' ? extractYouTubeId(v.embedUrl) : null;
+      const thumbUrl = v.poster || (ytId ? `https://i.ytimg.com/vi/${encodeURIComponent(ytId)}/maxresdefault.jpg` : '');
+      const fallbackUrl = !v.poster && ytId ? `https://i.ytimg.com/vi/${encodeURIComponent(ytId)}/hqdefault.jpg` : '';
 
       let playerInner = '';
       if (!loaded) {
         playerInner = `
-          <div class="video-frame" style="${compact ? 'aspect-ratio:16/10; padding:14px;' : ''}">
-            <span class="badge violet">${escHtml(providerBadge)}${v.duration ? ` · ${escHtml(v.duration)}` : ''}</span>
-            <div style="font-weight:800; font-size:${compact ? '0.94rem' : '1.08rem'}; max-width:36ch;">${escHtml(v.title)}</div>
-            <button type="button" class="play-circle" data-shell-play-video="${escHtml(v.id)}" aria-label="Load video: ${escHtml(v.title)}">▶</button>
-            <div style="font-size:0.78rem; color:#cbd5e1;">Click to load video (accessible, zero autoplay)</div>
-          </div>
+          <button
+            type="button"
+            class="video-frame"
+            data-shell-play-video="${escHtml(v.id)}"
+            aria-label="Play video: ${escHtml(v.title)}"
+            style="${compact ? 'aspect-ratio:16/10; padding:14px;' : ''}"
+          >
+            ${thumbUrl ? `<img class="video-frame-thumb" src="${escHtml(thumbUrl)}" alt="" loading="lazy" decoding="async" ${fallbackUrl ? `data-yt-fallback="${escHtml(fallbackUrl)}"` : ''} />` : ''}
+            <span class="video-frame-scrim" aria-hidden="true"></span>
+            <span class="video-frame-content">
+              <span class="badge violet">${escHtml(providerBadge)}${v.duration ? ` · ${escHtml(v.duration)}` : ''}</span>
+              <span style="font-weight:800; font-size:${compact ? '0.94rem' : '1.08rem'}; max-width:36ch;">${escHtml(v.title)}</span>
+              <span class="play-circle" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              </span>
+              <span style="font-size:0.78rem; color:#e2e8f0;">Click to play (no preload or autoplay)</span>
+            </span>
+          </button>
         `;
       } else if (v.provider === 'r2') {
         playerInner = `
           <div class="video-embed-wrap">
-            <video controls preload="metadata" playsinline src="${escHtml(v.embedUrl)}"></video>
+            <video controls autoplay preload="metadata" playsinline src="${escHtml(v.embedUrl)}"></video>
           </div>
         `;
       } else {
         playerInner = `
           <div class="video-embed-wrap">
             <iframe
-              src="${escHtml(v.embedUrl)}"
+              src="${escHtml(buildClickedEmbedUrl(v))}"
               title="${escHtml(v.title)}"
               referrerpolicy="strict-origin-when-cross-origin"
-              allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
               allowfullscreen
             ></iframe>
           </div>
@@ -603,9 +655,11 @@
     const drawerBody = document.getElementById('shellDrawerBody');
     if (drawerBody) {
       drawerBody.innerHTML = renderResourceHtml(state.matchedResources, true);
+      attachVideoThumbFallbacks(drawerBody);
     }
     document.querySelectorAll('[data-lesson-resources]').forEach((el) => {
       el.innerHTML = renderResourceHtml(state.matchedResources, false);
+      attachVideoThumbFallbacks(el);
     });
   }
 
