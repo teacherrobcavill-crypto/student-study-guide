@@ -1176,50 +1176,7 @@ class PlateReverbApp {
     }
   }
 
-  // ---------------------------------------------------------------------------
-  // One-Click Copy / Download Self-Contained Web App Bundle
-  // ---------------------------------------------------------------------------
-  _bindWebAppExportButtons() {
-    const copyBtn = document.getElementById('btn-copy-webapp');
-    const downloadBtn = document.getElementById('btn-download-webapp');
-
-    const getStandaloneHtml = async () => {
-      for (const candidate of ['emt140-webapp.html', 'dist/index.html']) {
-        try {
-          const res = await fetch(candidate);
-          if (res.ok) return await res.text();
-        } catch (_) {}
-      }
-      return '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-    };
-
-    if (copyBtn) {
-      copyBtn.addEventListener('click', async () => {
-        const htmlSource = await getStandaloneHtml();
-        await navigator.clipboard.writeText(htmlSource);
-        const origText = copyBtn.textContent;
-        copyBtn.textContent = 'COPIED TO CLIPBOARD!';
-        setTimeout(() => {
-          copyBtn.textContent = origText;
-        }, 2200);
-      });
-    }
-
-    if (downloadBtn) {
-      downloadBtn.addEventListener('click', async () => {
-        const htmlSource = await getStandaloneHtml();
-        const blob = new Blob([htmlSource], { type: 'text/html' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'electro-mechanical-reverbs-webapp.html';
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        URL.revokeObjectURL(url);
-      });
-    }
-  }
+  _bindWebAppExportButtons() {}
 
   _startRenderLoop() {
     const tick = (nowMs) => {

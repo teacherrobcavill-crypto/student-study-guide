@@ -1061,18 +1061,6 @@ html, body {
 
   <input id="hidden-file-input" type="file" accept=".wav,.mp3,.ogg,.flac,audio/*" style="display:none;" />
 
-  <!-- Top Web-App Embed & Copy-Code Toolbar -->
-  <nav class="webapp-host-bar">
-    <div class="host-bar-left">
-      <span class="host-badge">1960s STUDIO EDITION</span>
-      <span>Self-Contained Zero-GC Web Audio + WebGL Plate Reverb — Ready to Embed or Host</span>
-    </div>
-    <div class="host-bar-actions">
-      <button id="btn-copy-webapp" class="host-btn primary">COPY FULL WEB APP HTML</button>
-      <button id="btn-download-webapp" class="host-btn">DOWNLOAD .HTML BUNDLE</button>
-    </div>
-  </nav>
-
   <!-- 1960s EMT-140 ST Hammerschlag Enamel Studio Enclosure -->
   <main class="rack-enclosure">
     <!-- Left Mahogany & Hammerite Rack Ear -->
@@ -3550,48 +3538,7 @@ class PlateReverbApp {
     }
   }
 
-  // ---------------------------------------------------------------------------
-  // One-Click Copy / Download Self-Contained Web App Bundle
-  // ---------------------------------------------------------------------------
-  _bindWebAppExportButtons() {
-    const copyBtn = document.getElementById('btn-copy-webapp');
-    const downloadBtn = document.getElementById('btn-download-webapp');
-
-    const getStandaloneHtml = async () => {
-      try {
-        const res = await fetch('dist/index.html');
-        if (res.ok) return await res.text();
-      } catch (_) {}
-      return '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-    };
-
-    if (copyBtn) {
-      copyBtn.addEventListener('click', async () => {
-        const htmlSource = await getStandaloneHtml();
-        await navigator.clipboard.writeText(htmlSource);
-        const origText = copyBtn.textContent;
-        copyBtn.textContent = 'COPIED TO CLIPBOARD!';
-        setTimeout(() => {
-          copyBtn.textContent = origText;
-        }, 2200);
-      });
-    }
-
-    if (downloadBtn) {
-      downloadBtn.addEventListener('click', async () => {
-        const htmlSource = await getStandaloneHtml();
-        const blob = new Blob([htmlSource], { type: 'text/html' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'emt140-plate-reverb-webapp.html';
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        URL.revokeObjectURL(url);
-      });
-    }
-  }
+  _bindWebAppExportButtons() {}
 
   _startRenderLoop() {
     const tick = (nowMs) => {
