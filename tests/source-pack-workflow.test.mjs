@@ -47,7 +47,7 @@ test('Slice 1: formatSourcePackMarkdown and parseSourcePackMarkdown round-trip m
       components: ['C1', 'C3', 'C4'],
       aos: ['AoS1', 'AoS2'],
       query: 'compressor threshold ratio attack release knee makeup gain',
-      sources: ['9MT0-Spec.pdf', 'Dynamic-Control-Notes.pdf'],
+      sources: ['9MT0-Spec (2024).pdf', 'Dynamic-Control-Notes.pdf'],
       teacherNotes: 'Include vocal vs snare attack-time comparison.',
       exportedAt: '2026-12-05T10:00:00Z'
     },
@@ -57,7 +57,7 @@ test('Slice 1: formatSourcePackMarkdown and parseSourcePackMarkdown round-trip m
       results: [
         {
           chunk_id: 'chunk-001',
-          source: '9MT0-Spec.pdf',
+          source: '9MT0-Spec (2024).pdf',
           tier: 0,
           component: 'C3',
           aos: 'AoS1',
@@ -81,7 +81,7 @@ test('Slice 1: formatSourcePackMarkdown and parseSourcePackMarkdown round-trip m
   assert.match(md, /lessonKey:\s*dynamic-control:lesson-1/);
   assert.match(md, /targetUrl:\s*\/topics\/dynamic-control\/lesson-1\.html/);
   assert.match(md, /## Source Index/);
-  assert.match(md, /9MT0-Spec\.pdf/);
+  assert.match(md, /9MT0-Spec \(2024\)\.pdf/);
   assert.match(md, /Dynamic-Control-Notes\.pdf/);
   assert.match(md, /## Retrieved Chunks/);
   assert.match(md, /Include vocal vs snare attack-time comparison\./);
@@ -95,9 +95,9 @@ test('Slice 1: formatSourcePackMarkdown and parseSourcePackMarkdown round-trip m
   assert.equal(parsed.meta.lessonNumber, 1);
   assert.deepEqual(parsed.meta.components, ['C1', 'C3', 'C4']);
   assert.deepEqual(parsed.meta.aos, ['AoS1', 'AoS2']);
-  assert.deepEqual(parsed.meta.sources, ['9MT0-Spec.pdf', 'Dynamic-Control-Notes.pdf']);
+  assert.deepEqual(parsed.meta.sources, ['9MT0-Spec (2024).pdf', 'Dynamic-Control-Notes.pdf']);
   assert.equal(parsed.chunks.length, 2);
-  assert.equal(parsed.chunks[0].source, '9MT0-Spec.pdf');
+  assert.equal(parsed.chunks[0].source, '9MT0-Spec (2024).pdf');
   assert.equal(parsed.chunks[0].tier, 0);
   assert.match(parsed.chunks[1].text, /Fast attack times/);
 });
@@ -337,8 +337,30 @@ test('Slice 4: author-lesson repo skill and sample Source Pack exist and dry-run
     fs.cpSync(path.join(repoRoot, dir), path.join(tmpRoot, dir), { recursive: true });
   }
 
-  // Author /topics/dynamic-control/lesson-1.html directly from templates/lesson.html
+  // Author /topics/dynamic-control/lesson-1.html directly from templates/lesson.html (following SKILL.md Step 3)
   const lessonTemplate = fs.readFileSync(path.join(tmpRoot, 'templates', 'lesson.html'), 'utf8');
+  const lessonCheckConfig = {
+    lessonKey: parsed.meta.lessonKey,
+    questions: [
+      {
+        id: 'dc-q1',
+        type: 'mcq',
+        typeLabel: 'Multiple Choice',
+        prompt: 'A signal exceeds threshold by 8 dB at a 4:1 ratio. What is the output level above threshold?',
+        options: ['2 dB', '4 dB', '6 dB'],
+        answer: '2 dB',
+        theory: 'At 4:1, 8 dB above threshold is reduced to 2 dB above threshold (6 dB of gain reduction).'
+      },
+      {
+        id: 'dc-q2',
+        type: 'tf',
+        typeLabel: 'True / False',
+        prompt: 'True or False: A slow attack time (15-30 ms) lets an initial snare transient pass before gain reduction engages.',
+        answer: 'True',
+        theory: 'Slower attack times preserve the initial percussive transient before attenuating the sustain tail.'
+      }
+    ]
+  };
   const authoredHtml = lessonTemplate
     .replaceAll('example-topic:lesson-1', parsed.meta.lessonKey)
     .replaceAll('example-topic', parsed.meta.topicSlug)
@@ -350,7 +372,14 @@ test('Slice 4: author-lesson repo skill and sample Source Pack exist and dry-run
       <p class="subtitle">${parsed.chunks[1].text}</p>
       <p>${parsed.chunks[2].text}</p>
     </section>`
-    );
+    )
+    .replace(
+      /<script type="application\/json" id="lesson-check-config">[\s\S]*?<\/script>/,
+      `<script type="application/json" id="lesson-check-config">\n${JSON.stringify(lessonCheckConfig, null, 2)}\n  </script>`
+    )
+    .replace(/<script type="application\/json" id="lesson-resources-fallback">[\s\S]*?<\/script>/, '');
+
+  assert.doesNotMatch(authoredHtml, /example-topic|ex-q1|lesson-resources-fallback/);
 
   const targetHtmlPath = path.join(tmpRoot, parsed.meta.targetUrl.replace(/^\//, ''));
   fs.mkdirSync(path.dirname(targetHtmlPath), { recursive: true });

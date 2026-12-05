@@ -91,7 +91,7 @@ class RagQueryRequest(BaseModel):
     sources: list[str] | None = None
 ```
 
-Add to `app/main.py` (using your existing auth dependency and Firestore `alevel_rubrics` helper):
+Add to `app/main.py` (using your existing auth dependency and Firestore `alevel_rubrics` collection client `db`):
 
 ```python
 @app.get("/api/v1/rag/sources", response_model=RagSourcesResponse, dependencies=[Depends(verify_auth)])
@@ -100,8 +100,17 @@ async def list_rag_sources(
     aos: str | None = None,
     tier: int | None = None,
 ) -> RagSourcesResponse:
+    ref = db.collection("alevel_rubrics")
+    if component:
+        ref = ref.where("component", "==", component)
+    if aos:
+        ref = ref.where("aos", "==", aos)
+    if tier is not None:
+        ref = ref.where("tier", "==", tier)
+
     grouped: dict[tuple, dict] = {}
-    for doc in iter_indexed_chunks(component=component, aos=aos, tier=tier):
+    for snap in ref.stream():
+        doc = snap.to_dict() or {}
         key = (doc.get("source"), doc.get("tier"), doc.get("component"), doc.get("aos"))
         if key not in grouped:
             grouped[key] = {
@@ -119,7 +128,13 @@ async def list_rag_sources(
     )
 ```
 
-In your existing `POST /api/v1/rag/query` handler, pass `sources=req.sources` to the vector query / post-filter step (filtering `chunk.source in set(req.sources)` when `req.sources` is non-empty).
+In `POST /api/v1/rag/query`, apply the optional `sources` filter only when non-empty (preserving existing automarker behavior when omitted):
+
+```python
+allowed_sources = {s.strip() for s in (req.sources or []) if s.strip()}
+if allowed_sources:
+    chunks = [c for c in chunks if c.source in allowed_sources]
+```
 
 ---
 

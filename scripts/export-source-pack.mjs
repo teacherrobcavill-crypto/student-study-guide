@@ -272,6 +272,12 @@ export function parseSourcePackMarkdown(markdown) {
       errors.push(`targetUrl "${meta.targetUrl}" does not match expected "${expectedUrl}"`);
     }
   }
+  if (!isNonEmptyString(meta.title)) {
+    errors.push('title must be a non-empty string');
+  }
+  if (!Array.isArray(meta.sources)) {
+    errors.push('sources must be an array');
+  }
   if (!VALID_YEARS.has(meta.year)) {
     errors.push(`Invalid year "${meta.year}" (expected Year 1, Year 2, or Both)`);
   }
@@ -285,7 +291,7 @@ export function parseSourcePackMarkdown(markdown) {
   const chunkSectionMatch = body.match(/##\s+Retrieved Chunks\s*\r?\n([\s\S]*)$/i);
   if (chunkSectionMatch) {
     const chunkBody = chunkSectionMatch[1];
-    const headingRe = /^###\s+Chunk\s+\d+\s+·\s+(.+?)\s*\(([^)]*)\)\s*$/gm;
+    const headingRe = /^###\s+Chunk\s+\d+\s+·\s+(.+)\s+\(([^()]*)\)\s*$/gm;
     const matches = [];
     let m;
     while ((m = headingRe.exec(chunkBody)) !== null) {
@@ -679,36 +685,29 @@ export async function startExporterServer({
         return;
       }
 
-      if (req.method === 'POST' && reqUrl.pathname === '/api/preview') {
-        const body = await readJsonBody(req);
-        const data = await queryRagChunks({
+      const queryFromRequestBody = (body) =>
+        queryRagChunks({
           apiUrl,
           apiKey,
           query: body.query,
           sources: body.sources,
-          component: body.component,
-          aos: body.aosFilter,
+          component: body.component || (Array.isArray(body.components) && body.components.length === 1 ? body.components[0] : undefined),
+          aos: body.aosFilter || (Array.isArray(body.aos) && body.aos.length === 1 ? body.aos[0] : undefined),
           tiers: body.tiers,
           perTierLimit: body.perTierLimit,
           fetchImpl
         });
+
+      if (req.method === 'POST' && reqUrl.pathname === '/api/preview') {
+        const body = await readJsonBody(req);
+        const data = await queryFromRequestBody(body);
         sendJson(res, 200, data);
         return;
       }
 
       if (req.method === 'POST' && reqUrl.pathname === '/api/export') {
         const body = await readJsonBody(req);
-        const queryResponse = await queryRagChunks({
-          apiUrl,
-          apiKey,
-          query: body.query,
-          sources: body.sources,
-          component: body.component,
-          aos: body.aosFilter,
-          tiers: body.tiers,
-          perTierLimit: body.perTierLimit,
-          fetchImpl
-        });
+        const queryResponse = await queryFromRequestBody(body);
         const markdown = formatSourcePackMarkdown({ meta: body, queryResponse });
         const filename = defaultExportFilename(body);
         let savedPath = null;
