@@ -467,7 +467,7 @@
       ],
       "status": "live",
       "accent": "amber",
-      "artType": "quiz"
+      "artType": "check"
     },
     {
       "id": "reverse-engineering:assessment-2",
@@ -503,7 +503,7 @@
       ],
       "status": "live",
       "accent": "amber",
-      "artType": "quiz"
+      "artType": "check"
     },
     {
       "id": "reverse-engineering:assessment-3",
@@ -542,7 +542,7 @@
       ],
       "status": "live",
       "accent": "amber",
-      "artType": "quiz"
+      "artType": "check"
     },
     {
       "id": "reverse-engineering:assessment-4",
@@ -576,7 +576,7 @@
       ],
       "status": "live",
       "accent": "amber",
-      "artType": "quiz"
+      "artType": "check"
     },
     {
       "id": "reverse-engineering:assessment-5",
@@ -613,7 +613,7 @@
       ],
       "status": "live",
       "accent": "amber",
-      "artType": "quiz"
+      "artType": "check"
     },
     {
       "id": "reverse-engineering:assessment-6",
@@ -647,7 +647,7 @@
       ],
       "status": "live",
       "accent": "amber",
-      "artType": "quiz"
+      "artType": "check"
     }
   ]
 }

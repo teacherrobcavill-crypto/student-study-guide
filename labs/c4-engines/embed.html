@@ -16,6 +16,18 @@
       --accent: #38bdf8;
       --amber: #f59e0b;
       --emerald: #10b981;
+      --btn-bg: #1e293b;
+    }
+    body.light-mode {
+      color-scheme: light;
+      --bg: #f8fafc;
+      --panel: #ffffff;
+      --surface: #f1f5f9;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --btn-bg: #e2e8f0;
     }
     * { box-sizing: border-box; }
     body {
@@ -53,7 +65,7 @@
       gap: 6px;
     }
     button {
-      background: #1e293b;
+      background: var(--btn-bg);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 7px;
@@ -194,6 +206,13 @@
       return btn;
     }
 
+    function syncControlDom(key, val) {
+      const inp = document.getElementById(`ctrl-${key}`);
+      const lbl = document.getElementById(`val-${key}`);
+      if (inp) inp.value = val;
+      if (lbl) lbl.textContent = `${val}${inp?.dataset.unit || ''}`;
+    }
+
     function mountControls(spec, instance) {
       const ctrls = spec.controls || [];
       if (ctrls.length === 0) {
@@ -212,10 +231,8 @@
       controlsEl.querySelectorAll('input[type="range"]').forEach((inp) => {
         inp.addEventListener('input', () => {
           const k = inp.dataset.key;
-          const unit = inp.dataset.unit || '';
           const val = parseFloat(inp.value);
-          const lbl = document.getElementById(`val-${k}`);
-          if (lbl) lbl.textContent = `${val}${unit}`;
+          syncControlDom(k, val);
           instance.setParam(k, val);
         });
       });
@@ -228,14 +245,7 @@
         btn.textContent = pr.label;
         btn.addEventListener('click', () => {
           instance.applyPreset(pr);
-          Object.entries(pr.values || {}).forEach(([k, v]) => {
-            const inp = document.getElementById(`ctrl-${k}`);
-            const lbl = document.getElementById(`val-${k}`);
-            if (inp) {
-              inp.value = v;
-              if (lbl) lbl.textContent = `${v}${inp.dataset.unit || ''}`;
-            }
-          });
+          Object.entries(pr.values || {}).forEach(([k, v]) => syncControlDom(k, v));
           presetsEl.querySelectorAll('button').forEach((b, i) => b.classList.toggle('active', i === idx));
         });
         presetsEl.appendChild(btn);
@@ -245,11 +255,9 @@
     function resetControls(spec, instance) {
       (spec.controls || []).forEach((c) => {
         instance.setParam(c.key, c.default);
-        const inp = document.getElementById(`ctrl-${c.key}`);
-        const lbl = document.getElementById(`val-${c.key}`);
-        if (inp) inp.value = c.default;
-        if (lbl) lbl.textContent = `${c.default}${c.unit || ''}`;
+        syncControlDom(c.key, c.default);
       });
+      presetsEl.querySelectorAll('button').forEach((b) => b.classList.remove('active'));
     }
 
     function mountAudioButton(getParamsFn) {
@@ -269,6 +277,22 @@
       }, 'primary');
     }
 
+    // Map each lesson key to the engine spec whose control keys match audio-lab.js
+    const AUDIO_SPEC_BY_KEY = {
+      L01: GRAPHS_2D.L01,
+      L02: GRAPHS_2D.L02,
+      L03: SCENES_3D.L03,
+      L04: SCENES_3D.L04,
+      L05: SCENES_3D.L10,
+      L06: SCENES_3D.L06,
+      L07: GRAPHS_2D.L07,
+      L08: SCENES_3D.L08,
+      L09: GRAPHS_2D.L09,
+      L10: SCENES_3D.L10,
+      L11: SCENES_3D.L11,
+      L12: SCENES_3D.L10
+    };
+
     if (mode === '2d') {
       const spec = GRAPHS_2D[key] || GRAPHS_2D.L01;
       titleEl.textContent = spec.title || `2D Exam Graph (${key})`;
@@ -283,25 +307,28 @@
       addButton('Reset', () => resetControls(spec, plotter));
       mountAudioButton(() => plotter.params);
     } else if (mode === 'audio') {
-      const spec = GRAPHS_2D[key] || SCENES_3D[key] || GRAPHS_2D.L01;
+      const spec = AUDIO_SPEC_BY_KEY[key] || GRAPHS_2D.L01;
       titleEl.textContent = `Web Audio Lab Demo · ${key} (${spec.title || 'Component 4'})`;
       stageWrap.style.display = 'none';
       const audioParams = {};
       (spec.controls || []).forEach((c) => { audioParams[c.key] = c.default; });
+      const updateAudioReadouts = () => {
+        if (spec.getReadouts) renderReadouts(spec.getReadouts(audioParams));
+        else renderReadouts([{ label: 'Lesson Demo', value: key }, { label: 'Mode', value: 'Web Audio API (Click-to-Play)' }]);
+      };
       const audioState = {
         params: audioParams,
         setParam(k, v) {
           audioParams[k] = v;
-          if (spec.getReadouts) renderReadouts(spec.getReadouts(audioParams));
+          updateAudioReadouts();
         },
         applyPreset(pr) {
           Object.assign(audioParams, pr.values || {});
-          if (spec.getReadouts) renderReadouts(spec.getReadouts(audioParams));
+          updateAudioReadouts();
         }
       };
       mountControls(spec, audioState);
-      if (spec.getReadouts) renderReadouts(spec.getReadouts(audioParams));
-      else renderReadouts([{ label: 'Lesson Demo', value: key }, { label: 'Mode', value: 'Web Audio API (Click-to-Play)' }]);
+      updateAudioReadouts();
       addButton('Reset', () => resetControls(spec, audioState));
       mountAudioButton(() => ({ ...audioParams }));
     } else {
@@ -321,6 +348,11 @@
       mountAudioButton(() => viewport.params);
     }
 
+    window.addEventListener('message', (event) => {
+      if (event.data && event.data.type === 'ssg:theme') {
+        document.body.classList.toggle('light-mode', Boolean(event.data.light));
+      }
+    });
     window.addEventListener('beforeunload', () => stopAudioDemo());
   </script>
 </body>
