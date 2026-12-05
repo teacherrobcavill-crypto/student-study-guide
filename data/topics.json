@@ -137,7 +137,13 @@
       "title": "Lesson 1 · Transducers, Polar Patterns & Placement",
       "url": "/topics/recording-microphones/lesson-1.html",
       "summary": "Compare moving-coil dynamic and condenser microphones, inspect 360° polar patterns and null points interactively, manage proximity effect, and justify 9MT0 choices.",
-      "tags": ["Dynamic", "Condenser", "Polar Patterns", "Off-Axis Rejection", "Proximity Effect"],
+      "tags": [
+        "Dynamic",
+        "Condenser",
+        "Polar Patterns",
+        "Off-Axis Rejection",
+        "Proximity Effect"
+      ],
       "keyTermIds": [
         "dynamic-mic",
         "condenser-mic",
@@ -150,8 +156,14 @@
         "high-pass-filter"
       ],
       "year": "Year 1",
-      "components": ["C1", "C3", "C4"],
-      "aos": ["AoS1"],
+      "components": [
+        "C1",
+        "C3",
+        "C4"
+      ],
+      "aos": [
+        "AoS1"
+      ],
       "status": "live",
       "accent": "cyan",
       "artType": "polar"
@@ -165,7 +177,13 @@
       "title": "Lesson 1 · Subtractive Synthesis Basics",
       "url": "/topics/synthesis/lesson-1.html",
       "summary": "Core subtractive signal flow: oscillators, waveforms, Low-Pass / High-Pass / Band-Pass filters, ADSR envelopes, and LFO modulation.",
-      "tags": ["Oscillators", "Waveforms", "Filters", "ADSR", "LFO"],
+      "tags": [
+        "Oscillators",
+        "Waveforms",
+        "Filters",
+        "ADSR",
+        "LFO"
+      ],
       "keyTermIds": [
         "subtractive-synthesis",
         "oscillator",
@@ -180,8 +198,15 @@
         "lfo"
       ],
       "year": "Year 1",
-      "components": ["C2", "C3", "C4"],
-      "aos": ["AoS1", "AoS2"],
+      "components": [
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "aos": [
+        "AoS1",
+        "AoS2"
+      ],
       "status": "live",
       "accent": "cyan",
       "artType": "saw"
@@ -195,7 +220,13 @@
       "title": "Lesson 2 · Unison, Filter Slopes & Voicing",
       "url": "/topics/synthesis/lesson-2.html",
       "summary": "Noise & SMP layering, unison detune and stereo spread, 12dB vs 24dB filter slopes, mono/legato glide, and velocity/mod-wheel expression.",
-      "tags": ["Unison", "Filter Slopes", "Voicing", "Glide", "Expression"],
+      "tags": [
+        "Unison",
+        "Filter Slopes",
+        "Voicing",
+        "Glide",
+        "Expression"
+      ],
       "keyTermIds": [
         "unison-detune",
         "filter-slope",
@@ -205,8 +236,15 @@
         "cutoff-frequency"
       ],
       "year": "Year 1",
-      "components": ["C2", "C3", "C4"],
-      "aos": ["AoS1", "AoS2"],
+      "components": [
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "aos": [
+        "AoS1",
+        "AoS2"
+      ],
       "status": "live",
       "accent": "violet",
       "artType": "filter"
@@ -220,7 +258,13 @@
       "title": "Lesson 3 · Wavetables, Macros & FX",
       "url": "/topics/synthesis/lesson-3.html",
       "summary": "3D wavetable scanning, custom waveform drawing, Logic channel-strip routing, arpeggiators, macro controls, and onboard FX racks.",
-      "tags": ["Wavetables", "Macros", "Arpeggiator", "Channel Strip", "FX Rack"],
+      "tags": [
+        "Wavetables",
+        "Macros",
+        "Arpeggiator",
+        "Channel Strip",
+        "FX Rack"
+      ],
       "keyTermIds": [
         "wavetable",
         "macro-control",
@@ -228,8 +272,15 @@
         "lfo"
       ],
       "year": "Year 1",
-      "components": ["C2", "C3", "C4"],
-      "aos": ["AoS1", "AoS2"],
+      "components": [
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "aos": [
+        "AoS1",
+        "AoS2"
+      ],
       "status": "live",
       "accent": "emerald",
       "artType": "wave"
@@ -243,7 +294,11 @@
       "title": "Year 1 Synthesis · End of Topic Assessment",
       "url": "/topics/synthesis/assessment.html",
       "summary": "18-question auto-marked assessment covering subtractive signal flow, waveforms, filters, envelopes, voicing, wavetables, and FX.",
-      "tags": ["Assessment", "Signal Flow", "Exam Prep"],
+      "tags": [
+        "Assessment",
+        "Signal Flow",
+        "Exam Prep"
+      ],
       "keyTermIds": [
         "subtractive-synthesis",
         "oscillator",
@@ -252,11 +307,347 @@
         "wavetable"
       ],
       "year": "Year 1",
-      "components": ["C2", "C3", "C4"],
-      "aos": ["AoS1", "AoS2"],
+      "components": [
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "aos": [
+        "AoS1",
+        "AoS2"
+      ],
       "status": "live",
       "accent": "amber",
       "artType": "check"
+    },
+    {
+      "id": "audio-editing:lesson-1",
+      "lessonKey": "audio-editing:lesson-1",
+      "topicSlug": "audio-editing",
+      "type": "lesson",
+      "order": 1,
+      "title": "Lesson 1 · Zero Crossings, Comping & Crossfades",
+      "url": "/topics/audio-editing/lesson-1.html",
+      "summary": "Master non-destructive top & tailing, zero-crossing splices, 4-take Quick Swipe comping, equal-power crossfades, and analogue tape-splicing history.",
+      "tags": [
+        "Zero Crossings",
+        "Comping",
+        "Equal-Power Crossfade",
+        "Top & Tailing",
+        "Tape Splicing"
+      ],
+      "keyTermIds": [
+        "zero-crossing-point",
+        "equal-power-crossfade",
+        "comping",
+        "top-and-tailing",
+        "non-destructive-editing",
+        "tape-splicing",
+        "comb-filtering"
+      ],
+      "year": "Both",
+      "components": [
+        "C3",
+        "C4"
+      ],
+      "aos": [
+        "AoS1",
+        "AoS2",
+        "AoS3"
+      ],
+      "status": "live",
+      "accent": "emerald",
+      "artType": "wave"
+    },
+    {
+      "id": "audio-editing:lesson-2",
+      "lessonKey": "audio-editing:lesson-2",
+      "topicSlug": "audio-editing",
+      "type": "lesson",
+      "order": 2,
+      "title": "Lesson 2 · Multi-Mic Phase & Polarity Alignment",
+      "url": "/topics/audio-editing/lesson-2.html",
+      "summary": "Eliminate comb filtering on multi-mic drum kits and Bass DI + Amp recordings using sample-accurate alignment, 180° polarity inversion (Ø), and the 3:1 rule.",
+      "tags": [
+        "Comb Filtering",
+        "Polarity Inversion",
+        "Sample Alignment",
+        "3:1 Rule",
+        "Drums & Bass"
+      ],
+      "keyTermIds": [
+        "comb-filtering",
+        "polarity-inversion",
+        "sample-accurate-alignment",
+        "three-to-one-rule"
+      ],
+      "year": "Both",
+      "components": [
+        "C1",
+        "C3",
+        "C4"
+      ],
+      "aos": [
+        "AoS1",
+        "AoS2"
+      ],
+      "status": "live",
+      "accent": "emerald",
+      "artType": "wave"
+    },
+    {
+      "id": "audio-editing:lesson-3",
+      "lessonKey": "audio-editing:lesson-3",
+      "topicSlug": "audio-editing",
+      "type": "lesson",
+      "order": 3,
+      "title": "Lesson 3 · Time Correction, Pitch Correction & Review",
+      "url": "/topics/audio-editing/lesson-3.html",
+      "summary": "Quantise live drums with transient detection and slicing mode, tune vocals with formant preservation, apply dither on 16-bit bounces, and drill all 16 flashcards.",
+      "tags": [
+        "Flex Time",
+        "Transient Detection",
+        "Flex Pitch",
+        "Formants",
+        "Dither"
+      ],
+      "keyTermIds": [
+        "transient-detection",
+        "rhythmic-slicing-mode",
+        "formant-preservation",
+        "pitch-drift-vs-centre",
+        "varispeed-vs-time-stretching",
+        "dither"
+      ],
+      "year": "Both",
+      "components": [
+        "C3",
+        "C4"
+      ],
+      "aos": [
+        "AoS1",
+        "AoS2"
+      ],
+      "status": "live",
+      "accent": "emerald",
+      "artType": "wave"
+    },
+    {
+      "id": "reverse-engineering:assessment-1",
+      "lessonKey": "reverse-engineering:assessment-1",
+      "topicSlug": "reverse-engineering",
+      "type": "assessment",
+      "order": 1,
+      "title": "Q6 Scenario A · 1960s 3-Mic vs 2020s 10-Mic Drums",
+      "url": "/topics/reverse-engineering/assessment-1.html",
+      "summary": "Graded Component 4 Question 6 diagnostic assessment comparing Glyn Johns 3-mic live room capture against a 10-mic booth with polarity and modal flaws.",
+      "tags": [
+        "Q6",
+        "Glyn Johns",
+        "Polarity",
+        "Standing Waves",
+        "AO3/AO4"
+      ],
+      "keyTermIds": [
+        "polarity-inversion",
+        "comb-filtering",
+        "cardioid",
+        "dynamic-mic",
+        "condenser-mic"
+      ],
+      "year": "Year 2",
+      "components": [
+        "C3",
+        "C4"
+      ],
+      "aos": [
+        "AoS1",
+        "AoS2",
+        "AoS3"
+      ],
+      "status": "live",
+      "accent": "amber",
+      "artType": "quiz"
+    },
+    {
+      "id": "reverse-engineering:assessment-2",
+      "lessonKey": "reverse-engineering:assessment-2",
+      "topicSlug": "reverse-engineering",
+      "type": "assessment",
+      "order": 2,
+      "title": "Q6 Scenario B · Folk Vocal & Guitar Signal-Flow Sabotage",
+      "url": "/topics/reverse-engineering/assessment-2.html",
+      "summary": "Diagnose proximity overload, brickwall vocal limiting, noisy dynamic guitar capture, 2 ms mono comb filtering, and pre-fader 40% wet reverb errors.",
+      "tags": [
+        "Q6",
+        "Signal Flow",
+        "Proximity Effect",
+        "Aux Routing",
+        "Mono Collapse"
+      ],
+      "keyTermIds": [
+        "proximity-effect",
+        "condenser-mic",
+        "dynamic-mic",
+        "low-pass-filter",
+        "comb-filtering"
+      ],
+      "year": "Year 2",
+      "components": [
+        "C3",
+        "C4"
+      ],
+      "aos": [
+        "AoS1",
+        "AoS2"
+      ],
+      "status": "live",
+      "accent": "amber",
+      "artType": "quiz"
+    },
+    {
+      "id": "reverse-engineering:assessment-3",
+      "lessonKey": "reverse-engineering:assessment-3",
+      "topicSlug": "reverse-engineering",
+      "type": "assessment",
+      "order": 3,
+      "title": "Q6 Scenario C · 1982 Analogue Synth Front Panel (Funk Bass)",
+      "url": "/topics/reverse-engineering/assessment-3.html",
+      "summary": "Diagnose a sabotaged subtractive synth patch (2' sine, HPF @ 1.4 kHz, 1,200 ms attack, S&H pitch LFO) and calibrate it for a 16th-note funk bassline.",
+      "tags": [
+        "Q6",
+        "Subtractive Synthesis",
+        "VCF",
+        "ADSR",
+        "LFO"
+      ],
+      "keyTermIds": [
+        "subtractive-synthesis",
+        "oscillator",
+        "sawtooth-wave",
+        "low-pass-filter",
+        "high-pass-filter",
+        "adsr-envelope",
+        "lfo"
+      ],
+      "year": "Year 2",
+      "components": [
+        "C3",
+        "C4"
+      ],
+      "aos": [
+        "AoS1",
+        "AoS2",
+        "AoS3"
+      ],
+      "status": "live",
+      "accent": "amber",
+      "artType": "quiz"
+    },
+    {
+      "id": "reverse-engineering:assessment-4",
+      "lessonKey": "reverse-engineering:assessment-4",
+      "topicSlug": "reverse-engineering",
+      "type": "assessment",
+      "order": 4,
+      "title": "Q6 Scenario D · Electric Guitar Pedalboard & DI Chain",
+      "url": "/topics/reverse-engineering/assessment-4.html",
+      "summary": "Evaluate 15 m unbalanced cable hum, reverb-into-fuzz pedal order, impedance mismatch, missing cabinet IR filtering, and 2.8 kHz wah vocal masking.",
+      "tags": [
+        "Q6",
+        "DI Box",
+        "Pedal Order",
+        "Cabinet IR",
+        "Impedance"
+      ],
+      "keyTermIds": [
+        "low-pass-filter",
+        "cutoff-frequency",
+        "resonance"
+      ],
+      "year": "Year 2",
+      "components": [
+        "C3",
+        "C4"
+      ],
+      "aos": [
+        "AoS1",
+        "AoS2"
+      ],
+      "status": "live",
+      "accent": "amber",
+      "artType": "quiz"
+    },
+    {
+      "id": "reverse-engineering:assessment-5",
+      "lessonKey": "reverse-engineering:assessment-5",
+      "topicSlug": "reverse-engineering",
+      "type": "assessment",
+      "order": 5,
+      "title": "Q6 Scenario E · 1973 Analogue Valve/Tape vs Modern DAW Chain",
+      "url": "/topics/reverse-engineering/assessment-5.html",
+      "summary": "Compare 1973 U47/Neve/LA-2A/EMT 140/tape against 24-bit/96 kHz digital vocal processing, diagnosing 0 ms Auto-Tune and linear-phase pre-ringing traps.",
+      "tags": [
+        "Q6",
+        "Analogue vs Digital",
+        "Tape",
+        "Auto-Tune",
+        "Linear-Phase EQ"
+      ],
+      "keyTermIds": [
+        "condenser-mic",
+        "comping",
+        "non-destructive-editing",
+        "pitch-drift-vs-centre",
+        "high-pass-filter"
+      ],
+      "year": "Year 2",
+      "components": [
+        "C3",
+        "C4"
+      ],
+      "aos": [
+        "AoS1",
+        "AoS2",
+        "AoS3"
+      ],
+      "status": "live",
+      "accent": "amber",
+      "artType": "quiz"
+    },
+    {
+      "id": "reverse-engineering:assessment-6",
+      "lessonKey": "reverse-engineering:assessment-6",
+      "topicSlug": "reverse-engineering",
+      "type": "assessment",
+      "order": 6,
+      "title": "Q6 Scenario F · Bedroom Studio Acoustics & Monitoring",
+      "url": "/topics/reverse-engineering/assessment-6.html",
+      "summary": "Calculate 50 Hz square-room standing waves (3.43 m × 3.43 m), diagnose corner monitor loading and glass/foam asymmetry, and prescribe acoustic remedies.",
+      "tags": [
+        "Q6",
+        "Room Modes",
+        "Acoustics",
+        "Monitoring",
+        "Numeracy"
+      ],
+      "keyTermIds": [
+        "cardioid",
+        "polar-pattern",
+        "off-axis-rejection"
+      ],
+      "year": "Year 2",
+      "components": [
+        "C3",
+        "C4"
+      ],
+      "aos": [
+        "AoS1",
+        "AoS2"
+      ],
+      "status": "live",
+      "accent": "amber",
+      "artType": "quiz"
     }
   ]
 }

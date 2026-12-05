@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reverse Engineering · Q6 Scenario A | RJC Audio Study Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/lesson-shell.css" />
+  <link rel="stylesheet" href="/assets/help-understand.css" />
+</head>
+<body
+  class="ssg-shell ssg-assessment-shell"
+  data-topic-slug="reverse-engineering"
+  data-topic-name="Reverse Engineering (Q5 &amp; Q6 Component 3)"
+  data-lesson-key="reverse-engineering:assessment-1"
+  data-lesson-title="Q6 Scenario A · Paper Archetype A — Comparative Multi-Mic Capture"
+  data-lesson-subtitle="9MT0 Component 4 Question 6 · Graded Diagnostic Assessment"
+>
+  <section class="assessment-container" style="padding-bottom:0;">
+    <div class="card-2" style="margin-bottom:14px;">
+      <span class="badge">Paper Archetype A — Comparative Multi-Mic Capture · 20 Marks Context</span>
+      <h2 style="margin-top:8px;">1960s 3-Mic Live-Room Drum Capture (Figure 1) vs 2020s 10-Mic DAW Booth Capture (Figure 2)</h2>
+      <p style="margin-top:8px; color:var(--muted); font-size:0.93rem;">Figure 1 shows a late-1960s drum recording session in a large treated live room (RT60 ≈ 0.85 s) fed into a 4-track 15 ips analogue tape machine. Figure 2 shows a modern rock drum session in a small heavily damped booth (RT60 ≈ 0.18 s) fed into a 24-bit / 48 kHz DAW. Compare and evaluate both setups in terms of sonic character, phase/spill management, and post-production flexibility. [20 Marks]</p>
+      <div style="margin-top:14px; border-radius:10px; overflow:hidden;" data-no-glossary="true">
+        <svg viewBox="0 0 860 300" width="100%" role="img" aria-label="Figure 1 and Figure 2 Comparative Drum Recording Diagrams" style="display:block;background:#101419;border:1px solid #2c3542;font-family:'JetBrains Mono',monospace;">
+                <rect x="0" y="0" width="425" height="300" fill="#121820" stroke="#334155"/>
+                <rect x="435" y="0" width="425" height="300" fill="#121820" stroke="#334155"/>
+                <text x="16" y="24" fill="#e09f3e" font-size="11" font-weight="700">FIGURE 1: LATE-1960s 3-MIC LIVE ROOM (RT60 = 0.85s → 4-TRACK TAPE)</text>
+                <text x="450" y="24" fill="#3da598" font-size="11" font-weight="700">FIGURE 2: 2020s 10-MIC DRY BOOTH (RT60 = 0.18s → 24-BIT DAW)</text>
+
+                <!-- Fig 1 Kit -->
+                <rect x="28" y="42" width="370" height="190" fill="none" stroke="#475569" stroke-dasharray="6,4"/>
+                <text x="38" y="58" fill="#94a3b8" font-size="9.5">Wood Diffusers + High Ceiling (7m × 6m Room)</text>
+                <circle cx="205" cy="145" r="28" fill="rgba(224,159,62,0.18)" stroke="#e09f3e" stroke-width="2"/>
+                <text x="205" y="149" fill="#f8fafc" font-size="9.5" text-anchor="middle">KICK</text>
+                <circle cx="155" cy="168" r="18" fill="rgba(248,250,252,0.18)" stroke="#f8fafc" stroke-width="1.8"/>
+                <text x="155" y="172" fill="#f8fafc" font-size="9" text-anchor="middle">SNARE</text>
+                <circle cx="252" cy="172" r="21" fill="rgba(92,158,173,0.2)" stroke="#5c9ead" stroke-width="1.8"/>
+                <text x="252" y="175" fill="#cbd5e1" font-size="8.5" text-anchor="middle">FL TOM</text>
+
+                <!-- Fig 1 3 Mics & d1=d2 -->
+                <circle cx="155" cy="90" r="6" fill="#3da598"/>
+                <text x="155" y="78" fill="#3da598" font-size="9.5" text-anchor="middle">M1: Top LDC (Cardioid, 1.1m)</text>
+                <circle cx="298" cy="168" r="6" fill="#3da598"/>
+                <text x="315" y="152" fill="#3da598" font-size="9" text-anchor="middle">M2: Side LDC (1.1m)</text>
+                <line x1="155" y1="168" x2="155" y2="90" stroke="#3da598" stroke-dasharray="3,3"/>
+                <line x1="155" y1="168" x2="298" y2="168" stroke="#3da598" stroke-dasharray="3,3"/>
+                <text x="136" y="132" fill="#e09f3e" font-size="9">d1=1.1m</text>
+                <text x="225" y="162" fill="#e09f3e" font-size="9">d2=1.1m</text>
+                <circle cx="205" cy="198" r="6" fill="#e09f3e"/>
+                <text x="205" y="216" fill="#e09f3e" font-size="9.5" text-anchor="middle">M3: Dynamic Kick (Front Head, 25cm)</text>
+                <rect x="45" y="246" width="335" height="38" fill="#18202c" stroke="#475569"/>
+                <text x="212" y="269" fill="#e2e8f0" font-size="9.5" text-anchor="middle">Valve Desk → Submixed to 2 Tracks on 15 ips Tape</text>
+
+                <!-- Fig 2 Kit -->
+                <rect x="462" y="42" width="370" height="190" fill="none" stroke="#d95d39" stroke-width="2"/>
+                <text x="474" y="58" fill="#d95d39" font-size="9.5">Heavy Foam Lined Compact Booth (2.8m × 2.8m)</text>
+                <circle cx="640" cy="142" r="26" fill="rgba(224,159,62,0.18)" stroke="#e09f3e" stroke-width="2"/>
+                <text x="640" y="146" fill="#f8fafc" font-size="9" text-anchor="middle">KICK</text>
+                <circle cx="585" cy="168" r="18" fill="rgba(248,250,252,0.18)" stroke="#f8fafc" stroke-width="1.8"/>
+                <text x="585" y="172" fill="#f8fafc" font-size="8.5" text-anchor="middle">SNARE</text>
+                <circle cx="548" cy="152" r="12" fill="rgba(224,159,62,0.25)" stroke="#e09f3e"/>
+                <text x="548" y="155" fill="#f8fafc" font-size="7.5" text-anchor="middle">HH</text>
+                <circle cx="692" cy="172" r="20" fill="rgba(92,158,173,0.2)" stroke="#5c9ead"/>
+                <text x="692" y="175" fill="#cbd5e1" font-size="8" text-anchor="middle">TOMS</text>
+
+                <!-- Fig 2 10 Close Mics -->
+                <text x="585" y="136" fill="#3da598" font-size="8.5" text-anchor="middle">● Top Dyn + ● Bot Dyn (NO Ø!)</text>
+                <text x="640" y="192" fill="#e09f3e" font-size="8.5" text-anchor="middle">● Kick In + ● Sub Out</text>
+                <text x="745" y="175" fill="#5c9ead" font-size="8.5">● 3x Close Tom Mics</text>
+                <text x="560" y="92" fill="#f8fafc" font-size="9">● OH L (SDC)</text>
+                <text x="695" y="92" fill="#f8fafc" font-size="9">● OH R (SDC)</text>
+                <text x="505" y="132" fill="#e09f3e" font-size="8.5">● HH SDC</text>
+                <rect x="478" y="246" width="340" height="38" fill="#18202c" stroke="#3da598"/>
+                <text x="648" y="269" fill="#e2e8f0" font-size="9.5" text-anchor="middle">10 Discrete Channels → 24-bit/48kHz DAW (Gates + EQ)</text>
+            </svg>
+      </div>
+      <details class="exam-tip" style="margin-top:14px;">
+        <summary>Examiner's Level 4 Exemplar &amp; Mark-Scheme Note (Expand after completing)</summary>
+        <p style="margin-bottom:10px;"><strong>Examiner Note:</strong> Notice how the Level 4 exemplar spots BOTH hidden traps planted inside Figure 2 (missing Ø on snare bottom AND square 2.8 m × 2.8 m foam-lined booth dimensions) while calculating ~61 Hz axial standing waves (343 / 5.6 ≈ 61.2 Hz) without a calculator!</p>
+        <p style="white-space:pre-line;">Acoustically, Figure 1 pairs a generous 7 m × 6 m wood-diffused live room (0.85 s RT60) with a minimalist Glyn Johns three-microphone array [AO3], relying on acoustic space rather than close isolation for natural kit cohesion [AO4]. Critically, maintaining exact 1.1 m equidistance (d1 = d2) from the snare to both cardioid LDC overheads [AO3] ensures simultaneous transient arrival (Δt = 0 ms), anchoring a solid, phase-coherent snare image in the phantom centre while the 15 ips valve-to-tape path imparts musical transient rounding and ~70 Hz head-bump weight [AO4]. However, submixing to two tape tracks permanently locks kit balance and prevents individual tom gating or surgical EQ—making it authentic for vintage soul/indie [AO4] but inflexible for dense modern rock.
+
+Conversely, Figure 2's ten discrete 24-bit DAW channels [AO3] exploit close-mic proximity boost and high direct-to-reverberant ratios for per-shell gating, subtractive boxiness cuts, and wide tom panning [AO4]. Yet Figure 2 contains two severe engineering flaws: first, omitting polarity inversion (Ø) on the under-snare dynamic capsule [AO3] sums 180° out of phase with the top mic as skins move away from one capsule while approaching the other, hollowing out fundamental snare body (150–250 Hz) [AO4]; second, lining a square 2.8 m × 2.8 m booth purely with acoustic foam [AO3] deadens cymbal air while leaving coincident ~61 Hz axial standing waves untreated, imparting low-mid muddiness [AO4]. Engaging Ø on snare bottom, aiming the snare-top cardioid null toward the hi-hat, time-aligning overheads, and installing corner bass traps will unlock Figure 2's full modern punch [AO4].</p>
+      </details>
+    </div>
+  </section>
+
+  <main class="assessment-container" id="assessmentRoot"></main>
+
+  <script type="application/json" id="assessment-config">
+{
+  "lessonKey": "reverse-engineering:assessment-1",
+  "eyebrow": "Component 4 · Question 6 Synoptic Assessment 1 of 6",
+  "title": "Q6 Scenario A: 1960s 3-Mic Live-Room Drum Capture (Figure 1) vs 2020s 10-Mic DAW Booth Capture (Figure 2)",
+  "subtitle": "Figure 1 shows a late-1960s drum recording session in a large treated live room (RT60 ≈ 0.85 s) fed into a 4-track 15 ips analogue tape machine. Figure 2 shows a modern rock drum session in a small heavily damped booth (RT60 ≈ 0.18 s) fed into a 24-bit / 48 kHz DAW. Compare and evaluate both setups in terms of sonic character, phase/spill management, and post-production flexibility. [20 Marks]",
+  "allowAttachment": false,
+  "passPercent": 60,
+  "sections": [
+    {
+      "key": "1",
+      "badge": "Section 1",
+      "title": "AO3 Setup Identification",
+      "description": "AO3 & AO4 diagnostic questions for Paper Archetype A — Comparative Multi-Mic Capture."
+    },
+    {
+      "key": "2",
+      "badge": "Section 2",
+      "title": "AO4 Flaw Diagnosis",
+      "description": "AO3 & AO4 diagnostic questions for Paper Archetype A — Comparative Multi-Mic Capture."
+    },
+    {
+      "key": "3",
+      "badge": "Section 3",
+      "title": "AO4 Engineering Evaluation",
+      "description": "AO3 & AO4 diagnostic questions for Paper Archetype A — Comparative Multi-Mic Capture."
+    }
+  ],
+  "returnLinks": [
+    {
+      "label": "← Back to Study Guide Hub",
+      "href": "/"
+    },
+    {
+      "label": "Next Scenario (Q6 B) →",
+      "href": "/topics/reverse-engineering/assessment-2.html"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q6a-1",
+      "section": "1",
+      "sectionLabel": "Section 1 · AO3 Setup Identification",
+      "type": "mcq",
+      "typeLabel": "Multiple Choice",
+      "prompt": "In Figure 1, why are both cardioid LDC overheads positioned at exact equidistance (d1 = d2 = 1.1 m) from the snare drum?",
+      "options": [
+        "So snare transients arrive simultaneously (Δt = 0 ms), locking a phase-coherent snare in the phantom centre",
+        "To maximise cymbal spill into the kick drum microphone",
+        "To introduce a 10 ms Haas delay between left and right overheads"
+      ],
+      "answer": "So snare transients arrive simultaneously (Δt = 0 ms), locking a phase-coherent snare in the phantom centre",
+      "theory": "Glyn Johns equidistance (d1 = d2) ensures zero arrival-time difference for the snare across both overheads, preventing comb filtering and keeping the snare centred."
+    },
+    {
+      "id": "q6a-2",
+      "section": "2",
+      "sectionLabel": "Section 2 · AO4 Flaw Diagnosis",
+      "type": "mcq",
+      "typeLabel": "Multiple Choice",
+      "prompt": "What is the immediate audible consequence of omitting polarity inversion (Ø) on Figure 2's Snare Bottom microphone?",
+      "options": [
+        "Severe 120–250 Hz destructive phase cancellation, leaving the snare thin and hollow",
+        "Excessive tape hiss above 10 kHz",
+        "Automatic noise gating on the floor tom"
+      ],
+      "answer": "Severe 120–250 Hz destructive phase cancellation, leaving the snare thin and hollow",
+      "theory": "Top and bottom snare skins move away from one capsule while approaching the other, producing 180° opposite polarity until Ø is engaged."
+    },
+    {
+      "id": "q6a-3",
+      "section": "2",
+      "sectionLabel": "Section 2 · AO4 Flaw Diagnosis",
+      "type": "fill",
+      "typeLabel": "Fill-in-the-Blank",
+      "prompt": "Complete the acoustic diagnosis of Figure 2's 2.8 m × 2.8 m foam-lined booth.",
+      "parts": [
+        "Thin acoustic foam strips ",
+        {
+          "key": "b1",
+          "options": [
+            "high-frequency air (>2 kHz)",
+            "sub-bass below 60 Hz"
+          ]
+        },
+        ", while the square 2.8 m dimensions stack coincident axial standing waves around ",
+        {
+          "key": "b2",
+          "options": [
+            "~61 Hz (343 / 5.6)",
+            "~440 Hz"
+          ]
+        },
+        "."
+      ],
+      "answer": {
+        "b1": "high-frequency air (>2 kHz)",
+        "b2": "~61 Hz (343 / 5.6)"
+      },
+      "theory": "f1 = c / (2L) = 343 / 5.6 ≈ 61.2 Hz along both width and length simultaneously, creating severe low-end muddiness that thin foam cannot absorb."
+    },
+    {
+      "id": "q6a-4",
+      "section": "3",
+      "sectionLabel": "Section 3 · AO4 Engineering Evaluation",
+      "type": "multi",
+      "typeLabel": "Multi-Select",
+      "prompt": "Select BOTH valid engineering improvements for Figure 2's modern drum capture.",
+      "options": [
+        "Engage Ø polarity inversion on the Snare Bottom channel",
+        "Install corner bass traps to control ~61 Hz modal build-up",
+        "Submix all 10 mics onto 2 tracks before recording so EQ cannot be adjusted later"
+      ],
+      "answer": [
+        "Engage Ø polarity inversion on the Snare Bottom channel",
+        "Install corner bass traps to control ~61 Hz modal build-up"
+      ],
+      "theory": "Engaging Ø restores snare body and corner broadband bass traps damp low-frequency standing waves while keeping all 10 discrete DAW tracks flexible."
+    }
+  ]
+}
+  </script>
+
+  <script defer src="/assets/study-auth.js"></script>
+  <script defer src="/assets/help-understand.js"></script>
+  <script defer src="/assets/lesson-shell.js"></script>
+  <script defer src="/assets/assessment-engine.js"></script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Audio Editing · Lesson 1: Zero Crossings, Comping &amp; Crossfades | RJC Audio Study Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/lesson-shell.css" />
+  <link rel="stylesheet" href="/assets/help-understand.css" />
+</head>
+<body
+  class="ssg-shell ssg-lesson-shell"
+  data-topic-slug="audio-editing"
+  data-topic-name="Audio Editing"
+  data-lesson-key="audio-editing:lesson-1"
+  data-lesson-title="Audio Editing · Lesson 1"
+  data-lesson-subtitle="Zero Crossings, Top &amp; Tailing, Comping &amp; Equal-Power Crossfades"
+>
+  <main class="lesson-stage">
+    <!-- SLIDE 1 -->
+    <section class="slide" data-slide="1" data-outline="Lesson Content" data-badge="9MT0 Audio Editing · L1">
+      <div>
+        <div class="eyebrow">Component 4 &amp; Component 3 · Non-Destructive Audio Editing</div>
+        <h1>Zero Crossings, Top &amp; Tailing, and Seamless Vocal Comping</h1>
+        <p class="subtitle" style="margin-top:8px;">
+          Modern DAWs perform Non-Destructive Editing by storing playback pointers without altering the original WAV on disk.
+          Master Zero-Crossing Point cuts, Top &amp; Tailing, Comping, and Equal-Power Crossfade transitions to eliminate clicks and volume dips.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card-2">
+          <span class="badge">Practical DAW Workflow</span>
+          <h3 style="margin-top:8px;">Clean-Up &amp; Comping Checklist</h3>
+          <ul style="margin-top:8px; padding-left:18px; color:var(--muted); font-size:0.92rem; display:grid; gap:6px;">
+            <li><strong>Top &amp; Tailing:</strong> Trim count-ins, breath noise, and headphone spill, then apply 5–15 ms fade-ins/fade-outs.</li>
+            <li><strong>Zero-Crossing Point:</strong> Place cuts where waveform amplitude passes 0 V to prevent DC step clicks.</li>
+            <li><strong>Comping:</strong> Assemble the best phrases across takes in natural pauses, level-match with clip gain, and bridge every splice with an Equal-Power Crossfade.</li>
+          </ul>
+        </div>
+        <div class="card-2">
+          <span class="badge violet">AoS 3 Historical Contrast</span>
+          <h3 style="margin-top:8px;">Tape Splicing vs. DAW Crossfades</h3>
+          <p style="margin-top:8px; color:var(--muted); font-size:0.92rem;">
+            Analogue Tape Splicing was destructive: engineers marked magnetic tape with a chinagraph pencil, cut on a 45°/90° splicing block with a razor blade, and joined with splicing tape. A 45° diagonal cut acted as a physical crossfade to prevent audible pops.
+          </p>
+        </div>
+      </div>
+
+      <details class="exam-tip">
+        <summary>9MT0 Mark-Scheme Tip: Linear vs. Equal-Power Crossfade (Click to expand)</summary>
+        <p>
+          Never write "smooth out the join." Write: <strong>"Apply an equal-power crossfade at a zero-crossing point to prevent a -3 dB mid-fade volume dip between uncorrelated takes and eliminate audible clicks."</strong>
+        </p>
+      </details>
+    </section>
+
+    <!-- SLIDE 2: Zero-Crossing & Comb-Filtering Interactive Lab -->
+    <section class="slide" data-slide="2" data-outline="Zero-Crossing Lab" data-badge="Interactive Lab 1">
+      <div>
+        <h2>Interactive Lab: Zero-Crossing Splice &amp; Phase/Comb Explorer</h2>
+        <p class="subtitle" style="margin-top:6px;">
+          Compare cutting at a waveform peak (audible DC discontinuity click) versus cutting at a Zero-Crossing Point, and audition phase/comb-filtering behavior.
+        </p>
+      </div>
+
+      <div class="lab-embed">
+        <div class="lab-header">
+          <div>
+            <span class="badge emerald">Embedded Lab · Zero-Build Web Audio</span>
+            <span style="font-size:0.82rem; color:var(--muted); margin-left:8px;">Click Fullscreen for Smartboard projection</span>
+          </div>
+          <button type="button" class="btn" data-lab-fullscreen aria-pressed="false">⛶ Fullscreen Lab</button>
+        </div>
+        <iframe
+          class="lab-frame"
+          data-src="/labs/audio-editing-zero-crossing-phase/index.html"
+          loading="lazy"
+          title="Zero-Crossing Splice and Phase Comb-Filtering Interactive Lab"
+        ></iframe>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: Vocal Comping & Crossfades Lab -->
+    <section class="slide" data-slide="3" data-outline="Vocal Comping Lab" data-badge="Interactive Lab 2">
+      <div>
+        <h2>Interactive Lab: Quick Swipe Comping &amp; Crossfade Curves</h2>
+        <p class="subtitle" style="margin-top:6px;">
+          Audition four vocal takes against a click track, comp the strongest phrases, and compare linear versus Equal-Power Crossfade transitions across take boundaries.
+        </p>
+      </div>
+
+      <div class="lab-embed">
+        <div class="lab-header">
+          <div>
+            <span class="badge emerald">Embedded Lab · 4-Take Comping</span>
+            <span style="font-size:0.82rem; color:var(--muted); margin-left:8px;">Lazy-loaded when slide is shown</span>
+          </div>
+          <button type="button" class="btn" data-lab-fullscreen aria-pressed="false">⛶ Fullscreen Lab</button>
+        </div>
+        <iframe
+          class="lab-frame"
+          data-src="/labs/audio-editing-vocal-comping/index.html"
+          loading="lazy"
+          title="Quick Swipe Vocal Comping and Equal-Power Crossfades Lab"
+        ></iframe>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: End-of-Lesson Check -->
+    <section class="slide" data-slide="4" data-outline="End-of-Lesson Check" data-badge="Graded Check">
+      <div>
+        <h2>End-of-Lesson Check</h2>
+        <p class="subtitle" style="margin-top:6px;">
+          Auto-marked check recording your <strong>Quiz Response</strong> to the Teacher Dashboard under <code>audio-editing:lesson-1</code>.
+        </p>
+      </div>
+      <div data-lesson-check></div>
+    </section>
+
+    <!-- SLIDE 5: Resources -->
+    <section class="slide" data-slide="5" data-outline="Cheat Sheet &amp; Resources" data-badge="Resources">
+      <div>
+        <h2>Linked Cheat Sheet &amp; Resources</h2>
+        <p class="subtitle" style="margin-top:6px;">
+          Download the Component 4 Audio Editing Cheat Sheet and explore linked topic files from <strong>Global Resources</strong>.
+        </p>
+      </div>
+      <div data-lesson-resources></div>
+    </section>
+  </main>
+
+  <script type="application/json" id="lesson-check-config">
+    {
+      "lessonKey": "audio-editing:lesson-1",
+      "questions": [
+        {
+          "id": "ae1-q1",
+          "type": "mcq",
+          "typeLabel": "Multiple Choice",
+          "prompt": "Why should region cuts be placed at a zero-crossing point (0 V)?",
+          "options": [
+            "To prevent DC step discontinuities that produce audible clicks or pops",
+            "To increase the sample rate of the exported WAV file",
+            "To make the edit destructive so it saves disk space"
+          ],
+          "answer": "To prevent DC step discontinuities that produce audible clicks or pops",
+          "theory": "Cutting where waveform amplitude crosses 0 V avoids an instantaneous voltage jump that the speaker reproduces as an audible click."
+        },
+        {
+          "id": "ae1-q2",
+          "type": "mcq",
+          "typeLabel": "Multiple Choice",
+          "prompt": "Which crossfade shape prevents a perceived volume dip when comping two uncorrelated vocal takes?",
+          "options": [
+            "Equal-power (logarithmic/S-curve) crossfade",
+            "Linear crossfade",
+            "Hard butt-splice with no fade"
+          ],
+          "answer": "Equal-power (logarithmic/S-curve) crossfade",
+          "theory": "Uncorrelated takes summed at -6 dB in a linear crossfade drop by 3 dB in perceived loudness; an equal-power curve holds constant perceived level."
+        },
+        {
+          "id": "ae1-q3",
+          "type": "tf",
+          "typeLabel": "True / False",
+          "prompt": "True or False: A 45° diagonal razor cut in analogue tape splicing acted as a physical crossfade to reduce audible clicks.",
+          "answer": "True",
+          "theory": "As the diagonal splice passed across the playback head gap, the outgoing tape gradually gave way to the incoming tape."
+        }
+      ]
+    }
+  </script>
+
+  <script defer src="/assets/study-auth.js"></script>
+  <script defer src="/assets/help-understand.js"></script>
+  <script defer src="/assets/lesson-shell.js"></script>
+  <script defer src="/assets/assessment-engine.js"></script>
+</body>
+</html>

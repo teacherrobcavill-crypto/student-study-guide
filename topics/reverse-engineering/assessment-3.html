@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reverse Engineering · Q6 Scenario C | RJC Audio Study Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/lesson-shell.css" />
+  <link rel="stylesheet" href="/assets/help-understand.css" />
+</head>
+<body
+  class="ssg-shell ssg-assessment-shell"
+  data-topic-slug="reverse-engineering"
+  data-topic-name="Reverse Engineering (Q5 &amp; Q6 Component 3)"
+  data-lesson-key="reverse-engineering:assessment-3"
+  data-lesson-title="Q6 Scenario C · Paper Archetype C — Hardware Synthesiser Front Panel"
+  data-lesson-subtitle="9MT0 Component 4 Question 6 · Graded Diagnostic Assessment"
+>
+  <section class="assessment-container" style="padding-bottom:0;">
+    <div class="card-2" style="margin-bottom:14px;">
+      <span class="badge">Paper Archetype C — Hardware Synthesiser Front Panel · 20 Marks Context</span>
+      <h2 style="margin-top:8px;">1982 Monophonic Analogue Synthesiser Patch Diagnostics for a Funk Bassline (Figure 1)</h2>
+      <p style="margin-top:8px; color:var(--muted); font-size:0.93rem;">A producer wants to program a punchy, staccato sixteenth-note 1980s synth-funk bassline that cuts clearly through a busy pop mix on small radio speakers. Figure 1 shows the current front-panel knob and switch positions on a hardware subtractive synthesiser. Evaluate why these settings fail the musical brief and specify exact front-panel adjustments to achieve the target sound. [20 Marks]</p>
+      <div style="margin-top:14px; border-radius:10px; overflow:hidden;" data-no-glossary="true">
+        <svg viewBox="0 0 860 270" width="100%" role="img" aria-label="Figure 1 Hardware Subtractive Synthesiser Panel" style="display:block;background:#101419;border:1px solid #2c3542;font-family:'JetBrains Mono',monospace;">
+                <text x="18" y="24" fill="#e09f3e" font-size="11" font-weight="700">FIGURE 1: ANALOGUE SUBTRACTIVE SYNTHESISER FRONT PANEL (TARGET: STACCATO 16th-NOTE FUNK BASS)</text>
+
+                <!-- VCO -->
+                <rect x="18" y="38" width="200" height="212" fill="#171f29" stroke="#5c9ead"/>
+                <text x="30" y="58" fill="#5c9ead" font-size="10" font-weight="700">OSCILLATORS (VCO)</text>
+                <text x="30" y="82" fill="#f8fafc" font-size="9">VCO 1 Wave: SINE WAVE</text>
+                <text x="30" y="102" fill="#d95d39" font-size="9">VCO 1 Range: 2' (+2 Oct!)</text>
+                <text x="30" y="126" fill="#f8fafc" font-size="9">VCO 2 Wave: Triangle</text>
+                <text x="30" y="146" fill="#d95d39" font-size="9">VCO 2 Tune: +6 Semitones</text>
+                <text x="30" y="170" fill="#cbd5e1" font-size="9">White Noise Level: 85%</text>
+                <text x="30" y="196" fill="#d95d39" font-size="9">Portamento/Glide: 950 ms</text>
+                <text x="30" y="220" fill="#cbd5e1" font-size="9">Voice Mode: Polyphonic</text>
+
+                <!-- VCF -->
+                <rect x="232" y="38" width="205" height="212" fill="#171f29" stroke="#e09f3e"/>
+                <text x="244" y="58" fill="#e09f3e" font-size="10" font-weight="700">FILTER (VCF)</text>
+                <text x="244" y="82" fill="#d95d39" font-size="9">Mode: 24dB/oct HIGH-PASS!</text>
+                <text x="244" y="104" fill="#d95d39" font-size="9">Cutoff Freq: 1.4 kHz</text>
+                <text x="244" y="126" fill="#d95d39" font-size="9">Resonance (Q): 9.8 / 10</text>
+                <text x="244" y="150" fill="#cbd5e1" font-size="9">VCF Env Amount: 0%</text>
+                <text x="244" y="174" fill="#cbd5e1" font-size="9">Keyboard Track: Off</text>
+                <text x="244" y="204" fill="#94a3b8" font-size="8.5">(Self-oscillating whistle</text>
+                <text x="244" y="218" fill="#94a3b8" font-size="8.5">stripping all bass &lt;1.4kHz!)</text>
+
+                <!-- ENV 1 & ENV 2 -->
+                <rect x="451" y="38" width="205" height="212" fill="#171f29" stroke="#3da598"/>
+                <text x="463" y="58" fill="#3da598" font-size="10" font-weight="700">ADSR ENVELOPES</text>
+                <text x="463" y="80" fill="#d95d39" font-size="9">AMP Attack: 1,200 ms</text>
+                <text x="463" y="98" fill="#cbd5e1" font-size="9">AMP Decay: 900 ms</text>
+                <text x="463" y="116" fill="#cbd5e1" font-size="9">AMP Sustain: 100%</text>
+                <text x="463" y="134" fill="#d95d39" font-size="9">AMP Release: 3,500 ms</text>
+                <line x1="463" y1="148" x2="640" y2="148" stroke="#334155"/>
+                <text x="463" y="168" fill="#cbd5e1" font-size="9">FLT Attack: 600 ms</text>
+                <text x="463" y="186" fill="#cbd5e1" font-size="9">FLT Decay: 180 ms</text>
+                <text x="463" y="204" fill="#cbd5e1" font-size="9">FLT Sustain: 0%</text>
+
+                <!-- LFO -->
+                <rect x="670" y="38" width="172" height="212" fill="#171f29" stroke="#d95d39"/>
+                <text x="682" y="58" fill="#d95d39" font-size="10" font-weight="700">LFO MODULATION</text>
+                <text x="682" y="84" fill="#cbd5e1" font-size="9">Wave: Sample &amp; Hold</text>
+                <text x="682" y="106" fill="#cbd5e1" font-size="9">Rate: 11 Hz</text>
+                <text x="682" y="130" fill="#d95d39" font-size="9">Dest: VCO 1+2 PITCH</text>
+                <text x="682" y="152" fill="#d95d39" font-size="9">Depth: 75% (Atone!)</text>
+            </svg>
+      </div>
+      <details class="exam-tip" style="margin-top:14px;">
+        <summary>Examiner's Level 4 Exemplar &amp; Mark-Scheme Note (Expand after completing)</summary>
+        <p style="margin-bottom:10px;"><strong>Examiner Note:</strong> Calculating that a 16th note at ~110 BPM lasts ~136 ms—proving mathematically why a 1,200 ms Attack envelope never even reaches peak amplitude on staccato notes—is elite A* synoptic mastery.</p>
+        <p style="white-space:pre-line;">Every module on Figure 1 actively sabotages a tight, mix-cutting sixteenth-note funk bassline. In the VCO section, selecting a 2' Sine wave [AO3] places pitch two octaves above concert register with zero upper harmonics, while tuning VCO 2's Triangle +6 semitones higher alongside 85% White Noise and 75% Sample &amp; Hold pitch modulation [AO3] replaces a solid tonal root with dissonant tritone hiss and random atonal pitch jumps [AO4]. Instead, set VCO 1 to a 16' Sawtooth (providing rich odd-and-even harmonics so small radio speakers reproduce the bassline via 200–900 Hz overtones) paired with an 8' Pulse/Square detuned by just +8 cents for thick analogue chorusing, mute White Noise, and zero the S&amp;H pitch LFO [AO4].
+
+Second, engaging a 4-pole 24 dB/oct High-Pass Filter at 1.4 kHz with 9.8/10 Resonance and 0% Envelope Amount [AO3] strips every bass fundamental below 250 Hz while generating a piercing 1.4 kHz self-oscillating whistle [AO4]. Switch to a 24 dB/oct Low-Pass Filter with Cutoff around ~200 Hz, moderate Resonance (~4.5/10 for classic synth-funk vocal squelch), and +65% VCF Envelope Amount driven by a snappy filter envelope (0–2 ms Attack, 180 ms Decay, 10% Sustain) so each note sweeps brightly downward [AO4]. Finally, at funk tempos (~110 BPM, where one 16th note = ~136 ms), a 1,200 ms VCA Attack, 3,500 ms Release, 950 ms Glide, and Polyphonic voicing [AO3] prevent transients from speaking in time while blurring notes into overlapping glissando washes [AO4]; engage Monophonic mode (20 ms glide), 1 ms VCA Attack, and a crisp 60 ms Release for staccato groove separation [AO4].</p>
+      </details>
+    </div>
+  </section>
+
+  <main class="assessment-container" id="assessmentRoot"></main>
+
+  <script type="application/json" id="assessment-config">
+{
+  "lessonKey": "reverse-engineering:assessment-3",
+  "eyebrow": "Component 4 · Question 6 Synoptic Assessment 3 of 6",
+  "title": "Q6 Scenario C: 1982 Monophonic Analogue Synthesiser Patch Diagnostics for a Funk Bassline (Figure 1)",
+  "subtitle": "A producer wants to program a punchy, staccato sixteenth-note 1980s synth-funk bassline that cuts clearly through a busy pop mix on small radio speakers. Figure 1 shows the current front-panel knob and switch positions on a hardware subtractive synthesiser. Evaluate why these settings fail the musical brief and specify exact front-panel adjustments to achieve the target sound. [20 Marks]",
+  "allowAttachment": false,
+  "passPercent": 60,
+  "sections": [
+    {
+      "key": "1",
+      "badge": "Section 1",
+      "title": "Oscillator & Pitch Errors",
+      "description": "AO3 & AO4 diagnostic questions for Paper Archetype C — Hardware Synthesiser Front Panel."
+    },
+    {
+      "key": "2",
+      "badge": "Section 2",
+      "title": "Filter Inversion",
+      "description": "AO3 & AO4 diagnostic questions for Paper Archetype C — Hardware Synthesiser Front Panel."
+    },
+    {
+      "key": "3",
+      "badge": "Section 3",
+      "title": "Envelope & Tempo Maths",
+      "description": "AO3 & AO4 diagnostic questions for Paper Archetype C — Hardware Synthesiser Front Panel."
+    }
+  ],
+  "returnLinks": [
+    {
+      "label": "← Back to Study Guide Hub",
+      "href": "/"
+    },
+    {
+      "label": "Next Scenario (Q6 D) →",
+      "href": "/topics/reverse-engineering/assessment-4.html"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q6c-1",
+      "section": "1",
+      "sectionLabel": "Section 1 · Oscillator & Pitch Errors",
+      "type": "mcq",
+      "typeLabel": "Multiple Choice",
+      "prompt": "Why do Figure 1's VCO settings fail to deliver a punchy, mix-cutting 1980s funk bass on small speakers?",
+      "options": [
+        "VCO 1 is a 2' Sine wave (+2 octaves high, zero harmonics), VCO 2 is +6 semitones (tritone), and 85% White Noise buries pitch",
+        "Sawtooth waves have no low frequencies on small radio speakers",
+        "Monophonic mode prevents basslines from playing single notes"
+      ],
+      "answer": "VCO 1 is a 2' Sine wave (+2 octaves high, zero harmonics), VCO 2 is +6 semitones (tritone), and 85% White Noise buries pitch",
+      "theory": "Switch VCO 1 to a 16' Sawtooth and VCO 2 to an 8' Square/Pulse detuned +7–10 cents (not +6 semitones) with 0% noise so upper harmonics translate on small speakers."
+    },
+    {
+      "id": "q6c-2",
+      "section": "2",
+      "sectionLabel": "Section 2 · Filter Inversion",
+      "type": "fill",
+      "typeLabel": "Fill-in-the-Blank",
+      "prompt": "Correct Figure 1's VCF section for a classic squelchy synth-funk bass.",
+      "parts": [
+        "Change the 24 dB/oct filter from High-Pass at 1.4 kHz to a ",
+        {
+          "key": "b1",
+          "options": [
+            "24 dB/oct Low-Pass Filter around ~200 Hz",
+            "6 dB/oct High-Pass Filter at 5 kHz"
+          ]
+        },
+        ", lower Resonance from 9.8/10 to ~4.5/10, and raise VCF Env Amount from 0% to ",
+        {
+          "key": "b2",
+          "options": [
+            "~+65% with fast 1 ms attack & 180 ms decay",
+            "0% with 3,500 ms attack"
+          ]
+        },
+        "."
+      ],
+      "answer": {
+        "b1": "24 dB/oct Low-Pass Filter around ~200 Hz",
+        "b2": "~+65% with fast 1 ms attack & 180 ms decay"
+      },
+      "theory": "The HPF at 1.4 kHz removed all bass fundamentals and self-oscillated at 9.8/10 Q; an LPF swept by a snappy filter envelope delivers classic funk bass squelch."
+    },
+    {
+      "id": "q6c-3",
+      "section": "3",
+      "sectionLabel": "Section 3 · Envelope & Tempo Maths",
+      "type": "mcq",
+      "typeLabel": "Multiple Choice",
+      "prompt": "At 110 BPM, a single 16th note lasts ~136 ms. Why do the VCA envelope (1,200 ms Attack, 3,500 ms Release) and Polyphonic + 950 ms Glide ruin the groove?",
+      "options": [
+        "Each staccato note finishes before the 1,200 ms attack can speak, while 3,500 ms release and polyphony blur notes into muddy overlapping chords",
+        "1,200 ms attack is too fast and causes digital clipping",
+        "950 ms glide shortens every note to 10 ms"
+      ],
+      "answer": "Each staccato note finishes before the 1,200 ms attack can speak, while 3,500 ms release and polyphony blur notes into muddy overlapping chords",
+      "theory": "Engage Monophonic mode (20–30 ms subtle glide), 1–3 ms VCA Attack, and ~60 ms Release, and set LFO Pitch Depth to 0%."
+    },
+    {
+      "id": "q6c-4",
+      "section": "3",
+      "sectionLabel": "Section 3 · Envelope & Tempo Maths",
+      "type": "tf",
+      "typeLabel": "True / False",
+      "prompt": "True or False: Leaving the 11 Hz Sample & Hold LFO routed to VCO 1+2 Pitch at 75% depth turns the bassline into random atonal bleeps.",
+      "answer": "True",
+      "theory": "Sample & Hold outputs stepped random voltages; routing it heavily to oscillator pitch destroys the musical bass root."
+    }
+  ]
+}
+  </script>
+
+  <script defer src="/assets/study-auth.js"></script>
+  <script defer src="/assets/help-understand.js"></script>
+  <script defer src="/assets/lesson-shell.js"></script>
+  <script defer src="/assets/assessment-engine.js"></script>
+</body>
+</html>

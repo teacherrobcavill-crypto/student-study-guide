@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Component 4 Interactive Engine Embed | RJC Audio Study Guide</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1120;
+      --panel: #111827;
+      --surface: #0f172a;
+      --border: #263248;
+      --text: #e5edf7;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --amber: #f59e0b;
+      --emerald: #10b981;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 12px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .shell {
+      display: grid;
+      gap: 10px;
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+    }
+    .title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    button {
+      background: #1e293b;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.active, button.primary {
+      background: var(--accent);
+      color: #082f49;
+      border-color: var(--accent);
+    }
+    button.playing {
+      background: var(--amber);
+      color: #1c1917;
+      border-color: var(--amber);
+    }
+    .stage-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 340px;
+    }
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .ctrl-item label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .ctrl-item strong {
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .ctrl-item input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+    }
+    .readout-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+    }
+    .readout-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+    .readout-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    .readout-val {
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-top: 2px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--accent);
+    }
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+  </style>
+</head>
+<body data-no-glossary="true">
+  <div class="shell">
+    <div class="header">
+      <div class="title" id="labTitle">Loading Component 4 Engine...</div>
+      <div class="toolbar" id="toolbar"></div>
+    </div>
+
+    <div class="presets" id="presetsBar"></div>
+
+    <div class="stage-wrap" id="stageWrap">
+      <canvas id="engineCanvas" width="960" height="360"></canvas>
+    </div>
+
+    <div class="controls-grid" id="controlsGrid"></div>
+    <div class="readout-grid" id="readoutGrid" data-no-glossary="true"></div>
+  </div>
+
+  <script type="module">
+    import { Viewport3D, SCENES_3D } from './engine3d.js';
+    import { GraphPlotter2D, GRAPHS_2D } from './graphs.js';
+    import { playLessonAudioDemo, stopAudioDemo } from './audio-lab.js';
+
+    const params = new URLSearchParams(window.location.search);
+    const mode = (params.get('mode') || '3d').toLowerCase();
+    const rawKey = (params.get('scene') || params.get('graph') || params.get('lesson') || 'L01').toUpperCase();
+    const key = /^L(0[1-9]|1[0-2])$/.test(rawKey) ? rawKey : 'L01';
+
+    const titleEl = document.getElementById('labTitle');
+    const toolbarEl = document.getElementById('toolbar');
+    const presetsEl = document.getElementById('presetsBar');
+    const stageWrap = document.getElementById('stageWrap');
+    const canvas = document.getElementById('engineCanvas');
+    const controlsEl = document.getElementById('controlsGrid');
+    const readoutEl = document.getElementById('readoutGrid');
+
+    function renderReadouts(readouts) {
+      if (!Array.isArray(readouts) || readouts.length === 0) {
+        readoutEl.innerHTML = '';
+        return;
+      }
+      readoutEl.innerHTML = readouts
+        .map((r) => `<div class="readout-box"><div class="readout-label">${r.label}</div><div class="readout-val">${r.value}</div></div>`)
+        .join('');
+    }
+
+    function addButton(label, onClick, className = '') {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = label;
+      if (className) btn.className = className;
+      btn.addEventListener('click', () => onClick(btn));
+      toolbarEl.appendChild(btn);
+      return btn;
+    }
+
+    function mountControls(spec, instance) {
+      const ctrls = spec.controls || [];
+      if (ctrls.length === 0) {
+        controlsEl.style.display = 'none';
+        return;
+      }
+      controlsEl.innerHTML = ctrls
+        .map(
+          (c) => `<div class="ctrl-item">
+            <label for="ctrl-${c.key}"><span>${c.label}</span><strong id="val-${c.key}">${c.default}${c.unit || ''}</strong></label>
+            <input id="ctrl-${c.key}" type="range" min="${c.min}" max="${c.max}" step="${c.step ?? 1}" value="${c.default}" data-key="${c.key}" data-unit="${c.unit || ''}" />
+          </div>`
+        )
+        .join('');
+
+      controlsEl.querySelectorAll('input[type="range"]').forEach((inp) => {
+        inp.addEventListener('input', () => {
+          const k = inp.dataset.key;
+          const unit = inp.dataset.unit || '';
+          const val = parseFloat(inp.value);
+          const lbl = document.getElementById(`val-${k}`);
+          if (lbl) lbl.textContent = `${val}${unit}`;
+          instance.setParam(k, val);
+        });
+      });
+
+      const presets = spec.presets || [];
+      presetsEl.innerHTML = '';
+      presets.forEach((pr, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = pr.label;
+        btn.addEventListener('click', () => {
+          instance.applyPreset(pr);
+          Object.entries(pr.values || {}).forEach(([k, v]) => {
+            const inp = document.getElementById(`ctrl-${k}`);
+            const lbl = document.getElementById(`val-${k}`);
+            if (inp) {
+              inp.value = v;
+              if (lbl) lbl.textContent = `${v}${inp.dataset.unit || ''}`;
+            }
+          });
+          presetsEl.querySelectorAll('button').forEach((b, i) => b.classList.toggle('active', i === idx));
+        });
+        presetsEl.appendChild(btn);
+      });
+    }
+
+    let audioBtn = null;
+    function mountAudioButton(getParamsFn) {
+      audioBtn = addButton('▶ Audition Web Audio Demo', (btn) => {
+        if (btn.classList.contains('playing')) {
+          stopAudioDemo();
+          btn.classList.remove('playing');
+          btn.textContent = '▶ Audition Web Audio Demo';
+          return;
+        }
+        btn.classList.add('playing');
+        btn.textContent = '■ Playing Demo...';
+        playLessonAudioDemo(key, getParamsFn(), () => {
+          btn.classList.remove('playing');
+          btn.textContent = '▶ Audition Web Audio Demo';
+        });
+      }, 'primary');
+    }
+
+    if (mode === '2d') {
+      const spec = GRAPHS_2D[key] || GRAPHS_2D.L01;
+      titleEl.textContent = spec.title || `2D Exam Graph (${key})`;
+      const plotter = new GraphPlotter2D(canvas, key, renderReadouts);
+      if (spec.getReadouts) renderReadouts(spec.getReadouts(plotter.params));
+      mountControls(spec, plotter);
+      addButton('Axis-Recall Quiz', (btn) => {
+        const active = plotter.toggleAxisQuiz();
+        btn.classList.toggle('active', active);
+        btn.textContent = active ? '✓ Reveal Axes' : 'Axis-Recall Quiz';
+      });
+      addButton('Reset', () => {
+        (spec.controls || []).forEach((c) => {
+          plotter.setParam(c.key, c.default);
+          const inp = document.getElementById(`ctrl-${c.key}`);
+          const lbl = document.getElementById(`val-${c.key}`);
+          if (inp) inp.value = c.default;
+          if (lbl) lbl.textContent = `${c.default}${c.unit || ''}`;
+        });
+      });
+      mountAudioButton(() => plotter.params);
+    } else if (mode === 'audio') {
+      const spec = GRAPHS_2D[key] || SCENES_3D[key];
+      titleEl.textContent = `Web Audio Lab Demo · ${key} (${spec?.title || 'Component 4'})`;
+      stageWrap.style.display = 'none';
+      controlsEl.style.display = 'none';
+      mountAudioButton(() => ({}));
+      renderReadouts([{ label: 'Lesson Demo', value: key }, { label: 'Mode', value: 'Web Audio API (Click-to-Play)' }]);
+    } else {
+      const spec = SCENES_3D[key] || SCENES_3D.L01;
+      titleEl.textContent = spec.title || `3D Studio Scene (${key})`;
+      const viewport = new Viewport3D(canvas, key, renderReadouts);
+      if (spec.getReadouts) renderReadouts(spec.getReadouts(viewport.params));
+      mountControls(spec, viewport);
+      addButton('Auto-Rotate', (btn) => {
+        viewport.autoRotate = !viewport.autoRotate;
+        btn.classList.toggle('active', viewport.autoRotate);
+      });
+      addButton('Reset View', () => {
+        viewport.resetCamera();
+        (spec.controls || []).forEach((c) => {
+          viewport.setParam(c.key, c.default);
+          const inp = document.getElementById(`ctrl-${c.key}`);
+          const lbl = document.getElementById(`val-${c.key}`);
+          if (inp) inp.value = c.default;
+          if (lbl) lbl.textContent = `${c.default}${c.unit || ''}`;
+        });
+      });
+      mountAudioButton(() => viewport.params);
+    }
+
+    window.addEventListener('beforeunload', () => stopAudioDemo());
+  </script>
+</body>
+</html>
