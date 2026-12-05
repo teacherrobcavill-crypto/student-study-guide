@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Audio Editing · Lesson 3: Time Correction, Pitch Correction &amp; Review | RJC Audio Study Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/lesson-shell.css" />
+  <link rel="stylesheet" href="/assets/help-understand.css" />
+</head>
+<body
+  class="ssg-shell ssg-lesson-shell"
+  data-topic-slug="audio-editing"
+  data-topic-name="Audio Editing"
+  data-lesson-key="audio-editing:lesson-3"
+  data-lesson-title="Audio Editing · Lesson 3"
+  data-lesson-subtitle="Transient Detection, Flex Time, Pitch Correction, Formants &amp; Dither"
+>
+  <main class="lesson-stage">
+    <!-- SLIDE 1 -->
+    <section class="slide" data-slide="1" data-outline="Lesson Content" data-badge="9MT0 Audio Editing · L3">
+      <div>
+        <div class="eyebrow">Component 4 &amp; Component 3 · Time, Pitch &amp; Export Mastery</div>
+        <h1>Drum Time-Correction, Vocal Pitch Correction &amp; Export Hygiene</h1>
+        <p class="subtitle" style="margin-top:8px;">
+          Correct loose timing using Transient Detection and Rhythmic / Slicing Mode, tune vocals transparently with Formant Preservation
+          and Pitch Drift vs. Pitch Centre control, and finish 16-bit bounces cleanly with Dither.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card-2">
+          <span class="badge">Time-Correction Rules</span>
+          <h3 style="margin-top:8px;">Varispeed vs. Time-Stretching</h3>
+          <ul style="margin-top:8px; padding-left:18px; color:var(--muted); font-size:0.92rem; display:grid; gap:6px;">
+            <li><strong>Rhythmic / Slicing Mode:</strong> Slices at transients and shifts regions without stretching drum attacks (avoids pre-echo/flamming).</li>
+            <li><strong>Varispeed vs. Time-Stretching:</strong> Varispeed links speed &amp; pitch (2× speed = +1 octave); FFT/granular time-stretching decouples duration from pitch.</li>
+          </ul>
+        </div>
+        <div class="card-2">
+          <span class="badge violet">Vocal Pitch &amp; Bounce</span>
+          <h3 style="margin-top:8px;">Formants, Drift &amp; Dither</h3>
+          <ul style="margin-top:8px; padding-left:18px; color:var(--muted); font-size:0.92rem; display:grid; gap:6px;">
+            <li><strong>Formant Preservation:</strong> Keeps vocal-tract resonances fixed while shifting pitch to prevent "chipmunk" or "monster" artefacts.</li>
+            <li><strong>Dither:</strong> Low-level noise added once when reducing 24-bit mixes down to 16-bit WAV to mask quantisation distortion.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: Drum Time-Correction Lab -->
+    <section class="slide" data-slide="2" data-outline="Drum Timing Lab" data-badge="Interactive Lab 5">
+      <div>
+        <h2>Interactive Lab: Drum Time-Correction &amp; Flex Time</h2>
+        <p class="subtitle" style="margin-top:6px;">
+          Detect drum transients, quantise hits to the project BPM grid, and compare Rhythmic / Slicing Mode against excessive time-stretching artefacts.
+        </p>
+      </div>
+
+      <div class="lab-embed">
+        <div class="lab-header">
+          <div>
+            <span class="badge emerald">Embedded Lab · Flex Time &amp; Transients</span>
+            <span style="font-size:0.82rem; color:var(--muted); margin-left:8px;">Lazy-loaded when slide is shown</span>
+          </div>
+          <button type="button" class="btn" data-lab-fullscreen aria-pressed="false">⛶ Fullscreen Lab</button>
+        </div>
+        <iframe
+          class="lab-frame"
+          data-src="/labs/audio-editing-drum-timing/index.html"
+          loading="lazy"
+          title="Drum Time-Correction and Flex Time Lab"
+        ></iframe>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: Vocal Pitch Correction Lab -->
+    <section class="slide" data-slide="3" data-outline="Vocal Pitch Lab" data-badge="Interactive Lab 6">
+      <div>
+        <h2>Interactive Lab: Vocal Pitch Correction (Flex Pitch &amp; Auto-Tune)</h2>
+        <p class="subtitle" style="margin-top:6px;">
+          Adjust Pitch Centre, Pitch Drift (vibrato), and Formant Preservation to contrast transparent corrective tuning against hard-tuned robotic pop vocals.
+        </p>
+      </div>
+
+      <div class="lab-embed">
+        <div class="lab-header">
+          <div>
+            <span class="badge emerald">Embedded Lab · Pitch &amp; Formants</span>
+            <span style="font-size:0.82rem; color:var(--muted); margin-left:8px;">Lazy-loaded when slide is shown</span>
+          </div>
+          <button type="button" class="btn" data-lab-fullscreen aria-pressed="false">⛶ Fullscreen Lab</button>
+        </div>
+        <iframe
+          class="lab-frame"
+          data-src="/labs/audio-editing-vocal-pitch/index.html"
+          loading="lazy"
+          title="Vocal Pitch Correction Flex Pitch and Auto-Tune Lab"
+        ></iframe>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: Terminology Flashcards Lab -->
+    <section class="slide" data-slide="4" data-outline="Flashcards Review" data-badge="Interactive Lab 7">
+      <div>
+        <h2>Interactive Lab: 16-Term Audio Editing Flashcards</h2>
+        <p class="subtitle" style="margin-top:6px;">
+          Drill all 16 Component 4 mark-scheme terms across Editing &amp; Fades, Phase &amp; Polarity, Time &amp; Pitch, and AoS 2/3 Theory.
+        </p>
+      </div>
+
+      <div class="lab-embed">
+        <div class="lab-header">
+          <div>
+            <span class="badge emerald">Embedded Lab · 16 Flashcards</span>
+            <span style="font-size:0.82rem; color:var(--muted); margin-left:8px;">All 16 terms are also integrated into Key Terms &amp; Practice Quiz</span>
+          </div>
+          <button type="button" class="btn" data-lab-fullscreen aria-pressed="false">⛶ Fullscreen Lab</button>
+        </div>
+        <iframe
+          class="lab-frame"
+          data-src="/labs/audio-editing-flashcards/index.html"
+          loading="lazy"
+          title="Audio Editing Terminology Flashcards"
+        ></iframe>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: End-of-Lesson Check -->
+    <section class="slide" data-slide="5" data-outline="End-of-Lesson Check" data-badge="Graded Check">
+      <div>
+        <h2>End-of-Lesson Check</h2>
+        <p class="subtitle" style="margin-top:6px;">
+          Auto-marked check recording your <strong>Quiz Response</strong> to the Teacher Dashboard under <code>audio-editing:lesson-3</code>.
+        </p>
+      </div>
+      <div data-lesson-check></div>
+    </section>
+
+    <!-- SLIDE 6: Resources -->
+    <section class="slide" data-slide="6" data-outline="Cheat Sheet &amp; Resources" data-badge="Resources">
+      <div>
+        <h2>Linked Cheat Sheet &amp; Resources</h2>
+        <p class="subtitle" style="margin-top:6px;">
+          Download the Component 4 Audio Editing Cheat Sheet and explore linked topic files from <strong>Global Resources</strong>.
+        </p>
+      </div>
+      <div data-lesson-resources></div>
+    </section>
+  </main>
+
+  <script type="application/json" id="lesson-check-config">
+    {
+      "lessonKey": "audio-editing:lesson-3",
+      "questions": [
+        {
+          "id": "ae3-q1",
+          "type": "mcq",
+          "typeLabel": "Multiple Choice",
+          "prompt": "Which Flex / Elastic Audio algorithm is best suited for quantising multi-track live drums without smearing sharp stick attacks?",
+          "options": [
+            "Rhythmic / Slicing mode",
+            "Varispeed mode",
+            "Extreme granular polyphonic stretch"
+          ],
+          "answer": "Rhythmic / Slicing mode",
+          "theory": "Slicing mode cuts at detected transients and shifts regions cleanly without time-stretching the initial attack."
+        },
+        {
+          "id": "ae3-q2",
+          "type": "mcq",
+          "typeLabel": "Multiple Choice",
+          "prompt": "Why should Formant Preservation remain enabled during transparent corrective vocal pitch editing?",
+          "options": [
+            "It keeps vocal-tract resonances fixed so shifted notes avoid unnatural 'chipmunk' or 'monster' timbres",
+            "It doubles the sample rate of the vocal region",
+            "It removes headphone click bleed automatically"
+          ],
+          "answer": "It keeps vocal-tract resonances fixed so shifted notes avoid unnatural 'chipmunk' or 'monster' timbres",
+          "theory": "Preserving vocal-tract formants decouples timbre from fundamental pitch shifts."
+        },
+        {
+          "id": "ae3-q3",
+          "type": "tf",
+          "typeLabel": "True / False",
+          "prompt": "True or False: Dither should be applied once at the final export stage when reducing bit depth from 24-bit down to 16-bit.",
+          "answer": "True",
+          "theory": "Dither adds low-level noise to linearise quantisation error when truncating 24-bit audio to 16-bit CD-quality WAV."
+        }
+      ]
+    }
+  </script>
+
+  <script defer src="/assets/study-auth.js"></script>
+  <script defer src="/assets/help-understand.js"></script>
+  <script defer src="/assets/lesson-shell.js"></script>
+  <script defer src="/assets/assessment-engine.js"></script>
+</body>
+</html>
