@@ -48,6 +48,10 @@
       `;
       document.getElementById('ssgOpenLoginBtn').onclick = openLoginModal;
     }
+
+    window.dispatchEvent(new CustomEvent('ssg:auth-changed', {
+      detail: { student: currentStudent }
+    }));
   }
 
   function escHtml(str) {

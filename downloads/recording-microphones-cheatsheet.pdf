@@ -1,0 +1,59 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 2680 >>
+stream
+BT /F2 18 Tf 48 790 Td (9MT0 A-Level Music Technology - Revision Sheet) Tj ET
+BT /F2 13 Tf 48 770 Td (Topic 1: Recording & Microphones - Transducers & Polar Patterns) Tj ET
+BT /F1 10 Tf 48 752 Td (RJC Audio Student Study Guide | Keep this sheet handy for Component 3 & Component 4 questions.) Tj ET
+BT /F2 12 Tf 48 720 Td (1. Moving-Coil Dynamic vs. Condenser Microphones) Tj ET
+BT /F2 10 Tf 48 702 Td (Property              Moving-Coil Dynamic               Condenser \(Capacitor\)) Tj ET
+BT /F1 10 Tf 48 686 Td (Mechanism             Diaphragm + copper coil + magnet    Thin diaphragm + charged backplate) Tj ET
+BT /F1 10 Tf 48 670 Td (Power Required        None \(passive transducer\)           +48V Phantom Power \(via balanced XLR\)) Tj ET
+BT /F1 10 Tf 48 654 Td (Transient Response    Slightly slower \(higher coil mass\)  Fast & detailed \(low diaphragm mass\)) Tj ET
+BT /F1 10 Tf 48 638 Td (SPL & Durability      Very high SPL; rugged build         Sensitive; engage -10 dB pad if needed) Tj ET
+BT /F1 10 Tf 48 622 Td (Studio Examples       SM57, SM58, MD421, AKG D112         Neumann U87, KM184, AKG C414, Rode NT1) Tj ET
+BT /F2 12 Tf 48 588 Td (2. Polar Patterns & Off-Axis Null Points) Tj ET
+BT /F1 10 Tf 48 570 Td (* Omnidirectional: Equal 360-deg pickup; zero proximity effect; high room spill.) Tj ET
+BT /F1 10 Tf 48 554 Td (* Cardioid: Heart-shaped directional pickup; 0-deg front peak; maximum null at 180 deg.) Tj ET
+BT /F1 10 Tf 48 538 Td (* Hypercardioid: Tighter front lobe; deepest nulls at 110 deg & 250 deg; small rear lobe.) Tj ET
+BT /F1 10 Tf 48 522 Td (* Figure-of-Eight: Equal 0-deg & 180-deg lobes; deep side nulls at 90 deg & 270 deg.) Tj ET
+BT /F2 12 Tf 48 488 Td (3. Proximity Effect & Studio Placement Fixes) Tj ET
+BT /F1 10 Tf 48 470 Td (* Moving closer \(< 10 cm\) to a directional mic boosts low frequencies \(100-300 Hz\).) Tj ET
+BT /F1 10 Tf 48 454 Td (* True omnidirectional mics are pressure transducers and exhibit zero proximity effect.) Tj ET
+BT /F1 10 Tf 48 438 Td (* Fixes for boomy vocals: back performer to 15-20 cm, engage 80-100 Hz HPF, or use omni.) Tj ET
+BT /F2 12 Tf 48 404 Td (4. 9MT0 Component 3 & 4 Mark-Scheme Checklist) Tj ET
+BT /F1 10 Tf 48 386 Td (1. Link transducer physics directly to sonic outcome \(e.g., low mass -> fast transients\).) Tj ET
+BT /F1 10 Tf 48 370 Td (2. Always state the exact null angle when solving bleed \(180 deg Cardioid; 90/270 deg Fig-8\).) Tj ET
+BT /F1 10 Tf 48 354 Td (3. Pair high-SPL sources \(snare top, guitar amp\) with cardioid dynamics or padded condensers.) Tj ET
+BT /F1 10 Tf 48 338 Td (4. Cite phantom power voltage accurately \(+48V DC on XLR pins 2 & 3 relative to pin 1\).) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000002982 00000 n 
+0000003052 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+3127
+%%EOF

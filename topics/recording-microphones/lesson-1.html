@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recording &amp; Microphones · Lesson 1 | RJC Audio Study Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/lesson-shell.css" />
+  <link rel="stylesheet" href="/assets/help-understand.css" />
+</head>
+<body
+  class="ssg-shell ssg-lesson-shell"
+  data-topic-slug="recording-microphones"
+  data-topic-name="Recording & Microphones"
+  data-lesson-key="recording-microphones:lesson-1"
+  data-lesson-title="Recording & Microphones · Lesson 1"
+  data-lesson-subtitle="9MT0 AoS1 (C1, C3 &amp; C4) · Transducers, Polar Patterns &amp; Placement"
+>
+  <main class="lesson-stage">
+    <!-- SLIDE 1: LESSON CONTENT -->
+    <section class="slide" data-slide="1" data-outline="Lesson Content" data-badge="AoS1 · C1, C3 &amp; C4">
+      <div>
+        <div class="eyebrow">9MT0 Area of Study 1 · Recording &amp; Microphones</div>
+        <h1>Recording &amp; Microphones: Transducers &amp; Polar Patterns</h1>
+        <p class="subtitle" style="margin-top:8px;">
+          How a microphone converts acoustic energy into voltage — and how choosing the right capsule and polar pattern solves mix problems before you even hit record.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card-2">
+          <span class="badge">Learning Outcome 1</span>
+          <h3 style="margin-top:8px;">Compare Transducers</h3>
+          <p style="font-size:0.88rem; color:var(--muted); margin-top:6px;">
+            Explain how Dynamic Microphone and Condenser Microphone designs convert sound pressure into voltage.
+          </p>
+        </div>
+        <div class="card-2">
+          <span class="badge violet">Learning Outcome 2</span>
+          <h3 style="margin-top:8px;">Control Spill with Nulls</h3>
+          <p style="font-size:0.88rem; color:var(--muted); margin-top:6px;">
+            Use Polar Patterns and null points to achieve clean Off-Axis Rejection in live multi-track sessions.
+          </p>
+        </div>
+        <div class="card-2">
+          <span class="badge emerald">Learning Outcome 3</span>
+          <h3 style="margin-top:8px;">Justify Studio Choices</h3>
+          <p style="font-size:0.88rem; color:var(--muted); margin-top:6px;">
+            Select and position microphones accurately for 9MT0 Component 3 and Component 4 recording scenarios.
+          </p>
+        </div>
+      </div>
+
+      <div class="callout cyan">
+        <strong>Tip for Students:</strong> Any dotted-underlined Key Term is clickable — inspect its plain-English definition, read the 9MT0 exam tip, or launch an ungraded <strong>Practice Quiz</strong> anytime.
+      </div>
+    </section>
+
+    <!-- SLIDE 2: DYNAMIC VS CONDENSER -->
+    <section class="slide" data-slide="2" data-outline="Dynamic vs Condenser" data-badge="Transducer Types">
+      <div>
+        <div class="eyebrow">Transducer Physics</div>
+        <h2>Moving-Coil Dynamic vs. Condenser Microphones</h2>
+        <p class="subtitle" style="margin-top:6px;">
+          Compare construction, power requirements, transient response, and SPL handling.
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Property</th>
+              <th>Dynamic Microphone (Moving-Coil)</th>
+              <th>Condenser Microphone (Capacitor)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Mechanism</strong></td>
+              <td>Diaphragm + copper voice coil moving in a magnetic field</td>
+              <td>Ultra-thin diaphragm + charged backplate forming a capacitor</td>
+            </tr>
+            <tr>
+              <td><strong>Power Required</strong></td>
+              <td>None (passive)</td>
+              <td>Phantom Power (+48V via balanced XLR)</td>
+            </tr>
+            <tr>
+              <td><strong>Transient Response</strong></td>
+              <td>Slightly slower (higher diaphragm + coil mass)</td>
+              <td>Very fast &amp; detailed (ultra-low diaphragm mass)</td>
+            </tr>
+            <tr>
+              <td><strong>Max SPL / Durability</strong></td>
+              <td>Very high SPL; rugged (snare, kick, guitar cab)</td>
+              <td>Sensitive; often needs a -10 dB pad on loud sources</td>
+            </tr>
+            <tr>
+              <td><strong>Classic 9MT0 Examples</strong></td>
+              <td>Shure SM57, SM58, Sennheiser MD421, AKG D112</td>
+              <td>Neumann U87, KM184, AKG C414, Rode NT1</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <details class="exam-tip">
+        <summary>9MT0 Mark-Scheme Phrasing (Click to expand)</summary>
+        <p>
+          Don't just write "condensers sound better." Link <strong>physics → audible outcome</strong>: "A condenser uses a lightweight diaphragm with no attached voice coil, giving a faster transient response and extended high-frequency detail for acoustic guitar."
+        </p>
+      </details>
+    </section>
+
+    <!-- SLIDE 3: POLAR PATTERNS & NULLS -->
+    <section class="slide" data-slide="3" data-outline="Polar Patterns &amp; Nulls" data-badge="Directional Control">
+      <div>
+        <div class="eyebrow">Directional Sensitivity</div>
+        <h2>Polar Patterns &amp; Off-Axis Rejection</h2>
+        <p class="subtitle" style="margin-top:6px;">
+          Aim the null point at the sound you want to reject, not just the front at the sound you want to capture.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card-2">
+          <span class="badge">Omnidirectional</span>
+          <h3 style="margin-top:8px;">360° Equal Pickup</h3>
+          <p style="font-size:0.88rem; color:var(--muted); margin-top:6px;">
+            Captures natural room sound evenly from every angle with zero Proximity Effect. No null points, so high spill in live rooms.
+          </p>
+        </div>
+        <div class="card-2">
+          <span class="badge violet">Cardioid</span>
+          <h3 style="margin-top:8px;">Heart-Shaped · Null at 180°</h3>
+          <p style="font-size:0.88rem; color:var(--muted); margin-top:6px;">
+            Maximum pickup at 0° (front), maximum Off-Axis Rejection at 180° (rear). The everyday studio workhorse.
+          </p>
+        </div>
+        <div class="card-2">
+          <span class="badge amber">Hypercardioid</span>
+          <h3 style="margin-top:8px;">Tighter Front · Nulls at 110° / 250°</h3>
+          <p style="font-size:0.88rem; color:var(--muted); margin-top:6px;">
+            Stronger side rejection than Cardioid, paired with a small sensitive rear lobe directly at 180°.
+          </p>
+        </div>
+        <div class="card-2">
+          <span class="badge emerald">Figure-of-Eight</span>
+          <h3 style="margin-top:8px;">Front &amp; Rear · Nulls at 90° / 270°</h3>
+          <p style="font-size:0.88rem; color:var(--muted); margin-top:6px;">
+            Equal sensitivity at 0° and 180° with deep side nulls at 90° and 270°. Essential for Mid-Side and Blumlein stereo.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: INTERACTIVE MIC LAB -->
+    <section class="slide" data-slide="4" data-outline="Interactive Mic Lab" data-badge="Interactive Lab">
+      <div>
+        <div class="eyebrow">Explore Visually</div>
+        <h2>Interactive Polar Pattern &amp; Off-Axis Rejection Lab</h2>
+        <p class="subtitle" style="margin-top:6px;">
+          Select a polar pattern and rotate the sound source angle around the capsule to inspect real-time sensitivity, attenuation in dB, and exact null angles.
+        </p>
+      </div>
+
+      <div class="lab-embed">
+        <div class="lab-header">
+          <div>
+            <span class="badge emerald">Interactive Standalone Lab</span>
+            <span style="font-size:0.82rem; color:var(--muted); margin-left:8px;">Lazy-loaded with Fullscreen support</span>
+          </div>
+          <button type="button" class="btn" data-lab-fullscreen aria-pressed="false">⛶ Fullscreen Lab</button>
+        </div>
+
+        <iframe
+          class="lab-frame"
+          data-src="/labs/polar-pattern-lab/index.html"
+          loading="lazy"
+          title="Interactive Polar Pattern and Off-Axis Rejection Lab"
+          style="min-height:420px;"
+        ></iframe>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: PROXIMITY & PLACEMENT -->
+    <section class="slide" data-slide="5" data-outline="Proximity &amp; Placement" data-badge="Studio Technique">
+      <div>
+        <div class="eyebrow">Studio Technique</div>
+        <h2>Proximity Effect &amp; Practical 9MT0 Mic Choices</h2>
+        <p class="subtitle" style="margin-top:6px;">
+          Managing low-frequency build-up and justifying microphone selection in Component 3 and Component 4 answers.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card-2">
+          <span class="badge amber">Watch Out</span>
+          <h3 style="margin-top:8px;">Proximity Effect</h3>
+          <p style="font-size:0.9rem; color:var(--muted); margin-top:6px;">
+            Moving very close (&lt; 10 cm) to a directional microphone boosts bass frequencies (100–300 Hz). Fix muddiness by backing the performer off to 15–20 cm, switching on an <strong>80–100 Hz High-Pass Filter (HPF)</strong>, or selecting an omnidirectional capsule.
+          </p>
+        </div>
+        <div class="card-2">
+          <span class="badge emerald">9MT0 Scenario Checklist</span>
+          <ul style="font-size:0.88rem; color:var(--muted); margin-top:8px; padding-left:18px; display:grid; gap:7px;">
+            <li><strong>Snare top:</strong> Cardioid Dynamic Microphone (high SPL handling; 180° rear null aimed toward hi-hat).</li>
+            <li><strong>Acoustic guitar:</strong> Small-diaphragm Condenser Microphone aimed at 12th fret (fast Transient Response, avoids soundhole boominess).</li>
+            <li><strong>Lead vocal:</strong> Large-diaphragm Condenser + pop shield at 15–20 cm.</li>
+          </ul>
+        </div>
+      </div>
+
+      <details class="exam-tip">
+        <summary>Self-Check Question Before Moving On (Click to expand)</summary>
+        <p>
+          If a musician sings and plays acoustic guitar simultaneously, how can two <strong>Figure-of-8</strong> mics isolate both sources?
+          <em>Answer:</em> Aim the vocal mic's 90°/270° null downward toward the guitar, and aim the guitar mic's 90°/270° null upward toward the singer's mouth.
+        </p>
+      </details>
+    </section>
+
+    <!-- SLIDE 6: GRADED END-OF-LESSON CHECK -->
+    <section class="slide" data-slide="6" data-outline="End-of-Lesson Check" data-badge="Graded Check (4 Qs)">
+      <div>
+        <div class="eyebrow">Graded Lesson Check</div>
+        <h2>End-of-Lesson Check · Recording &amp; Microphones</h2>
+        <p class="subtitle" style="margin-top:6px;">
+          Answer all 4 questions to auto-mark your understanding and record a <strong>Quiz Response</strong> to the Teacher Dashboard under <code>recording-microphones:lesson-1</code>.
+        </p>
+      </div>
+
+      <div data-lesson-check></div>
+    </section>
+
+    <!-- SLIDE 7: VIDEO & DOWNLOADS -->
+    <section class="slide" data-slide="7" data-outline="Video &amp; Downloads" data-badge="Linked Resources">
+      <div>
+        <div class="eyebrow">Linked Resources</div>
+        <h2>Watch Again &amp; Studio Downloads</h2>
+        <p class="subtitle" style="margin-top:6px;">
+          1-hour studio walkthrough video (click-to-play, zero autoplay), Logic Pro shootout session, WAV stems, and printable PDF revision sheet.
+        </p>
+      </div>
+
+      <div data-lesson-resources></div>
+    </section>
+  </main>
+
+  <script type="application/json" id="lesson-check-config">
+    {
+      "lessonKey": "recording-microphones:lesson-1",
+      "questions": [
+        {
+          "id": "rec-q1",
+          "type": "mcq",
+          "typeLabel": "Multiple Choice",
+          "prompt": "You need to close-mic a loud snare drum while rejecting spill from the nearby hi-hat. Which choice and placement is best?",
+          "options": [
+            "Cardioid dynamic mic, aiming the 180° rear null toward the hi-hat",
+            "Omnidirectional condenser mic placed equidistant between snare and hi-hat",
+            "Figure-of-8 ribbon mic with 0° pointing at the hi-hat"
+          ],
+          "answer": "Cardioid dynamic mic, aiming the 180° rear null toward the hi-hat",
+          "theory": "A cardioid dynamic handles high SPL cleanly and places its 180° null toward the hi-hat for maximum off-axis rejection."
+        },
+        {
+          "id": "rec-q2",
+          "type": "mcq",
+          "typeLabel": "Multiple Choice",
+          "prompt": "A singer steps from 25 cm to 5 cm away from a cardioid vocal mic and the recording becomes muddy/boomy. What phenomenon is this?",
+          "options": [
+            "Phase cancellation",
+            "Proximity effect",
+            "Aliasing"
+          ],
+          "answer": "Proximity effect",
+          "theory": "Directional microphones boost low frequencies (100–300 Hz) at very close distances (proximity effect). Engage a High-Pass Filter or step back to 15–20 cm."
+        },
+        {
+          "id": "rec-q3",
+          "type": "mcq",
+          "typeLabel": "Multiple Choice",
+          "prompt": "Why do condenser microphones require +48V phantom power?",
+          "options": [
+            "To energise the internal impedance-matching preamp and polarise the capsule",
+            "To magnetise the moving copper voice coil",
+            "To convert analogue audio into 24-bit PCM digital audio"
+          ],
+          "answer": "To energise the internal impedance-matching preamp and polarise the capsule",
+          "theory": "Condenser capsules produce a tiny high-impedance signal and need +48V DC for capsule polarisation and internal active circuitry."
+        },
+        {
+          "id": "rec-q4",
+          "type": "mcq",
+          "typeLabel": "Multiple Choice",
+          "prompt": "Which polar pattern has deep side nulls at 90° and 270°, making it ideal for singing-and-strumming isolation or Mid-Side recording?",
+          "options": [
+            "Omnidirectional",
+            "Cardioid",
+            "Figure-of-Eight (Bi-directional)"
+          ],
+          "answer": "Figure-of-Eight (Bi-directional)",
+          "theory": "Figure-of-Eight rejects sound cleanly at 90° and 270° with deep nulls — essential for Mid-Side stereo and simultaneous vocal/guitar isolation."
+        }
+      ]
+    }
+  </script>
+
+  <script type="application/json" id="lesson-resources-fallback">
+    [
+      {
+        "id": "vid-mic-transducers",
+        "title": "Full Lesson Walkthrough: Transducers, Polar Patterns & Live Mic Shootout",
+        "description": "Recorded studio session comparing SM57, U87, KM184, and Coles 4038 on vocals, acoustic guitar, and snare.",
+        "duration": "54 min",
+        "category": "Video",
+        "provider": "youtube",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/M7lc1UVf-VE",
+        "url": "https://www.youtube.com/watch?v=M7lc1UVf-VE",
+        "topicSlugs": ["recording-microphones"],
+        "lessonKeys": ["recording-microphones:lesson-1"]
+      },
+      {
+        "id": "pack-mic-shootout-logic",
+        "title": "Recording & Microphones — Logic Pro Shootout Project",
+        "description": "Pre-routed Logic Pro session with phase-aligned Dynamic, Condenser & Ribbon tracks ready to A/B.",
+        "size": "148 MB",
+        "category": "DAW Project",
+        "topicSlugs": ["recording-microphones"],
+        "lessonKeys": ["recording-microphones:lesson-1"],
+        "url": "https://media.rjcaudio.co.uk/recording-microphones/mic-shootout-logic.zip"
+      },
+      {
+        "id": "stems-polar-bleed",
+        "title": "Polar Pattern Off-Axis Rejection WAV Stems (24-bit / 48 kHz)",
+        "description": "Snare + hi-hat spill comparison across Omni, Cardioid, Hypercardioid, and Figure-of-8.",
+        "size": "42 MB",
+        "category": "Audio Stems",
+        "topicSlugs": ["recording-microphones"],
+        "lessonKeys": ["recording-microphones:lesson-1"],
+        "url": "https://media.rjcaudio.co.uk/recording-microphones/polar-bleed-stems.zip"
+      },
+      {
+        "id": "pdf-mic-cheatsheet",
+        "title": "9MT0 Microphones & Polar Patterns Revision Sheet",
+        "description": "Printable revision sheet covering transducer physics, null angles, proximity effect, and 9MT0 exam tips.",
+        "size": "4 KB",
+        "category": "Cheat Sheet / PDF",
+        "topicSlugs": ["recording-microphones"],
+        "lessonKeys": ["recording-microphones:lesson-1"],
+        "url": "/downloads/recording-microphones-cheatsheet.pdf"
+      }
+    ]
+  </script>
+
+  <script defer src="/assets/study-auth.js"></script>
+  <script defer src="/assets/help-understand.js"></script>
+  <script defer src="/assets/lesson-shell.js"></script>
+  <script defer src="/assets/assessment-engine.js"></script>
+</body>
+</html>

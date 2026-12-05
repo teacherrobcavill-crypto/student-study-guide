@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Example Topic · End of Topic Assessment | RJC Audio Study Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/lesson-shell.css" />
+  <link rel="stylesheet" href="/assets/help-understand.css" />
+</head>
+<body
+  class="ssg-shell ssg-assessment-shell"
+  data-topic-slug="example-topic"
+  data-topic-name="Example Topic"
+  data-lesson-key="example-topic:assessment"
+  data-lesson-title="Example Topic · End of Topic Assessment"
+  data-lesson-subtitle="9MT0 A-Level Music Technology · Graded Assessment"
+>
+  <main class="assessment-container" id="assessmentRoot"></main>
+
+  <script type="application/json" id="assessment-config">
+    {
+      "lessonKey": "example-topic:assessment",
+      "eyebrow": "Year 1 & 2 Music Technology · End of Topic Check",
+      "title": "Example Topic: End of Topic Assessment",
+      "subtitle": "Covers all 6 auto-marked question types (MCQ, True/False, Multi-Select, Fill-in-the-Blank, Order, and Match) with instant theory review.",
+      "allowAttachment": false,
+      "passPercent": 60,
+      "sections": [
+        {
+          "key": "1",
+          "badge": "Section 1",
+          "title": "Core Theory",
+          "description": "Multiple choice and True/False fundamentals."
+        },
+        {
+          "key": "2",
+          "badge": "Section 2",
+          "title": "Applied Choices",
+          "description": "Multi-select and Fill-in-the-Blank parameter precision."
+        },
+        {
+          "key": "3",
+          "badge": "Section 3",
+          "title": "Signal Flow & Matching",
+          "description": "Click-to-Order signal paths and Click-to-Match comparisons."
+        }
+      ],
+      "returnLinks": [
+        { "label": "← Back to Study Guide Hub", "href": "/" },
+        { "label": "Open Lesson Template", "href": "/templates/lesson.html" }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "section": "1",
+          "sectionLabel": "Section 1 · Core Theory",
+          "type": "mcq",
+          "typeLabel": "Multiple Choice",
+          "prompt": "Which canonical lessonKey format should a Topic's first lesson use?",
+          "options": [
+            "<topic-slug>:lesson-1",
+            "lesson_one_final",
+            "slides1.html"
+          ],
+          "answer": "<topic-slug>:lesson-1",
+          "theory": "Every Lesson follows <topic-slug>:lesson-<n> and serves from /topics/<topic-slug>/lesson-<n>.html."
+        },
+        {
+          "id": "q2",
+          "section": "1",
+          "sectionLabel": "Section 1 · Core Theory",
+          "type": "tf",
+          "typeLabel": "True / False",
+          "prompt": "True or False: Graded Assessments record official Quiz Responses to D1 for Teacher Dashboard review.",
+          "answer": "True",
+          "theory": "Assessments and End-of-Lesson Checks submit Quiz Responses to /api/v1/slides-quiz, whereas Practice Quizzes stay client-side and ungraded."
+        },
+        {
+          "id": "q3",
+          "section": "2",
+          "sectionLabel": "Section 2 · Applied Choices",
+          "type": "multi",
+          "typeLabel": "Multi-Select",
+          "prompt": "Select BOTH statements that are true of the shared zero-build shell.",
+          "options": [
+            "Top-bar toggles show the currently active state",
+            "Audio and video play automatically on page load",
+            "Study View keeps text selectable for mobile revision"
+          ],
+          "answer": [
+            "Top-bar toggles show the currently active state",
+            "Study View keeps text selectable for mobile revision"
+          ],
+          "theory": "Media is strictly click-to-play (never autoplay), top-bar toggles display active state, and Study View keeps text selectable."
+        },
+        {
+          "id": "q4",
+          "section": "2",
+          "sectionLabel": "Section 2 · Applied Choices",
+          "type": "fill",
+          "typeLabel": "Fill-in-the-Blank",
+          "prompt": "Complete the sentence about classroom display modes.",
+          "parts": [
+            "The ",
+            { "key": "b1", "options": ["1024×768 Fill", "Study View"] },
+            " toggle expands the slide deck full-bleed on a 4:3 Smartboard, while ",
+            { "key": "b2", "options": ["Study View", "Fullscreen"] },
+            " stacks all slides vertically for scrolling revision."
+          ],
+          "answer": {
+            "b1": "1024×768 Fill",
+            "b2": "Study View"
+          },
+          "theory": "1024×768 Fill optimizes 4:3 Smartboard projection; Study View lets students scroll through the Lesson smoothly."
+        },
+        {
+          "id": "q5",
+          "section": "3",
+          "sectionLabel": "Section 3 · Signal Flow & Matching",
+          "type": "order",
+          "typeLabel": "Signal Flow Order",
+          "prompt": "Put the typical recording signal chain in order from acoustic source to DAW.",
+          "hint": "Click each stage in order. Click a placed chip to remove it.",
+          "items": ["DAW Track", "Microphone", "Audio Interface Preamp"],
+          "answer": ["Microphone", "Audio Interface Preamp", "DAW Track"],
+          "theory": "Acoustic sound enters the Microphone, is amplified to line level and digitized by the Interface, then recorded onto a DAW Track."
+        },
+        {
+          "id": "q6",
+          "section": "3",
+          "sectionLabel": "Section 3 · Signal Flow & Matching",
+          "type": "match",
+          "typeLabel": "Click-to-Match",
+          "prompt": "Match each hosting tier to its appropriate course asset.",
+          "hint": "Select an item on the left, then click its matching description on the right.",
+          "left": ["Cloudflare Pages", "Cloudflare R2", "YouTube (No-Cookie)"],
+          "right": [
+            "1-hour HD walkthrough videos (click-to-play)",
+            "Large >= 10 MiB DAW templates and WAV stems",
+            "Small < 10 MiB Vital presets and PDF cheat sheets"
+          ],
+          "answer": {
+            "Cloudflare Pages": "Small < 10 MiB Vital presets and PDF cheat sheets",
+            "Cloudflare R2": "Large >= 10 MiB DAW templates and WAV stems",
+            "YouTube (No-Cookie)": "1-hour HD walkthrough videos (click-to-play)"
+          },
+          "theory": "Pages handles small assets (< 10 MiB), R2 serves large packs via custom subdomain, and youtube-nocookie.com streams 1-hour videos."
+        }
+      ]
+    }
+  </script>
+
+  <script defer src="/assets/study-auth.js"></script>
+  <script defer src="/assets/help-understand.js"></script>
+  <script defer src="/assets/lesson-shell.js"></script>
+  <script defer src="/assets/assessment-engine.js"></script>
+</body>
+</html>

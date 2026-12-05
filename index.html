@@ -29,11 +29,11 @@
       --border: #cbd5e1;
       --text: #0f172a;
       --muted: #475569;
-      --cyan: #0284c7;
-      --violet: #7c3aed;
-      --amber: #d97706;
-      --emerald: #059669;
-      --rose: #e11d48;
+      --cyan: #0369a1;
+      --violet: #6d28d9;
+      --amber: #b45309;
+      --emerald: #047857;
+      --rose: #be123c;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -43,7 +43,14 @@
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       line-height: 1.55;
       transition: background-color 0.2s ease, color 0.2s ease;
-      padding-bottom: 84px;
+      padding-bottom: 88px;
+    }
+    :focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
     }
     .accent-bar {
       height: 4px;
@@ -53,7 +60,7 @@
     .topbar {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
-      padding: 14px 24px;
+      padding: 12px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -61,6 +68,7 @@
       position: sticky;
       top: 0;
       z-index: 30;
+      flex-wrap: wrap;
     }
     .brand { display: flex; align-items: center; gap: 12px; }
     .brand-mark {
@@ -71,12 +79,14 @@
       border: 1px solid var(--border);
       display: grid;
       place-items: center;
+      flex-shrink: 0;
     }
     .brand h1 { font-size: 1.05rem; font-weight: 800; letter-spacing: -0.01em; }
     .brand span { font-size: 0.78rem; color: var(--muted); display: block; }
     .topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
     .btn {
+      min-height: 44px;
       background: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--border);
@@ -89,14 +99,15 @@
       text-decoration: none;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
       transition: border-color 0.15s, transform 0.1s;
     }
     .btn:hover { border-color: var(--cyan); }
-    .btn.primary { background: #0284c7; border-color: #38bdf8; color: #fff; }
+    .btn.primary { background: #0369a1; border-color: var(--cyan); color: #ffffff; }
     .btn.emerald { background: rgba(52,211,153,0.14); border-color: var(--emerald); color: var(--emerald); }
     .btn.violet { background: rgba(167,139,250,0.14); border-color: var(--violet); color: var(--violet); }
-    .btn.small { padding: 6px 11px; font-size: 0.8rem; }
+    .btn.small { min-height: 44px; padding: 6px 12px; font-size: 0.82rem; }
 
     .container { max-width: 1120px; margin: 24px auto; padding: 0 20px; display: grid; gap: 24px; }
 
@@ -112,7 +123,8 @@
       flex-wrap: wrap;
     }
     .login-form { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-    .input {
+    .input, .select-input {
+      min-height: 44px;
       background: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--border);
@@ -122,7 +134,7 @@
       font-size: 0.88rem;
       outline: none;
     }
-    .input:focus { border-color: var(--cyan); }
+    .input:focus, .select-input:focus { border-color: var(--cyan); }
     .error-msg { color: var(--rose); font-size: 0.82rem; width: 100%; }
 
     .progress-summary { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
@@ -146,36 +158,70 @@
       border-radius: 14px;
       padding: 14px 18px;
       display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .filter-row {
+      display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       flex-wrap: wrap;
     }
     .search-wrap { flex: 1; min-width: 240px; position: relative; }
-    .search-wrap input { width: 100%; padding-left: 34px; }
-    .search-icon { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--muted); }
-    .pill-group { display: flex; gap: 6px; flex-wrap: wrap; }
+    .search-wrap input { width: 100%; padding-left: 36px; }
+    .search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+    .compact-selects { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .pill-group { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .pill {
+      min-height: 44px;
       background: var(--surface-2);
       color: var(--muted);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 5px 12px;
+      padding: 6px 14px;
       font-family: inherit;
-      font-size: 0.8rem;
-      font-weight: 600;
+      font-size: 0.82rem;
+      font-weight: 700;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.15s, background-color 0.15s, color 0.15s;
     }
+    .pill:hover { border-color: var(--cyan); color: var(--text); }
     .pill.active {
       background: rgba(56, 189, 248, 0.16);
       border-color: var(--cyan);
       color: var(--cyan);
     }
+    .pill-count {
+      font-size: 0.72rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .topic-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--cyan);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
 
     .section-head {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
+      align-items: center;
       gap: 12px;
       margin-bottom: 12px;
       flex-wrap: wrap;
@@ -199,11 +245,12 @@
     }
     .topic-card:hover { border-color: var(--cyan); transform: translateY(-2px); }
     .card-visual {
-      height: 86px;
+      height: 88px;
       padding: 14px 18px;
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
+      gap: 8px;
       position: relative;
       overflow: hidden;
       border-bottom: 1px solid var(--border);
@@ -217,15 +264,15 @@
       opacity: 0.85;
       pointer-events: none;
     }
-    .subject-tag {
+    .topic-tag {
       font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       padding: 3px 9px;
       border-radius: 999px;
-      background: rgba(11,15,23,0.7);
-      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(11,15,23,0.78);
+      border: 1px solid rgba(255,255,255,0.18);
       color: #f8fafc;
       z-index: 1;
     }
@@ -240,21 +287,49 @@
     .score-pill.todo { background: rgba(148,163,184,0.14); color: var(--muted); border: 1px solid var(--border); }
 
     .card-body { padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .card-meta-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .type-badge {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(56,189,248,0.14);
+      color: var(--cyan);
+    }
+    .type-badge.assessment {
+      background: rgba(251,191,36,0.15);
+      color: var(--amber);
+    }
+    .meta-chip {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 7px;
+    }
     .card-body h3 { font-size: 1.02rem; font-weight: 700; }
     .card-body p { font-size: 0.86rem; color: var(--muted); }
     .tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
     .mini-tag {
       font-size: 0.74rem;
-      padding: 2px 8px;
+      padding: 3px 8px;
       border-radius: 6px;
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--muted);
     }
     .mini-tag.term {
+      min-height: 44px;
+      padding: 6px 10px;
       color: var(--cyan);
       border-color: rgba(56,189,248,0.35);
       cursor: pointer;
+      font-family: inherit;
+      font-weight: 600;
     }
     .card-actions {
       margin-top: auto;
@@ -264,9 +339,15 @@
       flex-wrap: wrap;
     }
 
+    .resource-filters {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
     .resource-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
       gap: 14px;
     }
     .resource-card {
@@ -276,9 +357,9 @@
       padding: 14px 16px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
     }
-    .res-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .res-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
     .res-type {
       font-size: 0.72rem;
       font-weight: 700;
@@ -286,6 +367,53 @@
       border-radius: 6px;
       background: rgba(167,139,250,0.14);
       color: var(--violet);
+    }
+    .video-facade {
+      aspect-ratio: 16 / 9;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0f172a, #1e1b4b);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px;
+      text-align: center;
+      color: #f8fafc;
+    }
+    .video-facade .res-type {
+      background: rgba(167, 139, 250, 0.24);
+      color: #e9d5ff;
+      border: 1px solid rgba(196, 181, 253, 0.45);
+    }
+    .video-play-btn {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: none;
+      background: #38bdf8;
+      color: #07101d;
+      font-size: 1.25rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 18px rgba(56, 189, 248, 0.35);
+    }
+    .video-player-wrap {
+      aspect-ratio: 16 / 9;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #000;
+    }
+    .video-player-wrap iframe,
+    .video-player-wrap video {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
     }
 
     .modal-backdrop {
@@ -350,12 +478,12 @@
         </svg>
       </div>
       <div>
-        <h1>RJC Audio · A-Level Music Tech</h1>
+        <h1>RJC Audio · A-Level Music Tech (9MT0)</h1>
         <span>Student Study Guide</span>
       </div>
     </div>
     <div class="topbar-right">
-      <button class="btn small" id="themeBtn" type="button">☀ Light</button>
+      <button class="btn small" id="themeBtn" type="button" aria-pressed="false">🌙 Dark Mode</button>
       <a class="btn small violet" href="/teacher.html">📊 Teacher View</a>
     </div>
   </header>
@@ -363,33 +491,55 @@
   <main class="container">
     <section class="hero-panel" id="authPanel"></section>
 
-    <section class="filter-bar">
-      <div class="search-wrap">
-        <span class="search-icon">🔍</span>
-        <input class="input" id="searchInput" type="search" placeholder="Search lessons, topics, or key terms (e.g. Low-Pass Filter, ADSR, Wavetable)..." />
+    <section class="filter-bar" aria-label="Filter study topics, lessons, and assessments">
+      <div class="filter-row">
+        <div class="search-wrap">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input class="input" id="searchInput" type="search" aria-label="Search lessons, topics, tags, or key terms" placeholder="Search lessons, topics, tags, or key terms (e.g. Low-Pass Filter, ADSR, Wavetable)..." />
+        </div>
+        <div class="compact-selects">
+          <select class="select-input" id="yearFilter" aria-label="Filter by Year">
+            <option value="All">All Years</option>
+            <option value="Year 1">Year 1</option>
+            <option value="Year 2">Year 2</option>
+          </select>
+          <select class="select-input" id="componentFilter" aria-label="Filter by 9MT0 Component">
+            <option value="All">All Components</option>
+            <option value="C1">Component 1</option>
+            <option value="C2">Component 2</option>
+            <option value="C3">Component 3</option>
+            <option value="C4">Component 4</option>
+          </select>
+        </div>
       </div>
-      <div class="pill-group" id="lessonPills"></div>
-      <div class="pill-group" id="statusPills"></div>
+      <div class="filter-row">
+        <div class="pill-group" id="topicPills" role="group" aria-label="Topics"></div>
+        <div class="pill-group" id="statusPills" role="group" aria-label="Completion status"></div>
+      </div>
     </section>
 
     <section>
       <div class="section-head">
-        <h2>Study Topics &amp; Assessments</h2>
+        <h2>Topics, Lessons &amp; Assessments</h2>
         <span id="topicCountLabel">Loading topics...</span>
       </div>
+      <div id="topicBanner"></div>
       <div class="topic-grid" id="topicGrid"></div>
     </section>
 
     <section>
       <div class="section-head">
         <h2>Global Files &amp; Resources</h2>
-        <div class="pill-group" id="resourcePills"></div>
+        <div class="resource-filters">
+          <div class="pill-group" id="resourceCategoryPills" role="group" aria-label="Resource categories"></div>
+          <select class="select-input" id="resourceTopicFilter" aria-label="Filter resources by Topic"></select>
+        </div>
       </div>
       <div class="resource-grid" id="resourceGrid"></div>
     </section>
   </main>
 
-  <div class="modal-backdrop" id="answersModal">
+  <div class="modal-backdrop" id="answersModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal">
       <div class="modal-head">
         <strong id="modalTitle">My Answers</strong>
@@ -401,7 +551,13 @@
 
   <script defer src="/assets/help-understand.js"></script>
   <script>
+    const THEME_STORAGE_KEY = 'ssg_theme_v1';
+
     const ART_MAP = {
+      polar: {
+        gradient: 'linear-gradient(135deg, rgba(56,189,248,0.22), rgba(19,26,38,0.92))',
+        svg: '<svg class="bg-art" viewBox="0 0 180 80" fill="none"><circle cx="132" cy="42" r="28" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="1.5"/><circle cx="132" cy="42" r="16" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.5"/><path d="M132 16 C152 16 156 44 132 52 C108 44 112 16 132 16 Z" stroke="#38bdf8" stroke-width="2.5" fill="rgba(56,189,248,0.18)"/></svg>'
+      },
       saw: {
         gradient: 'linear-gradient(135deg, rgba(56,189,248,0.18), rgba(19,26,38,0.9))',
         svg: '<svg class="bg-art" viewBox="0 0 180 80" fill="none"><path d="M5 60 L35 20 L35 60 L65 20 L65 60 L95 20 L95 60 L125 20 L125 60 L155 20 L155 60" stroke="#38bdf8" stroke-width="2.5"/></svg>'
@@ -422,14 +578,21 @@
 
     const state = {
       topics: [],
+      topicsBySlug: new Map(),
+      authoredTopics: [],
+      items: [],
       glossaryById: new Map(),
       resources: [],
+      loadedVideoIds: new Set(),
       student: null,
       responsesByLesson: {},
       search: '',
-      lessonFilter: 'All',
+      topicFilter: 'All',
+      yearFilter: 'All',
+      componentFilter: 'All',
       statusFilter: 'All',
-      resourceFilter: 'All',
+      resourceCategoryFilter: 'All',
+      resourceTopicFilter: 'All',
       loginError: '',
       needsEmail: false
     };
@@ -439,16 +602,54 @@
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function applyTheme(isLight) {
+      document.body.classList.toggle('light', isLight);
+      const btn = document.getElementById('themeBtn');
+      if (btn) {
+        btn.textContent = isLight ? '☀️ Light Mode' : '🌙 Dark Mode';
+        btn.setAttribute('aria-pressed', String(isLight));
+      }
+    }
+
+    function initTheme() {
+      let saved = 'dark';
+      try { saved = localStorage.getItem(THEME_STORAGE_KEY) || 'dark'; } catch {}
+      applyTheme(saved === 'light');
     }
 
     async function loadStaticData() {
       const [topicsRes, glossaryRes, resourcesRes] = await Promise.all([
-        fetch('/data/topics.json'),
-        fetch('/data/glossary.json'),
-        fetch('/data/resources.json')
+        fetch('/data/topics.json', { cache: 'no-cache' }),
+        fetch('/data/glossary.json', { cache: 'no-cache' }),
+        fetch('/data/resources.json', { cache: 'no-cache' })
       ]);
-      state.topics = topicsRes.ok ? await topicsRes.json() : [];
+      const topicsData = topicsRes.ok ? await topicsRes.json() : { topics: [], items: [] };
+      const rawTopics = Array.isArray(topicsData.topics) ? topicsData.topics : [];
+      const rawItems = Array.isArray(topicsData.items) ? topicsData.items : (Array.isArray(topicsData) ? topicsData : []);
+
+      state.topics = [...rawTopics].sort((a, b) => (a.order || 999) - (b.order || 999));
+      state.topicsBySlug = new Map(state.topics.map((t) => [t.slug, t]));
+
+      state.items = rawItems
+        .filter((it) => it && it.status === 'live')
+        .sort((a, b) => {
+          const tA = state.topicsBySlug.get(a.topicSlug)?.order || 999;
+          const tB = state.topicsBySlug.get(b.topicSlug)?.order || 999;
+          return tA - tB || (a.order || 999) - (b.order || 999);
+        });
+
+      const authoredSlugs = new Set(state.items.map((it) => it.topicSlug));
+      state.authoredTopics = state.topics.filter((t) => authoredSlugs.has(t.slug));
+
+      const urlTopic = new URLSearchParams(window.location.search).get('topic');
+      if (urlTopic && authoredSlugs.has(urlTopic)) {
+        state.topicFilter = urlTopic;
+      }
+
       const glossary = glossaryRes.ok ? await glossaryRes.json() : [];
       state.glossaryById = new Map(glossary.map((g) => [g.id, g]));
       state.resources = resourcesRes.ok ? await resourcesRes.json() : [];
@@ -470,7 +671,7 @@
           if (rRes.ok) {
             const rData = await rRes.json();
             for (const item of rData.responses || []) {
-              const key = item.lesson || 'lesson1';
+              const key = item.lesson || 'synthesis:lesson-1';
               if (!state.responsesByLesson[key]) state.responsesByLesson[key] = [];
               state.responsesByLesson[key].push(item);
             }
@@ -481,18 +682,27 @@
       }
     }
 
+    function syncTopicQueryParam() {
+      try {
+        const u = new URL(window.location.href);
+        if (state.topicFilter === 'All') u.searchParams.delete('topic');
+        else u.searchParams.set('topic', state.topicFilter);
+        window.history.replaceState({}, '', u);
+      } catch {}
+    }
+
     function renderAuth() {
       const panel = document.getElementById('authPanel');
       if (!state.student) {
         panel.innerHTML = `
           <div>
             <h2 style="font-size:1.1rem; font-weight:800;">Welcome to the Study Guide</h2>
-            <p style="font-size:0.86rem; color:var(--muted);">Browse any topic below, or sign in with your Name + 4-digit PIN to see your scores and completed answers.</p>
+            <p style="font-size:0.86rem; color:var(--muted);">Browse any live Topic below, or sign in with your Name + 4-digit PIN to see your scores and completed answers.</p>
           </div>
           <form class="login-form" id="loginForm">
             <input class="input" id="loginIdent" type="text" placeholder="Full Name or Email" required autocomplete="name" />
             ${state.needsEmail ? `<input class="input" id="loginEmail" type="email" placeholder="School Email" required autocomplete="email" />` : ''}
-            <input class="input" id="loginPin" type="password" inputmode="numeric" maxlength="4" style="width:110px;" placeholder="4-digit PIN" required />
+            <input class="input" id="loginPin" type="password" inputmode="numeric" maxlength="4" style="width:116px;" placeholder="4-digit PIN" required />
             <button class="btn primary" type="submit">Sign In</button>
             ${state.loginError ? `<div class="error-msg">${escHtml(state.loginError)}</div>` : ''}
           </form>
@@ -533,9 +743,9 @@
           }
         };
       } else {
-        const totalTopics = state.topics.length || 1;
-        const completed = state.topics.filter((t) => (state.responsesByLesson[t.lessonKey] || []).length > 0).length;
-        const pct = Math.round((completed / totalTopics) * 100);
+        const totalItems = state.items.length || 1;
+        const completed = state.items.filter((it) => (state.responsesByLesson[it.lessonKey] || []).length > 0).length;
+        const pct = Math.round((completed / totalItems) * 100);
         panel.innerHTML = `
           <div>
             <h2 style="font-size:1.1rem; font-weight:800;">👋 Signed in as ${escHtml(state.student.name)}</h2>
@@ -543,7 +753,7 @@
           </div>
           <div class="progress-summary">
             <div>
-              <div style="font-size:0.8rem; color:var(--muted); margin-bottom:4px;">Completed Topics: <strong>${completed} / ${state.topics.length}</strong> (${pct}%)</div>
+              <div style="font-size:0.8rem; color:var(--muted); margin-bottom:4px;">Completed Lessons &amp; Assessments: <strong>${completed} / ${state.items.length}</strong> (${pct}%)</div>
               <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
             </div>
             <button class="btn small" id="signOutBtn" type="button">Sign Out</button>
@@ -560,99 +770,184 @@
     }
 
     function renderFilters() {
-      const lessonLabels = ['All', ...state.topics.map((t) => t.lessonKey)];
-      const labelMap = {
-        All: 'All',
-        lesson1: 'Lesson 1',
-        lesson2: 'Lesson 2',
-        lesson3: 'Lesson 3',
-        'year1-eot': 'Assessment'
-      };
-      document.getElementById('lessonPills').innerHTML = lessonLabels.map((lk) =>
-        `<button class="pill ${state.lessonFilter === lk ? 'active' : ''}" data-lesson-filter="${escHtml(lk)}" type="button">${escHtml(labelMap[lk] || lk)}</button>`
-      ).join('');
+      const topicPillsEl = document.getElementById('topicPills');
+      const pills = [
+        `<button class="pill ${state.topicFilter === 'All' ? 'active' : ''}" data-topic-filter="All" type="button">All Topics <span class="pill-count">${state.items.length}</span></button>`
+      ];
+      for (const topic of state.authoredTopics) {
+        const topicItems = state.items.filter((it) => it.topicSlug === topic.slug);
+        const doneCount = topicItems.filter((it) => (state.responsesByLesson[it.lessonKey] || []).length > 0).length;
+        const countLabel = state.student ? `${doneCount}/${topicItems.length}` : `${topicItems.length}`;
+        pills.push(
+          `<button class="pill ${state.topicFilter === topic.slug ? 'active' : ''}" data-topic-filter="${escHtml(topic.slug)}" type="button">${escHtml(topic.name)} <span class="pill-count">${countLabel}</span></button>`
+        );
+      }
+      topicPillsEl.innerHTML = pills.join('');
 
       const statuses = ['All', 'Completed', 'Not Started'];
       document.getElementById('statusPills').innerHTML = statuses.map((st) =>
         `<button class="pill ${state.statusFilter === st ? 'active' : ''}" data-status-filter="${escHtml(st)}" type="button">${escHtml(st)}</button>`
       ).join('');
 
-      const resTypes = ['All', ...new Set(state.resources.map((r) => r.type))];
-      document.getElementById('resourcePills').innerHTML = resTypes.map((rt) =>
-        `<button class="pill ${state.resourceFilter === rt ? 'active' : ''}" data-res-filter="${escHtml(rt)}" type="button">${escHtml(rt)}</button>`
+      document.getElementById('yearFilter').value = state.yearFilter;
+      document.getElementById('componentFilter').value = state.componentFilter;
+
+      const resCategories = ['All', ...new Set(state.resources.map((r) => r.category).filter(Boolean))];
+      document.getElementById('resourceCategoryPills').innerHTML = resCategories.map((cat) =>
+        `<button class="pill ${state.resourceCategoryFilter === cat ? 'active' : ''}" data-res-cat-filter="${escHtml(cat)}" type="button">${escHtml(cat)}</button>`
       ).join('');
+
+      const resTopicSelect = document.getElementById('resourceTopicFilter');
+      const resSlugs = new Set();
+      let hasGlobal = false;
+      for (const r of state.resources) {
+        for (const s of r.topicSlugs || []) {
+          if (s === 'global') hasGlobal = true;
+          else resSlugs.add(s);
+        }
+      }
+      const topicOptions = [`<option value="All">All Resource Topics</option>`];
+      if (hasGlobal) topicOptions.push(`<option value="global">Global / Course-Wide</option>`);
+      for (const t of state.topics) {
+        if (resSlugs.has(t.slug)) {
+          topicOptions.push(`<option value="${escHtml(t.slug)}">${escHtml(t.name)}</option>`);
+        }
+      }
+      resTopicSelect.innerHTML = topicOptions.join('');
+      resTopicSelect.value = state.resourceTopicFilter;
+    }
+
+    function renderTopicBanner() {
+      const bannerEl = document.getElementById('topicBanner');
+      if (state.topicFilter === 'All') {
+        bannerEl.innerHTML = '';
+        return;
+      }
+      const topic = state.topicsBySlug.get(state.topicFilter);
+      if (!topic) {
+        bannerEl.innerHTML = '';
+        return;
+      }
+      const topicItems = state.items.filter((it) => it.topicSlug === topic.slug);
+      const completed = topicItems.filter((it) => (state.responsesByLesson[it.lessonKey] || []).length > 0).length;
+      const pct = topicItems.length ? Math.round((completed / topicItems.length) * 100) : 0;
+
+      bannerEl.innerHTML = `
+        <div class="topic-banner">
+          <div style="max-width:65ch;">
+            <div style="font-size:0.74rem; font-weight:800; text-transform:uppercase; letter-spacing:0.08em; color:var(--cyan);">Active Topic</div>
+            <h3 style="font-size:1.1rem; font-weight:800; margin-top:2px;">${escHtml(topic.name)}</h3>
+            <p style="font-size:0.86rem; color:var(--muted); margin-top:4px;">${escHtml(topic.description)}</p>
+          </div>
+          ${state.student ? `
+            <div class="progress-summary">
+              <div>
+                <div style="font-size:0.78rem; color:var(--muted); margin-bottom:4px;">Topic Progress: <strong>${completed} / ${topicItems.length}</strong> (${pct}%)</div>
+                <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
     }
 
     function renderTopics() {
+      renderTopicBanner();
       const q = state.search.trim().toLowerCase();
 
-      const filtered = state.topics.filter((t) => {
-        if (state.lessonFilter !== 'All' && t.lessonKey !== state.lessonFilter) return false;
-        const attempts = state.responsesByLesson[t.lessonKey] || [];
-        if (state.statusFilter === 'Completed' && attempts.length === 0) return false;
-        if (state.statusFilter === 'Not Started' && attempts.length > 0) return false;
+      const filtered = state.items.filter((item) => {
+        if (state.topicFilter !== 'All' && item.topicSlug !== state.topicFilter) return false;
+        if (state.yearFilter !== 'All' && item.year !== 'Both' && item.year !== state.yearFilter) return false;
+        if (state.componentFilter !== 'All' && !(item.components || []).includes(state.componentFilter)) return false;
+
+        const quizResponses = state.responsesByLesson[item.lessonKey] || [];
+        if (state.statusFilter === 'Completed' && quizResponses.length === 0) return false;
+        if (state.statusFilter === 'Not Started' && quizResponses.length > 0) return false;
+
         if (q) {
-          const termTexts = (t.keyTermIds || []).map((id) => {
+          const topicObj = state.topicsBySlug.get(item.topicSlug);
+          const termTexts = (item.keyTermIds || []).map((id) => {
             const g = state.glossaryById.get(id);
             return g ? [g.term, ...(g.aliases || [])].join(' ') : id;
           });
-          const haystack = [t.title, t.summary, t.subject || '', ...(t.topics || []), ...termTexts].join(' ').toLowerCase();
+          const haystack = [
+            item.title,
+            item.summary,
+            topicObj ? topicObj.name : item.topicSlug,
+            item.year || '',
+            ...(item.components || []),
+            ...(item.aos || []),
+            ...(item.tags || []),
+            ...termTexts
+          ].join(' ').toLowerCase();
           if (!haystack.includes(q)) return false;
         }
         return true;
       });
 
-      document.getElementById('topicCountLabel').textContent = `Showing ${filtered.length} of ${state.topics.length} topics`;
+      const authoredCount = state.authoredTopics.length;
+      document.getElementById('topicCountLabel').textContent =
+        `Showing ${filtered.length} of ${state.items.length} live item(s) across ${authoredCount} live Topic${authoredCount === 1 ? '' : 's'}`;
       const grid = document.getElementById('topicGrid');
 
       if (filtered.length === 0) {
-        grid.innerHTML = `<div style="color:var(--muted); padding:20px;">No topics match your current search or filter.</div>`;
+        grid.innerHTML = `<div style="color:var(--muted); padding:20px;">No lessons or assessments match your current search or filters.</div>`;
         return;
       }
 
-      grid.innerHTML = filtered.map((t) => {
-        const art = ART_MAP[t.artType] || ART_MAP.saw;
-        const attempts = state.responsesByLesson[t.lessonKey] || [];
+      grid.innerHTML = filtered.map((item) => {
+        const art = ART_MAP[item.artType] || (item.type === 'assessment' ? ART_MAP.check : ART_MAP.saw);
+        const topicObj = state.topicsBySlug.get(item.topicSlug);
+        const topicName = topicObj ? topicObj.name : item.topicSlug;
+        const quizResponses = state.responsesByLesson[item.lessonKey] || [];
+
         let badge = `<span class="score-pill todo">Sign in for progress</span>`;
         if (state.student) {
-          if (attempts.length > 0) {
-            const best = Math.max(...attempts.map((a) => a.score));
-            const latest = attempts[0].score;
-            const total = attempts[0].total;
+          if (quizResponses.length > 0) {
+            const best = Math.max(...quizResponses.map((a) => a.score));
+            const latest = quizResponses[0].score;
+            const total = quizResponses[0].total;
             badge = `<span class="score-pill done">Best ${best}/${total} · Latest ${latest}/${total}</span>`;
           } else {
             badge = `<span class="score-pill todo">Not started</span>`;
           }
         }
 
-        const keyTermsHtml = (t.keyTermIds || []).slice(0, 3).map((tid) => {
+        const keyTermsHtml = (item.keyTermIds || []).slice(0, 3).map((tid) => {
           const g = state.glossaryById.get(tid);
           if (!g) return '';
           return `<button type="button" class="mini-tag term" data-open-glossary="${escHtml(tid)}">${escHtml(g.term)}</button>`;
         }).join('');
 
+        const openLabel = item.type === 'assessment' ? 'Open Assessment →' : 'Open Lesson →';
+
         return `
           <article class="topic-card">
             <div class="card-visual" style="background:${art.gradient}">
-              <span class="subject-tag">${escHtml(t.subject || 'Music Tech')}</span>
+              <span class="topic-tag">${escHtml(topicName)}</span>
               ${badge}
               ${art.svg}
             </div>
             <div class="card-body">
-              <h3>${escHtml(t.title)}</h3>
-              <p>${escHtml(t.summary)}</p>
+              <div class="card-meta-row">
+                <span class="type-badge ${item.type === 'assessment' ? 'assessment' : ''}">${item.type === 'assessment' ? 'Assessment' : 'Lesson'}</span>
+                <span class="meta-chip">${escHtml(item.year)}</span>
+                ${(item.components || []).map((c) => `<span class="meta-chip">${escHtml(c)}</span>`).join('')}
+              </div>
+              <h3>${escHtml(item.title)}</h3>
+              <p>${escHtml(item.summary)}</p>
               <div class="tag-row">
-                ${(t.topics || []).map((tag) => `<span class="mini-tag">#${escHtml(tag)}</span>`).join('')}
+                ${(item.tags || []).map((tag) => `<span class="mini-tag">#${escHtml(tag)}</span>`).join('')}
                 ${keyTermsHtml}
               </div>
               <div class="card-actions">
-                <a class="btn primary small" href="${escHtml(t.url)}">Open Slides →</a>
-                ${attempts.length > 0
-                  ? `<button class="btn emerald small" type="button" data-view-answers="${escHtml(t.lessonKey)}">View My Answers (${attempts.length})</button>`
+                <a class="btn primary small" href="${escHtml(item.url)}">${openLabel}</a>
+                ${quizResponses.length > 0
+                  ? `<button class="btn emerald small" type="button" data-view-answers="${escHtml(item.lessonKey)}">View My Answers (${quizResponses.length})</button>`
                   : ''
                 }
-                ${(t.keyTermIds || []).length > 0
-                  ? `<button class="btn small" type="button" data-practice-lesson="${escHtml(t.id)}">⚡ Practice Terms</button>`
+                ${(item.keyTermIds || []).length > 0
+                  ? `<button class="btn small" type="button" data-practice-lesson="${escHtml(item.lessonKey)}">⚡ Practice Terms</button>`
                   : ''
                 }
               </div>
@@ -662,30 +957,84 @@
       }).join('');
     }
 
+    function renderVideoPlayer(r) {
+      if (!state.loadedVideoIds.has(r.id)) {
+        return `
+          <div class="video-facade">
+            <span class="res-type">${escHtml(r.provider === 'youtube' ? 'YouTube (No-Cookie)' : r.provider === 'r2' ? 'R2 Video' : 'Cloudflare Stream')}${r.duration ? ` · ${escHtml(r.duration)}` : ''}</span>
+            <button type="button" class="video-play-btn" data-play-video="${escHtml(r.id)}" aria-label="Load video: ${escHtml(r.title)}">▶</button>
+            <div style="font-size:0.76rem; color:#cbd5e1;">Click to load video (no autoplay)</div>
+          </div>
+        `;
+      }
+      if (r.provider === 'r2') {
+        return `
+          <div class="video-player-wrap">
+            <video controls preload="metadata" playsinline src="${escHtml(r.embedUrl)}"></video>
+          </div>
+        `;
+      }
+      return `
+        <div class="video-player-wrap">
+          <iframe
+            src="${escHtml(r.embedUrl)}"
+            title="${escHtml(r.title)}"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+            allowfullscreen
+          ></iframe>
+        </div>
+      `;
+    }
+
     function renderResources() {
-      const filtered = state.resources.filter((r) => state.resourceFilter === 'All' || r.type === state.resourceFilter);
+      const filtered = state.resources.filter((r) => {
+        if (state.resourceCategoryFilter !== 'All' && r.category !== state.resourceCategoryFilter) return false;
+        if (state.resourceTopicFilter !== 'All' && !(r.topicSlugs || []).includes(state.resourceTopicFilter)) return false;
+        return true;
+      });
       const grid = document.getElementById('resourceGrid');
       if (filtered.length === 0) {
-        grid.innerHTML = `<div style="color:var(--muted);">No files available in this category yet.</div>`;
+        grid.innerHTML = `<div style="color:var(--muted);">No files or videos match this resource filter.</div>`;
         return;
       }
-      grid.innerHTML = filtered.map((r) => `
-        <div class="resource-card">
-          <div class="res-top">
-            <span class="res-type">${escHtml(r.type)}</span>
-            <span style="font-size:0.75rem; color:var(--muted);">${escHtml(r.subject || '')}${r.size ? ` · ${escHtml(r.size)}` : ''}</span>
+      grid.innerHTML = filtered.map((r) => {
+        const isLocal = String(r.url || '').startsWith('/');
+        const topicNames = (r.topicSlugs || []).map((s) =>
+          s === 'global' ? 'Course-Wide' : (state.topicsBySlug.get(s)?.name || s)
+        );
+        const metaText = r.category === 'Video'
+          ? (r.duration || 'Video')
+          : `${r.size || ''}${r.size ? ' · ' : ''}${isLocal ? 'Pages' : 'R2'}`;
+
+        const actionHtml = r.category === 'Video'
+          ? `<a class="btn small" href="${escHtml(r.url)}" target="_blank" rel="noopener noreferrer">↗ Open Video Link</a>`
+          : (isLocal
+              ? `<a class="btn small" href="${escHtml(r.url)}" download>⬇ Download</a>`
+              : `<a class="btn small" href="${escHtml(r.url)}" target="_blank" rel="noopener noreferrer">⬇ Download (R2)</a>`);
+
+        return `
+          <div class="resource-card">
+            <div class="res-top">
+              <span class="res-type">${escHtml(r.category)}</span>
+              <span style="font-size:0.75rem; color:var(--muted);">${escHtml(metaText)}</span>
+            </div>
+            ${r.category === 'Video' ? renderVideoPlayer(r) : ''}
+            <strong style="font-size:0.92rem; word-break:break-word;">${escHtml(r.title)}</strong>
+            <p style="font-size:0.82rem; color:var(--muted);">${escHtml(r.description || '')}</p>
+            <div class="tag-row">
+              ${topicNames.map((tn) => `<span class="mini-tag">${escHtml(tn)}</span>`).join('')}
+            </div>
+            ${actionHtml}
           </div>
-          <strong style="font-size:0.9rem; word-break:break-word;">${escHtml(r.title)}</strong>
-          <p style="font-size:0.82rem; color:var(--muted);">${escHtml(r.description || '')}</p>
-          <a class="btn small" href="${escHtml(r.url)}" download>⬇ Download</a>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
     function openAnswersModal(lessonKey) {
-      const topic = state.topics.find((t) => t.lessonKey === lessonKey);
+      const item = state.items.find((it) => it.lessonKey === lessonKey);
       const attempts = state.responsesByLesson[lessonKey] || [];
-      document.getElementById('modalTitle').textContent = `My Answers · ${topic ? topic.title : lessonKey}`;
+      document.getElementById('modalTitle').textContent = `My Answers · ${item ? item.title : lessonKey}`;
 
       document.getElementById('modalBody').innerHTML = attempts.map((att, idx) => {
         const when = att.createdAt ? new Date(att.createdAt).toLocaleString() : '';
@@ -731,22 +1080,45 @@
     }
 
     document.addEventListener('click', (e) => {
-      if (e.target.dataset.lessonFilter) {
-        state.lessonFilter = e.target.dataset.lessonFilter;
+      const topicBtn = e.target.closest('[data-topic-filter]');
+      if (topicBtn) {
+        state.topicFilter = topicBtn.dataset.topicFilter;
+        syncTopicQueryParam();
         renderAll();
-      } else if (e.target.dataset.statusFilter) {
-        state.statusFilter = e.target.dataset.statusFilter;
+        return;
+      }
+      const statusBtn = e.target.closest('[data-status-filter]');
+      if (statusBtn) {
+        state.statusFilter = statusBtn.dataset.statusFilter;
         renderAll();
-      } else if (e.target.dataset.resFilter) {
-        state.resourceFilter = e.target.dataset.resFilter;
+        return;
+      }
+      const resCatBtn = e.target.closest('[data-res-cat-filter]');
+      if (resCatBtn) {
+        state.resourceCategoryFilter = resCatBtn.dataset.resCatFilter;
         renderAll();
-      } else if (e.target.dataset.viewAnswers) {
-        openAnswersModal(e.target.dataset.viewAnswers);
-      } else if (e.target.dataset.openGlossary) {
-        window.HelpUnderstand?.openTerm(e.target.dataset.openGlossary);
-      } else if (e.target.dataset.practiceLesson) {
-        const t = state.topics.find((x) => x.id === e.target.dataset.practiceLesson);
-        if (t?.keyTermIds?.length) window.HelpUnderstand?.startQuiz(t.keyTermIds);
+        return;
+      }
+      const viewAnsBtn = e.target.closest('[data-view-answers]');
+      if (viewAnsBtn) {
+        openAnswersModal(viewAnsBtn.dataset.viewAnswers);
+        return;
+      }
+      const glossBtn = e.target.closest('[data-open-glossary]');
+      if (glossBtn) {
+        window.HelpUnderstand?.openTerm(glossBtn.dataset.openGlossary);
+        return;
+      }
+      const practiceBtn = e.target.closest('[data-practice-lesson]');
+      if (practiceBtn) {
+        const it = state.items.find((x) => x.lessonKey === practiceBtn.dataset.practiceLesson);
+        if (it?.keyTermIds?.length) window.HelpUnderstand?.startQuiz(it.keyTermIds);
+        return;
+      }
+      const playVidBtn = e.target.closest('[data-play-video]');
+      if (playVidBtn) {
+        state.loadedVideoIds.add(playVidBtn.dataset.playVideo);
+        renderResources();
       }
     });
 
@@ -754,14 +1126,28 @@
       state.search = e.target.value;
       renderTopics();
     };
+    document.getElementById('yearFilter').onchange = (e) => {
+      state.yearFilter = e.target.value;
+      renderTopics();
+    };
+    document.getElementById('componentFilter').onchange = (e) => {
+      state.componentFilter = e.target.value;
+      renderTopics();
+    };
+    document.getElementById('resourceTopicFilter').onchange = (e) => {
+      state.resourceTopicFilter = e.target.value;
+      renderResources();
+    };
     document.getElementById('closeModalBtn').onclick = () => {
       document.getElementById('answersModal').classList.remove('open');
     };
     document.getElementById('themeBtn').onclick = () => {
-      document.body.classList.toggle('light');
-      document.getElementById('themeBtn').textContent = document.body.classList.contains('light') ? '☾ Dark' : '☀ Light';
+      const nextLight = !document.body.classList.contains('light');
+      applyTheme(nextLight);
+      try { localStorage.setItem(THEME_STORAGE_KEY, nextLight ? 'light' : 'dark'); } catch {}
     };
 
+    initTheme();
     (async () => {
       await Promise.all([loadStaticData(), loadStudentSession()]);
       renderAll();

@@ -117,6 +117,7 @@
   font-weight: 700;
 }
 .hu-btn {
+  min-height: 44px;
   background: #1b2436;
   color: #f1f5f9;
   border: 1px solid #2a364f;
@@ -126,12 +127,34 @@
   font-size: 0.84rem;
   font-weight: 600;
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
 }
 .hu-btn:hover { border-color: #38bdf8; }
-.hu-btn.primary { background: #0284c7; border-color: #38bdf8; color: #fff; }
-.hu-btn.emerald { background: #059669; border-color: #34d399; color: #fff; }
-.hu-btn.small { padding: 5px 10px; font-size: 0.78rem; }
+.hu-btn.primary { background: #0369a1; border-color: #38bdf8; color: #fff; }
+.hu-btn.emerald { background: #047857; border-color: #34d399; color: #fff; }
+.hu-btn.small { min-height: 44px; padding: 6px 11px; font-size: 0.8rem; }
 .hu-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.hu-drawer :focus-visible,
+.ssg-auth-banner :focus-visible,
+.ssg-auth-modal :focus-visible,
+.hu-fab:focus-visible,
+.hu-glossary-term:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+
+.hu-section-label {
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #38bdf8;
+  margin-top: 4px;
+}
 
 .hu-card {
   background: #131a26;
@@ -149,6 +172,17 @@
   padding: 12px 14px;
   font-size: 0.88rem;
 }
+.hu-exam-box {
+  background: rgba(251, 191, 36, 0.11);
+  border: 1px solid rgba(251, 191, 36, 0.38);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 0.88rem;
+}
+.hu-exam-tip-body {
+  margin-top: 4px;
+  color: #e2e8f0;
+}
 .hu-badge {
   display: inline-block;
   padding: 2px 8px;
@@ -159,12 +193,13 @@
   color: #38bdf8;
 }
 .hu-opt {
+  min-height: 44px;
   text-align: left;
   background: #1b2436;
   color: #f1f5f9;
   border: 1px solid #2a364f;
   border-radius: 8px;
-  padding: 9px 12px;
+  padding: 10px 12px;
   cursor: pointer;
   font-family: inherit;
   font-size: 0.88rem;
@@ -173,11 +208,12 @@
 .hu-opt.correct { border-color: #34d399; background: rgba(52, 211, 153, 0.18); }
 .hu-opt.wrong { border-color: #fb7185; background: rgba(251, 113, 133, 0.18); }
 .hu-select {
+  min-height: 44px;
   background: #1b2436;
   color: #38bdf8;
   border: 1px solid #2a364f;
   border-radius: 6px;
-  padding: 3px 8px;
+  padding: 4px 8px;
   font-size: 0.88rem;
 }
 .hu-match-grid {
@@ -198,6 +234,7 @@
 .hu-feedback.ok { background: rgba(52, 211, 153, 0.14); border: 1px solid #34d399; }
 .hu-feedback.bad { background: rgba(251, 113, 133, 0.14); border: 1px solid #fb7185; }
 .hu-search {
+  min-height: 44px;
   width: 100%;
   background: #1b2436;
   color: #f1f5f9;
@@ -252,6 +289,107 @@
   gap: 12px;
 }
 
+/* Shared Shell & Smartboard coordination */
+body.ssg-shell .hu-fab { display: none; }
+body.smartboard-mode .ssg-auth-banner { display: none; }
+
+/* Light Mode WCAG AA overrides */
+body.light .hu-glossary-term {
+  background: rgba(3, 105, 161, 0.1);
+  border-bottom-color: #0369a1;
+}
+body.light .hu-glossary-term:hover {
+  background: rgba(3, 105, 161, 0.2);
+}
+body.light .hu-drawer {
+  background: #ffffff;
+  color: #0f172a;
+  border-left-color: #cbd5e1;
+}
+body.light .hu-drawer-head,
+body.light .hu-tray-bar {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+body.light .hu-tray-bar span { color: #475569 !important; }
+body.light .hu-card {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+body.light .hu-card-sub { color: #475569 !important; }
+body.light .hu-btn {
+  background: #f1f5f9;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+body.light .hu-btn:hover { border-color: #0369a1; }
+body.light .hu-btn.primary { background: #0369a1; border-color: #0369a1; color: #ffffff; }
+body.light .hu-btn.emerald { background: #047857; border-color: #047857; color: #ffffff; }
+body.light .hu-opt {
+  background: #f1f5f9;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+body.light .hu-opt.selected { border-color: #0369a1; background: rgba(3, 105, 161, 0.12); }
+body.light .hu-opt.correct { border-color: #047857; background: rgba(4, 120, 87, 0.14); }
+body.light .hu-opt.wrong { border-color: #be123c; background: rgba(190, 18, 60, 0.14); }
+body.light .hu-search,
+body.light .hu-select {
+  background: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+body.light .hu-select { color: #0369a1; }
+body.light .hu-chip {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+body.light .hu-chip button { color: #475569; }
+body.light .hu-vital-box {
+  background: rgba(109, 40, 217, 0.08);
+  border-color: rgba(109, 40, 217, 0.35);
+  color: #0f172a;
+}
+body.light .hu-vital-box div { color: #475569 !important; }
+body.light .hu-exam-box {
+  background: rgba(180, 83, 9, 0.09);
+  border-color: rgba(180, 83, 9, 0.38);
+  color: #0f172a;
+}
+body.light .hu-exam-tip-body { color: #334155 !important; }
+body.light .hu-badge,
+body.light .hu-section-label {
+  color: #0369a1;
+}
+body.light .hu-badge { background: rgba(3, 105, 161, 0.12); }
+body.light .hu-feedback.ok { background: rgba(4, 120, 87, 0.1); border-color: #047857; color: #0f172a; }
+body.light .hu-feedback.bad { background: rgba(190, 18, 60, 0.1); border-color: #be123c; color: #0f172a; }
+body.light .ssg-auth-banner {
+  background: #ffffff;
+  color: #0f172a;
+  border-bottom-color: #cbd5e1;
+}
+body.light .ssg-auth-banner a { color: #0369a1; }
+body.light .ssg-auth-modal {
+  background: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+body.light .hu-drawer :focus-visible,
+body.light .ssg-auth-banner :focus-visible,
+body.light .ssg-auth-modal :focus-visible,
+body.light .hu-fab:focus-visible,
+body.light .hu-glossary-term:focus-visible {
+  outline-color: #0369a1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hu-drawer, .hu-glossary-term { transition: none !important; }
+}
+
 @media (max-width: 640px) {
   .hu-drawer {
     top: auto;
@@ -263,6 +401,10 @@
     border-radius: 16px 16px 0 0;
     transform: translateY(100%);
   }
+  body.light .hu-drawer {
+    border-top-color: #cbd5e1;
+  }
   .hu-drawer.open { transform: translateY(0); }
   .hu-match-grid { grid-template-columns: 1fr; }
 }
+

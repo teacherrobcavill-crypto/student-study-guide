@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Synthesis · Lesson 3: Wavetables, Macros &amp; FX | RJC Audio Study Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/lesson-shell.css" />
+  <link rel="stylesheet" href="/assets/help-understand.css" />
+  <style>
+    .syn-list {
+      padding-left: 18px;
+      display: grid;
+      gap: 7px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .syn-list strong { color: var(--text); }
+    .c-cyan { color: var(--cyan); font-weight: 700; }
+    .c-violet { color: var(--violet); font-weight: 700; }
+    .c-emerald { color: var(--emerald); font-weight: 700; }
+    .c-amber { color: var(--amber); font-weight: 700; }
+    .c-rose { color: var(--rose); font-weight: 700; }
+
+    .channel-strip-row {
+      display: grid;
+      grid-template-columns: 120px minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+    @media (max-width: 640px) {
+      .channel-strip-row { grid-template-columns: 1fr; }
+    }
+
+    .macro-matrix {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: 16px;
+      align-items: center;
+    }
+    @media (max-width: 720px) {
+      .macro-matrix { grid-template-columns: 1fr; }
+    }
+
+    .macro-dial-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .macro-knob-wrap {
+      position: relative;
+      width: 128px;
+      height: 128px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: ns-resize;
+      user-select: none;
+      touch-action: none;
+    }
+    .macro-knob-wrap svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+    .knob-track {
+      stroke: var(--border);
+      stroke-width: 8;
+      fill: transparent;
+    }
+    .knob-fill {
+      stroke: var(--amber);
+      stroke-width: 8;
+      fill: transparent;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.05s ease;
+    }
+    .macro-knob-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .macro-target-list {
+      display: grid;
+      gap: 10px;
+    }
+    .macro-target-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: grid;
+      gap: 6px;
+    }
+    .macro-target-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+    .meter-track {
+      height: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .meter-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.06s ease;
+    }
+    .meter-fill.cyan { background: var(--cyan); }
+    .meter-fill.rose { background: var(--rose); }
+    .meter-fill.violet { background: var(--violet); }
+    .macro-target-foot {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body
+  class="ssg-shell ssg-lesson-shell"
+  data-topic-slug="synthesis"
+  data-topic-name="Synthesis"
+  data-lesson-key="synthesis:lesson-3"
+  data-lesson-title="Synthesis · Lesson 3: Wavetables, Macros &amp; FX"
+  data-lesson-subtitle="Year 1 Music Technology · Vital Wavetables, Logic Pro Arp, Macros &amp; FX Order"
+>
+  <main class="lesson-stage">
+    <!-- SLIDE 1: LESSON CONTENT (WAVETABLES & PENCIL DRAWING) -->
+    <section class="slide" data-slide="1" data-outline="Lesson Content" data-badge="1. Wavetables &amp; Drawing">
+      <div>
+        <div class="eyebrow">Music Technology · Synthesis Lesson 3</div>
+        <h1>Complex Waveforms, Wavetables, Arps, Macros &amp; FX</h1>
+        <p class="subtitle" style="margin-top:8px;">
+          Moving from basic waves into shifting custom shapes in <strong>Vital</strong>: sculpting
+          <span class="c-cyan">Wavetables &amp; Pencil Drawing</span>, adding rhythm with Logic Pro's
+          <span class="c-emerald">Arpeggiator</span>, mapping multiple controls to
+          <span class="c-amber">Macro Controls</span>, and ordering built-in
+          <span class="c-violet">Effects</span>.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card-2" style="display:flex; flex-direction:column; gap:10px;">
+          <h3>Wavetables &amp; Pencil Drawing</h3>
+          <div class="callout cyan">
+            <strong>1. What is a Wavetable?</strong> A Wavetable holds a stack of different wave shapes inside one oscillator. Moving the vertical <strong>Frame Slider</strong> smoothly glides between shapes like flipping through a flipbook.
+          </div>
+          <div class="callout violet">
+            <strong>2. Pencil Tool:</strong> Clicking the pencil icon in Vital opens the Wavetable Editor to draw custom waveforms by hand, add keyframes along the timeline, or stack harmonics.
+          </div>
+          <div class="callout">
+            <strong>3. Sound Design Tip:</strong> Drag an <strong>LFO</strong> or Envelope onto the Wavetable Frame Slider so harmonics constantly shift as notes sustain.
+          </div>
+          <div class="resource-row" data-no-glossary="true">
+            <div>
+              <div style="font-weight:800; font-size:0.9rem;">Lesson 3 Starter Preset for Vital</div>
+              <div style="font-size:0.8rem; color:var(--muted);">Open <code>Robs-vital-synth-preset.vital</code> in Vital to inspect today's patch.</div>
+            </div>
+            <a class="btn emerald" href="/downloads/Robs-vital-synth-preset.vital" download="Robs-vital-synth-preset.vital">⬇ Download .vital</a>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <div class="vital-shot">
+            <div class="vital-shot-header"><span>Vital OSC 1 · 3D Wavetable View</span><span>Click to zoom</span></div>
+            <button type="button" class="zoom-img-btn" data-lightbox-src="/slides-media/vital-3d-wavetable.jpg" data-lightbox-caption="Vital Oscillator 1 in 3D Wavetable Plot View — modulate the vertical frame slider on the right edge" aria-label="Zoom Vital 3D Wavetable screenshot">
+              <img src="/slides-media/vital-3d-wavetable.jpg" alt="Vital synthesizer Oscillator 1 in 3D wavetable plot view" />
+            </button>
+          </div>
+          <div class="vital-shot">
+            <div class="vital-shot-header"><span>Vital Wavetable Editor · Pencil Drawing Window</span><span>Click to zoom</span></div>
+            <button type="button" class="zoom-img-btn" data-lightbox-src="/slides-media/vital-pencil-editor.jpg" data-lightbox-caption="Vital Wavetable Editor — Draw custom waveforms and keyframes along the timeline" aria-label="Zoom Vital Pencil Editor screenshot">
+              <img src="/slides-media/vital-pencil-editor.jpg" alt="Vital synthesizer Wavetable Editor pencil drawing window" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: LOGIC PRO ARPEGGIATOR (MIDI FX) -->
+    <section class="slide" data-slide="2" data-outline="Arpeggiator (MIDI FX)" data-badge="2. Logic Pro MIDI FX">
+      <div>
+        <div class="eyebrow">2. Rhythm &amp; MIDI FX</div>
+        <h2>Logic Pro Arpeggiator (MIDI FX Slot)</h2>
+        <p class="subtitle" style="margin-top:6px;">
+          An Arpeggiator splits held chords into rhythmic single notes. Because Vital has no built-in arpeggiator, Logic's Arpeggiator sits in the <strong>MIDI FX slot</strong> above Vital.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card-2" style="display:flex; flex-direction:column; gap:12px;">
+          <h3>Logic Pro Channel Strip Signal Flow</h3>
+          <div class="channel-strip-row">
+            <button type="button" class="zoom-img-btn" data-lightbox-src="/slides-media/logic-channel-strip.jpg" data-lightbox-caption="Logic Pro Channel Strip showing Arp in MIDI FX above Vital and Audio FX" aria-label="Zoom Logic channel strip screenshot">
+              <img src="/slides-media/logic-channel-strip.jpg" alt="Logic Pro channel strip showing Arp in MIDI FX above Vital and Audio FX" />
+            </button>
+            <div style="display:grid; gap:8px;">
+              <div class="callout emerald">
+                <strong>1. Arp (MIDI FX Slot):</strong> Sits at the top. Converts held chords into rhythmic MIDI instructions (Note On/Off &amp; Velocity 0–127).
+              </div>
+              <div class="callout cyan">
+                <strong>2. Vital (Instrument Slot):</strong> Receives MIDI from the Arp and synthesizes the audio waveform.
+              </div>
+              <div class="card-2">
+                <strong>3. Audio FX &amp; Sends:</strong> Processes Vital's output audio with EQ, Distortion, Delay, and Reverb.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-2" style="display:flex; flex-direction:column; gap:10px;">
+          <div class="vital-shot">
+            <div class="vital-shot-header"><span>Logic Pro Arpeggiator Plugin</span><span>Click to zoom</span></div>
+            <button type="button" class="zoom-img-btn" data-lightbox-src="/slides-media/logic-arpeggiator.jpg" data-lightbox-caption="Logic Pro Arpeggiator MIDI FX plugin controls: Rate, Note Order, Octave Range, and Latch" aria-label="Zoom Logic Arpeggiator screenshot">
+              <img src="/slides-media/logic-arpeggiator.jpg" alt="Logic Pro Arpeggiator MIDI FX plugin interface" />
+            </button>
+          </div>
+          <div class="grid-2">
+            <div class="card-2">
+              <strong class="c-violet">Rate &amp; Octave Range</strong>
+              <p style="font-size:0.84rem; color:var(--muted); margin-top:4px;">Speed locked to BPM grid (1/8, 1/16, triplets) repeated across 1–4 octaves.</p>
+            </div>
+            <div class="card-2">
+              <strong class="c-emerald">Mode &amp; Latch</strong>
+              <p style="font-size:0.84rem; color:var(--muted); margin-top:4px;">Up, Down, Up/Down, Random; Latch holds patterns hands-free after releasing keys.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: VITAL MACROS & AUTOMATION -->
+    <section class="slide" data-slide="3" data-outline="Macros &amp; Automation" data-badge="3. Expression &amp; Macros">
+      <div>
+        <div class="eyebrow">3. Expression &amp; Performance</div>
+        <h2>Vital Macro Controls &amp; Automation</h2>
+        <p class="subtitle" style="margin-top:6px;">
+          A Macro Control is a master knob mapped to adjust multiple synth parameters simultaneously — even moving targets in opposite directions from one automation lane or Mod Wheel (MIDI CC 1).
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card-2" style="display:flex; flex-direction:column; gap:10px;">
+          <div style="display:grid; grid-template-columns:84px minmax(0,1fr); gap:12px; align-items:start;">
+            <button type="button" class="zoom-img-btn" data-lightbox-src="/slides-media/vital-macros-strip.png" data-lightbox-caption="Vital Macros 1–4 vertical control strip on the left side of the plugin" aria-label="Zoom Vital Macros strip screenshot">
+              <img src="/slides-media/vital-macros-strip.png" alt="Vital Macros 1 to 4 vertical control strip" style="max-height:240px;" />
+            </button>
+            <div style="display:grid; gap:8px;">
+              <div class="callout">
+                <strong>One Knob, Multiple Targets:</strong> Turning Macro 1 up can open the Filter Cutoff (+80%) and boost Distortion Drive (+100%) while turning Reverb Mix down (-50%) at once.
+              </div>
+              <div class="callout cyan">
+                <strong>Mod Wheel &amp; DAW Automation:</strong> Link a Macro to MIDI CC 1 (0–127) for live builds, or draw one automation curve in Logic Pro before a drop.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-2" data-no-glossary="true" style="display:flex; flex-direction:column; gap:10px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <h3>Interactive Macro Matrix (1 Knob → 3 Targets)</h3>
+            <button type="button" class="btn small" id="resetMacroBtn">↺ Reset Macro (25%)</button>
+          </div>
+          <div class="macro-matrix">
+            <div class="macro-dial-card">
+              <span style="font-size:0.74rem; font-weight:800; color:var(--muted); text-transform:uppercase;">Macro 1 (Mod Wheel)</span>
+              <div class="macro-knob-wrap" id="macroKnobWrap" aria-hidden="true">
+                <svg viewBox="0 0 100 100">
+                  <circle cx="50" cy="50" r="40" class="knob-track" />
+                  <circle id="macroKnobCircle" cx="50" cy="50" r="40" class="knob-fill" stroke-dasharray="251.2" stroke-dashoffset="204.1" />
+                </svg>
+                <div class="macro-knob-center">
+                  <span id="macroKnobValueText" style="font-size:1.25rem; font-weight:800;">25%</span>
+                  <span style="font-size:0.68rem; font-weight:800; color:var(--amber); text-transform:uppercase;">Macro 1</span>
+                </div>
+              </div>
+              <label for="macroMasterSlider" style="font-size:0.78rem; color:var(--muted); font-weight:700;">
+                MIDI CC 1: <span id="macroMidiVal" class="c-amber">32</span> / 127
+              </label>
+              <input id="macroMasterSlider" type="range" min="0" max="100" value="25" aria-label="Macro 1 master percentage" />
+            </div>
+
+            <div class="macro-target-list">
+              <div class="macro-target-card">
+                <div class="macro-target-head">
+                  <span>Filter 1 Cutoff (Low-Pass)</span>
+                  <span class="badge emerald">+80% (Brighter)</span>
+                </div>
+                <div class="meter-track"><div id="targetBar1" class="meter-fill cyan" style="width:35%;"></div></div>
+                <div class="macro-target-foot"><span>Starts: 350 Hz</span><span id="targetVal1" class="c-cyan">3.26 kHz</span></div>
+              </div>
+
+              <div class="macro-target-card">
+                <div class="macro-target-head">
+                  <span>Distortion Drive (Grit)</span>
+                  <span class="badge emerald">+100% (More Grit)</span>
+                </div>
+                <div class="meter-track"><div id="targetBar2" class="meter-fill rose" style="width:25%;"></div></div>
+                <div class="macro-target-foot"><span>Starts: 0 dB</span><span id="targetVal2" class="c-rose">+4.5 dB</span></div>
+              </div>
+
+              <div class="macro-target-card">
+                <div class="macro-target-head">
+                  <span>Reverb Wet Mix (Reversed)</span>
+                  <span class="badge amber">-50% (Drier)</span>
+                </div>
+                <div class="meter-track"><div id="targetBar3" class="meter-fill violet" style="width:58%;"></div></div>
+                <div class="macro-target-foot"><span>Starts: 70% Wet</span><span id="targetVal3" class="c-violet">58% Wet (Closer)</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: VITAL BUILT-IN FX RACK -->
+    <section class="slide" data-slide="4" data-outline="Built-In FX Rack" data-badge="4. Serial Effects Order">
+      <div>
+        <div class="eyebrow">4. Effects Routing</div>
+        <h2>Vital Built-In FX Rack &amp; Signal Order</h2>
+        <p class="subtitle" style="margin-top:6px;">
+          Vital's built-in effects process in <strong>series</strong> from top to bottom. Dragging any module up or down changes the sonic chain immediately.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card-2" style="display:flex; flex-direction:column; gap:10px;">
+          <h3>Core Effects Modules</h3>
+          <ul class="syn-list">
+            <li><span class="c-cyan">Movement (Chorus, Flanger, Phaser):</span> Adds stereo doubling, metallic sweeps, or phase notch swirling.</li>
+            <li><span class="c-rose">Distortion (Linear Fold, Soft Clip):</span> Generates extra high harmonics for grit; tame harshness with Post Filter.</li>
+            <li><span class="c-violet">Delay &amp; Reverb (Space):</span> Rhythmic echoes (Tempo &amp; Feedback) plus room/hall ambience (Size, Time, Mix).</li>
+          </ul>
+          <div class="callout violet">
+            <strong>Why Order Matters:</strong><br />
+            • <strong>Distortion → Reverb:</strong> gritty synth wrapped in clean, smooth room tails.<br />
+            • <strong>Reverb → Distortion:</strong> distorts the reverb tails themselves into a dense, gritty wall of sound.
+          </div>
+        </div>
+
+        <div class="card-2" style="display:flex; flex-direction:column; gap:10px;">
+          <div class="vital-shot">
+            <div class="vital-shot-header"><span>Vital EFFECTS Tab · Serial Chain (Top to Bottom)</span><span>Click to zoom</span></div>
+            <button type="button" class="zoom-img-btn" data-lightbox-src="/slides-media/vital-fx-rack.png" data-lightbox-caption="Vital EFFECTS tab showing Delay, Distortion, and Reverb connected in series" aria-label="Zoom Vital FX Rack screenshot">
+              <img src="/slides-media/vital-fx-rack.png" alt="Vital EFFECTS tab showing Delay, Distortion, and Reverb active in serial order" />
+            </button>
+          </div>
+          <div class="card-2" style="background:var(--surface);">
+            <div style="font-weight:800; font-size:0.88rem;" class="c-cyan">OSC → Delay (1/8 Mono) → Distortion (Linear Fold) → Reverb → Output</div>
+            <p style="font-size:0.84rem; color:var(--muted); margin-top:4px;">
+              Vital's FX run in-line as inserts. In Logic's mixer, Delay and Reverb are often placed on an <strong>Aux Send</strong> so multiple tracks share one space.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: GRADED END-OF-LESSON CHECK -->
+    <section class="slide" data-slide="5" data-outline="End-of-Lesson Check" data-badge="Graded Check (5 Qs)">
+      <div>
+        <div class="eyebrow">Check For Understanding</div>
+        <h2>Lesson 3 · End-of-Lesson Check</h2>
+        <p class="subtitle" style="margin-top:6px;">
+          Answer all 5 questions to check your understanding and record a <strong>Quiz Response</strong> to the Teacher Dashboard under <code>synthesis:lesson-3</code>.
+        </p>
+      </div>
+
+      <div data-lesson-check></div>
+    </section>
+
+    <!-- SLIDE 6: DOWNLOADS & NEXT -->
+    <section class="slide" data-slide="6" data-outline="Video &amp; Downloads" data-badge="Resources &amp; Assessment">
+      <div>
+        <div class="eyebrow">Preset &amp; Next Steps</div>
+        <h2>Linked Downloads &amp; Year 1 Synthesis Assessment</h2>
+        <p class="subtitle" style="margin-top:6px;">
+          Download the starter Vital preset below, then complete the 18-question <strong>Year 1 Synthesis Assessment</strong> to consolidate Lessons 1–3.
+        </p>
+      </div>
+
+      <div data-lesson-resources></div>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap;" data-no-glossary="true">
+        <a class="btn" href="/topics/synthesis/lesson-2.html">← Lesson 2: Unison &amp; Slopes</a>
+        <a class="btn primary" href="/topics/synthesis/assessment.html">Open Year 1 Synthesis Assessment (18 Qs) →</a>
+        <a class="btn" href="/?topic=synthesis">All Synthesis Items</a>
+      </div>
+    </section>
+  </main>
+
+  <script type="application/json" id="lesson-check-config">
+    {
+      "lessonKey": "synthesis:lesson-3",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "typeLabel": "Multiple Choice",
+          "prompt": "How is a wavetable in Vital different from a basic synth wave like a single Saw or Square wave?",
+          "options": [
+            "It holds a stack of different wave shapes that you can smoothly glide through over time",
+            "It can only play one quiet sine wave with no harmonics",
+            "It replaces the need for any MIDI notes in Logic Pro",
+            "It automatically adds reverb and delay to every note"
+          ],
+          "answer": "It holds a stack of different wave shapes that you can smoothly glide through over time",
+          "theory": "A wavetable stores a stack of single-cycle waveforms inside one oscillator so sliding the Frame Slider or modulating it smoothly morphs the timbre."
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "typeLabel": "Multiple Choice",
+          "prompt": "Why does adding extra Unison voices and slightly detuning them (in cents) make a synth sound thicker?",
+          "options": [
+            "It turns the synth into unpitched white noise",
+            "The tiny pitch differences cause gentle phase cancellation, creating a wider, chorus-like sound",
+            "It removes all high frequencies from the sound",
+            "It makes the notes play an octave slower"
+          ],
+          "answer": "The tiny pitch differences cause gentle phase cancellation, creating a wider, chorus-like sound",
+          "theory": "Slight detuning between stacked unison voices creates gentle phase movement and stereo width without losing pitch."
+        },
+        {
+          "id": "q3",
+          "type": "mcq",
+          "typeLabel": "Multiple Choice",
+          "prompt": "Why does Logic Pro's Arpeggiator go in the MIDI FX slot above Vital instead of an Audio FX slot below it?",
+          "options": [
+            "Audio FX slots are only for recording vocals",
+            "Putting it below Vital bends the pitch up by two octaves",
+            "It works with MIDI note instructions (Note On/Off & Velocity), not audio sound",
+            "Vital's LFO automatically switches Audio FX off"
+          ],
+          "answer": "It works with MIDI note instructions (Note On/Off & Velocity), not audio sound",
+          "theory": "MIDI FX must sit above the software instrument because an arpeggiator processes MIDI note events before the synth generates audio."
+        },
+        {
+          "id": "q4",
+          "type": "mcq",
+          "typeLabel": "Multiple Choice",
+          "prompt": "What is the main benefit of linking several Vital controls to a single Macro knob?",
+          "options": [
+            "You can move multiple synth settings at once (up or down) using one knob or one automation lane",
+            "It automatically plays chords like an arpeggiator",
+            "It turns off all built-in effects to save CPU",
+            "It locks every knob so nothing can change during a song"
+          ],
+          "answer": "You can move multiple synth settings at once (up or down) using one knob or one automation lane",
+          "theory": "Macros link multiple targets (even moving some up and others down) to a single performance dial or automation lane."
+        },
+        {
+          "id": "q5",
+          "type": "mcq",
+          "typeLabel": "Multiple Choice",
+          "prompt": "In Vital's EFFECTS tab, effects run from top to bottom. What happens if you drag Distortion AFTER Reverb?",
+          "options": [
+            "The reverb disappears completely",
+            "The delay stops syncing to the project tempo",
+            "The reverb tails get distorted and gritty, creating a loud wall of sound",
+            "Both effects automatically swap back to their default order"
+          ],
+          "answer": "The reverb tails get distorted and gritty, creating a loud wall of sound",
+          "theory": "Serial effects feed directly from one into the next, so Reverb → Distortion distorts the echoing reverb tails into a heavy wall of sound."
+        }
+      ]
+    }
+  </script>
+
+  <script>
+    (() => {
+      const macroMasterSlider = document.getElementById('macroMasterSlider');
+      const macroKnobCircle = document.getElementById('macroKnobCircle');
+      const macroKnobValueText = document.getElementById('macroKnobValueText');
+      const macroMidiVal = document.getElementById('macroMidiVal');
+      const targetBar1 = document.getElementById('targetBar1');
+      const targetVal1 = document.getElementById('targetVal1');
+      const targetBar2 = document.getElementById('targetBar2');
+      const targetVal2 = document.getElementById('targetVal2');
+      const targetBar3 = document.getElementById('targetBar3');
+      const targetVal3 = document.getElementById('targetVal3');
+
+      function updateMacroEngine(val) {
+        const clamped = Math.max(0, Math.min(100, Number(val) || 0));
+        const norm = clamped / 100;
+        if (macroKnobValueText) macroKnobValueText.textContent = `${clamped}%`;
+        if (macroMidiVal) macroMidiVal.textContent = String(Math.round(norm * 127));
+
+        const circumference = 251.2;
+        if (macroKnobCircle) {
+          macroKnobCircle.style.strokeDashoffset = String(circumference - norm * (circumference * 0.75));
+        }
+
+        const cutoffHz = Math.round(350 + norm * 11650);
+        if (targetBar1) targetBar1.style.width = `${15 + norm * 80}%`;
+        if (targetVal1) {
+          targetVal1.textContent = cutoffHz >= 1000 ? `${(cutoffHz / 1000).toFixed(2)} kHz` : `${cutoffHz} Hz`;
+        }
+
+        const driveDb = (norm * 18).toFixed(1);
+        if (targetBar2) targetBar2.style.width = `${norm * 100}%`;
+        if (targetVal2) targetVal2.textContent = `+${driveDb} dB`;
+
+        const revWet = Math.round(70 - norm * 50);
+        if (targetBar3) targetBar3.style.width = `${revWet}%`;
+        if (targetVal3) targetVal3.textContent = `${revWet}% Wet (Closer)`;
+      }
+
+      macroMasterSlider?.addEventListener('input', (e) => {
+        updateMacroEngine(e.target.value);
+      });
+
+      const knobWrap = document.getElementById('macroKnobWrap');
+      let dragging = false;
+      let startY = 0;
+      let startVal = 25;
+
+      knobWrap?.addEventListener('pointerdown', (e) => {
+        dragging = true;
+        startY = e.clientY;
+        startVal = Number(macroMasterSlider?.value || 25);
+        knobWrap.setPointerCapture?.(e.pointerId);
+      });
+
+      knobWrap?.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const delta = startY - e.clientY;
+        const nextVal = Math.max(0, Math.min(100, startVal + Math.round(delta * 0.7)));
+        if (macroMasterSlider) macroMasterSlider.value = String(nextVal);
+        updateMacroEngine(nextVal);
+      });
+
+      const stopDrag = () => { dragging = false; };
+      knobWrap?.addEventListener('pointerup', stopDrag);
+      knobWrap?.addEventListener('pointercancel', stopDrag);
+
+      document.getElementById('resetMacroBtn')?.addEventListener('click', () => {
+        if (macroMasterSlider) macroMasterSlider.value = '25';
+        updateMacroEngine(25);
+      });
+
+      updateMacroEngine(25);
+    })();
+  </script>
+
+  <script defer src="/assets/study-auth.js"></script>
+  <script defer src="/assets/help-understand.js"></script>
+  <script defer src="/assets/lesson-shell.js"></script>
+  <script defer src="/assets/assessment-engine.js"></script>
+</body>
+</html>
