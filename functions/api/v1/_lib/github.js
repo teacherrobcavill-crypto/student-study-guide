@@ -1,7 +1,7 @@
 const DEFAULT_REPO = 'teacherrobcavill-crypto/student-study-guide';
 
 export function getGitHubConfig(env) {
-  const token = String(env?.GITHUB_TOKEN || '').trim();
+  const token = String(env?.GITHUB_TOKEN || env?.GitHub_token || env?.github_token || '').trim();
   const repo = String(env?.GITHUB_REPO || DEFAULT_REPO).trim();
   return { token, repo, configured: Boolean(token && repo.includes('/')) };
 }
