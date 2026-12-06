@@ -819,6 +819,31 @@
       "status": "live",
       "accent": "emerald",
       "artType": "wave"
+    },
+    {
+      "id": "frequency-control:lesson-1",
+      "lessonKey": "frequency-control:lesson-1",
+      "topicSlug": "frequency-control",
+      "type": "lesson",
+      "order": 1,
+      "title": "Frequency Control · Lesson 1",
+      "url": "/topics/frequency-control/lesson-1.html",
+      "summary": "A noise gate is an extreme expander with a ratio of 1:∞.",
+      "tags": [
+        "Frequency Control"
+      ],
+      "keyTermIds": [],
+      "year": "Both",
+      "components": [
+        "C3",
+        "C4"
+      ],
+      "aos": [
+        "AoS1"
+      ],
+      "status": "live",
+      "accent": "cyan",
+      "artType": "waveform"
     }
   ]
 }
