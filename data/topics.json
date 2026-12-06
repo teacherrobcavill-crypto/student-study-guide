@@ -819,6 +819,31 @@
       "status": "live",
       "accent": "emerald",
       "artType": "wave"
+    },
+    {
+      "id": "monitoring:lesson-1",
+      "lessonKey": "monitoring:lesson-1",
+      "topicSlug": "monitoring",
+      "type": "lesson",
+      "order": 1,
+      "title": "Monitoring · Lesson 1",
+      "url": "/topics/monitoring/lesson-1.html",
+      "summary": "control room and live room, provide musicians with monitoring via an auxiliary send on a mixing desk or a headphone output on an audio interface.",
+      "tags": [
+        "Monitoring"
+      ],
+      "keyTermIds": [],
+      "year": "Both",
+      "components": [
+        "C3",
+        "C4"
+      ],
+      "aos": [
+        "AoS1"
+      ],
+      "status": "live",
+      "accent": "cyan",
+      "artType": "waveform"
     }
   ]
 }
