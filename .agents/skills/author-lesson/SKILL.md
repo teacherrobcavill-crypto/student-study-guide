@@ -15,8 +15,8 @@ Run `node scripts/export-source-pack.mjs --validate <path-to-source-pack.md>` an
 Confirm:
 - `topicSlug` is one of the 18 canonical 9MT0 slugs in `data/topics.json`.
 - `type` is `lesson` or `assessment`.
-- `lessonKey` matches `<topicSlug>:lesson-<n>` (for `lesson`) or `<topicSlug>:assessment` (for `assessment`).
-- `targetUrl` matches `/topics/<topicSlug>/lesson-<n>.html` or `/topics/<topicSlug>/assessment.html`.
+- `lessonKey` matches `<topicSlug>:lesson-<n>` (for `lesson`) or `<topicSlug>:assessment` / `<topicSlug>:assessment-<n>` (for `assessment`).
+- `targetUrl` matches `/topics/<topicSlug>/lesson-<n>.html` or `/topics/<topicSlug>/assessment.html` / `/topics/<topicSlug>/assessment-<n>.html`.
 - Target HTML file does not already exist unless the user explicitly asked to overwrite or revise it.
 
 ### 2. Audit Existing Manifests

@@ -622,9 +622,13 @@ function validateHtmlFile(rootDir, relPath, manifestItem, errors) {
   }
 
   const scriptRe = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi;
+  const scriptSrcs = [];
   let sm;
   while ((sm = scriptRe.exec(withoutComments)) !== null) {
     const sAttrs = parseHtmlAttrs(sm[1]);
+    if (isNonEmptyString(sAttrs.src)) {
+      scriptSrcs.push(sAttrs.src.trim());
+    }
     if (sAttrs.id === 'lesson-check-config' || sAttrs.id === 'assessment-config') {
       const cfgContext = `${relPath} #${sAttrs.id}`;
       let cfg;
@@ -652,6 +656,25 @@ function validateHtmlFile(rootDir, relPath, manifestItem, errors) {
           validateQuestion(q, cfgContext, errors);
         }
       }
+    }
+  }
+
+  if (relPath.startsWith('topics/') || isTemplate) {
+    const idxOf = (src) => scriptSrcs.indexOf(src);
+    const qkIdx = idxOf('/assets/question-kernel.js');
+    const rmIdx = idxOf('/assets/resource-media.js');
+    const huIdx = idxOf('/assets/help-understand.js');
+    const aeIdx = idxOf('/assets/assessment-engine.js');
+    const lsIdx = idxOf('/assets/lesson-shell.js');
+
+    if (huIdx !== -1 && (qkIdx === -1 || qkIdx > huIdx)) {
+      errors.push(`${relPath}: /assets/question-kernel.js must be loaded before /assets/help-understand.js`);
+    }
+    if (aeIdx !== -1 && (qkIdx === -1 || qkIdx > aeIdx)) {
+      errors.push(`${relPath}: /assets/question-kernel.js must be loaded before /assets/assessment-engine.js`);
+    }
+    if (lsIdx !== -1 && (rmIdx === -1 || rmIdx > lsIdx)) {
+      errors.push(`${relPath}: /assets/resource-media.js must be loaded before /assets/lesson-shell.js`);
     }
   }
 
