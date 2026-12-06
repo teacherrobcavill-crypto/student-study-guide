@@ -11,7 +11,12 @@ import {
   validateStudioSavePayload
 } from '../functions/api/v1/_lib/content-contract.js';
 import { DraftPublishError, publishDraft } from '../functions/api/v1/_lib/draft-publisher.js';
-import { getRagConfig } from '../functions/api/v1/_lib/rag-proxy.js';
+import {
+  draftLessonWithFallback,
+  getRagConfig,
+  listRagSourcesWithFallback,
+  queryRagWithFallback
+} from '../functions/api/v1/_lib/rag-proxy.js';
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -259,4 +264,71 @@ test('getRagConfig strips trailing slashes and accidental /api/v1/rag suffixes',
   assert.equal(getRagConfig({ RAG_API_URL: 'https://rag.rjcaudio.co.uk/api/v1' }).apiUrl, 'https://rag.rjcaudio.co.uk');
   assert.equal(getRagConfig({ RAG_API_URL: 'https://rag.rjcaudio.co.uk/api/v1/rag/' }).apiUrl, 'https://rag.rjcaudio.co.uk');
   assert.equal(getRagConfig({ RAG_API_URL: 'https://rag.rjcaudio.co.uk/api/v1/rag/sources' }).apiUrl, 'https://rag.rjcaudio.co.uk');
+});
+
+test('RAG proxy fallbacks work when upstream only exposes POST /api/v1/rag/query (no /sources, no /draft, strict schema)', async () => {
+  const sampleChunks = [
+    {
+      source: '9MT0-Spec.pdf',
+      chunk: 1,
+      tier: 0,
+      component: 'C3',
+      aos: 'AoS1',
+      text: 'Dynamic microphones use a moving coil and magnet to handle high SPL sources cleanly. Cardioid polar patterns reject rear spill on stage.'
+    },
+    {
+      source: 'EQ-Guide.pdf',
+      chunk: 2,
+      tier: 1,
+      component: 'C4',
+      aos: 'AoS2',
+      text: 'A high-pass filter removes low-frequency rumble below 80 Hz without affecting vocal clarity. Narrow Q cuts target resonant frequencies.'
+    }
+  ];
+
+  const mockFetch = async (url, init = {}) => {
+    const pathname = new URL(url).pathname;
+    if (pathname === '/api/v1/rag/sources' || pathname === '/api/v1/rag/draft') {
+      return new Response(JSON.stringify({ detail: 'Not Found' }), { status: 404 });
+    }
+    if (pathname === '/api/v1/rag/query') {
+      const payload = JSON.parse(init.body || '{}');
+      if ('sources' in payload) {
+        return new Response(JSON.stringify({ detail: [{ msg: 'Extra inputs are not permitted' }] }), { status: 422 });
+      }
+      return new Response(
+        JSON.stringify({ query: payload.query, by_tier: { 0: [sampleChunks[0]], 1: [sampleChunks[1]] }, results: sampleChunks, total_chunks: 2 }),
+        { status: 200 }
+      );
+    }
+    return new Response('Not Found', { status: 404 });
+  };
+
+  const env = { RAG_API_URL: 'https://marker.rjcmusicproduction.co.uk', RAG_API_KEY: 'test-key' };
+
+  const sourcesRes = await listRagSourcesWithFallback(env, {}, { fetchImpl: mockFetch });
+  assert.equal(sourcesRes.status, 200);
+  assert.equal(sourcesRes.data.total_sources, 2);
+  assert.equal(sourcesRes.data.sources[0].source, '9MT0-Spec.pdf');
+
+  const queryRes = await queryRagWithFallback(
+    env,
+    { query: 'high-pass filter', sources: ['EQ-Guide.pdf'], per_tier_limit: 4 },
+    { fetchImpl: mockFetch }
+  );
+  assert.equal(queryRes.status, 200);
+  assert.equal(queryRes.data.total_chunks, 1);
+  assert.equal(queryRes.data.results[0].source, 'EQ-Guide.pdf');
+
+  const draftRes = await draftLessonWithFallback(
+    env,
+    { topicSlug: 'frequency-control', lessonNumber: 1, query: 'high-pass filter', sources: ['EQ-Guide.pdf'] },
+    { fetchImpl: mockFetch }
+  );
+  assert.equal(draftRes.status, 200);
+  assert.ok(draftRes.data.slides.length >= 1);
+  assert.ok(draftRes.data.questions.length >= 2);
+  for (const q of draftRes.data.questions) {
+    assert.deepEqual(validateQuestion(q, 'draft'), []);
+  }
 });
