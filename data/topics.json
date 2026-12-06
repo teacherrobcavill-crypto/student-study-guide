@@ -819,6 +819,31 @@
       "status": "live",
       "accent": "emerald",
       "artType": "wave"
+    },
+    {
+      "id": "monitoring:lesson-1",
+      "lessonKey": "monitoring:lesson-1",
+      "topicSlug": "monitoring",
+      "type": "lesson",
+      "order": 1,
+      "title": "Monitoring · Lesson 1",
+      "url": "/topics/monitoring/lesson-1.html",
+      "summary": "Lesson 1: How Microphones Work — Operating Principles Student Fact Sheet & Practical Activity Pack | Music Technology Transducer: A device that converts one form of energy into another.",
+      "tags": [
+        "Monitoring"
+      ],
+      "keyTermIds": [],
+      "year": "Both",
+      "components": [
+        "C3",
+        "C4"
+      ],
+      "aos": [
+        "AoS1"
+      ],
+      "status": "live",
+      "accent": "cyan",
+      "artType": "waveform"
     }
   ]
 }
