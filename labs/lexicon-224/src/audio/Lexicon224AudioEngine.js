@@ -4,7 +4,7 @@
  * for the 1978 Lexicon 224 Digital Reverberator.
  */
 
-import { ProceduralStemGenerator } from '../vintage-suite/ProceduralStemGenerator.js';
+import { ProceduralStemGenerator } from '../../../_shared/ProceduralStemGenerator.js';
 
 export class Lexicon224AudioEngine {
   constructor(options = {}) {

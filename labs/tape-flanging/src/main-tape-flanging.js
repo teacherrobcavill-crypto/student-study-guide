@@ -9,7 +9,7 @@ import {
   initDeclarativeTips,
   registerHubAudioCoordinator,
   notifyHubAudioState
-} from './ui/LearningTooltips.js';
+} from '../../_shared/LearningTooltips.js';
 
 initDeclarativeTips(document.body);
 

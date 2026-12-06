@@ -6,7 +6,7 @@
  */
 
 import { Lexicon224AudioEngine } from '../audio/Lexicon224AudioEngine.js';
-import { initDeclarativeTips } from './LearningTooltips.js';
+import { initDeclarativeTips } from '../../../_shared/LearningTooltips.js';
 
 /**
  * Plain-English Algorithm & Signal Chain Breakdown for each 224 Program Preset

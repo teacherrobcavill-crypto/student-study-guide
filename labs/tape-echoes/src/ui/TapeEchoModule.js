@@ -8,7 +8,7 @@
  */
 
 import { TapeEchoAudioEngine } from '../audio/TapeEchoAudioEngine.js';
-import { initDeclarativeTips } from './LearningTooltips.js';
+import { initDeclarativeTips } from '../../../_shared/LearningTooltips.js';
 
 /**
  * Roland RE-201 12-Position Rotary Mode Table

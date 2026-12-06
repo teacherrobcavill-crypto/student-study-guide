@@ -1,12 +1,11 @@
 import {
-  hashPin,
   isAuthenticatedTeacher,
   jsonResponse,
   normalizeEmail,
   normalizePin,
   normalizeStudentKey
 } from '../../_lib/auth.js';
-import { ensureSchema } from '../../_lib/schema.js';
+import { getStudyStore } from '../../_lib/study-store.js';
 
 function parseCsvLine(line) {
   const out = [];
@@ -114,38 +113,8 @@ export async function onRequestPost(context) {
   }
 
   try {
-    await ensureSchema(env.DB);
-    const now = new Date().toISOString();
-    let inserted = 0;
-    let updated = 0;
-
-    for (const r of rows) {
-      const existing = await env.DB.prepare(
-        `SELECT id FROM students WHERE email = ?`
-      ).bind(r.email).first();
-
-      if (existing) {
-        if (overwritePins) {
-          const { pinHash, pinSalt } = await hashPin(r.pin);
-          await env.DB.prepare(
-            `UPDATE students SET name = ?, student_key = ?, pin_hash = ?, pin_salt = ?, updated_at = ? WHERE id = ?`
-          ).bind(r.name, r.studentKey, pinHash, pinSalt, now, existing.id).run();
-        } else {
-          await env.DB.prepare(
-            `UPDATE students SET name = ?, student_key = ?, updated_at = ? WHERE id = ?`
-          ).bind(r.name, r.studentKey, now, existing.id).run();
-        }
-        updated++;
-      } else {
-        const { pinHash, pinSalt } = await hashPin(r.pin);
-        await env.DB.prepare(
-          `INSERT INTO students (id, email, name, student_key, pin_hash, pin_salt, created_at, updated_at)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
-        ).bind(crypto.randomUUID(), r.email, r.name, r.studentKey, pinHash, pinSalt, now, now).run();
-        inserted++;
-      }
-    }
-
+    const store = getStudyStore(env);
+    const { inserted, updated } = await store.importRosterRows(rows, { overwritePins });
     return jsonResponse({ ok: true, inserted, updated, errors }, 200);
   } catch {
     return jsonResponse({ error: 'Failed to import roster CSV' }, 500);

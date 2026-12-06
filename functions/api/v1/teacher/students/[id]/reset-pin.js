@@ -1,10 +1,9 @@
 import {
-  hashPin,
   isAuthenticatedTeacher,
   jsonResponse,
   normalizePin
 } from '../../../_lib/auth.js';
-import { ensureSchema } from '../../../_lib/schema.js';
+import { getStudyStore } from '../../../_lib/study-store.js';
 
 function generateRandomPin() {
   // Generate 1000–9999 so there is never a leading zero (matching teacher convention)
@@ -42,18 +41,12 @@ export async function onRequestPost(context) {
   }
 
   try {
-    await ensureSchema(env.DB);
-    const existing = await env.DB.prepare(`SELECT id, name FROM students WHERE id = ?`).bind(studentId).first();
-    if (!existing) {
+    const store = getStudyStore(env);
+    const updated = await store.resetStudentPin(studentId, newPin);
+    if (!updated) {
       return jsonResponse({ error: 'Student not found' }, 404);
     }
-
-    const { pinHash, pinSalt } = await hashPin(newPin);
-    await env.DB.prepare(
-      `UPDATE students SET pin_hash = ?, pin_salt = ?, updated_at = ? WHERE id = ?`
-    ).bind(pinHash, pinSalt, new Date().toISOString(), studentId).run();
-
-    return jsonResponse({ ok: true, studentId, studentName: existing.name, pin: newPin }, 200);
+    return jsonResponse({ ok: true, ...updated }, 200);
   } catch {
     return jsonResponse({ error: 'Failed to reset student PIN' }, 500);
   }

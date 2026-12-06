@@ -1,5 +1,5 @@
 import { injectScopedStyles } from './vintage-suite/injectScopedStyles.js';
-import { ProceduralStemGenerator } from './vintage-suite/ProceduralStemGenerator.js';
+import { ProceduralStemGenerator } from '../../_shared/ProceduralStemGenerator.js';
 import { GatedReverbModule } from './vintage-suite/GatedReverbModule.js';
 import { DolbyCompanderModule } from './vintage-suite/DolbyCompanderModule.js';
 import { SmpteSynchronizerModule } from './vintage-suite/SmpteSynchronizerModule.js';
@@ -7,7 +7,7 @@ import {
   initDeclarativeTips,
   registerHubAudioCoordinator,
   notifyHubAudioState
-} from './ui/LearningTooltips.js';
+} from '../../_shared/LearningTooltips.js';
 
 /**
  * Vintage Studio Technology Interactive Suite (1970s–1990s)

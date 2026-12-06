@@ -1,5 +1,9 @@
 (() => {
-  if (window.HelpUnderstand) return;
+  if (typeof window !== 'undefined' && window.HelpUnderstand) return;
+
+  const kernel =
+    globalThis.QuestionKernel ||
+    (typeof require === 'function' ? require('./question-kernel.js') : null);
 
   const PRACTICED_STORAGE_KEY = 'ssg_practiced_terms_v1';
 
@@ -148,24 +152,7 @@
   }
 
   function isQuestionCorrect(q, val) {
-    if (q.type === 'mcq' || q.type === 'tf') return val === q.answer;
-    if (q.type === 'multi') {
-      if (!Array.isArray(val) || !Array.isArray(q.answer)) return false;
-      return val.length === q.answer.length && q.answer.every((a) => val.includes(a));
-    }
-    if (q.type === 'fill') {
-      if (!val || typeof val !== 'object') return false;
-      return Object.keys(q.answer || {}).every((k) => val[k] === q.answer[k]);
-    }
-    if (q.type === 'order') {
-      if (!Array.isArray(val) || !Array.isArray(q.answer) || val.length !== q.answer.length) return false;
-      return q.answer.every((a, i) => val[i] === a);
-    }
-    if (q.type === 'match') {
-      if (!val || typeof val !== 'object') return false;
-      return Object.keys(q.answer || {}).every((k) => val[k] === q.answer[k]);
-    }
-    return false;
+    return kernel ? kernel.checkCorrect(q, val) : false;
   }
 
   function scanRoot(rootEl) {
@@ -417,61 +404,11 @@
           html += `<div><strong>${escHtml(q.prompt)}</strong></div>`;
           if (q.hint) html += `<div style="font-size:0.78rem; color:#94a3b8;">${escHtml(q.hint)}</div>`;
 
-          if (q.type === 'mcq' || q.type === 'tf') {
-            const opts = q.type === 'tf' ? ['True', 'False'] : (q.options || []);
-            opts.forEach((opt) => {
-              const sel = state.quizAnswers[q.id] === opt;
-              let cls = 'hu-opt' + (sel ? ' selected' : '');
-              if (state.quizSubmitted) {
-                if (opt === q.answer) cls += ' correct';
-                else if (sel) cls += ' wrong';
-              }
-              html += `<button class="${cls}" type="button" data-hu-ans-single="${escHtml(q.id)}" data-hu-val="${encodeURIComponent(opt)}">${escHtml(opt)}</button>`;
+          if (kernel) {
+            html += kernel.renderPracticeQuestionBodyHtml(q, state.quizAnswers[q.id], {
+              submitted: state.quizSubmitted,
+              activeMatchLeft: state.matchPickLeft[q.id] || null
             });
-          } else if (q.type === 'multi') {
-            const picked = state.quizAnswers[q.id] || [];
-            (q.options || []).forEach((opt) => {
-              const sel = picked.includes(opt);
-              let cls = 'hu-opt' + (sel ? ' selected' : '');
-              if (state.quizSubmitted) {
-                if ((q.answer || []).includes(opt)) cls += ' correct';
-                else if (sel) cls += ' wrong';
-              }
-              html += `<button class="${cls}" type="button" data-hu-ans-multi="${escHtml(q.id)}" data-hu-val="${encodeURIComponent(opt)}">${sel ? '☑' : '☐'} ${escHtml(opt)}</button>`;
-            });
-          } else if (q.type === 'fill') {
-            const vals = state.quizAnswers[q.id] || {};
-            html += '<div style="line-height:2;">' + (q.parts || []).map((part) => {
-              if (typeof part === 'string') return escHtml(part);
-              const cur = vals[part.key] || '';
-              return `<select class="hu-select" data-hu-ans-fill="${escHtml(q.id)}" data-hu-key="${escHtml(part.key)}" ${state.quizSubmitted ? 'disabled' : ''}>
-                <option value="">-- choose --</option>
-                ${(part.options || []).map((o) => `<option value="${escHtml(o)}" ${cur === o ? 'selected' : ''}>${escHtml(o)}</option>`).join('')}
-              </select>`;
-            }).join('') + '</div>';
-          } else if (q.type === 'order') {
-            const picked = state.quizAnswers[q.id] || [];
-            const remaining = (q.items || []).filter((it) => !picked.includes(it));
-            html += `<div style="font-size:0.82rem; color:#94a3b8;">Your order: ${
-              picked.length
-                ? picked.map((it, i) => `<button class="hu-btn small" type="button" data-hu-order-rm="${escHtml(q.id)}" data-hu-val="${encodeURIComponent(it)}">${i + 1}. ${escHtml(it)} ×</button>`).join(' ')
-                : '<em>click stages below in order</em>'
-            }</div>`;
-            html += `<div style="display:flex; flex-wrap:wrap; gap:6px;">${remaining.map((it) => `<button class="hu-btn small" type="button" data-hu-order-add="${escHtml(q.id)}" data-hu-val="${encodeURIComponent(it)}">+ ${escHtml(it)}</button>`).join('')}</div>`;
-          } else if (q.type === 'match') {
-            const pairs = state.quizAnswers[q.id] || {};
-            const activeLeft = state.matchPickLeft[q.id] || null;
-            html += `<div class="hu-match-grid">`;
-            html += `<div class="hu-match-col">${(q.left || []).map((l) => {
-              const matchedRight = pairs[l];
-              const cls = 'hu-opt' + (activeLeft === l ? ' selected' : '') + (matchedRight ? ' correct' : '');
-              return `<button class="${cls}" type="button" data-hu-match-left="${escHtml(q.id)}" data-hu-val="${encodeURIComponent(l)}"><strong>${escHtml(l)}</strong>${matchedRight ? `<div style="font-size:0.74rem; color:#94a3b8;">→ ${escHtml(matchedRight.slice(0, 36))}…</div>` : ''}</button>`;
-            }).join('')}</div>`;
-            html += `<div class="hu-match-col">${(q.right || []).map((r) => {
-              const used = Object.values(pairs).includes(r);
-              return `<button class="hu-opt ${used ? 'selected' : ''}" type="button" data-hu-match-right="${escHtml(q.id)}" data-hu-val="${encodeURIComponent(r)}">${escHtml(r)}</button>`;
-            }).join('')}</div>`;
-            html += `</div>`;
           }
 
           if (state.quizSubmitted) {
@@ -554,7 +491,8 @@
     window.dispatchEvent(new CustomEvent('hu:drawer-changed', { detail: { open: state.drawerOpen } }));
   }
 
-  // Global delegated click & keyboard handlers
+  // Global delegated click & keyboard handlers (browser-only)
+  if (typeof document !== 'undefined' && typeof window !== 'undefined') {
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Enter' && e.key !== ' ') return;
     const termSpan = e.target.closest?.('.hu-glossary-term[data-hu-term-id]');
@@ -604,34 +542,44 @@
       startQuizForTerms([practiceSingle.dataset.huPracticeSingle]);
       return;
     }
+    const findQ = (qid) => state.quizQuestions.find((x) => x.id === qid) || { id: qid };
     const ansSingle = e.target.closest('[data-hu-ans-single]');
     if (ansSingle && !state.quizSubmitted) {
-      state.quizAnswers[ansSingle.dataset.huAnsSingle] = decodeURIComponent(ansSingle.dataset.huVal);
+      const qid = ansSingle.dataset.huAnsSingle;
+      state.quizAnswers[qid] = kernel.applyAnswerMutation(findQ(qid), state.quizAnswers[qid], {
+        kind: 'single',
+        value: decodeURIComponent(ansSingle.dataset.huVal)
+      });
       renderDrawer();
       return;
     }
     const ansMulti = e.target.closest('[data-hu-ans-multi]');
     if (ansMulti && !state.quizSubmitted) {
       const qid = ansMulti.dataset.huAnsMulti;
-      const val = decodeURIComponent(ansMulti.dataset.huVal);
-      const cur = state.quizAnswers[qid] || [];
-      state.quizAnswers[qid] = cur.includes(val) ? cur.filter((x) => x !== val) : [...cur, val];
+      state.quizAnswers[qid] = kernel.applyAnswerMutation(findQ(qid), state.quizAnswers[qid], {
+        kind: 'multi',
+        value: decodeURIComponent(ansMulti.dataset.huVal)
+      });
       renderDrawer();
       return;
     }
     const orderAdd = e.target.closest('[data-hu-order-add]');
     if (orderAdd && !state.quizSubmitted) {
       const qid = orderAdd.dataset.huOrderAdd;
-      const val = decodeURIComponent(orderAdd.dataset.huVal);
-      state.quizAnswers[qid] = [...(state.quizAnswers[qid] || []), val];
+      state.quizAnswers[qid] = kernel.applyAnswerMutation(findQ(qid), state.quizAnswers[qid], {
+        kind: 'order-add',
+        value: decodeURIComponent(orderAdd.dataset.huVal)
+      });
       renderDrawer();
       return;
     }
     const orderRm = e.target.closest('[data-hu-order-rm]');
     if (orderRm && !state.quizSubmitted) {
       const qid = orderRm.dataset.huOrderRm;
-      const val = decodeURIComponent(orderRm.dataset.huVal);
-      state.quizAnswers[qid] = (state.quizAnswers[qid] || []).filter((x) => x !== val);
+      state.quizAnswers[qid] = kernel.applyAnswerMutation(findQ(qid), state.quizAnswers[qid], {
+        kind: 'order-remove',
+        value: decodeURIComponent(orderRm.dataset.huVal)
+      });
       renderDrawer();
       return;
     }
@@ -647,7 +595,11 @@
       const qid = matchRight.dataset.huMatchRight;
       const leftVal = state.matchPickLeft[qid];
       if (leftVal) {
-        state.quizAnswers[qid] = { ...(state.quizAnswers[qid] || {}), [leftVal]: decodeURIComponent(matchRight.dataset.huVal) };
+        state.quizAnswers[qid] = kernel.applyAnswerMutation(findQ(qid), state.quizAnswers[qid], {
+          kind: 'match-pair',
+          left: leftVal,
+          right: decodeURIComponent(matchRight.dataset.huVal)
+        });
         state.matchPickLeft[qid] = null;
         renderDrawer();
       }
@@ -674,8 +626,12 @@
     const sel = e.target.closest('[data-hu-ans-fill]');
     if (sel && !state.quizSubmitted) {
       const qid = sel.dataset.huAnsFill;
-      const key = sel.dataset.huKey;
-      state.quizAnswers[qid] = { ...(state.quizAnswers[qid] || {}), [key]: sel.value };
+      const q = state.quizQuestions.find((x) => x.id === qid) || { id: qid };
+      state.quizAnswers[qid] = kernel.applyAnswerMutation(q, state.quizAnswers[qid], {
+        kind: 'fill',
+        key: sel.dataset.huKey,
+        value: sel.value
+      });
     }
   });
 
@@ -690,6 +646,7 @@
       e.stopImmediatePropagation();
     }
   }, true);
+  }
 
   async function init() {
     mountUi();
@@ -698,7 +655,7 @@
     renderDrawer();
   }
 
-  window.HelpUnderstand = {
+  const publicApi = {
     openDrawer() {
       window.LessonShell?.closeDrawer?.();
       if (!state.activeTermId) state.mode = 'browse';
@@ -725,12 +682,23 @@
     },
     rescan(root = document.body) {
       scanRoot(root);
-    }
+    },
+    assemblePracticeQuiz,
+    isQuestionCorrect
   };
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
-    init();
+  if (typeof window !== 'undefined') {
+    window.HelpUnderstand = publicApi;
+  }
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = { assemblePracticeQuiz, isQuestionCorrect };
+  }
+
+  if (typeof document !== 'undefined') {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
   }
 })();
