@@ -6,12 +6,10 @@ import {
   getAuthenticatedStudent,
   getSessionSecret,
   jsonResponse,
-  normalizeEmail,
   normalizePin,
-  normalizeStudentKey,
   verifyPin
 } from '../_lib/auth.js';
-import { ensureSchema } from '../_lib/schema.js';
+import { getStudyStore } from '../_lib/study-store.js';
 
 export async function onRequestGet(context) {
   const { request, env } = context;
@@ -51,23 +49,11 @@ export async function onRequestPost(context) {
   }
 
   try {
-    await ensureSchema(env.DB);
-
-    let candidates = [];
-    const lookupEmail = emailRaw || (identifierRaw.includes('@') ? identifierRaw : '');
-
-    if (lookupEmail) {
-      const row = await env.DB.prepare(
-        `SELECT id, email, name, student_key, pin_hash, pin_salt FROM students WHERE email = ?`
-      ).bind(normalizeEmail(lookupEmail)).first();
-      if (row) candidates = [row];
-    } else {
-      const studentKey = normalizeStudentKey(identifierRaw);
-      const { results } = await env.DB.prepare(
-        `SELECT id, email, name, student_key, pin_hash, pin_salt FROM students WHERE student_key = ?`
-      ).bind(studentKey).all();
-      candidates = results || [];
-    }
+    const store = getStudyStore(env);
+    const { lookupEmail, candidates } = await store.findStudentsForLogin({
+      email: emailRaw,
+      identifier: identifierRaw
+    });
 
     if (candidates.length === 0) {
       return jsonResponse({ error: 'Name or PIN not recognised.' }, 401);
@@ -110,7 +96,7 @@ export async function onRequestPost(context) {
       200,
       { 'Set-Cookie': buildSetCookie(STUDENT_COOKIE, token, request) }
     );
-  } catch (err) {
+  } catch {
     return jsonResponse({ error: 'Failed to sign in.' }, 500);
   }
 }

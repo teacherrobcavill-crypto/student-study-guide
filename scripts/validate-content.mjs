@@ -3,58 +3,27 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-export const CANONICAL_TOPICS = [
-  { slug: 'recording-microphones', name: 'Recording & Microphones' },
-  { slug: 'sequencing-daws', name: 'Sequencing & DAWs' },
-  { slug: 'synthesis', name: 'Synthesis' },
-  { slug: 'sampling', name: 'Sampling' },
-  { slug: 'frequency-control', name: 'Frequency Control' },
-  { slug: 'dynamic-control', name: 'Dynamic Control' },
-  { slug: 'audio-editing', name: 'Audio Editing' },
-  { slug: 'studio-effects', name: 'Studio Effects' },
-  { slug: 'acoustics', name: 'Acoustics' },
-  { slug: 'leads-signals', name: 'Leads & Signals' },
-  { slug: 'monitoring', name: 'Monitoring' },
-  { slug: 'digital-audio', name: 'Digital Audio' },
-  { slug: 'numeracy', name: 'Numeracy' },
-  { slug: 'mastering-formats', name: 'Mastering & Formats' },
-  { slug: 'history-development-of-recording', name: 'History & Development of Recording' },
-  { slug: 'reverse-engineering', name: 'Reverse Engineering' },
-  { slug: 'instrument-technology', name: 'Instrument Technology' },
-  { slug: 'musical-styles', name: 'Musical Styles' }
-];
+import {
+  CANONICAL_TOPICS,
+  RESOURCE_CATEGORIES,
+  VIDEO_PROVIDERS,
+  QUESTION_TYPES,
+  VALID_ITEM_TYPES,
+  VALID_YEARS,
+  VALID_COMPONENTS,
+  VALID_AOS,
+  VALID_STATUSES,
+  LEGACY_SYNTHESIS_ITEMS,
+  matchCanonicalLessonKey
+} from '../functions/api/v1/_lib/curriculum-schema.js';
 
-export const RESOURCE_CATEGORIES = [
-  'Video',
-  'DAW Project',
-  'Audio Stems',
-  'Synth Preset',
-  'Cheat Sheet / PDF',
-  'Exam Paper / Mark Scheme'
-];
+export { CANONICAL_TOPICS, RESOURCE_CATEGORIES, VIDEO_PROVIDERS, QUESTION_TYPES };
 
-export const VIDEO_PROVIDERS = ['youtube', 'r2', 'stream'];
-export const QUESTION_TYPES = ['mcq', 'tf', 'multi', 'fill', 'match', 'order'];
-const VALID_ITEM_TYPES = new Set(['lesson', 'assessment']);
-const VALID_YEARS = new Set(['Year 1', 'Year 2', 'Both']);
-const VALID_COMPONENTS = new Set(['C1', 'C2', 'C3', 'C4']);
-const VALID_AOS = new Set(['AoS1', 'AoS2', 'AoS3']);
-const VALID_STATUSES = new Set(['live', 'draft']);
 const VALID_QUESTION_TYPE_SET = new Set(QUESTION_TYPES);
 const KEBAB_CASE_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const LEGACY_SYNTHESIS_ITEMS = new Map([
-  ['lesson1', { url: '/slides.html', type: 'lesson', topicSlug: 'synthesis' }],
-  ['lesson2', { url: '/slides2.html', type: 'lesson', topicSlug: 'synthesis' }],
-  ['lesson3', { url: '/slides3.html', type: 'lesson', topicSlug: 'synthesis' }],
-  ['year1-eot', { url: '/slides-assessment.html', type: 'assessment', topicSlug: 'synthesis' }]
-]);
 
 function isNonEmptyString(val) {
   return typeof val === 'string' && val.trim().length > 0;
-}
-
-function escapeRegExp(str) {
-  return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
 export function validateQuestion(q, context, errors) {
@@ -385,21 +354,13 @@ export function validateContent(rootDir, { strict = false } = {}) {
         if (item.legacy === true && strict) {
           errors.push(`${label}: legacy item is disallowed in --strict mode`);
         }
-        const slugEsc = escapeRegExp(item.topicSlug);
-        const keyPattern =
-          item.type === 'lesson'
-            ? new RegExp(`^${slugEsc}:(lesson-[1-9]\\d*)$`)
-            : new RegExp(`^${slugEsc}:(assessment(?:-[1-9]\\d*)?)$`);
-        const match = item.lessonKey.match(keyPattern);
-        if (!match) {
+        const matched = matchCanonicalLessonKey(item.lessonKey, item.topicSlug, item.type);
+        if (!matched) {
           errors.push(
             `${label}: non-canonical lessonKey "${item.lessonKey}" for type "${item.type}" (expected "${item.topicSlug}:${item.type === 'lesson' ? 'lesson-<n>' : 'assessment'}")`
           );
-        } else {
-          const expectedUrl = `/topics/${item.topicSlug}/${match[1]}.html`;
-          if (item.url !== expectedUrl) {
-            errors.push(`${label}: non-canonical url "${item.url}" (expected "${expectedUrl}")`);
-          }
+        } else if (item.url !== matched.expectedUrl) {
+          errors.push(`${label}: non-canonical url "${item.url}" (expected "${matched.expectedUrl}")`);
         }
       }
 

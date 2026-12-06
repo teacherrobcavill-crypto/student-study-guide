@@ -1,4 +1,4 @@
-import { ProceduralStemGenerator } from './ProceduralStemGenerator.js';
+import { ProceduralStemGenerator } from '../../../_shared/ProceduralStemGenerator.js';
 
 /**
  * MODULE 1: 1980s Gated Reverb Simulator

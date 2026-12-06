@@ -3,39 +3,21 @@ import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { CANONICAL_TOPICS } from './validate-content.mjs';
+import {
+  CANONICAL_TOPICS,
+  CANONICAL_TOPIC_MAP,
+  VALID_ITEM_TYPES as VALID_TYPES,
+  VALID_YEARS,
+  VALID_COMPONENTS,
+  VALID_AOS,
+  buildCanonicalLessonKey,
+  buildCanonicalTargetUrl
+} from '../functions/api/v1/_lib/curriculum-schema.js';
 
-const CANONICAL_TOPIC_MAP = new Map(CANONICAL_TOPICS.map((t) => [t.slug, t.name]));
-const VALID_TYPES = new Set(['lesson', 'assessment']);
-const VALID_YEARS = new Set(['Year 1', 'Year 2', 'Both']);
-const VALID_COMPONENTS = new Set(['C1', 'C2', 'C3', 'C4']);
-const VALID_AOS = new Set(['AoS1', 'AoS2', 'AoS3']);
+export { buildCanonicalLessonKey, buildCanonicalTargetUrl };
 
 function isNonEmptyString(val) {
   return typeof val === 'string' && val.trim().length > 0;
-}
-
-export function buildCanonicalLessonKey({ topicSlug, type, lessonNumber }) {
-  if (!isNonEmptyString(topicSlug) || !CANONICAL_TOPIC_MAP.has(topicSlug)) {
-    throw new Error(`Unknown topicSlug "${topicSlug}" (must be one of the 18 canonical 9MT0 topics)`);
-  }
-  if (!VALID_TYPES.has(type)) {
-    throw new Error(`Invalid type "${type}" (expected "lesson" or "assessment")`);
-  }
-  if (type === 'lesson') {
-    const num = Number(lessonNumber);
-    if (!Number.isInteger(num) || num < 1) {
-      throw new Error(`Invalid lessonNumber "${lessonNumber}" (must be a positive integer)`);
-    }
-    return `${topicSlug}:lesson-${num}`;
-  }
-  return `${topicSlug}:assessment`;
-}
-
-export function buildCanonicalTargetUrl({ topicSlug, type, lessonNumber }) {
-  const key = buildCanonicalLessonKey({ topicSlug, type, lessonNumber });
-  const suffix = key.split(':')[1];
-  return `/topics/${topicSlug}/${suffix}.html`;
 }
 
 function yamlScalar(val) {

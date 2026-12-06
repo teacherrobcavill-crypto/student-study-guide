@@ -12,7 +12,7 @@ import {
   initDeclarativeTips,
   registerHubAudioCoordinator,
   notifyHubAudioState
-} from './src/ui/LearningTooltips.js';
+} from '../_shared/LearningTooltips.js';
 
 const KNOB_DEFINITIONS = [
   // EMT-140 Plate Knobs

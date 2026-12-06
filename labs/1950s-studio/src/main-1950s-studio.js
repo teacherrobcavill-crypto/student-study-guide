@@ -12,7 +12,7 @@ import {
   initDeclarativeTips,
   registerHubAudioCoordinator,
   notifyHubAudioState
-} from './ui/LearningTooltips.js';
+} from '../../_shared/LearningTooltips.js';
 
 class StudioApp {
   constructor() {

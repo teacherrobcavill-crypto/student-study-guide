@@ -500,7 +500,7 @@
     .q-row.bad { border-left: 3px solid var(--rose); }
   </style>
 </head>
-<body data-no-glossary="true">
+<body data-no-glossary="true" data-study-auth-ui="custom">
   <div class="accent-bar"></div>
 
   <header class="topbar">
@@ -582,6 +582,9 @@
     </div>
   </div>
 
+  <script src="/assets/study-auth.js"></script>
+  <script src="/assets/question-kernel.js"></script>
+  <script src="/assets/resource-media.js"></script>
   <script defer src="/assets/help-understand.js"></script>
   <script>
     const THEME_STORAGE_KEY = 'ssg_theme_v1';
@@ -689,13 +692,7 @@
     }
 
     async function loadStudentSession() {
-      try {
-        const res = await fetch('/api/v1/auth/student', { credentials: 'same-origin' });
-        const data = res.ok ? await res.json() : { authenticated: false };
-        state.student = data.authenticated ? data.student : null;
-      } catch {
-        state.student = null;
-      }
+      state.student = await window.StudyAuth.refreshSession();
 
       state.responsesByLesson = {};
       if (state.student) {
@@ -748,32 +745,21 @@
           const email = emailEl ? emailEl.value.trim() : '';
           const pin = document.getElementById('loginPin').value.trim();
 
-          try {
-            const res = await fetch('/api/v1/auth/student', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              credentials: 'same-origin',
-              body: JSON.stringify({ identifier, email, pin })
-            });
-            const data = await res.json();
-            if (res.status === 409 && data.needsEmail) {
-              state.needsEmail = true;
-              state.loginError = data.error;
-              renderAuth();
-              return;
-            }
-            if (!res.ok) {
-              state.loginError = data.error || 'Sign in failed.';
-              renderAuth();
-              return;
-            }
-            state.needsEmail = false;
-            await loadStudentSession();
-            renderAll();
-          } catch {
-            state.loginError = 'Unable to reach sign-in service.';
+          const result = await window.StudyAuth.signIn({ identifier, email, pin });
+          if (result.needsEmail) {
+            state.needsEmail = true;
+            state.loginError = result.error;
             renderAuth();
+            return;
           }
+          if (!result.ok) {
+            state.loginError = result.error || 'Sign in failed.';
+            renderAuth();
+            return;
+          }
+          state.needsEmail = false;
+          await loadStudentSession();
+          renderAll();
         };
       } else {
         const totalItems = state.items.length || 1;
@@ -793,7 +779,7 @@
           </div>
         `;
         document.getElementById('signOutBtn').onclick = async () => {
-          await fetch('/api/v1/auth/student', { method: 'DELETE', credentials: 'same-origin' });
+          await window.StudyAuth.signOut();
           state.student = null;
           state.responsesByLesson = {};
           state.statusFilter = 'All';
@@ -990,80 +976,11 @@
       }).join('');
     }
 
-    function extractYouTubeId(embedUrl) {
-      const m = String(embedUrl || '').match(/youtube(?:-nocookie)?\.com\/embed\/([A-Za-z0-9_-]{6,})/);
-      return m ? m[1] : null;
-    }
-
-    function buildClickedEmbedUrl(video) {
-      const base = String(video?.embedUrl || '');
-      if (video?.provider !== 'youtube') return base;
-      try {
-        const u = new URL(base);
-        u.searchParams.set('autoplay', '1');
-        u.searchParams.set('rel', '0');
-        u.searchParams.set('iv_load_policy', '3');
-        return u.toString();
-      } catch {
-        return base;
-      }
-    }
-
-    function attachVideoThumbFallbacks(root) {
-      if (!root) return;
-      root.querySelectorAll('img[data-yt-fallback]').forEach((img) => {
-        const fallback = img.dataset.ytFallback;
-        if (!fallback) return;
-        const swap = () => {
-          if (img.dataset.ytFallbackApplied === 'true') return;
-          img.dataset.ytFallbackApplied = 'true';
-          img.src = fallback;
-        };
-        img.addEventListener('error', swap, { once: true });
-        img.addEventListener('load', () => {
-          if (img.naturalWidth <= 120) swap();
-        }, { once: true });
-        if (img.complete && img.naturalWidth <= 120) swap();
-      });
-    }
-
     function renderVideoPlayer(r) {
-      if (!state.loadedVideoIds.has(r.id)) {
-        const ytId = r.provider === 'youtube' ? extractYouTubeId(r.embedUrl) : null;
-        const thumbUrl = r.poster || (ytId ? `https://i.ytimg.com/vi/${encodeURIComponent(ytId)}/maxresdefault.jpg` : '');
-        const fallbackUrl = !r.poster && ytId ? `https://i.ytimg.com/vi/${encodeURIComponent(ytId)}/hqdefault.jpg` : '';
-        return `
-          <button type="button" class="video-facade" data-play-video="${escHtml(r.id)}" aria-label="Play video: ${escHtml(r.title)}">
-            ${thumbUrl ? `<img class="video-facade-thumb" src="${escHtml(thumbUrl)}" alt="" loading="lazy" decoding="async" ${fallbackUrl ? `data-yt-fallback="${escHtml(fallbackUrl)}"` : ''} />` : ''}
-            <span class="video-facade-scrim" aria-hidden="true"></span>
-            <span class="video-facade-content">
-              <span class="res-type">${escHtml(r.provider === 'youtube' ? 'YouTube (No-Cookie)' : r.provider === 'r2' ? 'R2 Video' : 'Cloudflare Stream')}${r.duration ? ` · ${escHtml(r.duration)}` : ''}</span>
-              <span class="video-play-btn" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-              </span>
-              <span style="font-size:0.76rem; color:#e2e8f0;">Click to play (no preload or autoplay)</span>
-            </span>
-          </button>
-        `;
-      }
-      if (r.provider === 'r2') {
-        return `
-          <div class="video-player-wrap">
-            <video controls autoplay preload="metadata" playsinline src="${escHtml(r.embedUrl)}"></video>
-          </div>
-        `;
-      }
-      return `
-        <div class="video-player-wrap">
-          <iframe
-            src="${escHtml(buildClickedEmbedUrl(r))}"
-            title="${escHtml(r.title)}"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
-            allowfullscreen
-          ></iframe>
-        </div>
-      `;
+      return window.ResourceMedia.renderVideoPlayerHtml(r, {
+        loaded: state.loadedVideoIds.has(r.id),
+        variant: 'hub'
+      });
     }
 
     function renderResources() {
@@ -1108,7 +1025,7 @@
           </div>
         `;
       }).join('');
-      attachVideoThumbFallbacks(grid);
+      window.ResourceMedia.attachVideoThumbFallbacks(grid);
     }
 
     function openAnswersModal(lessonKey) {

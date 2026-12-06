@@ -7,7 +7,7 @@ import {
   initDeclarativeTips,
   registerHubAudioCoordinator,
   notifyHubAudioState
-} from './ui/LearningTooltips.js';
+} from '../../_shared/LearningTooltips.js';
 
 // Initial Studio State (defaults to Scenario 01: 1950s Live Tracking Room)
 const initialScenario = SCENARIOS[0];
