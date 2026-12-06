@@ -2,27 +2,19 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import {
+  CANONICAL_TOPICS,
+  QUESTION_TYPES,
+  VALID_AOS,
+  VALID_COMPONENTS,
+  VALID_STATUSES,
+  VALID_TYPES as VALID_ITEM_TYPES,
+  VALID_YEARS,
+  isNonEmptyString,
+  validateQuestion
+} from '../functions/api/v1/_lib/content-contract.js';
 
-export const CANONICAL_TOPICS = [
-  { slug: 'recording-microphones', name: 'Recording & Microphones' },
-  { slug: 'sequencing-daws', name: 'Sequencing & DAWs' },
-  { slug: 'synthesis', name: 'Synthesis' },
-  { slug: 'sampling', name: 'Sampling' },
-  { slug: 'frequency-control', name: 'Frequency Control' },
-  { slug: 'dynamic-control', name: 'Dynamic Control' },
-  { slug: 'audio-editing', name: 'Audio Editing' },
-  { slug: 'studio-effects', name: 'Studio Effects' },
-  { slug: 'acoustics', name: 'Acoustics' },
-  { slug: 'leads-signals', name: 'Leads & Signals' },
-  { slug: 'monitoring', name: 'Monitoring' },
-  { slug: 'digital-audio', name: 'Digital Audio' },
-  { slug: 'numeracy', name: 'Numeracy' },
-  { slug: 'mastering-formats', name: 'Mastering & Formats' },
-  { slug: 'history-development-of-recording', name: 'History & Development of Recording' },
-  { slug: 'reverse-engineering', name: 'Reverse Engineering' },
-  { slug: 'instrument-technology', name: 'Instrument Technology' },
-  { slug: 'musical-styles', name: 'Musical Styles' }
-];
+export { CANONICAL_TOPICS, QUESTION_TYPES, validateQuestion };
 
 export const RESOURCE_CATEGORIES = [
   'Video',
@@ -34,13 +26,6 @@ export const RESOURCE_CATEGORIES = [
 ];
 
 export const VIDEO_PROVIDERS = ['youtube', 'r2', 'stream'];
-export const QUESTION_TYPES = ['mcq', 'tf', 'multi', 'fill', 'match', 'order'];
-const VALID_ITEM_TYPES = new Set(['lesson', 'assessment']);
-const VALID_YEARS = new Set(['Year 1', 'Year 2', 'Both']);
-const VALID_COMPONENTS = new Set(['C1', 'C2', 'C3', 'C4']);
-const VALID_AOS = new Set(['AoS1', 'AoS2', 'AoS3']);
-const VALID_STATUSES = new Set(['live', 'draft']);
-const VALID_QUESTION_TYPE_SET = new Set(QUESTION_TYPES);
 const KEBAB_CASE_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const LEGACY_SYNTHESIS_ITEMS = new Map([
   ['lesson1', { url: '/slides.html', type: 'lesson', topicSlug: 'synthesis' }],
@@ -49,94 +34,8 @@ const LEGACY_SYNTHESIS_ITEMS = new Map([
   ['year1-eot', { url: '/slides-assessment.html', type: 'assessment', topicSlug: 'synthesis' }]
 ]);
 
-function isNonEmptyString(val) {
-  return typeof val === 'string' && val.trim().length > 0;
-}
-
 function escapeRegExp(str) {
   return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-}
-
-export function validateQuestion(q, context, errors) {
-  if (!q || typeof q !== 'object') {
-    errors.push(`${context}: question must be an object`);
-    return;
-  }
-  const label = `${context} question "${q.id || '(no-id)'}"`;
-  if (!isNonEmptyString(q.id)) errors.push(`${label}: missing non-empty id`);
-  if (!isNonEmptyString(q.prompt)) errors.push(`${label}: missing prompt`);
-  if (!isNonEmptyString(q.theory)) errors.push(`${label}: missing theory`);
-
-  if (!VALID_QUESTION_TYPE_SET.has(q.type)) {
-    errors.push(`${label}: invalid type "${q.type}" (expected one of ${QUESTION_TYPES.join(', ')})`);
-    return;
-  }
-
-  if (q.type === 'mcq') {
-    if (!Array.isArray(q.options) || q.options.length === 0) {
-      errors.push(`${label}: mcq requires non-empty options[]`);
-    } else if (!q.options.includes(q.answer)) {
-      errors.push(`${label}: mcq answer "${q.answer}" is not in options[]`);
-    }
-  } else if (q.type === 'tf') {
-    if (q.answer !== 'True' && q.answer !== 'False') {
-      errors.push(`${label}: tf answer must be "True" or "False"`);
-    }
-  } else if (q.type === 'multi') {
-    if (!Array.isArray(q.options) || q.options.length === 0) {
-      errors.push(`${label}: multi requires non-empty options[]`);
-    } else if (
-      !Array.isArray(q.answer) ||
-      q.answer.length === 0 ||
-      q.answer.some((a) => !q.options.includes(a))
-    ) {
-      errors.push(`${label}: multi answer must be a non-empty subset of options[]`);
-    }
-  } else if (q.type === 'fill') {
-    if (!Array.isArray(q.parts) || q.parts.length === 0) {
-      errors.push(`${label}: fill requires non-empty parts[]`);
-      return;
-    }
-    const blanks = q.parts.filter((p) => p && typeof p === 'object' && !Array.isArray(p));
-    if (blanks.length === 0) {
-      errors.push(`${label}: fill parts[] must include at least one { key, options[] } blank`);
-      return;
-    }
-    for (const part of blanks) {
-      if (!isNonEmptyString(part.key) || !Array.isArray(part.options) || part.options.length === 0) {
-        errors.push(`${label}: fill blank requires non-empty key and options[]`);
-        continue;
-      }
-      const ansVal = q.answer && typeof q.answer === 'object' ? q.answer[part.key] : undefined;
-      if (!part.options.includes(ansVal)) {
-        errors.push(`${label}: fill answer for blank "${part.key}" ("${ansVal}") is not in options[]`);
-      }
-    }
-  } else if (q.type === 'order') {
-    if (!Array.isArray(q.items) || q.items.length === 0) {
-      errors.push(`${label}: order requires non-empty items[]`);
-    } else if (!Array.isArray(q.answer) || q.answer.length !== q.items.length) {
-      errors.push(`${label}: order answer[] must have the same length as items[]`);
-    } else {
-      const sortedItems = [...q.items].sort();
-      const sortedAns = [...q.answer].sort();
-      if (!sortedItems.every((v, i) => v === sortedAns[i])) {
-        errors.push(`${label}: order answer[] must contain the exact same elements as items[]`);
-      }
-    }
-  } else if (q.type === 'match') {
-    if (!Array.isArray(q.left) || q.left.length === 0 || !Array.isArray(q.right) || q.right.length === 0) {
-      errors.push(`${label}: match requires non-empty left[] and right[]`);
-    } else if (!q.answer || typeof q.answer !== 'object') {
-      errors.push(`${label}: match requires answer object`);
-    } else {
-      for (const l of q.left) {
-        if (!q.right.includes(q.answer[l])) {
-          errors.push(`${label}: match answer for "${l}" ("${q.answer[l]}") is not in right[]`);
-        }
-      }
-    }
-  }
 }
 
 function readJson(filePath, label, errors) {

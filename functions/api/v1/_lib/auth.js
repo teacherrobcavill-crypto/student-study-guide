@@ -198,4 +198,12 @@ export async function isAuthenticatedTeacher(request, env) {
   return Boolean(payload && payload.role === 'teacher');
 }
 
+export async function requireTeacher(request, env, status = 401) {
+  const ok = await isAuthenticatedTeacher(request, env);
+  if (!ok) {
+    return jsonResponse({ error: 'Teacher authentication required.' }, status);
+  }
+  return null;
+}
+
 export { STUDENT_COOKIE, TEACHER_COOKIE };

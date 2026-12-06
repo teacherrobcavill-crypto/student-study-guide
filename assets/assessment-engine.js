@@ -1,62 +1,12 @@
 (() => {
   const DEFAULT_PASS_PERCENT = 60;
+  const QE = (typeof window !== 'undefined' && window.SSGQuestionEngine)
+    || (typeof require === 'function' ? require('./question-engine.js') : null);
 
-  function escHtml(str) {
-    return String(str ?? '').replace(/[&<>"']/g, (c) => ({
-      '&': '&amp;',
-      '<': '&lt;',
-      '>': '&gt;',
-      '"': '&quot;',
-      "'": '&#39;'
-    }[c]));
-  }
-
-  function isAnswered(q, val) {
-    if (!q) return false;
-    if (q.type === 'mcq' || q.type === 'tf') return typeof val === 'string' && val.length > 0;
-    if (q.type === 'multi') return Array.isArray(val) && val.length > 0;
-    if (q.type === 'order') return Array.isArray(val) && Array.isArray(q.items) && val.length === q.items.length;
-    if (q.type === 'match') return Boolean(val && Array.isArray(q.left) && Object.keys(val).length === q.left.length);
-    if (q.type === 'fill') {
-      const keys = Object.keys(q.answer || {});
-      return Boolean(val && keys.length > 0 && keys.every((k) => typeof val[k] === 'string' && val[k].length > 0));
-    }
-    return false;
-  }
-
-  function checkCorrect(q, val) {
-    if (!isAnswered(q, val)) return false;
-    if (q.type === 'mcq' || q.type === 'tf') return val === q.answer;
-    if (q.type === 'multi') {
-      const a = [...val].sort();
-      const b = [...(q.answer || [])].sort();
-      return a.length === b.length && a.every((v, i) => v === b[i]);
-    }
-    if (q.type === 'order') {
-      return Array.isArray(q.answer) && val.length === q.answer.length && val.every((v, i) => v === q.answer[i]);
-    }
-    if (q.type === 'match') {
-      return (q.left || []).every((k) => val[k] === (q.answer || {})[k]);
-    }
-    if (q.type === 'fill') {
-      return Object.keys(q.answer || {}).every((k) => val[k] === q.answer[k]);
-    }
-    return false;
-  }
-
-  function formatAnswer(q, val) {
-    if (!val || (Array.isArray(val) && !val.length)) return '(Not answered)';
-    if (q.type === 'mcq' || q.type === 'tf') return String(val);
-    if (q.type === 'multi') return val.join(' • ');
-    if (q.type === 'order') return val.join(' → ');
-    if (q.type === 'match') {
-      return (q.left || []).map((k) => `${k}: ${val[k] || '—'}`).join(' | ');
-    }
-    if (q.type === 'fill') {
-      return Object.keys(q.answer || {}).map((k, idx) => `(${idx + 1}) ${val[k] || '—'}`).join(', ');
-    }
-    return String(val);
-  }
+  const escHtml = QE.escHtml;
+  const isAnswered = QE.isAnswered;
+  const checkCorrect = QE.checkCorrect;
+  const formatAnswer = QE.formatAnswer;
 
   function gradeQuestions(questions, responses, sections = null) {
     const list = Array.isArray(questions) ? questions : [];

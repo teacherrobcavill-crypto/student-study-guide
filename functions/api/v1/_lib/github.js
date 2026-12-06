@@ -162,3 +162,13 @@ export async function mergePullRequest(env, prNumber, commitTitle) {
     }
   });
 }
+
+export function createGitHubRepoPort(env) {
+  return {
+    getFile: (filePath, ref) => getRepoFile(env, filePath, ref),
+    ensureBranch: (branchName, baseBranch) => ensureBranch(env, branchName, baseBranch),
+    commitFiles: (opts) => commitFilesToBranch(env, opts),
+    ensurePullRequest: (opts) => ensurePullRequest(env, opts),
+    mergePullRequest: (prNumber, commitTitle) => mergePullRequest(env, prNumber, commitTitle)
+  };
+}

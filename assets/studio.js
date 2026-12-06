@@ -1,4 +1,4 @@
-import { parseLessonHtml } from '/assets/studio-serializer.js';
+import { createDefaultBlock, parseLessonHtml } from '/assets/lesson-codec.js';
 
 const state = {
   authenticated: false,
@@ -841,19 +841,7 @@ function wireEvents() {
     btn.onclick = () => {
       const type = btn.getAttribute('data-add-block');
       const slide = state.lesson.slides[state.activeSlideIndex];
-      const defaults = {
-        hero: { type: 'hero', eyebrow: state.lesson.topicName, title: 'Hero Heading', subtitle: 'Intro text...' },
-        heading: { type: 'heading', title: 'Section Heading', subtitle: 'Key takeaway...' },
-        card: { type: 'card', badge: 'Concept', badgeTone: 'cyan', title: 'Card Title', body: 'Explanation...', items: [] },
-        'grid-2': {
-          type: 'grid-2',
-          left: [{ type: 'card', badge: 'Left', badgeTone: 'cyan', title: 'Left Card', body: '', items: [] }],
-          right: [{ type: 'card', badge: 'Right', badgeTone: 'violet', title: 'Right Card', body: '', items: [] }]
-        },
-        'exam-tip': { type: 'exam-tip', summary: '9MT0 Mark-Scheme Tip (Click to expand)', body: 'Pair technique + parameter + audible outcome.' },
-        table: { type: 'table', headers: ['Parameter', 'Control', 'Sonic Outcome'], rows: [['Threshold', 'dB', 'Sets level where gain reduction starts']] }
-      };
-      slide.blocks.push(defaults[type]);
+      slide.blocks.push(createDefaultBlock(type, state.lesson.topicName));
       renderSlides();
     };
   });

@@ -1,12 +1,4 @@
-import { isAuthenticatedTeacher, jsonResponse } from './auth.js';
-
-export async function requireTeacher(request, env) {
-  const ok = await isAuthenticatedTeacher(request, env);
-  if (!ok) {
-    return jsonResponse({ error: 'Teacher authentication required.' }, 401);
-  }
-  return null;
-}
+import { jsonResponse, requireTeacher } from './auth.js';
 
 export function getRagConfig(env) {
   const apiUrl = String(env?.RAG_API_URL || '').trim().replace(/\/+$/, '');

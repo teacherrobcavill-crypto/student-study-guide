@@ -1,6 +1,6 @@
-import { jsonResponse } from '../_lib/auth.js';
-import { getGitHubConfig, mergePullRequest } from '../_lib/github.js';
-import { requireTeacher } from '../_lib/rag-proxy.js';
+import { jsonResponse, requireTeacher } from '../_lib/auth.js';
+import { DraftPublishError, mergeDraftPr } from '../_lib/draft-publisher.js';
+import { createGitHubRepoPort, getGitHubConfig } from '../_lib/github.js';
 
 export async function onRequestPost({ request, env }) {
   const denied = await requireTeacher(request, env);
@@ -18,20 +18,17 @@ export async function onRequestPost({ request, env }) {
     return jsonResponse({ error: 'Invalid JSON body' }, 400);
   }
 
-  const prNumber = Number(body?.prNumber);
-  if (!Number.isInteger(prNumber) || prNumber < 1) {
-    return jsonResponse({ error: 'Valid prNumber is required.' }, 400);
-  }
-
   try {
-    const result = await mergePullRequest(env, prNumber, body?.commitTitle);
-    return jsonResponse({
-      ok: true,
-      merged: Boolean(result?.merged),
-      sha: result?.sha || null,
-      message: result?.message || 'Pull Request merged to main.'
+    const result = await mergeDraftPr({
+      repoPort: createGitHubRepoPort(env),
+      prNumber: body?.prNumber,
+      commitTitle: body?.commitTitle
     });
+    return jsonResponse(result);
   } catch (err) {
+    if (err instanceof DraftPublishError) {
+      return jsonResponse({ error: err.message }, err.status);
+    }
     return jsonResponse(
       { error: err?.message || 'Failed to merge Pull Request.' },
       err?.status && err.status >= 400 ? err.status : 500

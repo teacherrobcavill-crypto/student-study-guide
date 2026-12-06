@@ -148,22 +148,8 @@
   }
 
   function isQuestionCorrect(q, val) {
-    if (q.type === 'mcq' || q.type === 'tf') return val === q.answer;
-    if (q.type === 'multi') {
-      if (!Array.isArray(val) || !Array.isArray(q.answer)) return false;
-      return val.length === q.answer.length && q.answer.every((a) => val.includes(a));
-    }
-    if (q.type === 'fill') {
-      if (!val || typeof val !== 'object') return false;
-      return Object.keys(q.answer || {}).every((k) => val[k] === q.answer[k]);
-    }
-    if (q.type === 'order') {
-      if (!Array.isArray(val) || !Array.isArray(q.answer) || val.length !== q.answer.length) return false;
-      return q.answer.every((a, i) => val[i] === a);
-    }
-    if (q.type === 'match') {
-      if (!val || typeof val !== 'object') return false;
-      return Object.keys(q.answer || {}).every((k) => val[k] === q.answer[k]);
+    if (typeof window !== 'undefined' && window.SSGQuestionEngine) {
+      return window.SSGQuestionEngine.checkCorrect(q, val);
     }
     return false;
   }
@@ -417,61 +403,13 @@
           html += `<div><strong>${escHtml(q.prompt)}</strong></div>`;
           if (q.hint) html += `<div style="font-size:0.78rem; color:#94a3b8;">${escHtml(q.hint)}</div>`;
 
-          if (q.type === 'mcq' || q.type === 'tf') {
-            const opts = q.type === 'tf' ? ['True', 'False'] : (q.options || []);
-            opts.forEach((opt) => {
-              const sel = state.quizAnswers[q.id] === opt;
-              let cls = 'hu-opt' + (sel ? ' selected' : '');
-              if (state.quizSubmitted) {
-                if (opt === q.answer) cls += ' correct';
-                else if (sel) cls += ' wrong';
-              }
-              html += `<button class="${cls}" type="button" data-hu-ans-single="${escHtml(q.id)}" data-hu-val="${encodeURIComponent(opt)}">${escHtml(opt)}</button>`;
+          if (window.SSGQuestionEngine) {
+            html += window.SSGQuestionEngine.renderQuestionInputs(q, {
+              value: state.quizAnswers[q.id],
+              submitted: state.quizSubmitted,
+              activeLeft: state.matchPickLeft[q.id] || null,
+              dataPrefix: 'hu'
             });
-          } else if (q.type === 'multi') {
-            const picked = state.quizAnswers[q.id] || [];
-            (q.options || []).forEach((opt) => {
-              const sel = picked.includes(opt);
-              let cls = 'hu-opt' + (sel ? ' selected' : '');
-              if (state.quizSubmitted) {
-                if ((q.answer || []).includes(opt)) cls += ' correct';
-                else if (sel) cls += ' wrong';
-              }
-              html += `<button class="${cls}" type="button" data-hu-ans-multi="${escHtml(q.id)}" data-hu-val="${encodeURIComponent(opt)}">${sel ? '☑' : '☐'} ${escHtml(opt)}</button>`;
-            });
-          } else if (q.type === 'fill') {
-            const vals = state.quizAnswers[q.id] || {};
-            html += '<div style="line-height:2;">' + (q.parts || []).map((part) => {
-              if (typeof part === 'string') return escHtml(part);
-              const cur = vals[part.key] || '';
-              return `<select class="hu-select" data-hu-ans-fill="${escHtml(q.id)}" data-hu-key="${escHtml(part.key)}" ${state.quizSubmitted ? 'disabled' : ''}>
-                <option value="">-- choose --</option>
-                ${(part.options || []).map((o) => `<option value="${escHtml(o)}" ${cur === o ? 'selected' : ''}>${escHtml(o)}</option>`).join('')}
-              </select>`;
-            }).join('') + '</div>';
-          } else if (q.type === 'order') {
-            const picked = state.quizAnswers[q.id] || [];
-            const remaining = (q.items || []).filter((it) => !picked.includes(it));
-            html += `<div style="font-size:0.82rem; color:#94a3b8;">Your order: ${
-              picked.length
-                ? picked.map((it, i) => `<button class="hu-btn small" type="button" data-hu-order-rm="${escHtml(q.id)}" data-hu-val="${encodeURIComponent(it)}">${i + 1}. ${escHtml(it)} ×</button>`).join(' ')
-                : '<em>click stages below in order</em>'
-            }</div>`;
-            html += `<div style="display:flex; flex-wrap:wrap; gap:6px;">${remaining.map((it) => `<button class="hu-btn small" type="button" data-hu-order-add="${escHtml(q.id)}" data-hu-val="${encodeURIComponent(it)}">+ ${escHtml(it)}</button>`).join('')}</div>`;
-          } else if (q.type === 'match') {
-            const pairs = state.quizAnswers[q.id] || {};
-            const activeLeft = state.matchPickLeft[q.id] || null;
-            html += `<div class="hu-match-grid">`;
-            html += `<div class="hu-match-col">${(q.left || []).map((l) => {
-              const matchedRight = pairs[l];
-              const cls = 'hu-opt' + (activeLeft === l ? ' selected' : '') + (matchedRight ? ' correct' : '');
-              return `<button class="${cls}" type="button" data-hu-match-left="${escHtml(q.id)}" data-hu-val="${encodeURIComponent(l)}"><strong>${escHtml(l)}</strong>${matchedRight ? `<div style="font-size:0.74rem; color:#94a3b8;">→ ${escHtml(matchedRight.slice(0, 36))}…</div>` : ''}</button>`;
-            }).join('')}</div>`;
-            html += `<div class="hu-match-col">${(q.right || []).map((r) => {
-              const used = Object.values(pairs).includes(r);
-              return `<button class="hu-opt ${used ? 'selected' : ''}" type="button" data-hu-match-right="${escHtml(q.id)}" data-hu-val="${encodeURIComponent(r)}">${escHtml(r)}</button>`;
-            }).join('')}</div>`;
-            html += `</div>`;
           }
 
           if (state.quizSubmitted) {
@@ -604,54 +542,16 @@
       startQuizForTerms([practiceSingle.dataset.huPracticeSingle]);
       return;
     }
-    const ansSingle = e.target.closest('[data-hu-ans-single]');
-    if (ansSingle && !state.quizSubmitted) {
-      state.quizAnswers[ansSingle.dataset.huAnsSingle] = decodeURIComponent(ansSingle.dataset.huVal);
-      renderDrawer();
-      return;
-    }
-    const ansMulti = e.target.closest('[data-hu-ans-multi]');
-    if (ansMulti && !state.quizSubmitted) {
-      const qid = ansMulti.dataset.huAnsMulti;
-      const val = decodeURIComponent(ansMulti.dataset.huVal);
-      const cur = state.quizAnswers[qid] || [];
-      state.quizAnswers[qid] = cur.includes(val) ? cur.filter((x) => x !== val) : [...cur, val];
-      renderDrawer();
-      return;
-    }
-    const orderAdd = e.target.closest('[data-hu-order-add]');
-    if (orderAdd && !state.quizSubmitted) {
-      const qid = orderAdd.dataset.huOrderAdd;
-      const val = decodeURIComponent(orderAdd.dataset.huVal);
-      state.quizAnswers[qid] = [...(state.quizAnswers[qid] || []), val];
-      renderDrawer();
-      return;
-    }
-    const orderRm = e.target.closest('[data-hu-order-rm]');
-    if (orderRm && !state.quizSubmitted) {
-      const qid = orderRm.dataset.huOrderRm;
-      const val = decodeURIComponent(orderRm.dataset.huVal);
-      state.quizAnswers[qid] = (state.quizAnswers[qid] || []).filter((x) => x !== val);
-      renderDrawer();
-      return;
-    }
-    const matchLeft = e.target.closest('[data-hu-match-left]');
-    if (matchLeft && !state.quizSubmitted) {
-      const qid = matchLeft.dataset.huMatchLeft;
-      state.matchPickLeft[qid] = decodeURIComponent(matchLeft.dataset.huVal);
-      renderDrawer();
-      return;
-    }
-    const matchRight = e.target.closest('[data-hu-match-right]');
-    if (matchRight && !state.quizSubmitted) {
-      const qid = matchRight.dataset.huMatchRight;
-      const leftVal = state.matchPickLeft[qid];
-      if (leftVal) {
-        state.quizAnswers[qid] = { ...(state.quizAnswers[qid] || {}), [leftVal]: decodeURIComponent(matchRight.dataset.huVal) };
-        state.matchPickLeft[qid] = null;
+    if (!state.quizSubmitted && window.SSGQuestionEngine) {
+      const changed = window.SSGQuestionEngine.applyQuestionClick(
+        e.target,
+        { answers: state.quizAnswers, matchPickLeft: state.matchPickLeft },
+        'hu'
+      );
+      if (changed) {
         renderDrawer();
+        return;
       }
-      return;
     }
     if (e.target.id === 'huSubmitQuizBtn') {
       state.quizSubmitted = true;

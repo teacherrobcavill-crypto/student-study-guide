@@ -1,6 +1,6 @@
-import { jsonResponse } from '../_lib/auth.js';
+import { jsonResponse, requireTeacher } from '../_lib/auth.js';
 import { getGitHubConfig } from '../_lib/github.js';
-import { getRagConfig, requireTeacher } from '../_lib/rag-proxy.js';
+import { getRagConfig } from '../_lib/rag-proxy.js';
 
 export async function onRequestGet({ request, env }) {
   const denied = await requireTeacher(request, env);
