@@ -72,6 +72,11 @@ _Avoid_: Downloads page, Vital presets folder
 A curated Markdown bundle exported from the Mac Studio RAG service containing teacher-selected source chunks, document citations, and target **Topic** / **Lesson** metadata used to author a **Lesson** or **Assessment**.
 _Avoid_: Context dump, RAG export, prompt file
 
+**Interactive Lab**:
+A standalone Web Audio or visual simulator under `/labs/` that can be embedded into a **Lesson** slide to let **Students** hear and manipulate audio engineering or synthesis concepts directly.
+_Avoid_: Shared resource, widget, simulator resource
 
-
+**Lesson Studio**:
+The teacher-only web workspace for browsing RAG sources, drafting and visually arranging **Lesson** slides, embedding **Interactive Labs**, managing **Key Terms** and **Practice Questions**, and publishing **Lessons** via draft previews.
+_Avoid_: CMS, admin panel, page builder
 

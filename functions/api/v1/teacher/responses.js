@@ -4,7 +4,7 @@ import {
   normalizeStudentKey
 } from '../_lib/auth.js';
 import { normalizeLessonKey } from '../_lib/lesson-keys.js';
-import { ensureSchema } from '../_lib/schema.js';
+import { ensureSchemaMemoized as ensureSchema, streamPresetResponse } from '../_lib/quiz-store.js';
 
 export async function onRequestGet(context) {
   const { request, env } = context;
@@ -19,21 +19,7 @@ export async function onRequestGet(context) {
     await ensureSchema(env.DB);
 
     if (downloadId) {
-      const row = await env.DB.prepare(
-        `SELECT preset_name, preset_data FROM slides_quiz_responses WHERE id = ?`
-      ).bind(downloadId).first();
-      if (!row || !row.preset_data) {
-        return jsonResponse({ error: 'Attached file not found' }, 404);
-      }
-      const safeName = (row.preset_name || 'attachment.bin').replace(/[^a-zA-Z0-9._-]/g, '_');
-      return new Response(row.preset_data, {
-        status: 200,
-        headers: {
-          'Content-Type': 'application/octet-stream',
-          'Content-Disposition': `attachment; filename="${safeName}"`,
-          'Cache-Control': 'no-store'
-        }
-      });
+      return await streamPresetResponse(env.DB, downloadId);
     }
 
     const [{ results: studentRows }, { results: aliasRows }, { results: respRows }] = await Promise.all([

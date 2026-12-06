@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lesson Studio | Student Study Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/studio.css" />
+</head>
+<body>
+  <div class="accent-bar"></div>
+
+  <header class="topbar">
+    <div class="topbar-group">
+      <span class="brand">Lesson Studio</span>
+      <select id="topic-select" class="compact" aria-label="Select Topic"></select>
+      <select id="lesson-select" class="compact" aria-label="Select Lesson"></select>
+    </div>
+    <div class="topbar-group">
+      <button type="button" id="save-draft-btn" class="btn primary" disabled>Save Draft (PR)</button>
+      <button type="button" id="publish-btn" class="btn emerald" disabled>Publish to Live</button>
+      <a href="/teacher.html" class="btn small">Teacher Dashboard</a>
+      <a href="/" class="btn small">Study Guide</a>
+      <button type="button" id="signout-btn" class="btn small rose hidden">Sign Out</button>
+    </div>
+  </header>
+
+  <div id="status-banner" class="banner hidden"></div>
+
+  <!-- Auth Gate -->
+  <section id="auth-gate" class="auth-wrap">
+    <form id="auth-form" class="card">
+      <h1 style="font-size:1.15rem; font-weight:800;">Sign in to Lesson Studio</h1>
+      <p style="font-size:0.86rem; color:var(--muted);">
+        Enter your <strong>Teacher Passcode</strong> to browse RAG sources, edit slides, and publish Lessons.
+      </p>
+      <label class="field-label">
+        Teacher Passcode
+        <input type="password" id="passcode-input" class="input" autocomplete="current-password" required />
+      </label>
+      <div id="auth-error" style="color:var(--rose); font-size:0.82rem;"></div>
+      <button type="submit" class="btn primary">Sign In</button>
+    </form>
+  </section>
+
+  <!-- Mobile View Switcher -->
+  <nav id="mobile-tabs" class="mobile-tabs hidden" aria-label="Studio Sections">
+    <button type="button" class="tab-pill active" data-mobile-view="editor">Slide Editor</button>
+    <button type="button" class="tab-pill" data-mobile-view="sidebar">RAG &amp; Labs</button>
+    <button type="button" class="tab-pill" data-mobile-view="details">Details &amp; Quiz</button>
+  </nav>
+
+  <!-- Main Workspace -->
+  <main id="studio-workspace" class="workspace hidden">
+    <!-- Left Sidebar: RAG Sources & Interactive Labs -->
+    <aside id="sidebar-panel" class="sidebar-panel">
+      <div class="subtabs">
+        <button type="button" id="tab-rag-btn" class="btn primary small">RAG Sources</button>
+        <button type="button" id="tab-labs-btn" class="btn small">Interactive Labs</button>
+      </div>
+
+      <!-- RAG Panel -->
+      <div id="rag-panel" style="display:grid; gap:10px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <span style="font-size:0.8rem; font-weight:700;">Mac Studio RAG Sources</span>
+          <label style="font-size:0.76rem; color:var(--muted); display:flex; align-items:center; gap:5px; cursor:pointer;">
+            <input type="checkbox" id="show-all-sources" />
+            Show all
+          </label>
+        </div>
+        <div id="rag-sources-status" style="font-size:0.78rem; color:var(--muted);"></div>
+        <div id="rag-source-list" class="source-list"></div>
+        <label class="field-label">
+          Lesson Focus / Query
+          <textarea id="rag-query-input" rows="2" placeholder="e.g. compression threshold ratio attack release knee"></textarea>
+        </label>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" id="preview-chunks-btn" class="btn small">Preview Chunks</button>
+          <button type="button" id="draft-ai-btn" class="btn violet small">Draft Slides &amp; Quiz</button>
+        </div>
+        <div id="rag-chunk-list" class="chunk-list"></div>
+      </div>
+
+      <!-- Interactive Labs Panel -->
+      <div id="labs-panel" class="hidden" style="display:grid; gap:10px;">
+        <input type="search" id="lab-search-input" class="input" placeholder="Search labs (e.g. gated reverb, room, phase)..." />
+        <div id="lab-list" class="lab-list"></div>
+      </div>
+    </aside>
+
+    <!-- Center / Main Panel -->
+    <section id="main-panel" class="main-panel">
+      <div class="editor-tabs">
+        <button type="button" class="tab-pill active" data-editor-tab="slides">Slides &amp; Layout</button>
+        <button type="button" class="tab-pill" data-editor-tab="meta">Lesson Info &amp; Key Terms</button>
+        <button type="button" class="tab-pill" data-editor-tab="quiz">End-of-Lesson Check</button>
+        <button type="button" class="tab-pill" data-editor-tab="practice">Practice Questions</button>
+      </div>
+
+      <!-- TAB 1: Slides & Block Editor -->
+      <div id="panel-slides" style="display:grid; gap:12px;">
+        <div id="slide-strip" class="slide-strip"></div>
+
+        <div class="slide-canvas">
+          <div class="slide-meta-bar">
+            <label class="field-label">
+              Slide Outline Label
+              <input type="text" id="slide-outline-input" class="input" />
+            </label>
+            <label class="field-label">
+              Slide Badge
+              <input type="text" id="slide-badge-input" class="input" />
+            </label>
+            <div style="display:flex; gap:6px; align-self:end;">
+              <button type="button" id="slide-up-btn" class="btn small" title="Move slide earlier">↑</button>
+              <button type="button" id="slide-down-btn" class="btn small" title="Move slide later">↓</button>
+              <button type="button" id="slide-del-btn" class="btn small rose" title="Delete slide">Delete Slide</button>
+            </div>
+          </div>
+
+          <div id="block-list" class="block-list"></div>
+
+          <div class="add-block-bar">
+            <span style="font-size:0.78rem; color:var(--muted); align-self:center; font-weight:700;">+ Add Block:</span>
+            <button type="button" class="btn small" data-add-block="hero">Hero Title</button>
+            <button type="button" class="btn small" data-add-block="heading">Heading</button>
+            <button type="button" class="btn small" data-add-block="card">Card / List</button>
+            <button type="button" class="btn small" data-add-block="grid-2">2-Column Split</button>
+            <button type="button" class="btn small" data-add-block="exam-tip">Exam Tip</button>
+            <button type="button" class="btn small" data-add-block="table">Comparison Table</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: Lesson Info & Key Terms -->
+      <div id="panel-meta" class="card hidden">
+        <h2 style="font-size:1rem; font-weight:800;">Lesson Metadata &amp; Key Terms</h2>
+        <div class="field-grid">
+          <label class="field-label">
+            Lesson Number
+            <input type="number" id="meta-lesson-number" class="input" min="1" />
+          </label>
+          <label class="field-label">
+            Lesson Title
+            <input type="text" id="meta-title" class="input" />
+          </label>
+          <label class="field-label">
+            Subtitle
+            <input type="text" id="meta-subtitle" class="input" />
+          </label>
+          <label class="field-label">
+            Year
+            <select id="meta-year">
+              <option value="Both">Both (Year 1 &amp; 2)</option>
+              <option value="Year 1">Year 1</option>
+              <option value="Year 2">Year 2</option>
+            </select>
+          </label>
+          <label class="field-label">
+            Components (comma-separated, e.g. C3, C4)
+            <input type="text" id="meta-components" class="input" />
+          </label>
+          <label class="field-label">
+            AoS (comma-separated, e.g. AoS1, AoS2)
+            <input type="text" id="meta-aos" class="input" />
+          </label>
+          <label class="field-label">
+            Tags (comma-separated)
+            <input type="text" id="meta-tags" class="input" />
+          </label>
+        </div>
+        <label class="field-label">
+          Topic Index Summary (1–2 sentences)
+          <textarea id="meta-summary" rows="2"></textarea>
+        </label>
+
+        <hr style="border:none; border-top:1px solid var(--border);" />
+        <h3 style="font-size:0.95rem; font-weight:700;">Linked Key Terms (from Glossary)</h3>
+        <input type="search" id="glossary-search" class="input" placeholder="Search existing Key Terms to link..." />
+        <div id="glossary-picker" style="display:flex; flex-wrap:wrap; gap:6px; max-height:180px; overflow-y:auto;"></div>
+
+        <details style="background:var(--surface-2); border:1px solid var(--border); border-radius:10px; padding:12px;">
+          <summary style="cursor:pointer; font-weight:700; font-size:0.85rem;">+ Create New Key Term</summary>
+          <div class="field-grid" style="margin-top:10px;">
+            <label class="field-label">Term Name<input type="text" id="new-term-name" class="input" /></label>
+            <label class="field-label">Short Definition<input type="text" id="new-term-def" class="input" /></label>
+          </div>
+          <button type="button" id="add-new-term-btn" class="btn small primary" style="margin-top:8px;">Add New Key Term</button>
+        </details>
+        <div id="new-terms-list" style="display:grid; gap:6px;"></div>
+      </div>
+
+      <!-- TAB 3: End-of-Lesson Check -->
+      <div id="panel-quiz" class="card hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <h2 style="font-size:1rem; font-weight:800;">End-of-Lesson Check Questions</h2>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn small" data-add-check="mcq">+ Multiple Choice</button>
+            <button type="button" class="btn small" data-add-check="tf">+ True/False</button>
+          </div>
+        </div>
+        <div id="check-questions-list" style="display:grid; gap:12px;"></div>
+      </div>
+
+      <!-- TAB 4: Practice Questions -->
+      <div id="panel-practice" class="card hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <h2 style="font-size:1rem; font-weight:800;">Ungraded Practice Questions (for Help Me Understand)</h2>
+          <button type="button" id="add-pq-btn" class="btn small">+ Add Practice Question</button>
+        </div>
+        <div id="practice-questions-list" style="display:grid; gap:12px;"></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/assets/studio.js"></script>
+</body>
+</html>
