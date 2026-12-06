@@ -11,6 +11,7 @@ import {
   validateStudioSavePayload
 } from '../functions/api/v1/_lib/content-contract.js';
 import { DraftPublishError, publishDraft } from '../functions/api/v1/_lib/draft-publisher.js';
+import { getRagConfig } from '../functions/api/v1/_lib/rag-proxy.js';
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -251,4 +252,11 @@ test('SSGQuestionEngine checkCorrect handles all 6 question types consistently',
   assert.equal(qe.checkCorrect({ type: 'fill', answer: { b1: 'X' } }, { b1: 'X' }), true);
   assert.equal(qe.checkCorrect({ type: 'match', left: ['L1'], right: ['R1'], answer: { L1: 'R1' } }, { L1: 'R1' }), true);
   assert.equal(qe.checkCorrect({ type: 'match', left: ['L1'], right: ['R1'], answer: { L1: 'R1' } }, { L1: 'R2' }), false);
+});
+
+test('getRagConfig strips trailing slashes and accidental /api/v1/rag suffixes', () => {
+  assert.equal(getRagConfig({ RAG_API_URL: 'https://rag.rjcaudio.co.uk/' }).apiUrl, 'https://rag.rjcaudio.co.uk');
+  assert.equal(getRagConfig({ RAG_API_URL: 'https://rag.rjcaudio.co.uk/api/v1' }).apiUrl, 'https://rag.rjcaudio.co.uk');
+  assert.equal(getRagConfig({ RAG_API_URL: 'https://rag.rjcaudio.co.uk/api/v1/rag/' }).apiUrl, 'https://rag.rjcaudio.co.uk');
+  assert.equal(getRagConfig({ RAG_API_URL: 'https://rag.rjcaudio.co.uk/api/v1/rag/sources' }).apiUrl, 'https://rag.rjcaudio.co.uk');
 });

@@ -245,10 +245,12 @@ async function loadRagSources() {
   const statusEl = $('rag-sources-status');
   if (!state.status?.ragConfigured) {
     statusEl.textContent = 'RAG_API_URL not configured yet.';
+    state.ragError = 'RAG_API_URL not configured.';
     state.ragSources = [];
     renderRagSources();
     return;
   }
+  state.ragError = '';
   statusEl.textContent = 'Loading sources from Mac Studio...';
   try {
     const data = await fetchJson('/api/v1/studio/rag/sources');
@@ -256,6 +258,7 @@ async function loadRagSources() {
     statusEl.textContent = `${state.ragSources.length} indexed documents available.`;
     renderRagSources();
   } catch (err) {
+    state.ragError = err.message;
     statusEl.textContent = err.message;
     state.ragSources = [];
     renderRagSources();
@@ -264,6 +267,10 @@ async function loadRagSources() {
 
 function renderRagSources() {
   const listEl = $('rag-source-list');
+  if (state.ragError) {
+    listEl.innerHTML = `<div style="font-size:0.8rem; color:var(--muted);">RAG sources unavailable (see status above).</div>`;
+    return;
+  }
   const showAll = $('show-all-sources').checked;
   const topic = state.topics.find((t) => t.slug === state.activeTopicSlug);
   const topicComps = new Set(topic?.components || state.lesson?.components || []);

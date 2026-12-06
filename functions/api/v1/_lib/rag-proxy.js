@@ -1,7 +1,8 @@
 import { jsonResponse, requireTeacher } from './auth.js';
 
 export function getRagConfig(env) {
-  const apiUrl = String(env?.RAG_API_URL || '').trim().replace(/\/+$/, '');
+  const rawUrl = String(env?.RAG_API_URL || '').trim().replace(/\/+$/, '');
+  const apiUrl = rawUrl.replace(/\/api\/v1(?:\/rag(?:\/(?:sources|query|draft))?)?$/i, '');
   const apiKey = String(env?.RAG_API_KEY || '').trim();
   return { apiUrl, apiKey, configured: Boolean(apiUrl) };
 }
@@ -37,6 +38,15 @@ export async function proxyRagRequest(request, env, path, { method = 'GET', body
       parsed = text ? JSON.parse(text) : {};
     } catch {
       parsed = { error: text || `Upstream returned HTTP ${res.status}` };
+    }
+    if (res.status === 404) {
+      parsed = {
+        ...parsed,
+        error: `Mac Studio RAG returned HTTP 404 for ${path}. Ensure RAG_API_URL is the base origin and mac-studio-automarker implements ${path}.`,
+        code: 'RAG_ENDPOINT_NOT_FOUND'
+      };
+    } else if (!res.ok && !parsed.error && parsed.detail) {
+      parsed = { ...parsed, error: String(parsed.detail) };
     }
     return jsonResponse(parsed, res.status);
   } catch (err) {
