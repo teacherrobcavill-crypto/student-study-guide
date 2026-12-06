@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "labs": [
+    {
+      "id": "3d-acoustics",
+      "title": "3D Acoustic Room Simulator",
+      "description": "Interactive physics-driven room acoustics, RT60, reflection ray-tracing, and standing wave simulator.",
+      "url": "/labs/3d-acoustics/index.html",
+      "topicSlugs": ["acoustics", "studio-effects", "recording-microphones"],
+      "tags": ["Acoustics", "RT60", "Room Modes", "Reflections"]
+    },
+    {
+      "id": "vintage-suite",
+      "title": "Vintage Studio Suite (1970s–1990s)",
+      "description": "Three-rack 1980s studio suite: Gated Reverb (SSL LMC + AMS RMX16/Stone Room), Dolby A/SR Compander, and SMPTE 24-Track Sync.",
+      "url": "/labs/vintage-suite/index.html",
+      "topicSlugs": ["studio-effects", "history-of-recording", "mixing-balance", "dynamic-processing"],
+      "tags": ["Gated Reverb", "Dolby", "SMPTE", "SSL", "1980s"],
+      "modules": [
+        { "id": "all", "label": "All Modules (Full Rack)", "url": "/labs/vintage-suite/index.html" },
+        { "id": "gated-reverb", "label": "01 · Gated Reverb (SSL LMC + Stone Room)", "url": "/labs/vintage-suite/index.html?module=gated-reverb" },
+        { "id": "dolby-compander", "label": "02 · Dolby A/B + Air Compander", "url": "/labs/vintage-suite/index.html?module=dolby-compander" },
+        { "id": "smpte-sync", "label": "03 · SMPTE 24-Track Sync", "url": "/labs/vintage-suite/index.html?module=smpte-sync" }
+      ]
+    },
+    {
+      "id": "emt140-plate",
+      "title": "EMT-140 Plate Reverb Simulator",
+      "description": "1960s EMT-140 physical steel plate reverberator with damper pad and stereo pickup controls.",
+      "url": "/labs/emt140-plate/index.html",
+      "topicSlugs": ["studio-effects", "history-of-recording"],
+      "tags": ["Plate Reverb", "EMT-140", "1960s"]
+    },
+    {
+      "id": "lexicon-224",
+      "title": "Lexicon 224 Digital Reverb",
+      "description": "1978 Lexicon 224 algorithmic digital reverberator with LARC faders and Concert Hall / Plate programs.",
+      "url": "/labs/lexicon-224/index.html",
+      "topicSlugs": ["studio-effects", "history-of-recording", "sampling-digital"],
+      "tags": ["Digital Reverb", "Lexicon 224", "Algorithmic"]
+    },
+    {
+      "id": "plate-reverb",
+      "title": "Electro-Mechanical Reverbs (Plate & Spring)",
+      "description": "Compare EMT steel plate reverb and spring tank dispersion side by side.",
+      "url": "/labs/plate-reverb/index.html",
+      "topicSlugs": ["studio-effects", "history-of-recording"],
+      "tags": ["Plate Reverb", "Spring Reverb"]
+    },
+    {
+      "id": "tape-echoes",
+      "title": "Tape Echo Lab (RE-201 & Copicat)",
+      "description": "Interactive Roland RE-201 Space Echo & Watkins Copicat multi-head tape delay simulator.",
+      "url": "/labs/tape-echoes/index.html",
+      "topicSlugs": ["studio-effects", "history-of-recording"],
+      "tags": ["Tape Delay", "RE-201", "Copicat", "Feedback"]
+    },
+    {
+      "id": "tape-flanging",
+      "title": "Through-Zero Tape Flanging & ADT",
+      "description": "1960s Studer J37 tape flanging & Abbey Road Artificial Double Tracking (ADT) comb-filtering lab.",
+      "url": "/labs/tape-flanging/index.html",
+      "topicSlugs": ["studio-effects", "history-of-recording", "phase-polarity"],
+      "tags": ["Flanging", "ADT", "Comb Filtering", "Tape"]
+    },
+    {
+      "id": "1950s-studio",
+      "title": "1950s Recording Studio Chain",
+      "description": "End-to-end 1950s signal chain: live room placement, Vari-Mu tube limiting, Pultec EQ, 15 ips tape, and vinyl lathe.",
+      "url": "/labs/1950s-studio/index.html",
+      "topicSlugs": ["history-of-recording", "recording-microphones", "dynamic-processing", "eq-filtering"],
+      "tags": ["1950s", "Vari-Mu", "Pultec", "Tape", "Vinyl"]
+    },
+    {
+      "id": "polar-pattern-lab",
+      "title": "Polar Pattern & Off-Axis Rejection Lab",
+      "description": "Interactive microphone polar pattern visualizer and off-axis bleed / 3:1 rule demonstrator.",
+      "url": "/labs/polar-pattern-lab/index.html",
+      "topicSlugs": ["recording-microphones", "stereo-miking", "phase-polarity", "acoustics"],
+      "tags": ["Polar Pattern", "Cardioid", "Figure-8", "Omnidirectional"]
+    },
+    {
+      "id": "audio-editing-bass-phase",
+      "title": "Bass DI + Amp Phase Alignment Lab",
+      "description": "Align DI and miked bass amp waveforms to eliminate low-end phase cancellation.",
+      "url": "/labs/audio-editing-bass-phase/index.html",
+      "topicSlugs": ["audio-editing", "phase-polarity", "recording-microphones"],
+      "tags": ["Phase", "Bass DI", "Time Alignment"]
+    },
+    {
+      "id": "audio-editing-drum-phase",
+      "title": "Multi-Mic Drum Kit Phase Alignment Lab",
+      "description": "Check polarity and sample-delay alignment across kick, snare, and overhead microphones.",
+      "url": "/labs/audio-editing-drum-phase/index.html",
+      "topicSlugs": ["audio-editing", "phase-polarity", "recording-microphones", "stereo-miking"],
+      "tags": ["Drums", "Polarity", "Phase", "Overheads"]
+    },
+    {
+      "id": "audio-editing-drum-timing",
+      "title": "Drum Time-Correction & Flex Time Lab",
+      "description": "Interactive transient detection, quantisation, and Flex Time / Elastic Audio drum editing lab.",
+      "url": "/labs/audio-editing-drum-timing/index.html",
+      "topicSlugs": ["audio-editing", "sequencing-midi"],
+      "tags": ["Flex Time", "Quantise", "Transients"]
+    },
+    {
+      "id": "audio-editing-vocal-comping",
+      "title": "Quick Swipe Vocal Comping Lab",
+      "description": "Comp 4 vocal takes with zero-crossing edits and crossfades.",
+      "url": "/labs/audio-editing-vocal-comping/index.html",
+      "topicSlugs": ["audio-editing", "recording-microphones"],
+      "tags": ["Comping", "Vocals", "Crossfades"]
+    },
+    {
+      "id": "audio-editing-vocal-pitch",
+      "title": "Vocal Pitch Correction Lab",
+      "description": "Flex Pitch & Auto-Tune style pitch-drift, vibrato, and formant-preserving correction lab.",
+      "url": "/labs/audio-editing-vocal-pitch/index.html",
+      "topicSlugs": ["audio-editing", "studio-effects"],
+      "tags": ["Pitch Correction", "Formant", "Vocals"]
+    },
+    {
+      "id": "audio-editing-zero-crossing-phase",
+      "title": "Zero-Crossing, Crossfade & Phase Lab",
+      "description": "Eliminate clicks at edit points using zero-crossings and equal-power crossfades.",
+      "url": "/labs/audio-editing-zero-crossing-phase/index.html",
+      "topicSlugs": ["audio-editing", "phase-polarity"],
+      "tags": ["Zero-Crossing", "Crossfade", "Clicks"]
+    },
+    {
+      "id": "audio-editing-flashcards",
+      "title": "Audio Editing Terminology Flashcards",
+      "description": "Interactive flashcard drill for Component 4 audio editing concepts.",
+      "url": "/labs/audio-editing-flashcards/index.html",
+      "topicSlugs": ["audio-editing"],
+      "tags": ["Flashcards", "Component 4", "Revision"]
+    }
+  ]
+}
