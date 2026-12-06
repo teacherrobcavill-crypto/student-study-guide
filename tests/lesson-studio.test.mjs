@@ -12,6 +12,7 @@ import {
 } from '../functions/api/v1/_lib/content-contract.js';
 import { DraftPublishError, publishDraft } from '../functions/api/v1/_lib/draft-publisher.js';
 import {
+  cleanPdfChunkText,
   draftLessonWithFallback,
   getRagConfig,
   listRagSourcesWithFallback,
@@ -417,5 +418,49 @@ test('studio.html exposes Live Preview toggle, mobile tab, header controls, and 
   assert.match(studioHtml, /id="preview-fullscreen-btn"/);
   assert.match(studioHtml, /id="preview-close-btn"/);
   assert.match(studioHtml, /id="live-preview-frame"/);
+  assert.match(studioHtml, /id="rag-target-hint"/);
 });
+
+test('RAG 422 fallback biases query with selected source name, errors on 0 matched chunks, and cleans PDF artifacts', async () => {
+  assert.equal(
+    cleanPdfChunkText('Com-\npression reduces dynamic range. Page 12 of 40 © Pearson Education Ltd.\n• Threshold sets onset.'),
+    'Compression reduces dynamic range. Threshold sets onset.'
+  );
+
+  const queriesSent = [];
+  const mockFetch = async (url, init = {}) => {
+    const pathname = new URL(url).pathname;
+    if (pathname === '/api/v1/rag/draft') {
+      return new Response(JSON.stringify({ detail: 'Not Found' }), { status: 404 });
+    }
+    if (pathname === '/api/v1/rag/query') {
+      const payload = JSON.parse(init.body || '{}');
+      if ('sources' in payload) {
+        return new Response(JSON.stringify({ detail: 'Extra inputs are not permitted' }), { status: 422 });
+      }
+      queriesSent.push(payload.query);
+      return new Response(
+        JSON.stringify({
+          query: payload.query,
+          results: [{ source: 'Unrelated-Mic-Guide.pdf', tier: 0, text: 'Dynamic microphones use moving coils.' }]
+        }),
+        { status: 200 }
+      );
+    }
+    return new Response('Not Found', { status: 404 });
+  };
+
+  const env = { RAG_API_URL: 'https://marker.rjcmusicproduction.co.uk', RAG_API_KEY: 'test-key' };
+  const draftRes = await draftLessonWithFallback(
+    env,
+    { topicSlug: 'dynamic-control', lessonNumber: 1, query: '', sources: ['Compression_Guide.pdf'] },
+    { fetchImpl: mockFetch }
+  );
+
+  assert.equal(queriesSent[0], 'Compression Guide');
+  assert.equal(draftRes.ok, false);
+  assert.equal(draftRes.status, 404);
+  assert.equal(draftRes.data.code, 'NO_MATCHING_CHUNKS');
+});
+
 

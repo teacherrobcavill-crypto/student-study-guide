@@ -455,8 +455,43 @@ function renderRagSources() {
       const name = cb.getAttribute('data-source-name');
       if (cb.checked) state.selectedSources.add(name);
       else state.selectedSources.delete(name);
+      updateRagTargetHint();
     });
   });
+  updateRagTargetHint();
+}
+
+function cleanSourceLabel(name) {
+  return String(name || '')
+    .replace(/\.[^.]+$/, '')
+    .replace(/[_-]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function updateRagTargetHint() {
+  const el = $('rag-target-hint');
+  if (!el) return;
+  const topicName =
+    state.topics.find((t) => t.slug === state.activeTopicSlug)?.name ||
+    state.lesson?.topicName ||
+    state.activeTopicSlug;
+  const count = state.selectedSources.size;
+  const srcText = count > 0 ? `${count} source${count === 1 ? '' : 's'} checked` : 'all matching sources';
+  el.textContent = `Target Topic: ${topicName} · Using ${srcText}`;
+}
+
+function resolveRagQuery() {
+  const typed = $('rag-query-input').value.trim();
+  if (typed) return typed;
+  if (state.selectedSources.size > 0) {
+    return Array.from(state.selectedSources).map(cleanSourceLabel).filter(Boolean).join(', ');
+  }
+  const topicName =
+    state.topics.find((t) => t.slug === state.activeTopicSlug)?.name ||
+    state.lesson?.topicName ||
+    '';
+  return topicName || state.lesson?.title || 'A-Level Music Technology 9MT0';
 }
 
 function renderLabsList() {
@@ -988,7 +1023,10 @@ function wireEvents() {
 
   $('topic-select').addEventListener('change', (e) => {
     state.activeTopicSlug = e.target.value;
+    state.selectedSources.clear();
+    $('rag-chunk-list').innerHTML = '';
     populateLessonSelect();
+    updateRagTargetHint();
   });
 
   $('lesson-select').addEventListener('change', (e) => loadSelectedLesson(e.target.value));
@@ -1147,7 +1185,7 @@ function wireEvents() {
   };
 
   $('preview-chunks-btn').onclick = async () => {
-    const query = $('rag-query-input').value.trim() || state.lesson.title;
+    const query = resolveRagQuery();
     $('rag-chunk-list').innerHTML = '<div style="font-size:0.8rem; color:var(--muted);">Querying RAG...</div>';
     try {
       const data = await fetchJson('/api/v1/studio/rag/query', {
@@ -1173,7 +1211,7 @@ function wireEvents() {
             </div>`
             )
             .join('')
-        : '<div style="font-size:0.8rem; color:var(--muted);">No chunks returned.</div>';
+        : '<div style="font-size:0.8rem; color:var(--muted);">No chunks matched. Try a more specific Lesson Focus query or check additional sources.</div>';
       $('rag-chunk-list').querySelectorAll('[data-insert-chunk]').forEach((b) => {
         b.onclick = () => {
           const c = chunks[Number(b.getAttribute('data-insert-chunk'))];
@@ -1195,8 +1233,8 @@ function wireEvents() {
   };
 
   $('draft-ai-btn').onclick = async () => {
-    const query = $('rag-query-input').value.trim() || state.lesson.title;
-    showBanner('Generating first-draft slides & quiz from Mac Studio RAG...', 'warn');
+    const query = resolveRagQuery();
+    showBanner(`Drafting slides & quiz for "${query}" from Mac Studio RAG...`, 'warn');
     try {
       const draft = await fetchJson('/api/v1/studio/rag/draft', {
         method: 'POST',
@@ -1215,7 +1253,14 @@ function wireEvents() {
       state.activeSlideIndex = 0;
       renderAll();
       scheduleLivePreview({ immediate: true, targetSlideIndex: 0 });
-      showBanner('Draft generated! Arrange boxes, edit text, or drop in an Interactive Lab, then click Save Draft (PR).', 'ok');
+      if (draft.generated_via === 'rag_query_fallback') {
+        showBanner(
+          `Draft assembled from ${draft.chunk_count || 0} RAG chunk(s) (chunk-assembly fallback — Mac Studio LLM /api/v1/rag/draft not active). Check Live Preview and refine cards/quiz before saving.`,
+          'warn'
+        );
+      } else {
+        showBanner('Draft generated! Arrange boxes, edit text, or drop in an Interactive Lab, then click Save Draft (PR).', 'ok');
+      }
     } catch (err) {
       showBanner(`Draft failed: ${err.message}`, 'err');
     }

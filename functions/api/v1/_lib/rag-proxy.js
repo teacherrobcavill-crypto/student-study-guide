@@ -159,19 +159,29 @@ export async function listRagSourcesWithFallback(env, { component, aos, tier } =
   };
 }
 
+function sourceNameToPhrase(sourceName) {
+  return String(sourceName || '')
+    .replace(/\.[^.]+$/, '')
+    .replace(/[_-]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 export async function queryRagWithFallback(env, body = {}, { fetchImpl = fetch } = {}) {
   const { sources, ...rest } = body || {};
+  const allowedSources = Array.isArray(sources)
+    ? new Set(sources.map((s) => String(s || '').trim()).filter(Boolean))
+    : new Set();
+
+  const sourceHint = Array.from(allowedSources).map(sourceNameToPhrase).filter(Boolean).join(' ');
+  const rawQuery = String(rest.query || '').trim();
   const cleanPayload = {
-    query: String(rest.query || '').trim() || 'A-Level Music Technology 9MT0',
+    query: rawQuery || sourceHint || 'A-Level Music Technology 9MT0',
     ...(rest.component ? { component: rest.component } : {}),
     ...(rest.aos ? { aos: rest.aos } : {}),
     ...(Array.isArray(rest.tiers) && rest.tiers.length ? { tiers: rest.tiers } : {}),
     per_tier_limit: Math.min(20, Math.max(1, Number(rest.per_tier_limit) || 4))
   };
-
-  const allowedSources = Array.isArray(sources)
-    ? new Set(sources.map((s) => String(s || '').trim()).filter(Boolean))
-    : new Set();
 
   if (allowedSources.size > 0) {
     const nativeRes = await callRagUpstream(env, '/api/v1/rag/query', {
@@ -181,9 +191,14 @@ export async function queryRagWithFallback(env, body = {}, { fetchImpl = fetch }
     });
     if (nativeRes.status !== 422) return nativeRes;
 
+    const fallbackQuery =
+      sourceHint && !cleanPayload.query.toLowerCase().includes(sourceHint.toLowerCase())
+        ? `${cleanPayload.query} ${sourceHint}`.trim()
+        : cleanPayload.query;
+
     const fallbackRes = await callRagUpstream(env, '/api/v1/rag/query', {
       method: 'POST',
-      body: { ...cleanPayload, per_tier_limit: 20 },
+      body: { ...cleanPayload, query: fallbackQuery, per_tier_limit: 20 },
       fetchImpl
     });
     if (!fallbackRes.ok) return fallbackRes;
@@ -219,22 +234,31 @@ export async function queryRagWithFallback(env, body = {}, { fetchImpl = fetch }
   });
 }
 
+export function cleanPdfChunkText(text) {
+  return String(text || '')
+    .replace(/(\w)-\s*\n\s*(\w)/g, '$1$2')
+    .replace(/\bPage\s+\d+(?:\s+of\s+\d+)?\b/gi, ' ')
+    .replace(/©\s*Pearson[^\n]*/gi, ' ')
+    .replace(/[•▪●■►]/g, '. ')
+    .replace(/(?:\.\s*){2,}/g, '. ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 function splitCleanSentences(text, maxItems = 4) {
-  const cleaned = String(text || '').replace(/\s+/g, ' ').trim();
+  const cleaned = cleanPdfChunkText(text);
   if (!cleaned) return [];
   const parts = cleaned
     .split(/(?<=[.!?])\s+/)
-    .map((s) => s.trim())
-    .filter((s) => s.length >= 20);
+    .map((s) => s.replace(/^[\s\-–—:,;]+/, '').trim())
+    .filter((s) => s.length >= 25 && /[a-zA-Z]{3,}/.test(s));
   if (parts.length === 0) return [cleaned.slice(0, 220)];
   return parts.slice(0, maxItems).map((s) => (s.length > 220 ? `${s.slice(0, 217)}...` : s));
 }
 
 function chunkToCard(chunk, index, tone = 'cyan') {
   const sentences = splitCleanSentences(chunk?.text || chunk?.content || '', 3);
-  const title = chunk?.source
-    ? `${chunk.source.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ')}`
-    : `Concept ${index + 1}`;
+  const title = chunk?.source ? sourceNameToPhrase(chunk.source) : `Concept ${index + 1}`;
   return {
     type: 'card',
     badge: chunk?.source || `RAG Tier ${chunk?.tier ?? 0}`,
@@ -372,11 +396,21 @@ export async function draftLessonWithFallback(env, body = {}, { fetchImpl = fetc
   });
   if (direct.status !== 404) return direct;
 
+  const selectedSources = Array.isArray(body?.sources)
+    ? body.sources.map((s) => String(s || '').trim()).filter(Boolean)
+    : [];
+  const sourcePhrase = selectedSources.map(sourceNameToPhrase).filter(Boolean).join(', ');
+  const effectiveQuery =
+    String(body?.query || '').trim() ||
+    sourcePhrase ||
+    TOPIC_MAP.get(body?.topicSlug) ||
+    'A-Level Music Technology 9MT0';
+
   const queryRes = await queryRagWithFallback(
     env,
     {
-      query: body?.query || TOPIC_MAP.get(body?.topicSlug) || 'A-Level Music Technology 9MT0',
-      sources: body?.sources,
+      query: effectiveQuery,
+      sources: selectedSources.length ? selectedSources : undefined,
       per_tier_limit: 4
     },
     { fetchImpl }
@@ -384,13 +418,25 @@ export async function draftLessonWithFallback(env, body = {}, { fetchImpl = fetc
   if (!queryRes.ok) return queryRes;
 
   const chunks = queryRes.data?.results || queryRes.data?.chunks || [];
+  if (selectedSources.length > 0 && chunks.length === 0) {
+    return {
+      ok: false,
+      status: 404,
+      data: {
+        error:
+          'No chunks matched your selected RAG source(s) for this query. Try entering a more specific Lesson Focus / Query or selecting additional sources.',
+        code: 'NO_MATCHING_CHUNKS'
+      }
+    };
+  }
+
   return {
     ok: true,
     status: 200,
     data: buildDraftFromChunks({
       topicSlug: body?.topicSlug,
       lessonNumber: body?.lessonNumber,
-      query: body?.query,
+      query: effectiveQuery,
       chunks
     })
   };
