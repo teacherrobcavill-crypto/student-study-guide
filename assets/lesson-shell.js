@@ -288,7 +288,10 @@
 
     document.getElementById('shellThemeBtn')?.addEventListener('click', () => {
       applyTheme(!state.lightMode);
-      safeSetStorage(THEME_STORAGE_KEY, state.lightMode ? 'light' : 'dark');
+      if (!globalThis.__SSG_LIVE_PREVIEW__?.enabled) {
+        safeSetStorage(THEME_STORAGE_KEY, state.lightMode ? 'light' : 'dark');
+      }
+      postPreviewStateToParent();
     });
   }
 
@@ -454,14 +457,46 @@
       });
     });
 
+    const previewCfg = globalThis.__SSG_LIVE_PREVIEW__?.enabled ? globalThis.__SSG_LIVE_PREVIEW__ : null;
     const params = new URLSearchParams(window.location.search);
-    if (params.get('view') === 'study') state.viewMode = 'study';
-    const initialSlide = Number(params.get('slide'));
-    if (Number.isInteger(initialSlide) && initialSlide >= 1 && initialSlide <= slides.length) {
-      state.slideIndex = initialSlide - 1;
+    if (previewCfg) {
+      if (previewCfg.initialViewMode === 'study' || previewCfg.initialViewMode === 'slide') {
+        state.viewMode = previewCfg.initialViewMode;
+      }
+      if (typeof previewCfg.initialSmartboardMode === 'boolean') {
+        state.smartboardMode = previewCfg.initialSmartboardMode;
+      }
+      if (Number.isInteger(previewCfg.initialSlideIndex)) {
+        state.slideIndex = Math.max(0, Math.min(previewCfg.initialSlideIndex, slides.length - 1));
+      }
+    } else {
+      if (params.get('view') === 'study') state.viewMode = 'study';
+      const initialSlide = Number(params.get('slide'));
+      if (Number.isInteger(initialSlide) && initialSlide >= 1 && initialSlide <= slides.length) {
+        state.slideIndex = initialSlide - 1;
+      }
     }
 
     syncLessonLayout();
+  }
+
+  function postPreviewStateToParent() {
+    if (!globalThis.__SSG_LIVE_PREVIEW__?.enabled) return;
+    try {
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage(
+          {
+            type: 'ssg:preview-state',
+            slideIndex: state.slideIndex,
+            slidesCount: state.slides.length,
+            viewMode: state.viewMode,
+            smartboardMode: state.smartboardMode,
+            lightMode: state.lightMode
+          },
+          window.location.origin
+        );
+      }
+    } catch {}
   }
 
   function updateBottomOutlineBar() {
@@ -497,6 +532,7 @@
 
     updateTopbarReadouts();
     updateBottomOutlineBar();
+    postPreviewStateToParent();
     window.dispatchEvent(
       new CustomEvent('ssg:slide-changed', {
         detail: {
@@ -698,6 +734,23 @@
   }
 
   document.addEventListener('click', (e) => {
+    if (globalThis.__SSG_LIVE_PREVIEW__?.enabled) {
+      const navLink = e.target.closest('a[href]');
+      if (navLink) {
+        const href = navLink.getAttribute('href') || '';
+        const isInternalNav =
+          navLink.classList.contains('topic-pill') ||
+          href === '/' ||
+          href.startsWith('/?') ||
+          href === '/teacher.html' ||
+          href === '/studio.html';
+        if (isInternalNav) {
+          e.preventDefault();
+          showToast('Navigation to other pages is disabled inside Live Preview.');
+          return;
+        }
+      }
+    }
     const zoomBtn = e.target.closest('[data-lightbox-src]');
     if (zoomBtn) {
       openLightbox(zoomBtn.dataset.lightboxSrc, zoomBtn.dataset.lightboxCaption || '');
@@ -786,7 +839,12 @@
     state.isLesson = document.body.classList.contains('ssg-lesson-shell');
     state.isAssessment = document.body.classList.contains('ssg-assessment-shell');
 
-    applyTheme(safeGetStorage(THEME_STORAGE_KEY) === 'light');
+    const previewCfg = globalThis.__SSG_LIVE_PREVIEW__?.enabled ? globalThis.__SSG_LIVE_PREVIEW__ : null;
+    const initialLight =
+      previewCfg && typeof previewCfg.initialLightMode === 'boolean'
+        ? previewCfg.initialLightMode
+        : safeGetStorage(THEME_STORAGE_KEY) === 'light';
+    applyTheme(initialLight);
     mountShellChrome();
     if (state.isLesson) {
       setupLessonDeck();

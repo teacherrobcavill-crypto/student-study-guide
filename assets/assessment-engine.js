@@ -109,6 +109,10 @@
       createdAt
     };
 
+    if (globalThis.__SSG_LIVE_PREVIEW__?.enabled) {
+      return { status: 'preview', record };
+    }
+
     saveLocalQuizResponse(key, record);
 
     try {
@@ -376,6 +380,9 @@
 
   function renderSaveStatusHtml(result) {
     if (!result) return '';
+    if (result.status === 'preview') {
+      return `<div class="save-status warn">👁 Live Preview — graded locally; responses are not saved to Teacher Dashboard.</div>`;
+    }
     if (result.status === 'saved') {
       return `<div class="save-status ok">✓ Results recorded to Teacher Dashboard.</div>`;
     }
@@ -832,9 +839,16 @@
            </div>`
         : '';
 
+      const isPreview = Boolean(globalThis.__SSG_LIVE_PREVIEW__?.enabled);
       const actionsHtml = state.submitted
         ? `<button type="button" class="btn" id="lcRetakeBtn">↻ Retake End-of-Lesson Check</button>`
-        : `<button type="button" class="btn emerald" id="lcSubmitBtn">Submit &amp; Record Score ✓</button>`;
+        : `<button type="button" class="btn emerald" id="lcSubmitBtn">${isPreview ? 'Test Grade &amp; Feedback ✓' : 'Submit &amp; Record Score ✓'}</button>`;
+
+      const authSlotHtml = isPreview
+        ? `<span class="badge">👁 Live Preview (Dry Run)</span>`
+        : student
+          ? `<span style="font-size:0.82rem; color:var(--emerald); font-weight:700;">Signed in as ${escHtml(student.name)}</span>`
+          : `<button type="button" class="btn small cyan-soft" data-lc-signin>Sign In to Record Score</button>`;
 
       rootEl.innerHTML = `
         <div class="lesson-check" data-no-glossary="true" ${state.submitted ? '' : 'data-active-assessment="true"'}>
@@ -843,10 +857,7 @@
               <span class="badge emerald">Graded Lesson Check · ${escHtml(lessonKey)}</span>
               <span style="font-size:0.84rem; color:var(--muted); margin-left:8px;" data-lc-counter>${answeredCount} / ${questions.length} answered</span>
             </div>
-            ${student
-              ? `<span style="font-size:0.82rem; color:var(--emerald); font-weight:700;">Signed in as ${escHtml(student.name)}</span>`
-              : `<button type="button" class="btn small cyan-soft" data-lc-signin>Sign In to Record Score</button>`
-            }
+            ${authSlotHtml}
           </div>
           ${qsHtml}
           ${summaryHtml}

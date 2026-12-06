@@ -156,13 +156,36 @@
     return res;
   };
 
+  const isLivePreview = () => Boolean(globalThis.__SSG_LIVE_PREVIEW__?.enabled);
+
+  function mountPreviewBanner() {
+    let banner = document.getElementById('ssgAuthBanner');
+    if (!banner) {
+      banner = document.createElement('div');
+      banner.id = 'ssgAuthBanner';
+      banner.className = 'ssg-auth-banner';
+      document.body.prepend(banner);
+    }
+    banner.setAttribute('data-no-glossary', 'true');
+    banner.innerHTML = `
+      <span><strong>Live Preview</strong> &nbsp;·&nbsp; Student PIN bypassed — End-of-Lesson Check responses are graded locally and not saved.</span>
+      <span style="font-size:0.78rem; color:#38bdf8; font-weight:700;">Preview Mode</span>
+    `;
+  }
+
   window.StudyAuth = {
-    refreshSession,
-    openLoginModal,
-    getStudent: () => currentStudent
+    refreshSession: () => (isLivePreview() ? Promise.resolve(null) : refreshSession()),
+    openLoginModal: () => {
+      if (!isLivePreview()) openLoginModal();
+    },
+    getStudent: () => (isLivePreview() ? null : currentStudent)
   };
 
   const boot = () => {
+    if (isLivePreview()) {
+      mountPreviewBanner();
+      return;
+    }
     mountBannerAndModal();
     refreshSession();
   };

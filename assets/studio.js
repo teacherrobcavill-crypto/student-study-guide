@@ -1,4 +1,4 @@
-import { createDefaultBlock, parseLessonHtml } from '/assets/lesson-codec.js';
+import { buildLivePreviewHtml, createDefaultBlock, parseLessonHtml } from '/assets/lesson-codec.js';
 
 const state = {
   authenticated: false,
@@ -17,10 +17,147 @@ const state = {
   mobileView: 'editor',
   dragIndex: null,
   lastDraftPr: null,
-  lesson: null
+  lesson: null,
+  preview: {
+    open: false,
+    fullscreen: false,
+    widthMode: 'fit',
+    slideIndex: 0,
+    viewMode: 'slide',
+    smartboardMode: false,
+    lightMode: null,
+    timer: null
+  }
 };
 
 const $ = (id) => document.getElementById(id);
+
+function isMobileViewport() {
+  return Boolean(window.matchMedia && window.matchMedia('(max-width: 960px)').matches);
+}
+
+function updatePreviewStatusLabel(text) {
+  const el = $('preview-status-text');
+  if (el) el.textContent = text;
+}
+
+function renderLivePreviewNow() {
+  if (!state.preview.open || !state.lesson) return;
+  clearTimeout(state.preview.timer);
+  state.preview.timer = null;
+
+  const frame = $('live-preview-frame');
+  if (!frame) return;
+
+  const totalSlides = (state.lesson.slides?.length || 1) + 2;
+  const clampedIndex = Math.max(0, Math.min(state.preview.slideIndex, totalSlides - 1));
+  state.preview.slideIndex = clampedIndex;
+
+  const html = buildLivePreviewHtml(state.lesson, {
+    initialSlideIndex: clampedIndex,
+    initialViewMode: state.preview.viewMode,
+    initialSmartboardMode: state.preview.smartboardMode,
+    initialLightMode: state.preview.lightMode
+  });
+  frame.srcdoc = html;
+  updatePreviewStatusLabel(`Slide ${clampedIndex + 1} of ${totalSlides} · synced`);
+}
+
+function scheduleLivePreview({ immediate = false, targetSlideIndex = null } = {}) {
+  if (!state.preview.open || !state.lesson) return;
+  if (Number.isInteger(targetSlideIndex)) {
+    state.preview.slideIndex = Math.max(0, targetSlideIndex);
+  }
+  clearTimeout(state.preview.timer);
+  if (immediate) {
+    renderLivePreviewNow();
+    return;
+  }
+  updatePreviewStatusLabel('Updating…');
+  state.preview.timer = setTimeout(() => {
+    renderLivePreviewNow();
+  }, 400);
+}
+
+function jumpPreviewToSlide(index) {
+  if (!state.lesson) return;
+  const totalSlides = (state.lesson.slides?.length || 1) + 2;
+  const clamped = Math.max(0, Math.min(index, totalSlides - 1));
+  state.preview.slideIndex = clamped;
+  if (!state.preview.open) return;
+
+  const frame = $('live-preview-frame');
+  if (!state.preview.timer && frame?.contentWindow?.LessonShell?.goToSlide) {
+    frame.contentWindow.LessonShell.goToSlide(clamped);
+    updatePreviewStatusLabel(`Slide ${clamped + 1} of ${totalSlides} · synced`);
+  } else {
+    scheduleLivePreview({ immediate: !state.preview.timer, targetSlideIndex: clamped });
+  }
+}
+
+function setPreviewWidthMode(mode) {
+  state.preview.widthMode = mode === 'mobile' ? 'mobile' : 'fit';
+  const viewport = $('preview-viewport');
+  const fitBtn = $('preview-fit-btn');
+  const mobileBtn = $('preview-mobile-btn');
+  if (viewport) viewport.classList.toggle('mobile-width', state.preview.widthMode === 'mobile');
+  if (fitBtn) {
+    fitBtn.classList.toggle('primary', state.preview.widthMode === 'fit');
+    fitBtn.setAttribute('aria-pressed', String(state.preview.widthMode === 'fit'));
+  }
+  if (mobileBtn) {
+    mobileBtn.classList.toggle('primary', state.preview.widthMode === 'mobile');
+    mobileBtn.setAttribute('aria-pressed', String(state.preview.widthMode === 'mobile'));
+  }
+}
+
+function setPreviewFullscreen(fullscreen) {
+  state.preview.fullscreen = Boolean(fullscreen);
+  const panel = $('preview-panel');
+  const fsBtn = $('preview-fullscreen-btn');
+  if (panel) panel.classList.toggle('is-fullscreen', state.preview.fullscreen);
+  if (fsBtn) {
+    fsBtn.textContent = state.preview.fullscreen ? '✕ Exit Fullscreen' : '⛶ Fullscreen';
+    fsBtn.classList.toggle('primary', state.preview.fullscreen);
+    fsBtn.setAttribute('aria-pressed', String(state.preview.fullscreen));
+  }
+}
+
+function setPreviewOpen(open, { syncMobile = true } = {}) {
+  const nextOpen = Boolean(open);
+  state.preview.open = nextOpen;
+
+  const toggleBtn = $('toggle-preview-btn');
+  const workspace = $('studio-workspace');
+  const panel = $('preview-panel');
+
+  if (toggleBtn) {
+    toggleBtn.classList.toggle('active', nextOpen);
+    toggleBtn.setAttribute('aria-pressed', String(nextOpen));
+    toggleBtn.textContent = nextOpen ? '👁 Hide Preview' : '👁 Live Preview';
+  }
+  if (workspace) workspace.classList.toggle('preview-open', nextOpen);
+  if (panel) panel.classList.toggle('hidden', !nextOpen);
+
+  if (!nextOpen) {
+    clearTimeout(state.preview.timer);
+    state.preview.timer = null;
+    setPreviewFullscreen(false);
+    if (syncMobile && isMobileViewport() && state.mobileView === 'preview') {
+      setMobileView('editor');
+    }
+    return;
+  }
+
+  if (syncMobile && isMobileViewport()) {
+    setMobileView('preview');
+  }
+
+  const targetSlide = state.activeEditorTab === 'quiz'
+    ? (state.lesson?.slides?.length || 1)
+    : state.activeSlideIndex;
+  scheduleLivePreview({ immediate: true, targetSlideIndex: targetSlide });
+}
 
 function showBanner(html, tone = 'ok') {
   const el = $('status-banner');
@@ -139,10 +276,13 @@ async function initAuthAndLoad() {
   }
 
   if (!state.authenticated) {
+    setPreviewOpen(false, { syncMobile: false });
     $('auth-gate').classList.remove('hidden');
     $('studio-workspace').classList.add('hidden');
     $('mobile-tabs').classList.add('hidden');
     $('signout-btn').classList.add('hidden');
+    $('toggle-preview-btn').disabled = true;
+    $('save-draft-btn').disabled = true;
     return;
   }
 
@@ -150,6 +290,7 @@ async function initAuthAndLoad() {
   $('studio-workspace').classList.remove('hidden');
   $('mobile-tabs').classList.remove('hidden');
   $('signout-btn').classList.remove('hidden');
+  $('toggle-preview-btn').disabled = false;
   $('save-draft-btn').disabled = false;
 
   const [status, topicsRes, glossaryRes, pqRes, labsRes] = await Promise.all([
@@ -239,6 +380,7 @@ async function loadSelectedLesson(value) {
   renderAll();
   renderRagSources();
   renderLabsList();
+  scheduleLivePreview({ immediate: true, targetSlideIndex: 0 });
 }
 
 async function loadRagSources() {
@@ -371,6 +513,7 @@ function renderLabsList() {
         readouts: []
       });
       renderSlides();
+      scheduleLivePreview({ targetSlideIndex: state.activeSlideIndex });
       setMobileView('editor');
     });
   });
@@ -402,6 +545,7 @@ function renderSlides() {
     btn.addEventListener('click', () => {
       state.activeSlideIndex = Number(btn.getAttribute('data-slide-idx'));
       renderSlides();
+      jumpPreviewToSlide(state.activeSlideIndex);
     });
   });
 
@@ -413,6 +557,7 @@ function renderSlides() {
     });
     state.activeSlideIndex = slides.length - 1;
     renderSlides();
+    scheduleLivePreview({ targetSlideIndex: state.activeSlideIndex });
   });
 
   $('slide-outline-input').value = state.activeSlideIndex === 0 ? 'Lesson Content' : slide.outline || '';
@@ -420,7 +565,11 @@ function renderSlides() {
   $('slide-badge-input').value = slide.badge || '';
   $('slide-del-btn').disabled = slides.length <= 1;
 
-  renderBlockList(slide.blocks, $('block-list'));
+  const onBlocksMutate = () => {
+    renderSlides();
+    scheduleLivePreview({ targetSlideIndex: state.activeSlideIndex });
+  };
+  renderBlockList(slide.blocks, $('block-list'), onBlocksMutate);
 }
 
 function renderBlockList(blocks, container, onMutate = renderSlides) {
@@ -502,7 +651,10 @@ function makeInput(label, value, onInput, multiline = false) {
   if (multiline) el.rows = 2;
   else el.type = 'text';
   el.value = value || '';
-  el.addEventListener('input', () => onInput(el.value));
+  el.addEventListener('input', () => {
+    onInput(el.value);
+    scheduleLivePreview();
+  });
   wrap.appendChild(el);
   return wrap;
 }
@@ -646,6 +798,7 @@ function renderGlossaryPicker() {
       else linked.add(id);
       state.lesson.keyTermIds = Array.from(linked);
       renderGlossaryPicker();
+      scheduleLivePreview();
     });
   });
 }
@@ -665,6 +818,7 @@ function renderNewTermsList() {
     b.onclick = () => {
       list.splice(Number(b.getAttribute('data-rm-term')), 1);
       renderNewTermsList();
+      scheduleLivePreview();
     };
   });
 }
@@ -683,6 +837,7 @@ function renderCheckQuestions() {
     card.querySelector('button').onclick = () => {
       list.splice(idx, 1);
       renderCheckQuestions();
+      scheduleLivePreview({ targetSlideIndex: state.lesson.slides.length });
     };
     card.appendChild(makeInput('Prompt', q.prompt, (v) => (q.prompt = v), true));
     if (q.type === 'mcq') {
@@ -721,6 +876,7 @@ function renderPracticeQuestions() {
     card.querySelector('button').onclick = () => {
       list.splice(idx, 1);
       renderPracticeQuestions();
+      scheduleLivePreview();
     };
     card.appendChild(makeInput('Prompt', pq.prompt, (v) => (pq.prompt = v), true));
     card.appendChild(
@@ -743,7 +899,15 @@ function setMobileView(view) {
     b.classList.toggle('active', b.getAttribute('data-mobile-view') === view);
   });
   $('sidebar-panel').classList.toggle('mobile-hidden', view !== 'sidebar');
-  $('main-panel').classList.toggle('mobile-hidden', view === 'sidebar');
+  $('main-panel').classList.toggle('mobile-hidden', view === 'sidebar' || view === 'preview');
+  $('preview-panel').classList.toggle('mobile-hidden', view !== 'preview');
+
+  if (view === 'preview') {
+    if (!state.preview.open) setPreviewOpen(true, { syncMobile: false });
+  } else if (isMobileViewport() && state.preview.open) {
+    setPreviewOpen(false, { syncMobile: false });
+  }
+
   if (view === 'editor') setEditorTab('slides');
   if (view === 'details') setEditorTab('meta');
 }
@@ -757,6 +921,14 @@ function setEditorTab(tab) {
   $('panel-meta').classList.toggle('hidden', tab !== 'meta');
   $('panel-quiz').classList.toggle('hidden', tab !== 'quiz');
   $('panel-practice').classList.toggle('hidden', tab !== 'practice');
+
+  if (state.preview.open && state.lesson) {
+    if (tab === 'quiz') {
+      jumpPreviewToSlide(state.lesson.slides.length);
+    } else if (tab === 'slides') {
+      jumpPreviewToSlide(state.activeSlideIndex);
+    }
+  }
 }
 
 function wireEvents() {
@@ -779,6 +951,39 @@ function wireEvents() {
     await fetch('/api/v1/auth/teacher', { method: 'DELETE' });
     hideBanner();
     await initAuthAndLoad();
+  });
+
+  $('toggle-preview-btn').addEventListener('click', () => {
+    setPreviewOpen(!state.preview.open);
+  });
+  $('preview-close-btn').addEventListener('click', () => {
+    setPreviewOpen(false);
+  });
+  $('preview-fit-btn').addEventListener('click', () => setPreviewWidthMode('fit'));
+  $('preview-mobile-btn').addEventListener('click', () => setPreviewWidthMode('mobile'));
+  $('preview-refresh-btn').addEventListener('click', () => renderLivePreviewNow());
+  $('preview-fullscreen-btn').addEventListener('click', () => {
+    setPreviewFullscreen(!state.preview.fullscreen);
+  });
+
+  window.addEventListener('message', (e) => {
+    if (e.origin !== window.location.origin) return;
+    const frame = $('live-preview-frame');
+    if (!frame || e.source !== frame.contentWindow) return;
+    if (e.data?.type === 'ssg:preview-state') {
+      if (Number.isInteger(e.data.slideIndex)) state.preview.slideIndex = e.data.slideIndex;
+      if (e.data.viewMode === 'slide' || e.data.viewMode === 'study') state.preview.viewMode = e.data.viewMode;
+      if (typeof e.data.smartboardMode === 'boolean') state.preview.smartboardMode = e.data.smartboardMode;
+      if (typeof e.data.lightMode === 'boolean') state.preview.lightMode = e.data.lightMode;
+      const total = Number(e.data.slidesCount) || ((state.lesson?.slides?.length || 1) + 2);
+      updatePreviewStatusLabel(`Slide ${state.preview.slideIndex + 1} of ${total} · synced`);
+    }
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && state.preview.fullscreen) {
+      setPreviewFullscreen(false);
+    }
   });
 
   $('topic-select').addEventListener('change', (e) => {
@@ -815,9 +1020,11 @@ function wireEvents() {
     state.lesson.slides[state.activeSlideIndex].outline = e.target.value;
     const activeChip = $('slide-strip').querySelector('.slide-chip.active');
     if (activeChip) activeChip.textContent = `${state.activeSlideIndex + 1}. ${e.target.value || 'Slide'}`;
+    scheduleLivePreview();
   });
   $('slide-badge-input').addEventListener('input', (e) => {
     state.lesson.slides[state.activeSlideIndex].badge = e.target.value;
+    scheduleLivePreview();
   });
 
   $('slide-up-btn').onclick = () => {
@@ -826,6 +1033,7 @@ function wireEvents() {
       [state.lesson.slides[i - 1], state.lesson.slides[i]] = [state.lesson.slides[i], state.lesson.slides[i - 1]];
       state.activeSlideIndex = i - 1;
       renderSlides();
+      scheduleLivePreview({ targetSlideIndex: state.activeSlideIndex });
     }
   };
   $('slide-down-btn').onclick = () => {
@@ -834,6 +1042,7 @@ function wireEvents() {
       [state.lesson.slides[i + 1], state.lesson.slides[i]] = [state.lesson.slides[i], state.lesson.slides[i + 1]];
       state.activeSlideIndex = i + 1;
       renderSlides();
+      scheduleLivePreview({ targetSlideIndex: state.activeSlideIndex });
     }
   };
   $('slide-del-btn').onclick = () => {
@@ -841,6 +1050,7 @@ function wireEvents() {
       state.lesson.slides.splice(state.activeSlideIndex, 1);
       state.activeSlideIndex = Math.max(0, state.activeSlideIndex - 1);
       renderSlides();
+      scheduleLivePreview({ targetSlideIndex: state.activeSlideIndex });
     }
   };
 
@@ -850,18 +1060,43 @@ function wireEvents() {
       const slide = state.lesson.slides[state.activeSlideIndex];
       slide.blocks.push(createDefaultBlock(type, state.lesson.topicName));
       renderSlides();
+      scheduleLivePreview({ targetSlideIndex: state.activeSlideIndex });
     };
   });
 
   // Metadata bindings
-  $('meta-lesson-number').oninput = (e) => (state.lesson.lessonNumber = Number(e.target.value) || 1);
-  $('meta-title').oninput = (e) => (state.lesson.title = e.target.value);
-  $('meta-subtitle').oninput = (e) => (state.lesson.subtitle = e.target.value);
-  $('meta-year').onchange = (e) => (state.lesson.year = e.target.value);
-  $('meta-components').oninput = (e) => (state.lesson.components = e.target.value.split(',').map((s) => s.trim()).filter(Boolean));
-  $('meta-aos').oninput = (e) => (state.lesson.aos = e.target.value.split(',').map((s) => s.trim()).filter(Boolean));
-  $('meta-tags').oninput = (e) => (state.lesson.tags = e.target.value.split(',').map((s) => s.trim()).filter(Boolean));
-  $('meta-summary').oninput = (e) => (state.lesson.summary = e.target.value);
+  $('meta-lesson-number').oninput = (e) => {
+    state.lesson.lessonNumber = Number(e.target.value) || 1;
+    scheduleLivePreview();
+  };
+  $('meta-title').oninput = (e) => {
+    state.lesson.title = e.target.value;
+    scheduleLivePreview();
+  };
+  $('meta-subtitle').oninput = (e) => {
+    state.lesson.subtitle = e.target.value;
+    scheduleLivePreview();
+  };
+  $('meta-year').onchange = (e) => {
+    state.lesson.year = e.target.value;
+    scheduleLivePreview();
+  };
+  $('meta-components').oninput = (e) => {
+    state.lesson.components = e.target.value.split(',').map((s) => s.trim()).filter(Boolean);
+    scheduleLivePreview();
+  };
+  $('meta-aos').oninput = (e) => {
+    state.lesson.aos = e.target.value.split(',').map((s) => s.trim()).filter(Boolean);
+    scheduleLivePreview();
+  };
+  $('meta-tags').oninput = (e) => {
+    state.lesson.tags = e.target.value.split(',').map((s) => s.trim()).filter(Boolean);
+    scheduleLivePreview();
+  };
+  $('meta-summary').oninput = (e) => {
+    state.lesson.summary = e.target.value;
+    scheduleLivePreview();
+  };
 
   $('add-new-term-btn').onclick = () => {
     const term = $('new-term-name').value.trim();
@@ -871,6 +1106,7 @@ function wireEvents() {
     $('new-term-name').value = '';
     $('new-term-def').value = '';
     renderNewTermsList();
+    scheduleLivePreview();
   };
 
   document.querySelectorAll('[data-add-check]').forEach((btn) => {
@@ -892,6 +1128,7 @@ function wireEvents() {
         });
       }
       renderCheckQuestions();
+      scheduleLivePreview({ targetSlideIndex: state.lesson.slides.length });
     };
   });
 
@@ -906,6 +1143,7 @@ function wireEvents() {
       theory: 'Explanation...'
     });
     renderPracticeQuestions();
+    scheduleLivePreview();
   };
 
   $('preview-chunks-btn').onclick = async () => {
@@ -948,6 +1186,7 @@ function wireEvents() {
             items: []
           });
           renderSlides();
+          scheduleLivePreview({ targetSlideIndex: state.activeSlideIndex });
         };
       });
     } catch (err) {
@@ -975,6 +1214,7 @@ function wireEvents() {
       if (draft.summary) state.lesson.summary = draft.summary;
       state.activeSlideIndex = 0;
       renderAll();
+      scheduleLivePreview({ immediate: true, targetSlideIndex: 0 });
       showBanner('Draft generated! Arrange boxes, edit text, or drop in an Interactive Lab, then click Save Draft (PR).', 'ok');
     } catch (err) {
       showBanner(`Draft failed: ${err.message}`, 'err');
@@ -993,7 +1233,7 @@ function wireEvents() {
       state.lastDraftPr = res.prNumber;
       $('publish-btn').disabled = false;
       showBanner(
-        `<span><strong>Draft saved!</strong> PR #${res.prNumber} on <code>${res.branch}</code> · <a href="${res.prUrl}" target="_blank" style="color:var(--cyan);">View PR</a> · <a href="${res.previewUrl}" target="_blank" style="color:var(--emerald);">Open Preview URL</a></span>`,
+        `<span><strong>Draft saved!</strong> PR #${res.prNumber} on <code>${res.branch}</code> · <a href="${res.prUrl}" target="_blank" style="color:var(--cyan);">View PR</a> · <a href="${res.previewUrl}" target="_blank" style="color:var(--emerald);">Open Draft Preview URL</a></span>`,
         'ok'
       );
     } catch (err) {

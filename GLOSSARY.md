@@ -77,6 +77,15 @@ A standalone Web Audio or visual simulator under `/labs/` that can be embedded i
 _Avoid_: Shared resource, widget, simulator resource
 
 **Lesson Studio**:
-The teacher-only web workspace for browsing RAG sources, drafting and visually arranging **Lesson** slides, embedding **Interactive Labs**, managing **Key Terms** and **Practice Questions**, and publishing **Lessons** via draft previews.
+The teacher-only web workspace for browsing RAG sources, drafting and visually arranging **Lesson** slides, embedding **Interactive Labs**, managing **Key Terms** and **Practice Questions**, inspecting changes in **Live Preview**, and publishing **Lessons** via **Draft Previews**.
 _Avoid_: CMS, admin panel, page builder
+
+**Live Preview**:
+The real-time, in-browser student view rendered inside **Lesson Studio** before saving, reflecting unsaved slide edits, **Key Terms**, **Practice Questions**, and a dry-run **End-of-Lesson Check** without submitting **Quiz Responses**.
+_Avoid_: Preview modal, sandbox view, instant preview
+
+**Draft Preview**:
+The deployed Cloudflare Pages preview build generated when **Lesson Studio** saves a **Lesson** to a draft branch and pull request prior to publishing live.
+_Avoid_: Staging site, PR build, preview link
+
 

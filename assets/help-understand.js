@@ -20,10 +20,19 @@
     lessonTermIds: null
   };
 
+  function getPreviewConfig() {
+    return globalThis.__SSG_LIVE_PREVIEW__?.enabled ? globalThis.__SSG_LIVE_PREVIEW__ : null;
+  }
+
   async function ensureLessonTermIds() {
     if (Array.isArray(state.lessonTermIds)) return state.lessonTermIds;
     const lk = document.body?.dataset?.lessonKey || '';
     state.lessonKey = lk || null;
+    const preview = getPreviewConfig();
+    if (preview && Array.isArray(preview.keyTermIds)) {
+      state.lessonTermIds = [...preview.keyTermIds];
+      return state.lessonTermIds;
+    }
     if (!lk) {
       state.lessonTermIds = [];
       return state.lessonTermIds;
@@ -45,6 +54,7 @@
   }
 
   function loadPracticedTerms() {
+    if (getPreviewConfig()) return {};
     try {
       const raw = localStorage.getItem(PRACTICED_STORAGE_KEY);
       return raw ? JSON.parse(raw) : {};
@@ -54,6 +64,7 @@
   }
 
   function savePracticedTerms() {
+    if (getPreviewConfig()) return;
     try {
       localStorage.setItem(PRACTICED_STORAGE_KEY, JSON.stringify(state.practicedTerms));
     } catch {
@@ -71,23 +82,58 @@
 
   async function ensureGlossary() {
     if (state.glossary.length > 0) return state.glossary;
+    let base = [];
     try {
       const res = await fetch('/data/glossary.json', { cache: 'no-cache' });
-      if (res.ok) state.glossary = await res.json();
+      if (res.ok) {
+        const parsed = await res.json();
+        base = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.terms) ? parsed.terms : []);
+      }
     } catch {
-      state.glossary = [];
+      base = [];
+    }
+    const preview = getPreviewConfig();
+    if (preview && Array.isArray(preview.extraGlossary) && preview.extraGlossary.length > 0) {
+      const seen = new Set(base.map((t) => t?.id).filter(Boolean));
+      const merged = [...base];
+      for (const term of preview.extraGlossary) {
+        if (term?.id && !seen.has(term.id)) {
+          seen.add(term.id);
+          merged.push(term);
+        }
+      }
+      state.glossary = merged;
+    } else {
+      state.glossary = base;
     }
     return state.glossary;
   }
 
   async function ensureQuestions() {
     if (Array.isArray(state.questions)) return state.questions;
+    let base = [];
     try {
       const res = await fetch('/data/practice-questions.json', { cache: 'no-cache' });
-      if (res.ok) state.questions = await res.json();
-      else state.questions = [];
+      if (res.ok) {
+        const parsed = await res.json();
+        base = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.questions) ? parsed.questions : []);
+      }
     } catch {
-      state.questions = [];
+      base = [];
+    }
+    const preview = getPreviewConfig();
+    if (preview && Array.isArray(preview.extraPracticeQuestions) && preview.extraPracticeQuestions.length > 0) {
+      const seen = new Set(base.map((q) => q?.id).filter(Boolean));
+      const merged = [...base];
+      for (const q of preview.extraPracticeQuestions) {
+        if (q?.id && !seen.has(q.id)) {
+          seen.add(q.id);
+          merged.push(q);
+        }
+      }
+      state.questions = merged;
+    } else {
+      state.questions = base;
     }
     return state.questions;
   }

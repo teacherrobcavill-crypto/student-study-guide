@@ -19,6 +19,7 @@
       <select id="lesson-select" class="compact" aria-label="Select Lesson"></select>
     </div>
     <div class="topbar-group">
+      <button type="button" id="toggle-preview-btn" class="btn cyan-soft" disabled aria-pressed="false">👁 Live Preview</button>
       <button type="button" id="save-draft-btn" class="btn primary" disabled>Save Draft (PR)</button>
       <button type="button" id="publish-btn" class="btn emerald" disabled>Publish to Live</button>
       <a href="/teacher.html" class="btn small">Teacher Dashboard</a>
@@ -48,6 +49,7 @@
   <!-- Mobile View Switcher -->
   <nav id="mobile-tabs" class="mobile-tabs hidden" aria-label="Studio Sections">
     <button type="button" class="tab-pill active" data-mobile-view="editor">Slide Editor</button>
+    <button type="button" class="tab-pill" data-mobile-view="preview">Live Preview</button>
     <button type="button" class="tab-pill" data-mobile-view="sidebar">RAG &amp; Labs</button>
     <button type="button" class="tab-pill" data-mobile-view="details">Details &amp; Quiz</button>
   </nav>
@@ -211,6 +213,26 @@
           <button type="button" id="add-pq-btn" class="btn small">+ Add Practice Question</button>
         </div>
         <div id="practice-questions-list" style="display:grid; gap:12px;"></div>
+      </div>
+    </section>
+
+    <!-- Right Split Pane: Live Preview -->
+    <section id="preview-panel" class="preview-panel hidden" aria-label="Student Live Preview">
+      <div class="preview-header">
+        <div class="preview-header-left">
+          <span class="badge">Live Preview</span>
+          <span id="preview-status-text" style="font-size:0.78rem; color:var(--muted);">Student view · synced</span>
+        </div>
+        <div class="preview-header-actions">
+          <button type="button" id="preview-fit-btn" class="btn small primary" aria-pressed="true">Fit Pane</button>
+          <button type="button" id="preview-mobile-btn" class="btn small" aria-pressed="false">Mobile (390px)</button>
+          <button type="button" id="preview-refresh-btn" class="btn small" title="Reload Live Preview">↻ Refresh</button>
+          <button type="button" id="preview-fullscreen-btn" class="btn small" aria-pressed="false" title="Expand Live Preview Fullscreen">⛶ Fullscreen</button>
+          <button type="button" id="preview-close-btn" class="btn small rose" title="Close Live Preview">✕ Close</button>
+        </div>
+      </div>
+      <div id="preview-viewport" class="preview-viewport">
+        <iframe id="live-preview-frame" class="preview-frame" title="Student Live Preview"></iframe>
       </div>
     </section>
   </main>

@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { createRequire } from 'node:module';
-import { serializeLessonHtml } from '../assets/lesson-codec.js';
+import { buildLivePreviewHtml, serializeLessonHtml } from '../assets/lesson-codec.js';
 import {
   CANONICAL_TOPICS,
   mergeManifests,
@@ -332,3 +332,90 @@ test('RAG proxy fallbacks work when upstream only exposes POST /api/v1/rag/query
     assert.deepEqual(validateQuestion(q, 'draft'), []);
   }
 });
+
+test('buildLivePreviewHtml injects preview state, merges unsaved Key Terms & Practice Questions, and escapes </script>', () => {
+  const html = buildLivePreviewHtml(
+    {
+      topicSlug: 'dynamic-control',
+      topicName: 'Dynamic Control',
+      lessonNumber: 1,
+      title: 'Compression Essentials',
+      subtitle: 'Threshold & Ratio',
+      keyTermIds: ['threshold'],
+      newKeyTerms: [
+        { term: 'Soft Knee', shortDefinition: 'Gradual transition into compression </script><script>alert(1)</script>' }
+      ],
+      practiceQuestions: [
+        {
+          id: 'pq-dc-1',
+          type: 'tf',
+          prompt: 'True or False: Soft knee smooths compression onset.',
+          answer: 'True',
+          theory: 'Soft knee gradually increases ratio around threshold.'
+        }
+      ],
+      slides: [{ outline: 'Lesson Content', badge: '9MT0', blocks: [{ type: 'hero', title: 'Compression' }] }],
+      questions: []
+    },
+    { initialSlideIndex: 1, initialViewMode: 'study', initialSmartboardMode: true, initialLightMode: true }
+  );
+
+  assert.match(html, /window\.__SSG_LIVE_PREVIEW__ = /);
+  assert.doesNotMatch(html, /<\/script><script>alert\(1\)<\/script>/);
+
+  const match = html.match(/window\.__SSG_LIVE_PREVIEW__ = (\{.*?\});<\/script>/);
+  assert.ok(match, 'Live Preview config script must be injected before </head>');
+  const cfg = JSON.parse(match[1].replace(/<\\\//g, '</'));
+  assert.equal(cfg.enabled, true);
+  assert.equal(cfg.initialSlideIndex, 1);
+  assert.equal(cfg.initialViewMode, 'study');
+  assert.equal(cfg.initialSmartboardMode, true);
+  assert.equal(cfg.initialLightMode, true);
+  assert.deepEqual(cfg.keyTermIds, ['threshold', 'soft-knee']);
+  assert.equal(cfg.extraGlossary.length, 1);
+  assert.equal(cfg.extraGlossary[0].id, 'soft-knee');
+  assert.equal(cfg.extraPracticeQuestions.length, 1);
+  assert.deepEqual(cfg.extraPracticeQuestions[0].termIds, ['threshold', 'soft-knee']);
+});
+
+test('AssessmentEngine.submitQuizResponse runs dry-run in Live Preview without calling fetch or localStorage', async () => {
+  const engine = require('../assets/assessment-engine.js');
+  const prevPreview = globalThis.__SSG_LIVE_PREVIEW__;
+  const prevFetch = globalThis.fetch;
+  let fetchCalled = false;
+
+  globalThis.__SSG_LIVE_PREVIEW__ = { enabled: true };
+  globalThis.fetch = async () => {
+    fetchCalled = true;
+    throw new Error('fetch must not be called in Live Preview');
+  };
+
+  try {
+    const res = await engine.submitQuizResponse({
+      lessonKey: 'dynamic-control:lesson-1',
+      studentName: 'Preview Teacher',
+      score: 2,
+      total: 2,
+      answers: {}
+    });
+    assert.equal(res.status, 'preview');
+    assert.equal(fetchCalled, false);
+  } finally {
+    globalThis.__SSG_LIVE_PREVIEW__ = prevPreview;
+    globalThis.fetch = prevFetch;
+  }
+});
+
+test('studio.html exposes Live Preview toggle, mobile tab, header controls, and iframe', () => {
+  const studioHtml = fs.readFileSync(path.join(ROOT, 'studio.html'), 'utf8');
+  assert.match(studioHtml, /id="toggle-preview-btn"/);
+  assert.match(studioHtml, /data-mobile-view="preview"/);
+  assert.match(studioHtml, /id="preview-panel"/);
+  assert.match(studioHtml, /id="preview-fit-btn"/);
+  assert.match(studioHtml, /id="preview-mobile-btn"/);
+  assert.match(studioHtml, /id="preview-refresh-btn"/);
+  assert.match(studioHtml, /id="preview-fullscreen-btn"/);
+  assert.match(studioHtml, /id="preview-close-btn"/);
+  assert.match(studioHtml, /id="live-preview-frame"/);
+});
+

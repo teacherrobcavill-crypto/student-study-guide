@@ -204,6 +204,69 @@ ${JSON.stringify(checkConfig, null, 2)}
 `;
 }
 
+function slugifyTermId(value) {
+  return String(value || '')
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+export function buildLivePreviewHtml(model, options = {}) {
+  const html = serializeLessonHtml(model || {});
+  const topicSlug = String(model?.topicSlug || '').trim();
+  const lessonNumber = Number(model?.lessonNumber) || 1;
+  const lessonKey = `${topicSlug}:lesson-${lessonNumber}`;
+  const lessonTitle = String(model?.title || `Lesson ${lessonNumber}`).trim();
+
+  const linkedIds = Array.isArray(model?.keyTermIds)
+    ? model.keyTermIds.map((id) => String(id || '').trim()).filter(Boolean)
+    : [];
+
+  const extraGlossary = (Array.isArray(model?.newKeyTerms) ? model.newKeyTerms : [])
+    .map((nt) => {
+      const term = String(nt?.term || '').trim();
+      const id = String(nt?.id || slugifyTermId(term)).trim();
+      if (!id || !term) return null;
+      const shortDef = String(nt?.shortDefinition || '').trim();
+      const explanation = String(nt?.explanation || shortDef).trim();
+      return {
+        id,
+        term,
+        aliases: Array.isArray(nt?.aliases) ? nt.aliases : [],
+        shortDefinition: shortDef,
+        explanation,
+        lessons: [{ lessonId: lessonKey, title: lessonTitle, url: '#' }],
+        relatedTermIds: Array.isArray(nt?.relatedTermIds) ? nt.relatedTermIds : []
+      };
+    })
+    .filter(Boolean);
+
+  const keyTermIds = Array.from(new Set([...linkedIds, ...extraGlossary.map((t) => t.id)]));
+
+  const extraPracticeQuestions = (Array.isArray(model?.practiceQuestions) ? model.practiceQuestions : [])
+    .filter((pq) => pq && pq.id && pq.prompt)
+    .map((pq) => ({
+      ...pq,
+      termIds: Array.isArray(pq.termIds) && pq.termIds.length ? pq.termIds : keyTermIds
+    }));
+
+  const previewConfig = {
+    enabled: true,
+    initialSlideIndex: Number.isInteger(options.initialSlideIndex) ? Math.max(0, options.initialSlideIndex) : 0,
+    initialViewMode: options.initialViewMode === 'study' ? 'study' : 'slide',
+    initialSmartboardMode: Boolean(options.initialSmartboardMode),
+    initialLightMode: typeof options.initialLightMode === 'boolean' ? options.initialLightMode : null,
+    keyTermIds,
+    extraGlossary,
+    extraPracticeQuestions
+  };
+
+  const safeJson = JSON.stringify(previewConfig).replace(/<\//g, '<\\/');
+  const previewScript = `  <script>window.__SSG_LIVE_PREVIEW__ = ${safeJson};</script>\n</head>`;
+  return html.replace('</head>', previewScript);
+}
+
 function textOf(el) {
   return (el?.textContent || '').replace(/\s+/g, ' ').trim();
 }
