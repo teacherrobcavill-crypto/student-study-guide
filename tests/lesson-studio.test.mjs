@@ -3,7 +3,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { createRequire } from 'node:module';
-import { buildLivePreviewHtml, serializeLessonHtml } from '../assets/lesson-codec.js';
+import { buildLivePreviewHtml, formatLessonSourcePack, serializeLessonHtml } from '../assets/lesson-codec.js';
+import { parseSourcePackMarkdown } from '../scripts/export-source-pack.mjs';
 import {
   CANONICAL_TOPICS,
   mergeManifests,
@@ -419,7 +420,41 @@ test('studio.html exposes Live Preview toggle, mobile tab, header controls, and 
   assert.match(studioHtml, /id="preview-close-btn"/);
   assert.match(studioHtml, /id="live-preview-frame"/);
   assert.match(studioHtml, /id="rag-target-hint"/);
+  assert.match(studioHtml, /id="export-source-pack-btn"/);
   assert.doesNotMatch(studioHtml, /id="draft-ai-btn"/);
+});
+
+test('formatLessonSourcePack generates a canonical Source Pack that parses cleanly via parseSourcePackMarkdown', () => {
+  const md = formatLessonSourcePack({
+    lesson: {
+      topicSlug: 'dynamic-control',
+      topicName: 'Dynamic Control',
+      lessonNumber: 1,
+      title: 'Compression Fundamentals',
+      year: 'Year 1',
+      components: ['C3', 'C4'],
+      aos: ['AoS1']
+    },
+    query: 'threshold ratio attack release',
+    sources: ['Compression-Guide.pdf'],
+    chunks: [
+      {
+        chunk_id: 'c1',
+        source: 'Compression-Guide.pdf',
+        tier: 0,
+        component: 'C4',
+        aos: 'AoS1',
+        text: 'Threshold sets the dB level above which gain reduction begins.'
+      }
+    ]
+  });
+
+  const parsed = parseSourcePackMarkdown(md);
+  assert.equal(parsed.meta.topicSlug, 'dynamic-control');
+  assert.equal(parsed.meta.lessonNumber, 1);
+  assert.equal(parsed.meta.lessonKey, 'dynamic-control:lesson-1');
+  assert.equal(parsed.chunks.length, 1);
+  assert.match(parsed.chunks[0].text, /Threshold sets the dB level/);
 });
 
 test('RAG 422 fallback biases query with selected source name, errors on 0 matched chunks, and cleans PDF artifacts', async () => {

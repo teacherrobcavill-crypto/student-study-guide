@@ -267,6 +267,115 @@ export function buildLivePreviewHtml(model, options = {}) {
   return html.replace('</head>', previewScript);
 }
 
+function yamlScalar(val) {
+  const str = String(val ?? '');
+  if (/[:#\n\r"']|^\s|\s$/.test(str) || str === '') {
+    return JSON.stringify(str);
+  }
+  return str;
+}
+
+function yamlArray(arr) {
+  if (!Array.isArray(arr) || arr.length === 0) return '[]';
+  return `[${arr.map((item) => yamlScalar(item)).join(', ')}]`;
+}
+
+export function formatLessonSourcePack({ lesson = {}, query = '', sources = [], chunks = [] } = {}) {
+  const topicSlug = String(lesson.topicSlug || 'recording-microphones').trim();
+  const topicName = String(lesson.topicName || topicSlug).trim();
+  const lessonNumber = Number(lesson.lessonNumber) || 1;
+  const lessonKey = `${topicSlug}:lesson-${lessonNumber}`;
+  const targetUrl = `/topics/${topicSlug}/lesson-${lessonNumber}.html`;
+  const title = String(lesson.title || `${topicName} · Lesson ${lessonNumber}`).trim();
+  const year = String(lesson.year || 'Both').trim() || 'Both';
+  const components = Array.isArray(lesson.components) && lesson.components.length ? lesson.components : ['C3', 'C4'];
+  const aos = Array.isArray(lesson.aos) && lesson.aos.length ? lesson.aos : ['AoS1'];
+  const list = Array.isArray(chunks) ? chunks : [];
+
+  const sourceCounts = new Map();
+  for (const chunk of list) {
+    const src = String(chunk?.source ?? chunk?.source_file ?? chunk?.filename ?? 'unknown-source').trim();
+    const prev = sourceCounts.get(src) || {
+      source: src,
+      tier: chunk?.tier ?? '—',
+      component: chunk?.component || '—',
+      aos: chunk?.aos || '—',
+      count: 0
+    };
+    prev.count += 1;
+    sourceCounts.set(src, prev);
+  }
+
+  const declaredSources =
+    Array.isArray(sources) && sources.length > 0 ? sources : Array.from(sourceCounts.keys());
+
+  const frontmatter = [
+    '---',
+    `topicSlug: ${topicSlug}`,
+    `topicName: ${yamlScalar(topicName)}`,
+    'type: lesson',
+    `lessonNumber: ${lessonNumber}`,
+    `lessonKey: ${lessonKey}`,
+    `targetUrl: ${targetUrl}`,
+    `title: ${yamlScalar(title)}`,
+    `year: ${yamlScalar(year)}`,
+    `components: ${yamlArray(components)}`,
+    `aos: ${yamlArray(aos)}`,
+    `query: ${yamlScalar(String(query || '').trim())}`,
+    `sources: ${yamlArray(declaredSources)}`,
+    `chunkCount: ${list.length}`,
+    `exportedAt: ${yamlScalar(new Date().toISOString())}`,
+    '---'
+  ].join('\n');
+
+  const lines = [
+    frontmatter,
+    '',
+    `# Source Pack: ${title}`,
+    '',
+    `- **Topic:** ${topicName} (\`${topicSlug}\`)`,
+    `- **Target:** \`${lessonKey}\` → \`${targetUrl}\``,
+    `- **Focus Query:** ${String(query || '').trim() || '_(none)_'}`,
+    '',
+    '## Source Index',
+    '',
+    '| Source | Tier | Component | AoS | Chunks |',
+    '| --- | --- | --- | --- | --- |'
+  ];
+
+  if (sourceCounts.size === 0) {
+    for (const src of declaredSources) {
+      lines.push(`| ${src} | — | — | — | 0 |`);
+    }
+  } else {
+    for (const row of sourceCounts.values()) {
+      lines.push(`| ${row.source} | ${row.tier} | ${row.component} | ${row.aos} | ${row.count} |`);
+    }
+  }
+
+  lines.push('', '## Retrieved Chunks', '');
+
+  list.forEach((chunk, index) => {
+    const src = String(chunk?.source ?? chunk?.source_file ?? chunk?.filename ?? 'unknown-source').trim();
+    const tier = chunk?.tier !== undefined && chunk?.tier !== null ? `Tier ${chunk.tier}` : 'Tier ?';
+    const comp = chunk?.component || '—';
+    const chunkAos = chunk?.aos || '—';
+    const score = typeof chunk?.score === 'number' ? ` · score ${chunk.score.toFixed(2)}` : '';
+    const chunkId = chunk?.chunk_id || chunk?.id || `chunk-${index + 1}`;
+    const text = String(chunk?.text ?? chunk?.content ?? chunk?.chunk_text ?? '').trim();
+
+    lines.push(
+      `### Chunk ${index + 1} · ${src} (${tier} · ${comp} · ${chunkAos}${score})`,
+      `<!-- chunk_id: ${chunkId} | source: ${src} | tier: ${chunk?.tier ?? ''} | component: ${comp} | aos: ${chunkAos} -->`,
+      '',
+      text,
+      ''
+    );
+  });
+
+  return `${lines.join('\n').trimEnd()}\n`;
+}
+
 function textOf(el) {
   return (el?.textContent || '').replace(/\s+/g, ' ').trim();
 }

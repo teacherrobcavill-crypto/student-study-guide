@@ -1232,6 +1232,64 @@ function wireEvents() {
     }
   };
 
+  $('export-source-pack-btn').onclick = async () => {
+    const query = resolveRagQuery();
+    const sources = state.selectedSources.size ? Array.from(state.selectedSources) : undefined;
+    $('export-source-pack-btn').disabled = true;
+    showBanner(`Fetching RAG chunks for "${query}" to build Source Pack...`, 'warn');
+    try {
+      const data = await fetchJson('/api/v1/studio/rag/query', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ query, sources, per_tier_limit: 6 })
+      });
+      const chunks = data.chunks || data.results || [];
+      if (chunks.length === 0) {
+        showBanner('No RAG chunks matched your selected sources/query. Try broadening your query or checking more sources.', 'warn');
+        return;
+      }
+
+      const md = formatLessonSourcePack({
+        lesson: state.lesson,
+        query,
+        sources: sources || [],
+        chunks
+      });
+
+      const filename = `${state.lesson.topicSlug}-lesson-${state.lesson.lessonNumber}-source-pack.md`;
+      const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+      showBanner(
+        `<span><strong>Source Pack exported!</strong> (<code>${filename}</code> · ${chunks.length} chunks). Drop it into Antigravity and say <em>"Author this lesson using author-lesson"</em>.</span>
+         <button type="button" id="copy-source-pack-btn" class="btn small primary">📋 Copy Markdown</button>`,
+        'ok'
+      );
+      const copyBtn = $('copy-source-pack-btn');
+      if (copyBtn) {
+        copyBtn.onclick = async () => {
+          try {
+            await navigator.clipboard.writeText(md);
+            copyBtn.textContent = '✓ Copied!';
+          } catch {
+            copyBtn.textContent = 'Copy failed (use downloaded .md)';
+          }
+        };
+      }
+    } catch (err) {
+      showBanner(`Source Pack export failed: ${err.message}`, 'err');
+    } finally {
+      $('export-source-pack-btn').disabled = false;
+    }
+  };
+
   $('save-draft-btn').onclick = async () => {
     $('save-draft-btn').disabled = true;
     showBanner('Validating and committing draft to GitHub...', 'warn');
