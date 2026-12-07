@@ -206,7 +206,7 @@ function makeDefaultLesson(topicSlug) {
             type: 'hero',
             eyebrow: `${topic.name} · 9MT0`,
             title: `${topic.name} · Lesson ${nextNum}`,
-            subtitle: 'Click to edit this introduction or use RAG Draft Slides & Quiz.'
+            subtitle: 'Click to edit this introduction, or select an existing Lesson to refine in Live Preview.'
           },
           {
             type: 'grid-2',
@@ -1229,40 +1229,6 @@ function wireEvents() {
       });
     } catch (err) {
       $('rag-chunk-list').innerHTML = `<div style="font-size:0.8rem; color:var(--rose);">${err.message}</div>`;
-    }
-  };
-
-  $('draft-ai-btn').onclick = async () => {
-    const query = resolveRagQuery();
-    showBanner(`Drafting slides & quiz for "${query}" from Mac Studio RAG...`, 'warn');
-    try {
-      const draft = await fetchJson('/api/v1/studio/rag/draft', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          topicSlug: state.activeTopicSlug,
-          lessonNumber: state.lesson.lessonNumber,
-          query,
-          sources: state.selectedSources.size ? Array.from(state.selectedSources) : undefined
-        })
-      });
-      if (Array.isArray(draft.slides) && draft.slides.length) state.lesson.slides = draft.slides;
-      if (Array.isArray(draft.questions) && draft.questions.length) state.lesson.questions = draft.questions;
-      if (draft.title) state.lesson.title = draft.title;
-      if (draft.summary) state.lesson.summary = draft.summary;
-      state.activeSlideIndex = 0;
-      renderAll();
-      scheduleLivePreview({ immediate: true, targetSlideIndex: 0 });
-      if (draft.generated_via === 'rag_query_fallback') {
-        showBanner(
-          `Draft assembled from ${draft.chunk_count || 0} RAG chunk(s) (chunk-assembly fallback — Mac Studio LLM /api/v1/rag/draft not active). Check Live Preview and refine cards/quiz before saving.`,
-          'warn'
-        );
-      } else {
-        showBanner('Draft generated! Arrange boxes, edit text, or drop in an Interactive Lab, then click Save Draft (PR).', 'ok');
-      }
-    } catch (err) {
-      showBanner(`Draft failed: ${err.message}`, 'err');
     }
   };
 

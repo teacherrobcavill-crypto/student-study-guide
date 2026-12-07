@@ -419,6 +419,7 @@ test('studio.html exposes Live Preview toggle, mobile tab, header controls, and 
   assert.match(studioHtml, /id="preview-close-btn"/);
   assert.match(studioHtml, /id="live-preview-frame"/);
   assert.match(studioHtml, /id="rag-target-hint"/);
+  assert.doesNotMatch(studioHtml, /id="draft-ai-btn"/);
 });
 
 test('RAG 422 fallback biases query with selected source name, errors on 0 matched chunks, and cleans PDF artifacts', async () => {
